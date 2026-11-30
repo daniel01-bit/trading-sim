@@ -1,6 +1,6 @@
 # trading-sim
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://trading-sim.streamlit.app/)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://daniel01-bit-trading-sim-appmain-v7x8dh.streamlit.app/)
 
 **ภาษา:** [English](README.md) | **ภาษาไทย**
 
