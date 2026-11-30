@@ -10,6 +10,7 @@ STRINGS: dict[str, tuple[str, str]] = {
     "nav_council": ("Council", "Council"),
     "nav_quant": ("Quant", "Quant"),
     "nav_scoreboard": ("Scoreboard", "Scoreboard"),
+    "nav_run": ("Run council", "รัน Council"),
     "nav_setup": ("API keys & brokers", "คู่มือ API key"),
     "last_data": ("Latest data", "ข้อมูลล่าสุด"),
     "next_run": ("Next run", "รอบถัดไป"),

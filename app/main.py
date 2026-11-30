@@ -31,10 +31,11 @@ pages = [
     st.Page("views/council.py", title=tr("nav_council"), icon=":material/forum:"),
     st.Page("views/quant.py", title=tr("nav_quant"), icon=":material/monitoring:"),
     st.Page("views/scoreboard.py", title=tr("nav_scoreboard"), icon=":material/target:"),
+    st.Page("views/run.py", title=tr("nav_run"), icon=":material/play_circle:", url_path="run"),
     st.Page("views/setup.py", title=tr("nav_setup"), icon=":material/key:", url_path="setup"),
 ]
 nav = st.navigation(pages)
-uses_filters = nav.url_path != "setup"
+uses_filters = nav.url_path not in ("setup", "run")
 
 sig = frames.signals
 start = end = None
