@@ -43,10 +43,13 @@ table = data.today_table(signals, as_of).set_index("ticker")
 lead = data.lead_signal(day)
 lead = lead.assign(conv=(lead["prob_up"] - 0.5).abs()).sort_values("conv", ascending=False)
 
+TOP = 10
 with st.container(key="sheet_today"):
     theme.sheet_head(tr("today_title"), tr("by_conviction"))
+    show_all = len(lead) <= TOP or st.toggle(f"{tr('show_all')} ({len(lead)})", key="today_all")
+    shown = lead if show_all else lead.head(TOP)
     items = []
-    for r in lead.itertuples():
+    for r in shown.itertuples():
         parts = []
         for s in ["council", "quant"]:
             if s != r.source and f"{s}_prob" in table.columns and pd.notna(table.at[r.ticker, f"{s}_prob"]):

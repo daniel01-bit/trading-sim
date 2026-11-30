@@ -49,6 +49,8 @@ def _council_meta(rng: np.random.Generator, ticker: str, prob: float) -> dict:
         "votes": votes,
         "headlines": [f"{ticker}: sample headline {k + 1} (synthetic)" for k in range(3)],
         "summary": f"Sample debate summary for {ticker}. Real summaries come from the council run.",
+        "llm_usage": {"calls": 8, "prompt_tokens": int(rng.integers(9000, 14000)),
+                      "output_tokens": int(rng.integers(1500, 3000))},
     }
 
 
@@ -73,7 +75,9 @@ def build_sample(seed: int = 7, days: int = 60, signal_days: int = 30) -> tuple[
                              confidence=float(rng.uniform(0.3, 0.9)), meta=_council_meta(rng, t, pc))
             quant = Signal(ticker=t, as_of=as_of, source=Source.QUANT, prob_up=pq,
                            confidence=float(rng.uniform(0.3, 0.9)), meta=_quant_meta(rng, pq))
-            for sig in (council, quant, combine(council, quant)):
+            rnd = Signal(ticker=t, as_of=as_of, source=Source.RANDOM, prob_up=float(rng.uniform(0.25, 0.75)))
+            up = Signal(ticker=t, as_of=as_of, source=Source.ALWAYS_UP, prob_up=0.55)
+            for sig in (council, quant, combine(council, quant), rnd, up):
                 sid = ledger.record(sig)
                 if d_i + HORIZON < len(dates):
                     close = prices[t]["Close"]

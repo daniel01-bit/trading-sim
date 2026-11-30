@@ -165,9 +165,15 @@ def _lines(df: pd.DataFrame, y: str, names: dict[str, str], hover_fmt: str) -> g
     return fig
 
 
-def fig_cumulative_brier(outcomes: pd.DataFrame, names: dict[str, str], title: str) -> go.Figure:
+def fig_cumulative_brier(outcomes: pd.DataFrame, names: dict[str, str], title: str,
+                         baselines: pd.DataFrame | None = None) -> go.Figure:
     p = theme.pal()
     fig = _lines(cumulative_brier(outcomes), "brier", names, "%{y:.3f}")
+    if baselines is not None and not baselines.empty:
+        for source, g in cumulative_brier(baselines).groupby("source"):
+            fig.add_trace(go.Scatter(x=g["as_of"], y=g["brier"], mode="lines", name=names.get(source, source),
+                                     line=dict(color=p.SLATE, width=1.4, dash="dash" if source == "random" else "dot"),
+                                     hovertemplate=f"%{{x}}<br>%{{y:.3f}}<extra>{names.get(source, source)}</extra>"))
     fig.add_hline(y=0.25, line=dict(color=p.INK_MUTED, dash="dot"), annotation_text="0.25 coin flip")
     fig.add_hline(y=0.24, line=dict(color=p.FOREST, dash="dash"), annotation_text="0.24 target",
                   annotation_position="bottom right")

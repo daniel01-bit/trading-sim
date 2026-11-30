@@ -37,7 +37,7 @@ def sample():
 
 def test_sample_has_all_sources_and_pending(sample):
     sig, out, prices = sample
-    assert set(sig["source"]) == {"council", "quant", "combined"}
+    assert set(sig["source"]) == {"council", "quant", "combined", "random", "always_up"}
     assert 0 < len(out) < len(sig)  # the last 5 days are still awaiting T+5
     assert "SPY" in prices and isinstance(sig["meta"].iloc[0], dict)
 
@@ -133,3 +133,28 @@ def test_pages_render_in_dark_mode(page, monkeypatch):
     monkeypatch.setenv(data.URL_ENV, "")
     at = _run(page)
     assert not at.exception, at.exception
+
+
+def test_baseline_brier_uses_matched_pairs_only():
+    d1, d2 = date(2026, 11, 20), date(2026, 11, 21)
+    out = pd.DataFrame([
+        {"ticker": "A", "as_of": d1, "source": "council", "brier": 0.10},
+        {"ticker": "A", "as_of": d2, "source": "council", "brier": 0.40},  # no baseline that day
+    ])
+    base = pd.DataFrame([
+        {"ticker": "A", "as_of": d1, "source": "random", "brier": 0.30},
+        {"ticker": "A", "as_of": d1, "source": "always_up", "brier": 0.20},
+    ])
+    b = data.baseline_brier(out, base, "council")
+    assert b["random"] == 0.30 and b["always_up"] == 0.20
+    assert b["council_vs_random"] == 0.10  # d2 is ignored
+
+
+def test_scoreboard_requires_beating_baselines():
+    src = (ROOT / "app" / "views" / "scoreboard.py").read_text().split("\nc = ctx()")[0]
+    ns: dict = {}
+    exec(compile(src, "scoreboard_defs", "exec"), ns)
+    row = {"n": 40, "brier": 0.20, "hit_rate": 0.60, "mean_excess": 0.01}
+    assert ns["verdict"](row, True) == "pass"
+    assert ns["verdict"](row, False) == "fail"
+    assert ns["verdict"](row, None) == "fail"   # cannot claim an edge without the comparison
