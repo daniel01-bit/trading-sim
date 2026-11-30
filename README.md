@@ -20,10 +20,20 @@ trading-sim merges two earlier experiments into one project with one question:
 | Data so far | 1–2 days. Quant: 35 signals (30 tickers on 27 Nov from a test run, 5 on 30 Nov). Council: 0 signals; its first scheduled run is 30 Nov 21:30 UTC. Baselines: 30 "random" and 30 "always up" signals (27 Nov). Combined: 0 |
 | Scored signals | **0.** The first 5-day horizons close around 4 Dec 2026. Results are reported only at n ≥ 30 scored signals per source, and again at n ≥ 60 |
 | Predictive evidence | **None yet.** Earlier projects also had none: the council had 6 sessions and 0 forward-evaluated |
-| Tests | 93 `pytest` tests, all pass. LLM calls are mocked, so they check logic, not prediction quality |
+| Tests | 99 `pytest` tests, all pass. LLM calls are mocked, so they check logic, not prediction quality |
 | Size | ~9,900 lines of Python; no file over 500 lines |
 | Authorship | Code written almost entirely by an AI coding assistant (Claude). The author set the goals, the success criteria, the design direction, and reviewed the work |
 | Live demo | Streamlit Community Cloud (badge above). Viewing needs no API key. To run the council there, put your own key in the sidebar and press **Run council** on the Council page; those runs are saved in History as previews and are not added to the ledger |
+
+### What's new (1 Dec 2026)
+
+- **Scoring now counts only tradable returns.** A signal is made after the close, so its return runs from the next session's open, not from the close it was made at. This stops the council getting credit for after-hours jumps (for example earnings released after 16:00 ET) that nobody could buy at the close. Close-to-close is still stored as a secondary number.
+- **Scored against SPY as well.** Each outcome also records whether the stock beat SPY over the window (`hit_vs_spy`, `brier_vs_spy`), which measures stock-picking rather than riding the market.
+- **Honest error bars.** Every metric now comes with a 95% block-bootstrap interval; a criterion only passes when the whole interval clears the bar.
+- **Two new candidate strategies**, recorded daily on the 30-stock universe at no API cost: `reversal` and `news_split` (see How It Works below).
+- **Every strategy tried is logged** in [docs/strategies-tried.md](docs/strategies-tried.md), with the ideas ruled out and a cost check.
+
+These rules were changed before any signal was scored, and are frozen from 4 Dec, when the first signals reach their horizon.
 
 ---
 
@@ -34,7 +44,11 @@ trading-sim merges two earlier experiments into one project with one question:
 - **Combined:** a 50/50 average of the two, fixed before any results.
 - **Baselines:** `random` (prob drawn uniformly from [0.25, 0.75], seeded by ticker and date) and `always_up` (fixed 0.55). A source only counts as having an edge if it also beats both.
 
-**Coverage:** the council runs on 5 names (`TICKERS`: NVDA, AAPL, MSFT, AMD, TSLA) because each session costs LLM calls; quant and the baselines run on a 30-stock liquid universe (`QUANT_TICKERS`, empty = default). Each council signal stores its token use in `meta["llm_usage"]`.
+- **Candidates** (logged in [docs/strategies-tried.md](docs/strategies-tried.md)), both reading the as_of day's move relative to SPY, in units of its 60-day volatility (`z`):
+  - `reversal` (price only): bets the move reverses. `prob_up = 0.5 - 0.125 * clip(z, -2, 2)`.
+  - `news_split`: the same, except when a headline came out since the previous close it bets the move continues: `0.5 + 0.125 * clip(z, -2, 2)`. The two differ only on news days, so comparing them shows whether telling news-driven moves from no-news moves helps. Recorded only on live runs, because past headlines are not available.
+
+**Coverage:** the council runs on 5 names (`TICKERS`: NVDA, AAPL, MSFT, AMD, TSLA) because each session costs LLM calls; quant, the baselines and the two candidates run on a 30-stock liquid universe (`QUANT_TICKERS`, empty = default). Each council signal stores its token use in `meta["llm_usage"]`.
 
 Every source emits the same `Signal` (ticker, date, source, `prob_up`, confidence, horizon). One SQLite ledger stores them. After 5 trading days each signal is scored from the next open (see Success Criteria) on Brier score, hit-rate and excess return vs SPY after a 0.1% cost.
 
@@ -47,7 +61,10 @@ flowchart LR
     C --> L[("Ledger (SQLite)")]
     Q --> L
     COMB --> L
-    L --> E["Score at T+5 vs SPY"]
+    PRICE --> R["Reversal / news split"]
+    NEWS --> R
+    R --> L
+    L --> E["Score: next open to T+5, vs SPY"]
     E --> L
     L --> D["Streamlit dashboard"]
 ```
@@ -107,6 +124,7 @@ src/trading_sim/
   evaluation/   scoring and per-source scoreboard
   council/      news signal: news ranking, 4-stage LLM council, meta-judges
   quant/        price signal: indicators, 4 strategies, walk-forward, universe scan
+  strategies/   candidate strategies (reversal, news_split)
   broker/       local paper broker + circuit breaker
   daily.py      the daily run (signals -> ledger -> scoring)
 scripts/daily_run.py
