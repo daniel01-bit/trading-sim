@@ -88,9 +88,10 @@ def test_run_daily_records_three_sources_then_scores(tmp_path):
             run_council=fake_council,
         )
     )
-    assert report.recorded == {"council": ["NVDA"], "quant": ["NVDA"], "combined": ["NVDA"]}
-    assert report.scored == 3
-    assert len(led.list_outcomes()) == 3
+    assert {k: v for k, v in report.recorded.items() if v} == {
+        "council": ["NVDA"], "quant": ["NVDA"], "combined": ["NVDA"], "random": ["NVDA"], "always_up": ["NVDA"]}
+    assert report.scored == 5
+    assert len(led.list_outcomes()) == 5
 
     # a second run on the same day records nothing new and does not call the council again
     async def boom(ticker):
@@ -122,3 +123,45 @@ def test_quant_signal_ignores_bars_after_as_of():
     future["close"].iloc[-19:] = future["close"].iloc[-19:] * 0.5  # a crash after as_of
     same = quant_signal("NVDA", as_of, future, future["close"])
     assert same.prob_up == base.prob_up and same.meta == base.meta
+
+
+def test_baselines_are_deterministic_and_bounded():
+    from trading_sim.daily import ALWAYS_UP_PROB, baseline_signals
+
+    a = baseline_signals("nvda", date(2026, 12, 1))
+    b = baseline_signals("NVDA", date(2026, 12, 1))
+    assert [s.prob_up for s in a] == [s.prob_up for s in b]
+    rnd, up = a
+    assert rnd.source is Source.RANDOM and 0.25 <= rnd.prob_up <= 0.75
+    assert up.source is Source.ALWAYS_UP and up.prob_up == ALWAYS_UP_PROB and up.direction.value == "up"
+    other = baseline_signals("NVDA", date(2026, 12, 2))[0]
+    assert other.prob_up != rnd.prob_up
+
+
+def test_council_runs_only_on_council_tickers_and_logs_usage(tmp_path):
+    ohlcv = _ohlcv("uptrend")
+    as_of = ohlcv["close"].index[-1].date()
+    rec = _council_record(tmp_path)
+    usage = {"calls": 0, "prompt_tokens": 0, "output_tokens": 0}
+    seen = []
+
+    async def fake_council(ticker):
+        seen.append(ticker)
+        usage["calls"] += 3
+        usage["prompt_tokens"] += 1000
+        usage["output_tokens"] += 200
+        return rec
+
+    led = Ledger()
+    report = asyncio.run(
+        run_daily(ledger=led, tickers=["AAPL", "MSFT"], council_tickers=["NVDA"], as_of=as_of,
+                  get_ohlcv=lambda t: ohlcv, get_closes=lambda t: ohlcv["close"],
+                  run_council=fake_council, llm_usage=lambda: usage)
+    )
+    assert seen == ["NVDA"]
+    assert report.recorded["quant"] == ["AAPL", "MSFT", "NVDA"]
+    assert report.recorded["random"] == report.recorded["always_up"] == ["AAPL", "MSFT", "NVDA"]
+    assert report.recorded["council"] == report.recorded["combined"] == ["NVDA"]
+    assert report.llm_usage == {"calls": 3, "prompt_tokens": 1000, "output_tokens": 200}
+    council = led.list_signals(source="council")
+    assert council.iloc[0]["meta"]["llm_usage"]["prompt_tokens"] == 1000

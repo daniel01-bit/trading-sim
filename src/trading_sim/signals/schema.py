@@ -17,6 +17,9 @@ class Source(str, Enum):
     COUNCIL = "council"
     QUANT = "quant"
     COMBINED = "combined"
+    # baselines: a source must beat these, not only the 0.25 coin-flip Brier, to count as an edge
+    RANDOM = "random"
+    ALWAYS_UP = "always_up"
 
 
 class Direction(str, Enum):

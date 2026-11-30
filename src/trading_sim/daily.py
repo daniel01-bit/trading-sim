@@ -6,6 +6,7 @@ logic is testable offline. `scripts/daily_run.py` wires in the real sources.
 
 from __future__ import annotations
 
+import hashlib
 import logging
 from collections.abc import Awaitable, Callable, Iterable
 from dataclasses import dataclass, field
@@ -27,6 +28,11 @@ VOTE_TO_DIRECTION = {"BUY": "up", "SELL": "down", "HOLD": "flat"}
 # Pre-registered 2026-12-01: a strategy's position weight w in [0, 1] maps to
 # prob_up = 0.5 + QUANT_PROB_SPAN * (2w - 1), i.e. [0.25, 0.75]. Do not tune on forward results.
 QUANT_PROB_SPAN = 0.25
+
+# Pre-registered 2026-12-01 baselines (do not tune on forward results):
+# - random: a prob drawn uniformly from the quant range [0.25, 0.75], seeded by (ticker, date)
+# - always_up: a fixed 0.55, close to the share of 5-day windows in which large US stocks rise
+ALWAYS_UP_PROB = 0.55
 
 CloseFetcher = Callable[[str], pd.Series]  # ticker -> daily closes indexed by date
 
@@ -82,6 +88,21 @@ def quant_signal(ticker: str, as_of: date, ohlcv: dict[str, pd.Series], spy_clos
             "quant_score": regime.get("quant_score"),
         },
     )
+
+
+# ---- baselines -----------------------------------------------------------------------------
+
+
+def baseline_signals(ticker: str, as_of: date) -> list[Signal]:
+    """What a source has to beat besides a coin flip: a random guess and a permanent bull."""
+    digest = hashlib.sha256(f"{ticker.upper()}|{as_of.isoformat()}".encode()).digest()
+    u = int.from_bytes(digest[:8], "big") / 2**64
+    return [
+        Signal(ticker=ticker, as_of=as_of, source=Source.RANDOM, prob_up=round(0.25 + 0.5 * u, 4),
+               horizon_days=HORIZON_DAYS, meta={"seed": f"{ticker.upper()}|{as_of.isoformat()}"}),
+        Signal(ticker=ticker, as_of=as_of, source=Source.ALWAYS_UP, prob_up=ALWAYS_UP_PROB,
+               direction="up", horizon_days=HORIZON_DAYS),
+    ]
 
 
 # ---- council (news) ------------------------------------------------------------------------
@@ -171,6 +192,7 @@ class RunReport:
     recorded: dict[str, list[str]] = field(default_factory=lambda: {s.value: [] for s in Source})
     failed: dict[str, list[str]] = field(default_factory=lambda: {s.value: [] for s in Source})
     scored: int = 0
+    llm_usage: dict[str, int] = field(default_factory=dict)
 
     def lines(self) -> list[str]:
         out = [f"as_of {self.as_of}"]
@@ -178,7 +200,13 @@ class RunReport:
             ok, bad = self.recorded[s.value], self.failed[s.value]
             out.append(f"{s.value:9s} recorded {len(ok)} {ok}" + (f" | failed {bad}" if bad else ""))
         out.append(f"scored {self.scored} signal(s) whose horizon has passed")
+        if self.llm_usage:
+            out.append("llm usage " + ", ".join(f"{k}={v}" for k, v in self.llm_usage.items()))
         return out
+
+
+def _usage_delta(before: dict[str, int], after: dict[str, int]) -> dict[str, int]:
+    return {k: int(after.get(k, 0)) - int(before.get(k, 0)) for k in after}
 
 
 async def run_daily(
@@ -189,17 +217,29 @@ async def run_daily(
     get_ohlcv: Callable[[str], dict[str, pd.Series]],
     get_closes: CloseFetcher,
     run_council: Callable[[str], Awaitable[object]] | None,
+    council_tickers: Iterable[str] | None = None,
+    llm_usage: Callable[[], dict[str, int]] | None = None,
 ) -> RunReport:
     """Record today's signals for each ticker, then score everything that is due.
 
-    `run_council` is None when no LLM key is configured; the quant side still runs.
+    Quant and the two baselines run on every ticker in `tickers`. The council (and so the
+    combined signal) runs only on `council_tickers` (default: all of `tickers`), because each
+    council session costs LLM calls. `run_council` is None when no LLM key is configured.
+    `llm_usage` returns the LLM client's running token totals; each council signal stores the
+    difference for its session in meta["llm_usage"].
     """
     report = RunReport(as_of=as_of)
+    norm = lambda ts: [t.strip().upper() for t in ts if t.strip()]  # noqa: E731
+    quant_list = norm(tickers)
+    council_set = set(norm(council_tickers)) if council_tickers is not None else set(quant_list)
+    quant_list += [t for t in sorted(council_set) if t not in quant_list]
     spy = get_ohlcv("SPY")["close"]
     done = ledger.list_signals(start=as_of, end=as_of)
     already = {(r.ticker, r.source) for r in done.itertuples()}
-    for ticker in [t.strip().upper() for t in tickers if t.strip()]:
-        if (ticker, "quant") in already and ((ticker, "council") in already or run_council is None):
+    usage_start = dict(llm_usage()) if llm_usage else {}
+    for ticker in quant_list:
+        wants_council = run_council is not None and ticker in council_set
+        if (ticker, "quant") in already and ((ticker, "council") in already or not wants_council):
             log.info("%s already recorded for %s", ticker, as_of)
             continue
         q = c = None
@@ -207,12 +247,18 @@ async def run_daily(
             q = quant_signal(ticker, as_of, get_ohlcv(ticker), spy)
             ledger.record(q)
             report.recorded["quant"].append(ticker)
+            for b in baseline_signals(ticker, as_of):
+                ledger.record(b)
+                report.recorded[b.source.value].append(ticker)
         except Exception as exc:
             log.warning("quant failed for %s: %s", ticker, exc)
             report.failed["quant"].append(ticker)
-        if run_council is not None:
+        if wants_council and (ticker, "council") not in already:
             try:
+                before = dict(llm_usage()) if llm_usage else {}
                 c = council_signal(await run_council(ticker), as_of)
+                if llm_usage:
+                    c = c.model_copy(update={"meta": {**c.meta, "llm_usage": _usage_delta(before, llm_usage())}})
                 ledger.record(c)
                 report.recorded["council"].append(ticker)
             except Exception as exc:
@@ -221,5 +267,7 @@ async def run_daily(
         if q is not None and c is not None:
             ledger.record(combine(c, q))
             report.recorded["combined"].append(ticker)
+    if llm_usage:
+        report.llm_usage = _usage_delta(usage_start, llm_usage())
     report.scored = score_due(ledger, get_closes)
     return report

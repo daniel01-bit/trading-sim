@@ -1,4 +1,5 @@
-# Daily run: council (news), quant (price) and combined signals go into the ledger, and every
+# Daily run: council (news) on TICKERS, quant (price) and the random / always-up baselines on the
+# 30-stock universe (QUANT_TICKERS empty = default), and combined signals go into the ledger, and every
 # signal whose 5-day horizon has passed is scored against SPY. All data lives on the
 # `collected-data` branch: data/ledger.db, data/council/history/, data/quant/price_cache.db.
 name: daily
@@ -18,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 env:
   TICKERS: NVDA,AAPL,MSFT,AMD,TSLA
+  QUANT_TICKERS: ""
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   TRADING_SIM_DATA_DIR: ${{ github.workspace }}/store/data
   TRADING_SIM_LEDGER: ${{ github.workspace }}/store/data/ledger.db
