@@ -25,7 +25,7 @@ from trading_sim.ledger import Ledger  # noqa: E402
 from trading_sim.signals.schema import Signal, Source  # noqa: E402
 
 MAIN = str(ROOT / "app" / "main.py")
-PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/history.py", "views/guide.py",
+PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/lab.py", "views/history.py", "views/guide.py",
          "views/setup.py"]
 
 
@@ -38,7 +38,7 @@ def sample():
 
 def test_sample_has_all_sources_and_pending(sample):
     sig, out, prices = sample
-    assert set(sig["source"]) == {"council", "quant", "combined", "random", "always_up"}
+    assert set(sig["source"]) == {"council", "quant", "combined", "random", "always_up", "reversal", "news_split"}
     assert 0 < len(out) < len(sig)  # the last 5 days are still awaiting T+5
     assert "SPY" in prices and isinstance(sig["meta"].iloc[0], dict)
 
@@ -155,7 +155,18 @@ def test_scoreboard_requires_beating_baselines():
     src = (ROOT / "app" / "views" / "history.py").read_text().split("\n# ---- page")[0]
     ns: dict = {}
     exec(compile(src, "scoreboard_defs", "exec"), ns)
-    row = {"n": 40, "brier": 0.20, "hit_rate": 0.60, "mean_excess": 0.01}
+    row = {"n": 40, "brier": 0.20, "brier_lo": 0.18, "brier_hi": 0.23, "hit_rate": 0.60, "hit_rate_lo": 0.56,
+           "hit_rate_hi": 0.64, "mean_excess": 0.01, "mean_excess_lo": 0.002, "mean_excess_hi": 0.02}
     assert ns["verdict"](row, True) == "pass"
     assert ns["verdict"](row, False) == "fail"
     assert ns["verdict"](row, None) == "fail"   # cannot claim an edge without the comparison
+    # the point estimate clears the bar but the interval does not: no edge
+    assert ns["verdict"]({**row, "hit_rate_lo": 0.50}, True) == "fail"
+    assert ns["verdict"]({**row, "brier_hi": 0.26}, True) == "fail"
+    assert ns["verdict"]({**row, "mean_excess_lo": -0.001}, True) == "fail"
+    assert ns["verdict"]({**row, "hit_rate_lo": float("nan")}, True) == "fail"
+    assert ns["verdict"]({**row, "n": 10}, True) == "early"
+    gap = {"gap": -0.02, "lo": -0.03, "hi": -0.01}
+    assert ns["beats_baselines"]({"random": gap, "always_up": gap}) is True
+    assert ns["beats_baselines"]({"random": gap, "always_up": {**gap, "hi": 0.001}}) is False
+    assert ns["beats_baselines"]({"random": gap, "always_up": None}) is None
