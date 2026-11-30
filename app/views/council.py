@@ -1,64 +1,70 @@
-"""Council: persona votes, headlines and debate summary behind a council signal."""
+"""Council: pick a ticker and a date; see the council's probability, each persona's vote,
+the headlines that passed Gate 5 and the debate summary."""
 
 from __future__ import annotations
-
-import html
 
 import streamlit as st
 
 from app import theme
 from app.i18n import tr
-from app.views.common import ctx, direction_pill, price_chart
+from app.views.common import bar_color, ctx, fmt_date, price_chart
 
 c = ctx()
-sig = c["signals"]
-sig = sig[sig["source"] == "council"].sort_values(["as_of", "ticker"], ascending=[False, True])
-
-st.title(tr("council_title"))
+allsig = c["signals"]
+sig = allsig[allsig["source"] == "council"]
 if sig.empty:
     st.info(tr("no_data"))
     st.stop()
 
-labels = {i: f"{r.as_of} · {r.ticker} · {tr(r.direction)} {r.prob_up:.2f}" for i, r in sig.iterrows()}
-pick = st.selectbox(tr("pick_signal"), list(labels), format_func=labels.get)
-row = sig.loc[pick]
-meta = row["meta"] if isinstance(row.get("meta"), dict) else {}
-
-st.markdown(
-    f"### {html.escape(row['ticker'])} &nbsp; {direction_pill(row['direction'])} "
-    f"{theme.pill(f'prob_up {row.prob_up:.2f}', 'navy')} "
-    f"{theme.pill(f'conf {row.confidence:.2f}', 'flat')}",
-    unsafe_allow_html=True,
-)
-
-left, right = st.columns([3, 2], gap="large")
-with left:
-    st.subheader(tr("votes"))
+with st.container(key="hero_council"):
+    a, b, big = st.columns([1, 1, 2], vertical_alignment="center")
+    with a:
+        ticker = st.selectbox(tr("ticker"), sorted(sig["ticker"].unique()), label_visibility="collapsed")
+    dates = sorted(sig.loc[sig["ticker"] == ticker, "as_of"].unique(), reverse=True)
+    with b:
+        labels = {d: fmt_date(d, year=True) for d in dates}  # resolved now, not inside format_func
+        as_of = st.selectbox(tr("date"), dates, label_visibility="collapsed", format_func=labels.get)
+    row = sig[(sig["ticker"] == ticker) & (sig["as_of"] == as_of)].iloc[0]
+    meta = row["meta"] if isinstance(row.get("meta"), dict) else {}
     votes = meta.get("votes") or []
+    with big:
+        theme.hero_number(tr("council_prob"), f"{row['prob_up']:.2f}",
+                          f"{tr(row['direction'])} · conf {row['confidence']:.2f}")
+    if votes:
+        probs = [float(v.get("prob_up", 0.5)) for v in votes]
+        strongest = max(range(len(probs)), key=lambda i: abs(probs[i] - 0.5))
+        theme.hero_bars(probs, [str(v.get("persona", "?")).split()[0] for v in votes], highlight=strongest,
+                        tag=f"{probs[strongest]:.2f}", scale=1.0, midline="0.50")
+
+with st.container(key="sheet_votes"):
+    theme.sheet_head(tr("votes"), f"{len(votes)} personas")
     if not votes:
         st.caption(tr("no_detail"))
+    items = []
     for v in votes:
         d = v.get("vote", "flat")
         prob = v.get("prob_up")
-        prob_txt = theme.pill(f"{prob:.2f}", "flat") if isinstance(prob, (int, float)) else ""
-        st.markdown(
-            f'<div class="vote-card"><div class="vote-head"><span class="vote-name">'
-            f'{html.escape(str(v.get("persona", "?")))}</span><span>{direction_pill(d)} {prob_txt}</span></div>'
-            f'<div class="vote-reason">{html.escape(str(v.get("reason", "")))}</div></div>',
-            unsafe_allow_html=True,
-        )
-with right:
-    st.subheader(tr("headlines"))
+        reason = str(v.get("reason", ""))
+        short = reason if len(reason) <= 90 else reason[:87] + "…"
+        has_p = isinstance(prob, (int, float))
+        items.append(theme.row_html(
+            str(v.get("persona", "?")), theme.esc(short), f"{tr(d)}" + (f" {prob:.2f}" if has_p else ""),
+            {"up": "up", "down": "down"}.get(d, ""), prob if has_p else None, bar_color(d),
+            f"{prob:.0%}" if has_p else "",
+        ))
+    theme.rows(items)
+    if any(len(str(v.get("reason", ""))) > 90 for v in votes):
+        with st.expander(tr("read_reasons")):
+            for v in votes:
+                st.markdown(f"**{v.get('persona', '?')}** · {tr(v.get('vote', 'flat'))}\n\n{v.get('reason', '')}")
+
+with st.container(key="sheet_news"):
+    theme.sheet_head(tr("headlines"))
     heads = meta.get("headlines") or []
-    if heads:
-        st.markdown("\n".join(f"- {h}" for h in heads))
-    else:
-        st.caption(tr("no_detail"))
-    st.subheader(tr("summary"))
+    st.markdown("\n".join(f"- {h}" for h in heads) if heads else f"_{tr('no_detail')}_")
+    theme.sheet_head(tr("summary"))
     st.markdown(meta.get("summary") or f"_{tr('no_detail')}_")
 
-st.subheader(tr("price_chart"))
-price_chart(row["ticker"], c["signals"][c["signals"]["source"] == "council"])
-
-with st.expander(tr("history")):
-    st.dataframe(sig.drop(columns=["meta"], errors="ignore"), hide_index=True, use_container_width=True)
+with st.container(key="sheet_council_chart"):
+    theme.sheet_head(tr("price_chart"), ticker)
+    price_chart(ticker, allsig, ["council"])
