@@ -23,6 +23,10 @@ def _ohlcv(mode="uptrend", n=260):
     return _make_synthetic_ohlcv(n, mode)
 
 
+def _frame(ohlcv):
+    return pd.DataFrame({"open": (ohlcv["high"] + ohlcv["low"]) / 2, "close": ohlcv["close"]})
+
+
 def _council_record(tmp_path, ticker="NVDA"):
     orch = CouncilOrchestrator(
         llm_client=MockCouncilLLMClient(delay_seconds=0.0),
@@ -84,7 +88,7 @@ def test_run_daily_records_three_sources_then_scores(tmp_path):
             tickers=["NVDA"],
             as_of=as_of,
             get_ohlcv=lambda t: cut,
-            get_closes=lambda t: ohlcv["close"],
+            get_prices=lambda t: _frame(ohlcv),
             run_council=fake_council,
         )
     )
@@ -99,7 +103,7 @@ def test_run_daily_records_three_sources_then_scores(tmp_path):
 
     again = asyncio.run(
         run_daily(ledger=led, tickers=["NVDA"], as_of=as_of, get_ohlcv=lambda t: cut,
-                  get_closes=lambda t: ohlcv["close"], run_council=boom)
+                  get_prices=lambda t: _frame(ohlcv), run_council=boom)
     )
     assert again.recorded["council"] == [] and again.scored == 0
 
@@ -109,7 +113,7 @@ def test_run_daily_without_council_records_quant_only(tmp_path):
     led = Ledger()
     report = asyncio.run(
         run_daily(ledger=led, tickers=["AAPL"], as_of=ohlcv["close"].index[-1].date(),
-                  get_ohlcv=lambda t: ohlcv, get_closes=lambda t: ohlcv["close"], run_council=None)
+                  get_ohlcv=lambda t: ohlcv, get_prices=lambda t: _frame(ohlcv), run_council=None)
     )
     assert report.recorded["quant"] == ["AAPL"] and report.recorded["combined"] == []
     assert report.scored == 0  # horizon not reached yet
@@ -155,7 +159,7 @@ def test_council_runs_only_on_council_tickers_and_logs_usage(tmp_path):
     led = Ledger()
     report = asyncio.run(
         run_daily(ledger=led, tickers=["AAPL", "MSFT"], council_tickers=["NVDA"], as_of=as_of,
-                  get_ohlcv=lambda t: ohlcv, get_closes=lambda t: ohlcv["close"],
+                  get_ohlcv=lambda t: ohlcv, get_prices=lambda t: _frame(ohlcv),
                   run_council=fake_council, llm_usage=lambda: usage)
     )
     assert seen == ["NVDA"]
@@ -179,8 +183,46 @@ def test_combined_uses_quant_already_in_ledger(tmp_path):
 
     report = asyncio.run(
         run_daily(ledger=led, tickers=["NVDA"], as_of=as_of, get_ohlcv=lambda t: ohlcv,
-                  get_closes=lambda t: ohlcv["close"], run_council=fake_council)
+                  get_prices=lambda t: _frame(ohlcv), run_council=fake_council)
     )
     assert report.recorded["quant"] == [] and report.recorded["combined"] == ["NVDA"]
     comb = led.list_signals(source="combined").iloc[0]
     assert comb["meta"]["quant_prob"] == 0.3
+
+
+def test_tradable_return_enters_at_next_open():
+    from trading_sim.daily import tradable_return
+
+    idx = pd.bdate_range("2026-11-02", periods=8)
+    px = pd.DataFrame({"Open": np.arange(200.0, 208.0), "Close": np.arange(100.0, 108.0)}, index=idx)
+    # as_of 11-02 (i=0): entry = open of 11-03 (201), exit = close of 11-09 (i=5, 105)
+    assert tradable_return(px, date(2026, 11, 2), 5) == pytest.approx(105 / 201 - 1)
+    assert tradable_return(px, date(2026, 11, 6), 5) is None
+    assert tradable_return(px["Close"], date(2026, 11, 2), 5) is None  # no opens -> not scored
+
+
+def test_score_relative_to_spy():
+    from trading_sim.evaluation.scoring import score
+
+    sig = Signal(ticker="NVDA", as_of=date(2026, 12, 1), source=Source.QUANT, prob_up=0.7)
+    o = score(sig, 0.01, 0.02, cc_return=0.03, spy_cc_return=0.02)
+    assert o.up and o.hit is True       # stock rose
+    assert o.beat_spy is False and o.hit_vs_spy is False  # but lagged SPY
+    assert o.brier_vs_spy == pytest.approx(0.49)
+    assert o.cc_return == 0.03
+
+
+def test_old_ledger_gets_new_outcome_columns(tmp_path):
+    import sqlite3
+
+    path = tmp_path / "old.db"
+    con = sqlite3.connect(path)
+    con.executescript(
+        "CREATE TABLE outcomes (signal_id INTEGER PRIMARY KEY, realized_return REAL NOT NULL,"
+        " spy_return REAL NOT NULL, up INTEGER NOT NULL, brier REAL NOT NULL, hit INTEGER,"
+        " excess_return REAL NOT NULL, scored_at TEXT NOT NULL DEFAULT (datetime('now')));"
+    )
+    con.close()
+    led = Ledger(path)
+    cols = {r["name"] for r in led.conn.execute("PRAGMA table_info(outcomes)")}
+    assert {"beat_spy", "brier_vs_spy", "hit_vs_spy", "cc_return", "spy_cc_return"} <= cols

@@ -57,10 +57,10 @@ def main() -> int:
 
     quant_tickers = args.quant_tickers.split(",") if args.quant_tickers.strip() else list(LIQUID_UNIVERSE_30)
 
-    def get_closes(ticker: str):
-        return yf.Ticker(ticker).history(period="6mo", auto_adjust=False)["Close"]
+    def get_prices(ticker: str):
+        return yf.Ticker(ticker).history(period="6mo", auto_adjust=False)[["Open", "Close"]]
 
-    spy = get_closes("SPY").dropna()
+    spy = get_prices("SPY")["Close"].dropna()
     as_of = last_completed_session(spy.index)
 
     async def go() -> int:
@@ -103,7 +103,7 @@ def main() -> int:
                     llm_usage=llm_usage,
                     as_of=as_of,
                     get_ohlcv=lambda t: fetch_ohlcv(t, "2y"),
-                    get_closes=get_closes,
+                    get_prices=get_prices,
                     run_council=run_council,
                 )
             finally:

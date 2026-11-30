@@ -38,6 +38,16 @@ CREATE TABLE IF NOT EXISTS outcomes (
 );
 """
 
+# Columns added 2026-12-01 (next-open entry, SPY-relative scoring). Added with ALTER TABLE so
+# ledgers created before then keep working.
+OUTCOME_EXTRA_COLUMNS = {
+    "beat_spy": "INTEGER",
+    "brier_vs_spy": "REAL",
+    "hit_vs_spy": "INTEGER",
+    "cc_return": "REAL",
+    "spy_cc_return": "REAL",
+}
+
 
 @dataclass(frozen=True)
 class SourceStats:
@@ -54,6 +64,11 @@ class Ledger:
         self.conn = sqlite3.connect(str(path))
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
+        have = {r["name"] for r in self.conn.execute("PRAGMA table_info(outcomes)")}
+        for col, typ in OUTCOME_EXTRA_COLUMNS.items():
+            if col not in have:
+                self.conn.execute(f"ALTER TABLE outcomes ADD COLUMN {col} {typ}")
+        self.conn.commit()
 
     def close(self) -> None:
         self.conn.close()
@@ -95,7 +110,8 @@ class Ledger:
     def record_outcome(self, signal_id: int, outcome: Outcome) -> None:
         self.conn.execute(
             "INSERT OR IGNORE INTO outcomes (signal_id, realized_return, spy_return, up, brier, hit,"
-            " excess_return) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            " excess_return, beat_spy, brier_vs_spy, hit_vs_spy, cc_return, spy_cc_return)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 signal_id,
                 outcome.realized_return,
@@ -104,6 +120,11 @@ class Ledger:
                 outcome.brier,
                 None if outcome.hit is None else int(outcome.hit),
                 outcome.excess_return,
+                None if outcome.beat_spy is None else int(outcome.beat_spy),
+                outcome.brier_vs_spy,
+                None if outcome.hit_vs_spy is None else int(outcome.hit_vs_spy),
+                outcome.cc_return,
+                outcome.spy_cc_return,
             ),
         )
         self.conn.commit()
@@ -158,10 +179,15 @@ class Ledger:
 
     def list_outcomes(self) -> pd.DataFrame:
         """Columns: signal_id, ticker, as_of, source, horizon_days, direction, prob_up,
-        realized_return, spy_return, excess_return, up, hit (nullable), brier, scored_at."""
+        realized_return, spy_return, excess_return, up, hit (nullable), brier, beat_spy,
+        brier_vs_spy, hit_vs_spy (nullable), cc_return, spy_cc_return, scored_at.
+
+        realized_return / spy_return run from the next open to the horizon close (tradable);
+        cc_return / spy_cc_return run close to close (secondary)."""
         df = pd.read_sql_query(
             "SELECT o.signal_id, s.ticker, s.as_of, s.source, s.horizon_days, s.direction, s.prob_up,"
-            " o.realized_return, o.spy_return, o.excess_return, o.up, o.hit, o.brier, o.scored_at"
+            " o.realized_return, o.spy_return, o.excess_return, o.up, o.hit, o.brier, o.beat_spy,"
+            " o.brier_vs_spy, o.hit_vs_spy, o.cc_return, o.spy_cc_return, o.scored_at"
             " FROM outcomes o JOIN signals s ON s.id = o.signal_id ORDER BY s.as_of, o.signal_id",
             self.conn,
         )
