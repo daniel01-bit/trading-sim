@@ -324,17 +324,20 @@ def hero_bars(values: list[float], axis: list[str], highlight: int | None = None
                 unsafe_allow_html=True)
 
 
-def hero_diverging(probs: list[float], labels: list[str], title: str = "", hint: str = "") -> None:
-    """One bar per stock around a 50/50 line: up bars rise (green), down bars drop (red)."""
+def hero_diverging(probs: list[float], labels: list[str], title: str = "", hint: str = "",
+                   texts: list[str] | None = None) -> None:
+    """One bar per stock around a 50/50 line: up bars rise (green), down bars drop (red). `texts` replaces the
+    printed value (default: the probability)."""
     if not probs:
         return
     top = max(max(abs(p - 0.5) for p in probs), 0.05)
     cols = []
-    for p in probs:
+    for i, p in enumerate(probs):
         h = 100.0 * abs(p - 0.5) / top
+        txt = esc(texts[i]) if texts else f"{p:.2f}"
         d = "up" if p >= 0.5 else "down"
         bar = f'<div class="b {d}" style="height:{max(h, 2):.1f}%"></div>'
-        val = f'<span class="val" style="{"bottom:calc(50% + " + f"{h / 2:.1f}% + 2px)" if d == "up" else "top:calc(50% + " + f"{h / 2:.1f}% + 2px)"}">{p:.2f}</span>'
+        val = f'<span class="val" style="{"bottom:calc(50% + " + f"{h / 2:.1f}% + 2px)" if d == "up" else "bottom:calc(50% + 2px)"}">{txt}</span>'
         top_half = f'<div class="half top">{bar if d == "up" else ""}</div>'
         bot_half = f'<div class="half bot">{bar if d == "down" else ""}</div>'
         cols.append(f'<div class="col">{top_half}{bot_half}{val}</div>')

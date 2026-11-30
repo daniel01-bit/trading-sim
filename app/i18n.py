@@ -11,6 +11,7 @@ STRINGS: dict[str, tuple[str, str]] = {
     "nav_quant": ("Quant", "Quant"),
     "nav_history": ("History", "ประวัติ"),
     "nav_guide": ("How to use", "คู่มือการใช้งาน"),
+    "nav_lab": ("Strategies on trial", "กลยุทธ์ทดลอง"),
     "watch_active": ("Showing only My stocks:", "แสดงเฉพาะหุ้นที่สนใจ:"),
     "dark_mode": ("Dark", "โหมดมืด"),
     "timeframe": ("Timeframe", "กรอบเวลา"),

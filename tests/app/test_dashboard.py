@@ -25,7 +25,7 @@ from trading_sim.ledger import Ledger  # noqa: E402
 from trading_sim.signals.schema import Signal, Source  # noqa: E402
 
 MAIN = str(ROOT / "app" / "main.py")
-PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/history.py", "views/guide.py",
+PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/lab.py", "views/history.py", "views/guide.py",
          "views/setup.py"]
 
 
@@ -38,7 +38,7 @@ def sample():
 
 def test_sample_has_all_sources_and_pending(sample):
     sig, out, prices = sample
-    assert set(sig["source"]) == {"council", "quant", "combined", "random", "always_up"}
+    assert set(sig["source"]) == {"council", "quant", "combined", "random", "always_up", "reversal", "news_split"}
     assert 0 < len(out) < len(sig)  # the last 5 days are still awaiting T+5
     assert "SPY" in prices and isinstance(sig["meta"].iloc[0], dict)
 

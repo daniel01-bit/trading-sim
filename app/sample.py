@@ -60,12 +60,28 @@ def _quant_meta(rng: np.random.Generator, prob: float) -> dict:
             "regime": str(rng.choice(REGIMES)), "strategy_probs": probs}
 
 
+def _candidates(ticker, as_of, close, spy, rng) -> list[Signal]:
+    """reversal and news_split from the real rules; fake headline times (0-2 inside the window)."""
+    from datetime import UTC, datetime, time, timedelta
+
+    from trading_sim.strategies.reversal import news_split_signal, reversal_signal
+    hi = datetime.combine(as_of, time(21, 0), tzinfo=UTC)
+    window = (hi - timedelta(days=1), hi)
+    news = [hi - timedelta(hours=float(h)) for h in rng.uniform(1, 23, int(rng.choice([0, 0, 1, 2])))]
+    try:
+        return [reversal_signal(ticker, as_of, close, spy),
+                news_split_signal(ticker, as_of, close, spy, news, window)]
+    except ValueError:  # not enough history yet
+        return []
+
+
 def build_sample(seed: int = 7, days: int = 60, signal_days: int = 30) -> tuple[Ledger, dict[str, pd.DataFrame]]:
     rng = np.random.default_rng(seed)
     prices = synthetic_prices(TICKERS, days, seed)
     dates = prices["SPY"].index
     ledger = Ledger(":memory:")
     spy = prices["SPY"]["Close"]
+    news_rng = np.random.default_rng(seed + 1)  # separate stream: the other sample numbers stay as they were
     for d_i in range(len(dates) - signal_days, len(dates)):
         as_of = dates[d_i].date()
         for t in TICKERS:
@@ -77,7 +93,9 @@ def build_sample(seed: int = 7, days: int = 60, signal_days: int = 30) -> tuple[
                            confidence=float(rng.uniform(0.3, 0.9)), meta=_quant_meta(rng, pq))
             rnd = Signal(ticker=t, as_of=as_of, source=Source.RANDOM, prob_up=float(rng.uniform(0.25, 0.75)))
             up = Signal(ticker=t, as_of=as_of, source=Source.ALWAYS_UP, prob_up=0.55)
-            for sig in (council, quant, combine(council, quant), rnd, up):
+            sigs = [council, quant, combine(council, quant), rnd, up]
+            sigs += _candidates(t, as_of, prices[t]["Close"], spy, news_rng)
+            for sig in sigs:
                 sid = ledger.record(sig)
                 if d_i + HORIZON < len(dates):
                     close = prices[t]["Close"]

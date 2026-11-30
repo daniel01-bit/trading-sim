@@ -64,11 +64,19 @@ with st.container(key="sheet_guide_pages"):
             "ไม่ใช้ AI และไม่อ่านข่าว ใช้ 4 กลยุทธ์แบบสูตรที่ทดสอบกับราคาย้อนหลัง 2 ปี ตัวเลขคือกลยุทธ์ที่ดีที่สุด"
             "ถือหุ้นตัวนั้นอยู่เท่าไรวันนี้ หุ้นที่ระบบรายวันไม่ได้รันจะคำนวณสดให้",
         )),
+        (tr("nav_lab"), t(
+            "Two simple rules being tested since 1 Dec 2026: Reversal (a big move vs SPY fades) and News split "
+            "(same, but follows the move when there was news). Shows each day's moves, news counts and the two "
+            "probabilities. Research only, no BUY / SELL.",
+            "กฎง่ายๆ 2 ตัวที่เริ่มทดลองตั้งแต่ 1 ธ.ค. 2026: Reversal (หุ้นที่ขยับแรงกว่า SPY มักกลับตัว) และ News split "
+            "(แบบเดียวกัน แต่ถ้ามีข่าวจะเดาว่าไปต่อ) แสดงการขยับของแต่ละวัน จำนวนข่าว และความน่าจะเป็นของทั้งสองกฎ "
+            "เป็นงานวิจัยเท่านั้น ไม่มีคำแนะนำซื้อ/ขาย",
+        )),
         (tr("nav_history"), t(
             "Run history: every run you started here, with the votes and a JSON download. Scores: whether the "
-            "council and Quant beat simple baselines once enough predictions have been checked.",
+            "council, Quant and the rules on trial beat simple baselines, each number with its 95% range.",
             "ประวัติการรัน: ทุกครั้งที่คุณสั่งรันจากเว็บนี้ พร้อมโหวตและไฟล์ JSON ให้ดาวน์โหลด "
-            "คะแนน: council กับ Quant ชนะวิธีง่ายๆ หรือยัง เมื่อตรวจผลครบจำนวนที่กำหนด",
+            "คะแนน: council, Quant และกลยุทธ์ทดลอง ชนะวิธีง่ายๆ หรือยัง ทุกตัวเลขมีช่วงความเชื่อมั่น 95% กำกับ",
         )),
         (tr("nav_setup"), t(
             "Where to get an API key for each AI provider and how to set keys for the daily run.",
@@ -86,13 +94,24 @@ with st.container(key="sheet_guide_read"):
         "- **Quant**: 0.25 = the strategy holds none of the stock, 0.50 = half, 0.75 = fully invested. "
         "It never goes beyond 0.25 or 0.75, so 0.25 means *not holding*, not a strong sell.\n"
         "- **Scored / not scored**: only the daily run counts toward the score. Runs you start here are kept "
-        "in History but are not scored.",
+        "in History but are not scored.\n"
+        "- **How a prediction is checked**: 5 trading days later, from the next day's open (a signal comes after the "
+        "close, so nobody could buy at that close) to the close on day 5.\n"
+        "- **Numbers in [ ] on Scores**: the 95% range. A ✓ needs the whole range to clear the bar, so a lucky "
+        "average is not enough. Expect this to take months.\n"
+        "- **vs SPY**: did the stock beat the market over those 5 days. Big stocks mostly move with the market, "
+        "so this is the real test of picking stocks.",
         "- **ความน่าจะเป็น (0 ถึง 1)**: โอกาสที่หุ้นจะปิดสูงขึ้น เกิน 0.50 คือชี้ขึ้น ต่ำกว่าคือชี้ลง\n"
         "- **ซื้อ (BUY)**: 0.58 ขึ้นไป และ council เห็นตรงกัน **ขาย (SELL)**: 0.42 ลงมา **ถือ (HOLD)**: อยู่ระหว่างนั้น\n"
         "- **รอดูก่อน (WAIT)**: council ไม่มั่นใจ (ความมั่นใจเฉลี่ยต่ำกว่า 0.5) หรือเสียงแตก (เห็นตรงกันไม่ถึง 60%)\n"
         "- **Quant**: 0.25 = กลยุทธ์ไม่ถือหุ้นตัวนี้ 0.50 = ถือครึ่งหนึ่ง 0.75 = ถือเต็ม "
         "ไม่มีค่าต่ำกว่า 0.25 หรือสูงกว่า 0.75 ดังนั้น 0.25 แปลว่า *ไม่ถือ* ไม่ได้แปลว่าให้ขายแรงๆ\n"
-        "- **นับคะแนน / ไม่นับคะแนน**: นับเฉพาะรอบรายวันของระบบ ผลที่คุณสั่งรันเองเก็บไว้ในหน้าประวัติ แต่ไม่นับคะแนน",
+        "- **นับคะแนน / ไม่นับคะแนน**: นับเฉพาะรอบรายวันของระบบ ผลที่คุณสั่งรันเองเก็บไว้ในหน้าประวัติ แต่ไม่นับคะแนน\n"
+        "- **ตรวจผลยังไง**: อีก 5 วันทำการ วัดจากราคาเปิดของวันถัดไป (สัญญาณออกหลังตลาดปิด ซื้อที่ราคาปิดไม่ทัน) "
+        "ถึงราคาปิดวันที่ 5\n"
+        "- **ตัวเลขใน [ ] หน้าคะแนน**: ช่วงความเชื่อมั่น 95% จะได้ ✓ ต้องผ่านเกณฑ์ทั้งช่วง ค่าเฉลี่ยที่ฟลุคผ่านไม่พอ "
+        "จึงน่าจะใช้เวลาหลายเดือน\n"
+        "- **vs SPY**: หุ้นชนะตลาดใน 5 วันนั้นหรือไม่ หุ้นใหญ่ส่วนมากขยับตามตลาด ตัวนี้จึงวัดฝีมือเลือกหุ้นจริงๆ",
     ))
 
 with st.container(key="sheet_guide_tips"):

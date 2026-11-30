@@ -69,3 +69,17 @@ def test_scores_tab_shows_candidates_apart(monkeypatch):
     html = " ".join(str(m.value) for m in at.markdown)
     assert "Candidate strategies (research)" in html and "Reversal" in html
     assert "vs SPY: Brier" in html and "[" in html
+
+
+def test_lab_page_follows_my_stocks(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setenv(data.URL_ENV, "")
+    at = AppTest.from_file(str(ROOT / "app" / "main.py"), default_timeout=90)
+    at.session_state["lang"] = "en"
+    at.query_params["w"] = "NVDA,ZZZZ"
+    at.run()
+    at.switch_page("views/lab.py").run()
+    assert not at.exception, at.exception
+    rows = " ".join(str(m.value) for m in at.markdown if "row-title" in str(m.value))
+    assert "NVDA" in rows and "ZZZZ" in rows and "AAPL" not in rows
+    assert "vs SPY (z" in rows

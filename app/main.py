@@ -39,6 +39,7 @@ pages = [
     st.Page("views/today.py", title=tr("nav_today"), icon=":material/today:", default=True),
     st.Page("views/council.py", title=tr("nav_council"), icon=":material/forum:"),
     st.Page("views/quant.py", title=tr("nav_quant"), icon=":material/monitoring:"),
+    st.Page("views/lab.py", title=tr("nav_lab"), icon=":material/science:", url_path="lab"),
     st.Page("views/history.py", title=tr("nav_history"), icon=":material/history:", url_path="history"),
     st.Page("views/guide.py", title=tr("nav_guide"), icon=":material/menu_book:", url_path="guide"),
     st.Page("views/setup.py", title=tr("nav_setup"), icon=":material/key:", url_path="setup"),
@@ -88,6 +89,7 @@ if start is not None:
         "outcomes": data.apply_filters(frames.outcomes, start, end, tickers, sources),
         "baselines": data.apply_filters(frames.outcomes, start, end, tickers, data.BASELINES),
         "candidates": data.apply_filters(frames.outcomes, start, end, tickers, data.CANDIDATES),
+        "candidate_signals": data.apply_filters(frames.signals, start, end, tickers, data.CANDIDATES),
         "sources": sources,
     }
 else:
@@ -98,10 +100,12 @@ else:
                                if not frames.outcomes.empty else frames.outcomes,
                                "candidates": frames.outcomes[frames.outcomes["source"].isin(data.CANDIDATES)]
                                if not frames.outcomes.empty else frames.outcomes,
+                               "candidate_signals": frames.signals[frames.signals["source"].isin(data.CANDIDATES)]
+                               if not frames.signals.empty else frames.signals,
                                "sources": sources}
 if watch:  # every page follows My stocks
     _c = st.session_state["ctx"]
-    for _k in ("signals", "outcomes", "baselines", "candidates"):
+    for _k in ("signals", "outcomes", "baselines", "candidates", "candidate_signals"):
         if not _c[_k].empty:
             _c[_k] = _c[_k][_c[_k]["ticker"].isin(watch)]
 nav.run()
