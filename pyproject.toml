@@ -18,7 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-asyncio>=0.24"]
-app = ["streamlit>=1.40", "plotly>=5.0"]
+app = ["streamlit>=1.50", "plotly>=5.0"]  # 1.50+: light/dark theme sections, st.context.theme
 
 [tool.setuptools.packages.find]
 where = ["src"]
