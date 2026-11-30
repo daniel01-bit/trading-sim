@@ -57,7 +57,13 @@ def main() -> int:
     async def go() -> int:
         async with AsyncExitStack() as stack:
             run_council = None
-            if not args.no_council and os.getenv("GEMINI_API_KEY", "").strip():
+            from datetime import datetime, timezone
+
+            news_is_current = as_of == datetime.now(timezone.utc).date()
+            if not args.no_council and not news_is_current:
+                # today's news would describe days after as_of: a look-ahead leak for the council
+                print(f"::warning::as_of {as_of} is not today (UTC); skipping the council to avoid news look-ahead.")
+            elif not args.no_council and os.getenv("GEMINI_API_KEY", "").strip():
                 from trading_sim.council import config
                 from trading_sim.council.llm_client import GeminiLLMClient
                 from trading_sim.council.orchestrator import CouncilOrchestrator
