@@ -52,8 +52,14 @@ tickers: list[str] = []
 sources = list(data.SOURCES)
 # pinned top-right: dark mode + language, on every page
 with st.container(key="topbar", horizontal=True):
-    st.toggle(tr("dark_mode"), key="dark_mode", value=theme.base_is_dark())
-    st.radio(tr("language"), ["th", "en"], key="lang", horizontal=True, label_visibility="collapsed",
+    # The choices live in plain keys ("dark", "lang"); the widgets are refilled from them on every run. Widget keys
+    # alone were lost when a council run switched pages, which flipped dark mode back to light.
+    ss = st.session_state
+    ss["dark_toggle"] = theme.is_dark()
+    st.toggle(tr("dark_mode"), key="dark_toggle", on_change=lambda: ss.update(dark=ss["dark_toggle"]))
+    ss["lang_radio"] = ss["lang"]
+    st.radio(tr("language"), ["th", "en"], key="lang_radio", horizontal=True, label_visibility="collapsed",
+             on_change=lambda: ss.update(lang=ss["lang_radio"]),
              format_func=lambda v: "ไทย" if v == "th" else "EN")
 
 with st.sidebar:
