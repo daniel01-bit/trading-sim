@@ -1,30 +1,92 @@
 # trading-sim
 
-**Status: step 3 of 4 (daily run built, collecting). No forward results yet, and no evidence of predictive edge.**
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://trading-sim.streamlit.app/)
+
+**Language:** **English** | [ภาษาไทย](README.th.md)
 
 trading-sim merges two earlier experiments into one project with one question:
 
 > Do news signals (an LLM investor council), price signals (rule-based quant strategies), or the two combined, forecast 5-day returns better than holding SPY?
 
-- **Council (news):** [AI-stock-council-sim](https://github.com/daniel01-bit/AI-stock-council-sim), where five LLM personas read ranked news, vote, debate and vote again.
-- **Quant (price):** [mini-project-quant](https://github.com/daniel01-bit/mini-project-quant), which runs four strategies with walk-forward selection, costs and slippage.
+**Short answer today: unknown.** The daily run started on 27 Nov 2026 and no signal has reached its 5-day horizon yet. This README will say "no edge found" if that is what the data shows.
 
-Every source emits the same `Signal` (ticker, date, source, `prob_up`, confidence, horizon). One SQLite ledger stores them, and each is scored after its horizon on Brier score, hit-rate and excess return vs SPY after a 0.1% cost.
+---
 
-## Success criteria (fixed before any results)
+## Current Status (read first)
+
+| Area | Status |
+| :--- | :--- |
+| Stage | Step 3 of 4: the daily run is built and collecting data |
+| Data so far | Quant: 35 signals over 30 tickers (27–30 Nov 2026). Council: 0 signals yet (needs the `GEMINI_API_KEY` secret; covers 5 tickers). Baselines "random" and "always up" are being added |
+| Scored signals | **0.** Results are reported only at n ≥ 30 scored signals per source, and again at n ≥ 60 |
+| Predictive evidence | **None yet.** Earlier projects also had none: the council had 6 sessions and 0 forward-evaluated |
+| Tests | 73 `pytest` tests, all pass. LLM calls are mocked, so they check logic, not prediction quality |
+| Size | ~9,900 lines of Python; no file over 500 lines |
+| Authorship | Code written almost entirely by an AI coding assistant (Claude). The author set the goals, the success criteria, the design direction, and reviewed the work |
+| Live demo | Streamlit Community Cloud (badge above). Read-only; needs no API key |
+
+---
+
+## How It Works
+
+- **Council (news):** from [AI-stock-council-sim](https://github.com/daniel01-bit/AI-stock-council-sim). Headlines are ranked by source tier and recency, then five LLM personas vote, debate under limited information and vote again. Its probability is the mean of the five final `prob_up_5d` votes. It never sees technical indicators.
+- **Quant (price):** from [mini-project-quant](https://github.com/daniel01-bit/mini-project-quant). Four strategies (`trend_atr_vol`, `regime_adaptive_v5`, `cross_sectional_mom`, `buy_hold`) with walk-forward selection, costs and slippage. The strategy with the best in-sample (first 70%) score is used; its latest position weight `w` maps to `prob_up = 0.5 + 0.25 * (2w - 1)`.
+- **Combined:** a 50/50 average of the two, fixed before any results.
+
+Every source emits the same `Signal` (ticker, date, source, `prob_up`, confidence, horizon). One SQLite ledger stores them. After 5 trading days each signal is scored on Brier score, hit-rate and excess return vs SPY after a 0.1% cost.
+
+```mermaid
+flowchart LR
+    NEWS["yfinance news"] --> C["Council: 5 LLM personas"]
+    PRICE["yfinance prices"] --> Q["Quant: 4 strategies"]
+    C --> COMB["Combined 50/50"]
+    Q --> COMB
+    C --> L[("Ledger (SQLite)")]
+    Q --> L
+    COMB --> L
+    L --> E["Score at T+5 vs SPY"]
+    E --> L
+    L --> D["Streamlit dashboard"]
+```
+
+The daily run is `.github/workflows/daily.yml` (weekdays 21:30 UTC, 04:30 Bangkok time, after the US close). Data lives on the `collected-data` branch.
+
+## Success Criteria (fixed before any results)
 
 - Brier score at least 0.01 below the 0.25 coin-flip baseline
 - Hit-rate above 55%, and mean excess return vs SPY above 0 after costs
 - Measured forward only, reported at n ≥ 30 scored signals per source and again at n ≥ 60
 
-If a source misses these, the report says "no edge found".
+A source that misses these is reported as "no edge found".
 
-## Plan
+---
 
-1. **Scaffold:** package layout, `Signal`, ledger, scoring, CI.
-2. **Port and refactor** both projects into `src/trading_sim/` (no file over 500 lines), carrying their tests.
-3. **One daily run** (`.github/workflows/daily.yml`, 21:30 UTC on weekdays) writes council, quant and combined signals to the ledger and scores every signal whose horizon has passed. Data lives on the `collected-data` branch. A Streamlit dashboard reads the ledger.
-4. **Report** results honestly once something worth reporting shows up.
+## Dashboard
+
+Five pages: **Today** (each ticker's signal, where council and quant disagree, price chart with signal markers), **Council** (each persona's vote and reasoning, headlines, debate summary), **Quant** (strategy and market regime per ticker), **Scoreboard** (pass/fail per criterion per source) and **API keys** (setup guide). Thai / English, light / dark.
+
+| Today | Council | Scoreboard (dark) |
+| :---: | :---: | :---: |
+| ![Today](docs/screenshots/dashboard_today.png) | ![Council](docs/screenshots/dashboard_council.png) | ![Scoreboard](docs/screenshots/dashboard_scoreboard_dark.png) |
+
+The screenshots use the built-in sample data, which is random by design, so the numbers in them mean nothing.
+
+**Open it:**
+- **Online:** the Streamlit badge at the top.
+- **Windows:** double-click `run_dashboard.bat` (needs Python 3.11+; the first run sets up `.venv` in a few minutes).
+- **macOS / Linux:** `./run_dashboard.sh`
+
+The dashboard reads `TRADING_SIM_LEDGER`, else `data/ledger.db`, else downloads the ledger from the `collected-data` branch. With none of these it shows clearly labelled sample data. See [`app/README.md`](app/README.md).
+
+---
+
+## Limitations
+
+- **Small and young sample.** Five council tickers, 30 quant tickers, a few days of data. Weeks of daily runs are needed before any number is meaningful.
+- **No historical news.** yfinance only gives recent headlines, so the council cannot be backtested; it can only be measured forward.
+- **LLM cost and quota.** The council makes 6–10 calls per ticker per day on the Gemini free tier, which limits how many tickers it can cover.
+- **Paper only.** Trades go to a local paper broker. Alpaca and Binance are not connected, by design, until an edge is shown.
+- **Not investment advice.** This is a research project.
 
 ## Layout
 
@@ -44,7 +106,7 @@ app/            Streamlit dashboard
 ## Development
 
 ```bash
-pip install -e '.[dev]'
+pip install -e '.[dev,app]'
 python -m pytest
 ```
 
@@ -54,10 +116,5 @@ Run one day locally (needs internet access to Yahoo Finance):
 GEMINI_API_KEY=... python scripts/daily_run.py          # council + quant + combined
 python scripts/daily_run.py --no-council                  # quant only
 ```
-
-How signals become probabilities (both fixed before any results):
-- **Council:** the mean of the five final-vote `prob_up_5d` values.
-- **Quant:** the strategy with the best in-sample (first 70%) score; its latest position weight `w` maps to `prob_up = 0.5 + 0.25 * (2w - 1)`.
-- **Combined:** a 50/50 average of the two.
 
 The scheduled run needs the repository secret `GEMINI_API_KEY`. Without it, only quant signals are recorded.
