@@ -1,0 +1,56 @@
+# Daily run: council (news), quant (price) and combined signals go into the ledger, and every
+# signal whose 5-day horizon has passed is scored against SPY. All data lives on the
+# `collected-data` branch: data/ledger.db, data/council/history/, data/quant/price_cache.db.
+name: daily
+on:
+  schedule:
+    - cron: "30 21 * * 1-5"   # 21:30 UTC, after the US close (04:30 Bangkok time)
+  workflow_dispatch:
+    inputs:
+      no_council:
+        description: "Quant only (no LLM calls)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: daily
+  cancel-in-progress: false
+env:
+  TICKERS: NVDA,AAPL,MSFT,AMD,TSLA
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  TRADING_SIM_DATA_DIR: ${{ github.workspace }}/store/data
+  TRADING_SIM_LEDGER: ${{ github.workspace }}/store/data/ledger.db
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - name: Check out the collected-data branch (created on first run)
+        working-directory: repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin collected-data; then
+            git worktree add ../store FETCH_HEAD
+            git -C ../store checkout -B collected-data
+          else
+            git worktree add --orphan -b collected-data ../store
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ./repo
+      - name: Daily run
+        run: python repo/scripts/daily_run.py ${{ inputs.no_council && '--no-council' || '' }}
+      - name: Save to collected-data
+        if: always()
+        working-directory: store
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "daily: $(date -u +%F)"
+          git push origin collected-data

@@ -1,0 +1,213 @@
+"""One daily run: council, quant and combined signals into the ledger, then score what is due.
+
+Every function that touches the network takes its data source as an argument, so the
+logic is testable offline. `scripts/daily_run.py` wires in the real sources.
+"""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import Awaitable, Callable, Iterable
+from dataclasses import dataclass, field
+from datetime import date
+
+import pandas as pd
+
+from trading_sim.evaluation.scoring import score
+from trading_sim.ledger.store import Ledger
+from trading_sim.signals.combine import combine
+from trading_sim.signals.schema import Signal, Source
+
+log = logging.getLogger(__name__)
+
+HORIZON_DAYS = 5
+ACTIVE_STRATEGIES = ("trend_atr_vol", "regime_adaptive_v5", "cross_sectional_mom")
+VOTE_TO_DIRECTION = {"BUY": "up", "SELL": "down", "HOLD": "flat"}
+
+# Pre-registered 2026-12-01: a strategy's position weight w in [0, 1] maps to
+# prob_up = 0.5 + QUANT_PROB_SPAN * (2w - 1), i.e. [0.25, 0.75]. Do not tune on forward results.
+QUANT_PROB_SPAN = 0.25
+
+CloseFetcher = Callable[[str], pd.Series]  # ticker -> daily closes indexed by date
+
+
+def weight_to_prob(weight: float) -> float:
+    w = min(1.0, max(0.0, float(weight)))
+    return 0.5 + QUANT_PROB_SPAN * (2.0 * w - 1.0)
+
+
+# ---- quant (price) -------------------------------------------------------------------------
+
+
+def quant_signal(ticker: str, as_of: date, ohlcv: dict[str, pd.Series], spy_close: pd.Series) -> Signal:
+    """Signal from the strategy chosen on the first 70% of history (in-sample only)."""
+    from trading_sim.quant.indicators import compute_indicators
+    from trading_sim.quant.market_context import compute_quant_score_and_regime
+    from trading_sim.quant.performance import evaluate_strategy, pick_best_active_strategy
+    from trading_sim.quant.signals import generate_signals
+
+    close = ohlcv["close"]
+    ind = compute_indicators(ohlcv)
+    strategies, _, _ = generate_signals(close, ind, benchmark_close=spy_close)
+    results = {
+        k: evaluate_strategy(close, s, fee=0.001, shift_signal=True, ind=ind, benchmark_close=spy_close)
+        for k, s in strategies.items()
+    }
+    best = pick_best_active_strategy(results, close=close, signals=strategies, ind=ind)
+    regime = compute_quant_score_and_regime(close, ind, results[best])
+    probs = {k: round(weight_to_prob(strategies[k].iloc[-1]), 4) for k in ACTIVE_STRATEGIES if k in strategies}
+    return Signal(
+        ticker=ticker,
+        as_of=as_of,
+        source=Source.QUANT,
+        prob_up=probs[best],
+        confidence=min(1.0, max(0.0, float(regime.get("quant_score", 50)) / 100.0)),
+        horizon_days=HORIZON_DAYS,
+        meta={
+            "strategy": best,
+            "regime": str(regime.get("regime", "")),
+            "strategy_probs": probs,
+            "quant_score": regime.get("quant_score"),
+        },
+    )
+
+
+# ---- council (news) ------------------------------------------------------------------------
+
+
+def council_signal(record, as_of: date) -> Signal:
+    """Signal from a finished council session: the mean of the five final-vote probabilities."""
+    votes = record.stage3_votes
+    if not votes:
+        raise ValueError("council session has no final votes")
+    prob = sum(v.prob_up_5d for v in votes) / (100.0 * len(votes))
+    conf = sum(v.confidence for v in votes) / (10.0 * len(votes))
+    return Signal(
+        ticker=record.ticker,
+        as_of=as_of,
+        source=Source.COUNCIL,
+        prob_up=prob,
+        confidence=conf,
+        horizon_days=HORIZON_DAYS,
+        meta={
+            "votes": [
+                {
+                    "persona": v.agent_name,
+                    "vote": VOTE_TO_DIRECTION.get(v.vote, "flat"),
+                    "prob_up": v.prob_up_5d / 100.0,
+                    "reason": v.reasoning,
+                }
+                for v in votes
+            ],
+            "headlines": [n.title for n in record.raw_news][:10],
+            "summary": record.fact_briefing.executive_summary,
+            "verdict": record.final_verdict,
+            "session_id": record.session_id,
+        },
+    )
+
+
+# ---- scoring -------------------------------------------------------------------------------
+
+
+def horizon_return(closes: pd.Series, as_of: date, horizon: int) -> float | None:
+    """Close-to-close return from as_of to `horizon` trading days later; None if not yet known."""
+    s = closes.dropna()
+    s.index = pd.to_datetime(s.index).tz_localize(None).normalize()
+    ts = pd.Timestamp(as_of)
+    if ts not in s.index:
+        return None
+    i = s.index.get_loc(ts)
+    if i + horizon >= len(s):
+        return None
+    return float(s.iloc[i + horizon] / s.iloc[i] - 1.0)
+
+
+def score_due(ledger: Ledger, get_closes: CloseFetcher, benchmark: str = "SPY") -> int:
+    """Score every unscored signal whose horizon has passed. Returns how many were scored."""
+    pending = ledger.unscored()
+    if not pending:
+        return 0
+    cache: dict[str, pd.Series] = {}
+
+    def closes(t: str) -> pd.Series:
+        if t not in cache:
+            cache[t] = get_closes(t)
+        return cache[t]
+
+    n = 0
+    for sid, sig in pending:
+        try:
+            r = horizon_return(closes(sig.ticker), sig.as_of, sig.horizon_days)
+            b = horizon_return(closes(benchmark), sig.as_of, sig.horizon_days)
+        except Exception as exc:  # one bad ticker must not stop the run
+            log.warning("could not score %s %s: %s", sig.ticker, sig.as_of, exc)
+            continue
+        if r is None or b is None:
+            continue
+        ledger.record_outcome(sid, score(sig, r, b))
+        n += 1
+    return n
+
+
+# ---- the whole run -------------------------------------------------------------------------
+
+
+@dataclass
+class RunReport:
+    as_of: date
+    recorded: dict[str, list[str]] = field(default_factory=lambda: {s.value: [] for s in Source})
+    failed: dict[str, list[str]] = field(default_factory=lambda: {s.value: [] for s in Source})
+    scored: int = 0
+
+    def lines(self) -> list[str]:
+        out = [f"as_of {self.as_of}"]
+        for s in Source:
+            ok, bad = self.recorded[s.value], self.failed[s.value]
+            out.append(f"{s.value:9s} recorded {len(ok)} {ok}" + (f" | failed {bad}" if bad else ""))
+        out.append(f"scored {self.scored} signal(s) whose horizon has passed")
+        return out
+
+
+async def run_daily(
+    *,
+    ledger: Ledger,
+    tickers: Iterable[str],
+    as_of: date,
+    get_ohlcv: Callable[[str], dict[str, pd.Series]],
+    get_closes: CloseFetcher,
+    run_council: Callable[[str], Awaitable[object]] | None,
+) -> RunReport:
+    """Record today's signals for each ticker, then score everything that is due.
+
+    `run_council` is None when no LLM key is configured; the quant side still runs.
+    """
+    report = RunReport(as_of=as_of)
+    spy = get_ohlcv("SPY")["close"]
+    done = ledger.list_signals(start=as_of, end=as_of)
+    already = {(r.ticker, r.source) for r in done.itertuples()}
+    for ticker in [t.strip().upper() for t in tickers if t.strip()]:
+        if (ticker, "quant") in already and ((ticker, "council") in already or run_council is None):
+            log.info("%s already recorded for %s", ticker, as_of)
+            continue
+        q = c = None
+        try:
+            q = quant_signal(ticker, as_of, get_ohlcv(ticker), spy)
+            ledger.record(q)
+            report.recorded["quant"].append(ticker)
+        except Exception as exc:
+            log.warning("quant failed for %s: %s", ticker, exc)
+            report.failed["quant"].append(ticker)
+        if run_council is not None:
+            try:
+                c = council_signal(await run_council(ticker), as_of)
+                ledger.record(c)
+                report.recorded["council"].append(ticker)
+            except Exception as exc:
+                log.warning("council failed for %s: %s", ticker, exc)
+                report.failed["council"].append(ticker)
+        if q is not None and c is not None:
+            ledger.record(combine(c, q))
+            report.recorded["combined"].append(ticker)
+    report.scored = score_due(ledger, get_closes)
+    return report

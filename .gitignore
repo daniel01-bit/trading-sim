@@ -8,8 +8,9 @@ __pycache__/
 venv/
 *.egg-info/
 build/
-# local ledgers (the collector stores its data on the `collected-data` branch)
+# local ledgers and caches (the daily run stores its data on the `collected-data` branch)
 *.db
-/legacy/
+
 .DS_Store
 Thumbs.db
+data/
