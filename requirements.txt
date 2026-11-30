@@ -1,0 +1,3 @@
+# Used by Streamlit Community Cloud to install the dashboard (main file: app/main.py).
+# Local setup uses pyproject.toml directly: pip install -e ".[app]"
+.[app]

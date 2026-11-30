@@ -69,8 +69,8 @@ def tradingview_html(ticker: str, ohlc: pd.DataFrame, markers: list[dict], heigh
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"/>
 <style>
 html,body{{margin:0;padding:0;background:transparent;overflow:hidden;
-  font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;}}
-.shell{{background:{p.SURFACE};border:1px solid {p.RULE};border-radius:8px;padding:10px 12px 8px;box-sizing:border-box;}}
+  font-family:Outfit,'IBM Plex Sans Thai',sans-serif;}}
+.shell{{background:transparent;border:none;padding:0;box-sizing:border-box;}}
 .legend{{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:{p.INK};margin-bottom:6px;}}
 .title{{font-weight:700;letter-spacing:.03em;}}
 #ohlc{{color:{p.INK_MUTED};font-variant-numeric:tabular-nums;}}
@@ -88,7 +88,7 @@ html,body{{margin:0;padding:0;background:transparent;overflow:hidden;
   const chart = LightweightCharts.createChart(el, {{
     autoSize: true,
     layout: {{ background: {{ type: 'solid', color: '{p.SURFACE}' }}, textColor: '{p.INK}',
-              fontFamily: "'IBM Plex Mono', monospace" }},
+              fontFamily: "Outfit, sans-serif" }},
     grid: {{ vertLines: {{ color: '{p.GRID}' }}, horzLines: {{ color: '{p.GRID}' }} }},
     rightPriceScale: {{ borderColor: '{p.RULE}' }},
     timeScale: {{ borderColor: '{p.RULE}' }},

@@ -6,6 +6,7 @@ import os
 import tempfile
 import time
 from dataclasses import dataclass
+from datetime import datetime  # noqa: F401  (used in type hints)
 from datetime import date
 from pathlib import Path
 
@@ -142,3 +143,39 @@ def today_table(signals: pd.DataFrame, as_of: date) -> pd.DataFrame:
     else:
         table["disagree"] = False
     return table.reset_index()
+
+
+# ---- small summaries for the hero panels -------------------------------------------------
+
+RUN_HOUR_UTC, RUN_MINUTE_UTC = 21, 30  # .github/workflows/daily.yml: "30 21 * * 1-5"
+
+
+def next_run(now_utc: "datetime") -> "datetime":
+    """Next scheduled daily run (weekdays 21:30 UTC) strictly after `now_utc` (tz-aware UTC)."""
+    from datetime import timedelta
+    cand = now_utc.replace(hour=RUN_HOUR_UTC, minute=RUN_MINUTE_UTC, second=0, microsecond=0)
+    if cand <= now_utc:
+        cand += timedelta(days=1)
+    while cand.weekday() >= 5:
+        cand += timedelta(days=1)
+    return cand
+
+
+def per_day(df: pd.DataFrame, days: list) -> list[int]:
+    counts = df.groupby("as_of").size() if not df.empty else pd.Series(dtype=int)
+    return [int(counts.get(d, 0)) for d in days]
+
+
+def lead_signal(day: pd.DataFrame) -> pd.DataFrame:
+    """One row per ticker: the combined signal if present, else council, else quant."""
+    order = {s: i for i, s in enumerate(["combined", "council", "quant"])}
+    d = day.assign(_o=day["source"].map(order)).sort_values(["ticker", "_o"])
+    return d.drop_duplicates("ticker").drop(columns="_o")
+
+
+def up_share_per_day(df: pd.DataFrame, days: list) -> list[float]:
+    """Share of signals pointing up on each day: the models' mood, used for the Today bar strip."""
+    if df.empty:
+        return [0.0 for _ in days]
+    share = (df["direction"] == "up").groupby(df["as_of"]).mean()
+    return [float(share.get(d, 0.0)) for d in days]

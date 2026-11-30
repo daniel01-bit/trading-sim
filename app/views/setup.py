@@ -121,7 +121,7 @@ with st.expander("Ollama  ·  OLLAMA_BASE_URL  " + t("(free, runs on your comput
         "2. URL เริ่มต้นคือ `http://localhost:11434` ใช้ได้เฉพาะเมื่อตัวรันอยู่บนเครื่องเดียวกัน ใช้บน GitHub Actions ไม่ได้",
     ))
 
-st.markdown(f"#### {t('Trading accounts', 'กระดานเทรด')} &nbsp; {theme.pill(t('not connected yet', 'ยังไม่เชื่อม'), 'warn')}",
+st.markdown(f"### {t('Trading accounts', 'กระดานเทรด')} &nbsp; {theme.pill(t('not connected yet', 'ยังไม่เชื่อม'), 'warn')}",
             unsafe_allow_html=True)
 st.info(t(
     "trading-sim trades only on the built-in Local Paper broker, which needs no keys. By plan, Alpaca and Binance "

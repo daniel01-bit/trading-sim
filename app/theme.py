@@ -1,5 +1,6 @@
-"""Visual theme carried over from AI Stock Council Sim: paper background, navy ink,
-IBM Plex Sans/Mono + Newsreader. Also the Plotly layout that matches it."""
+"""Visual theme: a dark "hero" panel with one big number and a slim bar strip, above
+light rounded "sheets" of rows with thin progress bars. Colors stay with AI Stock Council
+Sim (paper, charcoal-navy ink, forest / ochre / oxblood). Light and dark palettes."""
 
 from __future__ import annotations
 
@@ -8,26 +9,34 @@ from dataclasses import dataclass
 
 import streamlit as st
 
+
 @dataclass(frozen=True)
 class Palette:
     name: str
     PAPER: str
     PAPER_ALT: str
-    SURFACE: str
+    SURFACE: str     # sheets
     INK: str
     INK_MUTED: str
     RULE: str
-    NAVY: str      # council + headings
-    FOREST: str    # up / combined
-    OCHRE: str     # quant / warnings
-    OXBLOOD: str   # down
-    SLATE: str     # flat
+    NAVY: str        # council + headings
+    FOREST: str      # up / combined
+    OCHRE: str       # quant / warnings
+    OXBLOOD: str     # down
+    SLATE: str       # flat
     FOREST_BG: str
     OCHRE_BG: str
     OXBLOOD_BG: str
     SLATE_BG: str
     GRID: str
     HEADER_BG: str
+    HERO_BG: str
+    HERO_INK: str
+    HERO_MUTED: str
+    HERO_BAR: str
+    HERO_CHIP: str
+    ACCENT: str      # the one highlighted bar / tag
+    TRACK: str       # empty part of a progress bar
 
     @property
     def SOURCE_COLORS(self) -> dict[str, str]:
@@ -39,16 +48,20 @@ class Palette:
 
 
 LIGHT = Palette(
-    name="light", PAPER="#ECE9E2", PAPER_ALT="#E4E0D7", SURFACE="#F5F3EE", INK="#1C222D",
-    INK_MUTED="#5C6370", RULE="#D5CFC4", NAVY="#1E3252", FOREST="#146C43", OCHRE="#A86416",
-    OXBLOOD="#9B1C1C", SLATE="#475569", FOREST_BG="#E2F0E8", OCHRE_BG="#F6EBDC", OXBLOOD_BG="#F6E4E4",
-    SLATE_BG="#E5E8EC", GRID="rgba(213,207,196,0.65)", HEADER_BG="rgba(236,233,226,0.94)",
+    name="light", PAPER="#E9E4DA", PAPER_ALT="#E2DCD0", SURFACE="#FBF9F4", INK="#1C222D",
+    INK_MUTED="#6B7078", RULE="#E4DFD5", NAVY="#1E3252", FOREST="#146C43", OCHRE="#A86416",
+    OXBLOOD="#9B1C1C", SLATE="#7A8494", FOREST_BG="#E2F0E8", OCHRE_BG="#F6EBDC", OXBLOOD_BG="#F6E4E4",
+    SLATE_BG="#EEECE7", GRID="rgba(213,207,196,0.55)", HEADER_BG="rgba(233,228,218,0.94)",
+    HERO_BG="#20252D", HERO_INK="#F5F3EE", HERO_MUTED="#A3A8B0", HERO_BAR="#5C6370",
+    HERO_CHIP="rgba(255,255,255,0.08)", ACCENT="#B4532A", TRACK="#ECE8E0",
 )
 DARK = Palette(
-    name="dark", PAPER="#14161B", PAPER_ALT="#1B1E24", SURFACE="#1E2128", INK="#E7E4DC",
-    INK_MUTED="#9A9FA8", RULE="#2C303A", NAVY="#8FB0E0", FOREST="#4CC38A", OCHRE="#D4A055",
+    name="dark", PAPER="#121418", PAPER_ALT="#181B20", SURFACE="#1D2026", INK="#E7E4DC",
+    INK_MUTED="#9A9FA8", RULE="#2A2E37", NAVY="#8FB0E0", FOREST="#4CC38A", OCHRE="#D4A055",
     OXBLOOD="#EF6B6B", SLATE="#94A3B8", FOREST_BG="#173326", OCHRE_BG="#3A2D18", OXBLOOD_BG="#3B1C1C",
-    SLATE_BG="#262B35", GRID="rgba(44,48,58,0.72)", HEADER_BG="rgba(20,22,27,0.94)",
+    SLATE_BG="#262B35", GRID="rgba(44,48,58,0.72)", HEADER_BG="rgba(18,20,24,0.94)",
+    HERO_BG="#262A32", HERO_INK="#F2EFE8", HERO_MUTED="#9A9FA8", HERO_BAR="#4A505C",
+    HERO_CHIP="rgba(255,255,255,0.07)", ACCENT="#D27A4A", TRACK="#2A2E37",
 )
 
 
@@ -64,54 +77,95 @@ def pal() -> Palette:
     return DARK if is_dark() else LIGHT
 
 
+FONT = "'Outfit', 'IBM Plex Sans Thai', -apple-system, sans-serif"
+
+
 def _css(p: Palette) -> str:
     return f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Noto+Serif+Thai:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap');
 
-html, body, [class*="css"] {{
-    font-family: 'IBM Plex Sans', 'IBM Plex Sans Thai', -apple-system, sans-serif;
-    color: {p.INK};
-}}
-.stApp {{ background-color: {p.PAPER}; }}
-header[data-testid="stHeader"] {{
-    background-color: {p.HEADER_BG};
-    border-bottom: 1px solid {p.RULE};
-}}
-.block-container {{ padding-top: 3.1rem; padding-bottom: 3rem; max-width: 1280px; }}
-section[data-testid="stSidebar"] {{ background-color: {p.PAPER_ALT}; border-right: 1px solid {p.RULE}; }}
-div[data-testid="stExpander"] {{ background-color: {p.SURFACE}; border-color: {p.RULE}; }}
-h1, h2, h3 {{ font-family: 'Newsreader', 'Noto Serif Thai', Georgia, serif !important; color: {p.NAVY}; letter-spacing: -0.015em; }}
+html, body, [class*="css"], .stApp, .stMarkdown, button, input, textarea {{ font-family: {FONT}; }}
+.stApp {{ background-color: {p.PAPER}; color: {p.INK}; }}
+header[data-testid="stHeader"] {{ background-color: {p.HEADER_BG}; }}
+.block-container {{ padding-top: 4rem; padding-bottom: 3rem; max-width: 1120px; }}
+h1, h2, h3, h4 {{ font-family: {FONT} !important; font-weight: 500 !important; color: {p.INK}; letter-spacing: -0.01em; }}
+section[data-testid="stSidebar"] {{ background-color: {p.PAPER_ALT}; border-right: none; }}
+div[data-testid="stExpander"] details {{ border: none; background: transparent; }}
+div[data-testid="stExpander"] summary {{ color: {p.INK_MUTED}; }}
 
-.sidebar-brand {{ border-top: 3px solid {p.NAVY}; border-bottom: 1px solid {p.RULE};
-    padding: 0.75rem 0 0.7rem 0; margin-bottom: 0.95rem; }}
-.sidebar-brand-title {{ font-family: 'Newsreader', 'Noto Serif Thai', Georgia, serif; font-size: 1.9rem;
-    font-weight: 700; color: {p.NAVY}; letter-spacing: -0.025em; line-height: 1.15; }}
-.sidebar-brand-sub {{ font-size: 0.78rem; color: {p.INK_MUTED}; margin-top: 0.2rem; }}
+/* hero panel: any container with key starting "hero" */
+div[class*="st-key-hero"] {{ background: {p.HERO_BG}; color: {p.HERO_INK}; border-radius: 28px;
+    padding: 1.4rem 1.6rem 1.1rem 1.6rem; margin-bottom: -0.4rem; }}
+div[class*="st-key-hero"] p, div[class*="st-key-hero"] label, div[class*="st-key-hero"] span {{ color: {p.HERO_INK}; }}
+div[class*="st-key-hero"] [data-testid="stSelectbox"] [role="group"],
+div[class*="st-key-hero"] [data-baseweb="select"] > div {{ background: {p.HERO_CHIP} !important; border: none !important;
+    border-radius: 999px !important; min-height: 2.8rem; padding-left: 0.6rem; box-shadow: none !important; }}
+div[class*="st-key-hero"] [data-testid="stSelectbox"] input {{ color: {p.HERO_INK} !important;
+    -webkit-text-fill-color: {p.HERO_INK}; font-size: 1.05rem; background: transparent !important; }}
+div[class*="st-key-hero"] [data-testid="stSelectbox"] button, div[class*="st-key-hero"] [data-testid="stSelectbox"] svg {{
+    color: {p.HERO_INK} !important; fill: {p.HERO_INK}; background: transparent !important; }}
+div[class*="st-key-hero"] [data-testid="stSelectbox"] {{ max-width: 15rem; }}
+.hero-eyebrow, .hero-big, .hero-sub {{ margin: 0; }}
+.hero-eyebrow {{ font-size: 0.95rem; color: {p.HERO_MUTED}; margin: 0; }}
+.hero-big {{ font-size: 3.1rem !important; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em;
+    color: {p.HERO_INK}; text-align: right; font-variant-numeric: tabular-nums; margin: 0; }}
+.hero-big.left {{ text-align: left; }}
+.hero-sub {{ font-size: 0.95rem; color: {p.HERO_MUTED}; text-align: right; margin-top: 0.15rem; }}
+.hero-sub.left {{ text-align: left; }}
+.hero-meta {{ display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    font-size: 0.92rem; color: {p.HERO_MUTED}; margin: 0.9rem 0 0.4rem 0; }}
+.hero-meta b {{ color: {p.HERO_INK}; font-weight: 500; }}
+.bars {{ position: relative; display: flex; align-items: flex-end; gap: 6px; height: 150px;
+    border-top: 1px solid rgba(255,255,255,0.08); padding-top: 26px; }}
+.bars .bar {{ flex: 1 1 0; min-width: 3px; background: {p.HERO_BAR}; border-radius: 2px; position: relative; }}
+.bars .bar.hl {{ background: {p.ACCENT}; }}
+.bars .tag {{ position: absolute; top: -30px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+    background: {p.ACCENT}; color: #fff; font-size: 0.85rem; padding: 0.12rem 0.55rem; border-radius: 8px; }}
+.bars .tag.right {{ left: auto; right: 0; transform: none; }}
+.bars .tag.left {{ left: 0; transform: none; }}
+.bars .mid {{ position: absolute; left: 0; right: 0; bottom: calc(50% - 13px); border-top: 1px dashed {p.HERO_MUTED}; opacity: 0.6; }}
+.bars .mid span {{ position: absolute; right: 0; top: -1.1rem; font-size: 0.75rem; color: {p.HERO_MUTED}; }}
+.bar-axis {{ display: flex; justify-content: space-between; font-size: 0.85rem; color: {p.HERO_MUTED}; margin-top: 0.5rem; }}
 
-.kpi-row {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin: 0.4rem 0 1.1rem 0; }}
-.kpi-card {{ background: {p.SURFACE}; border: 1px solid {p.RULE}; border-top: 3px solid {p.NAVY};
-    border-radius: 6px; padding: 0.7rem 0.9rem; }}
-.kpi-label {{ font-family: 'IBM Plex Mono', 'IBM Plex Sans Thai', monospace; font-size: 0.68rem; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase; color: {p.INK_MUTED}; }}
-.kpi-value {{ font-family: 'IBM Plex Mono', monospace; font-size: 1.6rem; font-weight: 600; color: {p.INK};
-    font-variant-numeric: tabular-nums; margin-top: 0.15rem; }}
-.kpi-sub {{ font-size: 0.78rem; color: {p.INK_MUTED}; }}
-
-.pill {{ display: inline-block; font-family: 'IBM Plex Mono', 'IBM Plex Sans Thai', monospace; font-size: 0.72rem;
-    font-weight: 600; letter-spacing: 0.04em; padding: 0.12rem 0.5rem; border-radius: 999px; }}
+/* sheets: containers with key starting "sheet" */
+div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 28px; padding: 1.4rem 1.6rem 0.8rem 1.6rem;
+    margin-top: 0.9rem; box-shadow: 0 1px 0 {p.RULE}; }}
+.sheet-head {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }}
+.sheet-title {{ font-size: 1.15rem; font-weight: 500; color: {p.INK}; }}
+.sheet-aside {{ font-size: 0.92rem; color: {p.INK_MUTED}; }}
+.row {{ padding: 0.95rem 0 1rem 0; border-bottom: 1px solid {p.RULE}; }}
+.row:last-child {{ border-bottom: none; }}
+.row-top {{ display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }}
+.row-title {{ font-size: 1.55rem; font-weight: 400; color: {p.INK}; line-height: 1.15; }}
+.row-sub {{ font-size: 0.95rem; color: {p.INK_MUTED}; margin-top: 0.15rem; }}
+.row-sub .up {{ color: {p.FOREST}; }} .row-sub .down {{ color: {p.OXBLOOD}; }} .row-sub .flat {{ color: {p.SLATE}; }}
+.row-sub .warn {{ color: {p.OCHRE}; }}
+.chip {{ display: inline-block; background: {p.SLATE_BG}; color: {p.INK}; border-radius: 10px;
+    padding: 0.35rem 0.75rem; font-size: 1.0rem; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+.chip.up {{ background: {p.FOREST_BG}; color: {p.FOREST}; }}
+.chip.down {{ background: {p.OXBLOOD_BG}; color: {p.OXBLOOD}; }}
+.chip.warn {{ background: {p.OCHRE_BG}; color: {p.OCHRE}; }}
+.row-bar {{ display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }}
+.track {{ flex: 1; height: 5px; background: {p.TRACK}; border-radius: 999px; overflow: hidden; }}
+.fill {{ height: 100%; border-radius: 999px; }}
+.row-pct {{ width: 3.2rem; text-align: right; font-size: 1.0rem; color: {p.INK_MUTED}; font-variant-numeric: tabular-nums; }}
+.checks {{ display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }}
+.check {{ font-size: 0.85rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: {p.SLATE_BG}; color: {p.INK_MUTED}; }}
+.check.ok {{ background: {p.FOREST_BG}; color: {p.FOREST}; }}
+.check.no {{ background: {p.OXBLOOD_BG}; color: {p.OXBLOOD}; }}
+.prose {{ font-size: 1.0rem; color: {p.INK}; line-height: 1.6; }}
+.muted {{ color: {p.INK_MUTED}; font-size: 0.9rem; }}
+.pill {{ display: inline-block; font-size: 0.8rem; padding: 0.12rem 0.55rem; border-radius: 999px; }}
 .pill-up {{ background: {p.FOREST_BG}; color: {p.FOREST}; }}
 .pill-down {{ background: {p.OXBLOOD_BG}; color: {p.OXBLOOD}; }}
 .pill-flat {{ background: {p.SLATE_BG}; color: {p.SLATE}; }}
 .pill-warn {{ background: {p.OCHRE_BG}; color: {p.OCHRE}; }}
 .pill-navy {{ background: {p.NAVY}; color: {p.PAPER}; }}
-
-.vote-card {{ background: {p.SURFACE}; border: 1px solid {p.RULE}; border-radius: 6px; padding: 0.75rem 0.9rem;
-    margin-bottom: 0.6rem; overflow-wrap: break-word; line-height: 1.48; }}
-.vote-head {{ display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; }}
-.vote-name {{ font-family: 'Newsreader', 'Noto Serif Thai', Georgia, serif; font-weight: 600; font-size: 1.05rem; color: {p.NAVY}; }}
-.vote-reason {{ font-size: 0.88rem; color: {p.INK}; }}
-.note {{ font-size: 0.82rem; color: {p.INK_MUTED}; }}
+@media (max-width: 640px) {{
+  .hero-big {{ font-size: 2.3rem !important; }} .row-title {{ font-size: 1.25rem; }}
+  div[class*="st-key-hero"], div[class*="st-key-sheet"] {{ padding: 1.1rem 1.1rem 0.8rem 1.1rem; border-radius: 22px; }}
+}}
 </style>
 """
 
@@ -120,26 +174,76 @@ def inject() -> None:
     st.markdown(_css(pal()), unsafe_allow_html=True)
 
 
-def brand(title: str, sub: str) -> None:
+def esc(x) -> str:
+    return html.escape(str(x))
+
+
+def pill(text: str, kind: str) -> str:
+    return f'<span class="pill pill-{kind}">{esc(text)}</span>'
+
+
+# ---- hero pieces ---------------------------------------------------------------------------
+
+def hero_number(eyebrow: str, value: str, sub: str = "", align: str = "right") -> None:
+    cls = "" if align == "right" else " left"
     st.markdown(
-        f'<div class="sidebar-brand"><div class="sidebar-brand-title">{html.escape(title)}</div>'
-        f'<div class="sidebar-brand-sub">{html.escape(sub)}</div></div>',
+        (f'<div class="hero-eyebrow" style="text-align:{align}">{esc(eyebrow)}</div>' if eyebrow else "")
+        + f'<div class="hero-big{cls}">{esc(value)}</div>'
+        + (f'<div class="hero-sub{cls}">{esc(sub)}</div>' if sub else ""),
         unsafe_allow_html=True,
     )
 
 
-def pill(text: str, kind: str) -> str:
-    return f'<span class="pill pill-{kind}">{html.escape(text)}</span>'
+def hero_meta(left: str, right: str) -> None:
+    """Both sides may contain <b>…</b>; everything else must be escaped by the caller."""
+    st.markdown(f'<div class="hero-meta"><span>{left}</span><span>{right}</span></div>', unsafe_allow_html=True)
 
 
-def kpi_row(items: list[tuple[str, str, str]]) -> None:
-    """items: (label, value, sub)."""
-    cards = "".join(
-        f'<div class="kpi-card"><div class="kpi-label">{html.escape(label)}</div>'
-        f'<div class="kpi-value">{html.escape(value)}</div><div class="kpi-sub">{html.escape(sub)}</div></div>'
-        for label, value, sub in items
-    )
-    st.markdown(f'<div class="kpi-row">{cards}</div>', unsafe_allow_html=True)
+def hero_bars(values: list[float], axis: list[str], highlight: int | None = None, tag: str = "",
+              scale: float | None = None, title: str = "", midline: str = "") -> None:
+    """A slim bar strip like a spending chart. `axis` labels are spread evenly under it."""
+    if not values:
+        return
+    top = scale or max(max(values), 1e-9)
+    parts = []
+    n = len(values)
+    for i, v in enumerate(values):
+        h = max(3.0, 100.0 * max(v, 0) / top)
+        hl = " hl" if i == highlight else ""
+        label = ""
+        if i == highlight and tag:
+            side = " right" if i > n * 0.8 else (" left" if i < n * 0.2 else "")
+            label = f'<span class="tag{side}">{esc(tag)}</span>'
+        parts.append(f'<div class="bar{hl}" style="height:{h:.1f}%">{label}</div>')
+    ax = "".join(f"<span>{esc(a)}</span>" for a in axis)
+    mid = f'<div class="mid"><span>{esc(midline)}</span></div>' if midline else ""
+    head = f'<div class="hero-eyebrow" style="margin:0.9rem 0 0.2rem 0">{esc(title)}</div>' if title else ""
+    st.markdown(f'{head}<div class="bars">{mid}{"".join(parts)}</div><div class="bar-axis">{ax}</div>',
+                unsafe_allow_html=True)
+
+
+# ---- sheet pieces --------------------------------------------------------------------------
+
+def sheet_head(title: str, aside: str = "") -> None:
+    st.markdown(f'<div class="sheet-head"><span class="sheet-title">{esc(title)}</span>'
+                f'<span class="sheet-aside">{esc(aside)}</span></div>', unsafe_allow_html=True)
+
+
+def row_html(title: str, sub_html: str, chip: str, chip_kind: str, frac: float | None,
+             bar_color: str, right: str, extra_html: str = "") -> str:
+    """One row: big title, small subline (caller-escaped HTML), chip on the right, thin bar below."""
+    bar = ""
+    if frac is not None:
+        w = max(0.0, min(1.0, frac)) * 100
+        bar = (f'<div class="row-bar"><div class="track"><div class="fill" style="width:{w:.1f}%;'
+               f'background:{bar_color}"></div></div><span class="row-pct">{esc(right)}</span></div>')
+    return (f'<div class="row"><div class="row-top"><div><div class="row-title">{esc(title)}</div>'
+            f'<div class="row-sub">{sub_html}</div></div><span class="chip {chip_kind}">{esc(chip)}</span></div>'
+            f'{bar}{extra_html}</div>')
+
+
+def rows(items: list[str]) -> None:
+    st.markdown("".join(items), unsafe_allow_html=True)
 
 
 def plotly_layout(**overrides) -> dict:
@@ -147,13 +251,12 @@ def plotly_layout(**overrides) -> dict:
     layout = dict(
         paper_bgcolor=p.SURFACE,
         plot_bgcolor=p.SURFACE,
-        font=dict(family="IBM Plex Sans, IBM Plex Sans Thai, sans-serif", color=p.INK, size=12),
-        margin=dict(l=48, r=16, t=36, b=40),
+        font=dict(family="Outfit, IBM Plex Sans Thai, sans-serif", color=p.INK, size=13),
+        margin=dict(l=48, r=16, t=40, b=40),
         xaxis=dict(gridcolor=p.RULE, linecolor=p.RULE, zeroline=False),
         yaxis=dict(gridcolor=p.RULE, linecolor=p.RULE, zeroline=False),
-        legend=dict(orientation="h", y=1.08, x=0, bgcolor="rgba(0,0,0,0)"),
-        hoverlabel=dict(font_family="IBM Plex Mono, monospace"),
-        height=340,
+        legend=dict(orientation="h", y=1.1, x=0, bgcolor="rgba(0,0,0,0)"),
+        height=320,
     )
     layout.update(overrides)
     return layout

@@ -1,7 +1,7 @@
 """Entry point: streamlit run app/main.py
 
-Shared sidebar (filters, language) and navigation. Each page reads the filtered
-frames from st.session_state["ctx"].
+Shared sidebar (language, collapsible filters) and navigation. Each page reads the
+filtered frames from st.session_state["ctx"].
 """
 
 from __future__ import annotations
@@ -19,33 +19,41 @@ import streamlit as st  # noqa: E402
 from app import data, theme  # noqa: E402
 from app.i18n import tr  # noqa: E402
 
-st.set_page_config(page_title="trading-sim", page_icon="📈", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="trading-sim", page_icon="📈", layout="wide", initial_sidebar_state="auto")
 theme.inject()
 st.session_state.setdefault("lang", "th")
+st.logo(str(ROOT / "app" / "static" / "logo.svg"), size="large")
 
 frames = data.load()
 
+pages = [
+    st.Page("views/today.py", title=tr("nav_today"), icon=":material/today:", default=True),
+    st.Page("views/council.py", title=tr("nav_council"), icon=":material/forum:"),
+    st.Page("views/quant.py", title=tr("nav_quant"), icon=":material/monitoring:"),
+    st.Page("views/scoreboard.py", title=tr("nav_scoreboard"), icon=":material/target:"),
+    st.Page("views/setup.py", title=tr("nav_setup"), icon=":material/key:", url_path="setup"),
+]
+nav = st.navigation(pages)
+uses_filters = nav.url_path != "setup"
+
+sig = frames.signals
+start = end = None
+tickers: list[str] = []
+sources = list(data.SOURCES)
 with st.sidebar:
-    theme.brand("trading-sim", tr("brand_sub"))
-    st.radio(tr("language"), ["th", "en"], key="lang", horizontal=True,
+    st.radio(tr("language"), ["th", "en"], key="lang", horizontal=True, label_visibility="collapsed",
              format_func=lambda v: "ไทย" if v == "th" else "English")
-    st.caption("🌓 " + tr("theme_hint"))
-    st.markdown(f"**{tr('filters')}**")
-    sig = frames.signals
-    if sig.empty:
-        start = end = None
-        tickers: list[str] = []
-        sources = data.SOURCES
-    else:
-        lo, hi = sig["as_of"].min(), sig["as_of"].max()
-        picked = st.date_input(tr("date_range"), value=(lo, hi), min_value=lo, max_value=hi)
-        start, end = (picked if isinstance(picked, tuple) and len(picked) == 2 else (lo, hi))
-        tickers = st.multiselect(tr("tickers"), sorted(sig["ticker"].unique()))
-        sources = st.multiselect(tr("sources"), data.SOURCES, default=data.SOURCES, format_func=tr)
+    if uses_filters and not sig.empty:
+        with st.expander(tr("filters"), icon=":material/tune:"):
+            lo, hi = sig["as_of"].min(), sig["as_of"].max()
+            picked = st.date_input(tr("date_range"), value=(lo, hi), min_value=lo, max_value=hi)
+            start, end = (picked if isinstance(picked, tuple) and len(picked) == 2 else (lo, hi))
+            tickers = st.multiselect(tr("tickers"), sorted(sig["ticker"].unique()))
+            sources = st.multiselect(tr("sources"), data.SOURCES, default=data.SOURCES,
+                                     format_func={s: tr(s) for s in data.SOURCES}.get) or sources
+    st.caption(tr("theme_hint"))
     if frames.mode == "sample":
-        st.warning(tr("sample_mode"))
-    else:
-        st.caption(f"{tr('ledger_mode')}: `{frames.path}`")
+        st.caption(":orange[" + tr("sample_mode") + "]")
 
 if start is not None:
     st.session_state["ctx"] = {
@@ -57,15 +65,4 @@ if start is not None:
 else:
     st.session_state["ctx"] = {"frames": frames, "signals": frames.signals,
                                "outcomes": frames.outcomes, "sources": sources}
-
-pages = [
-    st.Page("views/today.py", title=tr("nav_today"), icon="🗓️", default=True),
-    st.Page("views/council.py", title=tr("nav_council"), icon="🏛️"),
-    st.Page("views/quant.py", title=tr("nav_quant"), icon="📐"),
-    st.Page("views/scoreboard.py", title=tr("nav_scoreboard"), icon="🎯"),
-    st.Page("views/setup.py", title=tr("nav_setup"), icon="🔑", url_path="setup"),
-]
-nav = st.navigation(pages)
-if frames.mode == "sample":
-    st.caption("⚠️ " + tr("sample_mode"))
 nav.run()
