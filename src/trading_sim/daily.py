@@ -34,7 +34,8 @@ QUANT_PROB_SPAN = 0.25
 # - always_up: a fixed 0.55, close to the share of 5-day windows in which large US stocks rise
 ALWAYS_UP_PROB = 0.55
 
-CloseFetcher = Callable[[str], pd.Series]  # ticker -> daily closes indexed by date
+# ticker -> daily prices indexed by date, with columns "open" and "close" (any case)
+PriceFetcher = Callable[[str], pd.DataFrame]
 
 
 def weight_to_prob(weight: float) -> float:
@@ -143,10 +144,20 @@ def council_signal(record, as_of: date) -> Signal:
 # ---- scoring -------------------------------------------------------------------------------
 
 
+def _norm_prices(prices: pd.DataFrame | pd.Series) -> pd.DataFrame:
+    df = prices.to_frame("close") if isinstance(prices, pd.Series) else prices.rename(columns=str.lower)
+    df = df.dropna(subset=["close"]).copy()
+    idx = pd.to_datetime(df.index)
+    if idx.tz is not None:
+        idx = idx.tz_localize(None)
+    df.index = idx.normalize()
+    return df
+
+
 def horizon_return(closes: pd.Series, as_of: date, horizon: int) -> float | None:
-    """Close-to-close return from as_of to `horizon` trading days later; None if not yet known."""
-    s = closes.dropna()
-    s.index = pd.to_datetime(s.index).tz_localize(None).normalize()
+    """Close-to-close return from as_of to `horizon` trading days later; None if not yet known.
+    Secondary measure only: it includes the after-hours move nobody could trade."""
+    s = _norm_prices(closes)["close"]
     ts = pd.Timestamp(as_of)
     if ts not in s.index:
         return None
@@ -156,29 +167,49 @@ def horizon_return(closes: pd.Series, as_of: date, horizon: int) -> float | None
     return float(s.iloc[i + horizon] / s.iloc[i] - 1.0)
 
 
-def score_due(ledger: Ledger, get_closes: CloseFetcher, benchmark: str = "SPY") -> int:
+def tradable_return(prices: pd.DataFrame, as_of: date, horizon: int) -> float | None:
+    """Primary measure: buy at the open of the session after as_of, sell at the close
+    `horizon` sessions after as_of. None if not yet known or no open price."""
+    df = _norm_prices(prices)
+    if "open" not in df.columns:
+        return None
+    ts = pd.Timestamp(as_of)
+    if ts not in df.index:
+        return None
+    i = df.index.get_loc(ts)
+    if i + horizon >= len(df):
+        return None
+    entry = df["open"].iloc[i + 1]
+    if pd.isna(entry) or entry <= 0:
+        return None
+    return float(df["close"].iloc[i + horizon] / entry - 1.0)
+
+
+def score_due(ledger: Ledger, get_prices: PriceFetcher, benchmark: str = "SPY") -> int:
     """Score every unscored signal whose horizon has passed. Returns how many were scored."""
     pending = ledger.unscored()
     if not pending:
         return 0
-    cache: dict[str, pd.Series] = {}
+    cache: dict[str, pd.DataFrame] = {}
 
-    def closes(t: str) -> pd.Series:
+    def prices(t: str) -> pd.DataFrame:
         if t not in cache:
-            cache[t] = get_closes(t)
+            cache[t] = get_prices(t)
         return cache[t]
 
     n = 0
     for sid, sig in pending:
         try:
-            r = horizon_return(closes(sig.ticker), sig.as_of, sig.horizon_days)
-            b = horizon_return(closes(benchmark), sig.as_of, sig.horizon_days)
+            r = tradable_return(prices(sig.ticker), sig.as_of, sig.horizon_days)
+            b = tradable_return(prices(benchmark), sig.as_of, sig.horizon_days)
+            rc = horizon_return(prices(sig.ticker), sig.as_of, sig.horizon_days)
+            bc = horizon_return(prices(benchmark), sig.as_of, sig.horizon_days)
         except Exception as exc:  # one bad ticker must not stop the run
             log.warning("could not score %s %s: %s", sig.ticker, sig.as_of, exc)
             continue
         if r is None or b is None:
             continue
-        ledger.record_outcome(sid, score(sig, r, b))
+        ledger.record_outcome(sid, score(sig, r, b, cc_return=rc, spy_cc_return=bc))
         n += 1
     return n
 
@@ -215,7 +246,7 @@ async def run_daily(
     tickers: Iterable[str],
     as_of: date,
     get_ohlcv: Callable[[str], dict[str, pd.Series]],
-    get_closes: CloseFetcher,
+    get_prices: PriceFetcher,
     run_council: Callable[[str], Awaitable[object]] | None,
     council_tickers: Iterable[str] | None = None,
     llm_usage: Callable[[], dict[str, int]] | None = None,
@@ -275,5 +306,5 @@ async def run_daily(
             report.recorded["combined"].append(ticker)
     if llm_usage:
         report.llm_usage = _usage_delta(usage_start, llm_usage())
-    report.scored = score_due(ledger, get_closes)
+    report.scored = score_due(ledger, get_prices)
     return report

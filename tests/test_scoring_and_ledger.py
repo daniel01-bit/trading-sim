@@ -78,3 +78,28 @@ def test_dashboard_read_api_and_scoreboard():
     row = board.set_index("source").loc["council"]
     assert row["n"] == 1 and row["hit_rate"] == 1.0
     assert scoreboard(outs.iloc[0:0]).empty
+
+
+def test_scoreboard_ci_brackets_the_point_estimate():
+    import numpy as np
+    import pandas as pd
+    from datetime import date, timedelta
+
+    from trading_sim.evaluation import scoreboard_ci
+
+    rng = np.random.default_rng(1)
+    rows = []
+    for d in range(40):
+        for t in range(5):
+            hit = bool(rng.random() < 0.6)
+            rows.append({"source": "quant", "as_of": date(2026, 1, 1) + timedelta(days=d), "direction": "up",
+                         "brier": 0.2 + 0.1 * rng.random(), "hit": hit, "excess_return": rng.normal(0, 0.02),
+                         "brier_vs_spy": 0.25, "hit_vs_spy": hit})
+    sb = scoreboard_ci(pd.DataFrame(rows), n_boot=300)
+    r = sb.iloc[0]
+    assert r["n"] == 200 and r["n_dates"] == 40
+    for m in ["brier", "hit_rate", "mean_excess", "hit_vs_spy"]:
+        assert r[f"{m}_lo"] <= r[m] <= r[f"{m}_hi"]
+    assert r["hit_rate_hi"] - r["hit_rate_lo"] > 0.05  # 200 correlated rows are not 200 coin flips
+    again = scoreboard_ci(pd.DataFrame(rows), n_boot=300)
+    assert again.equals(sb)  # deterministic

@@ -36,7 +36,7 @@ trading-sim merges two earlier experiments into one project with one question:
 
 **Coverage:** the council runs on 5 names (`TICKERS`: NVDA, AAPL, MSFT, AMD, TSLA) because each session costs LLM calls; quant and the baselines run on a 30-stock liquid universe (`QUANT_TICKERS`, empty = default). Each council signal stores its token use in `meta["llm_usage"]`.
 
-Every source emits the same `Signal` (ticker, date, source, `prob_up`, confidence, horizon). One SQLite ledger stores them. After 5 trading days each signal is scored on Brier score, hit-rate and excess return vs SPY after a 0.1% cost.
+Every source emits the same `Signal` (ticker, date, source, `prob_up`, confidence, horizon). One SQLite ledger stores them. After 5 trading days each signal is scored from the next open (see Success Criteria) on Brier score, hit-rate and excess return vs SPY after a 0.1% cost.
 
 ```mermaid
 flowchart LR
@@ -56,10 +56,16 @@ The daily run is `.github/workflows/daily.yml` (weekdays 21:30 UTC, 04:30 Bangko
 
 ## Success Criteria (fixed before any results)
 
+Amended 1 Dec 2026, before any signal was scored (the first horizons close on 4 Dec). Nothing below may change once scoring starts.
+
+- **Tradable returns only.** A signal is made after the close, so its return runs from the **next session's open** to the close 5 sessions after `as_of`. The close-to-close return is stored too, as a secondary number, because it credits after-hours moves (for example earnings released after 16:00 ET) that nobody could buy at the close.
 - Brier score at least 0.01 below the 0.25 coin-flip baseline
 - Better Brier score than both baselines (`random`, `always_up`) on the same tickers and dates
 - Hit-rate above 55%, and mean excess return vs SPY above 0 after costs
-- Measured forward only, reported at n ≥ 30 scored signals per source and again at n ≥ 60
+- **Relative to SPY:** the same hit-rate and Brier are also reported for "did the stock beat SPY over the window" (`hit_vs_spy`, `brier_vs_spy`). Large stocks mostly move with the market over 5 days, so this is the measure of stock-picking skill.
+- **Uncertainty:** every number is reported with a 95% block-bootstrap interval that resamples whole 5-day blocks of signal dates (`evaluation.scoreboard_ci`). Signals on the same day are not independent, so 30 tickers on one day count as far fewer than 30 bets. A criterion only counts as met when its whole interval clears the bar.
+- Measured forward only. Progress reports at n ≥ 30 and n ≥ 60 scored signals per source; a verdict needs the interval test above, which is likely to take months, not weeks.
+- **Every strategy tried is logged** in [docs/strategies-tried.md](docs/strategies-tried.md), losers included, so the number of attempts is known when judging the winners.
 
 A source that misses these is reported as "no edge found".
 
