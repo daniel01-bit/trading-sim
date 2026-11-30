@@ -3,11 +3,15 @@ council and quant (see History → Scores) but never turn into BUY / SELL advice
 
 from __future__ import annotations
 
+import pandas as pd
 import streamlit as st
 
 from app import theme
 from app.i18n import lang, tr
+from app.live_lab import live_candidates
 from app.views.common import bar_color, ctx, fmt_date
+
+DEFAULT_TICKERS = ["NVDA", "AAPL", "MSFT", "AMD", "TSLA"]
 
 ss = st.session_state
 
@@ -44,12 +48,28 @@ st.caption(t(
 
 c = ctx()
 sig = c.get("candidate_signals")
+sig = sig if sig is not None else pd.DataFrame(columns=["ticker", "as_of", "source", "prob_up", "direction", "meta"])
 watch = list(ss.get("watch") or [])
-if sig is None or sig.empty:
-    st.info(t("No candidate signals yet. They start with the daily run after US close on 1 Dec 2026 "
-              "(04:30 Thai time)" + (" and only cover the 30-stock universe." if watch else "."),
-              "ยังไม่มีสัญญาณ จะเริ่มบันทึกในรอบรายวันหลังตลาดสหรัฐปิดวันที่ 1 ธ.ค. 2026 (04:30 น. เวลาไทย)"
-              + (" และมีเฉพาะหุ้น 30 ตัวที่ระบบรันให้" if watch else "")))
+# Stocks to show now: My stocks, else the council's five. Any of them the daily run has not recorded for the
+# latest closed session are computed on the spot (same rules; shown only, not scored).
+follow = watch or DEFAULT_TICKERS
+latest = sig["as_of"].max() if not sig.empty else None
+have = set(sig.loc[sig["as_of"] == latest, "ticker"]) if latest is not None else set()
+todo = [tk for tk in follow if tk not in have]
+live_rows = []
+if todo:
+    with st.spinner(t(f"Computing {', '.join(todo)}…", f"กำลังคำนวณ {', '.join(todo)}…")):
+        for tk in todo:
+            live_rows += live_candidates(tk)
+if live_rows:
+    live_df = pd.DataFrame(live_rows)
+    if latest is not None and live_df["as_of"].max() <= latest:  # the ledger already has that day: keep it
+        live_df = live_df[~live_df["ticker"].isin(have)]
+    sig = pd.concat([sig.assign(live=False), live_df], ignore_index=True)
+if sig.empty:
+    st.info(t("Could not load prices right now. The daily run records these rules after each US close "
+              "(04:30 Thai time).",
+              "ตอนนี้โหลดราคาไม่ได้ ระบบรายวันจะบันทึกกฎเหล่านี้หลังตลาดสหรัฐปิดทุกวัน (04:30 น. เวลาไทย)"))
     st.stop()
 
 days = sorted(sig["as_of"].unique(), reverse=True)
@@ -99,6 +119,8 @@ with st.container(key="sheet_lab"):
         if ns is not None:
             probs.append(f"{tr('news_split')} {float(ns['prob_up']):.2f}")
         main = ns if ns is not None else rv
+        if bool(main.get("live", False) is True):
+            probs.append(t("computed now, not scored", "คำนวณสด ไม่นับคะแนน"))
         word, kind = leaning(float(main["prob_up"]))
         items.append(theme.row_html(tk, theme.esc(" · ".join(parts)) + "<br>" + theme.esc(" · ".join(probs)),
                                     word, kind, float(main["prob_up"]), bar_color(str(main["direction"])),

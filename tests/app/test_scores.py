@@ -26,6 +26,12 @@ def outcomes(tmp_path_factory):
     return data.load().outcomes
 
 
+def test_columns_match_reference():
+    from app.scores import CI_COLUMNS
+    from trading_sim.evaluation.scoreboard import CI_COLUMNS as REF
+    assert CI_COLUMNS == REF
+
+
 def test_fast_matches_reference(outcomes):
     ref = scoreboard_ci(outcomes, n_boot=120, seed=3)
     fast = scoreboard_ci_fast(outcomes, n_boot=120, seed=3)
@@ -83,3 +89,56 @@ def test_lab_page_follows_my_stocks(monkeypatch):
     rows = " ".join(str(m.value) for m in at.markdown if "row-title" in str(m.value))
     assert "NVDA" in rows and "ZZZZ" in rows and "AAPL" not in rows
     assert "vs SPY (z" in rows
+
+
+def test_lab_computes_missing_stocks_on_the_spot(monkeypatch):
+    """A picked stock the daily run has not recorded is computed now and labelled as not scored."""
+    from datetime import date
+
+    import app.live_lab as ll
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setenv(data.URL_ENV, "")
+    calls = []
+
+    def fake(tk):
+        calls.append(tk)
+        m = {"z": 1.5, "rel_return": 0.03}
+        return [{"ticker": tk, "as_of": date(2030, 1, 2), "source": "reversal", "prob_up": 0.31, "confidence": 0.75,
+                 "direction": "down", "meta": m, "live": True},
+                {"ticker": tk, "as_of": date(2030, 1, 2), "source": "news_split", "prob_up": 0.69,
+                 "confidence": 0.75, "direction": "up", "meta": {**m, "n_news": 3, "has_news": True}, "live": True}]
+
+    monkeypatch.setattr(ll, "live_candidates", fake)
+    at = AppTest.from_file(str(ROOT / "app" / "main.py"), default_timeout=90)
+    at.session_state["lang"] = "en"
+    at.query_params["w"] = "ZZZZ"
+    at.run()
+    at.switch_page("views/lab.py").run()
+    assert not at.exception, at.exception
+    assert calls == ["ZZZZ"]
+    rows = " ".join(str(m.value) for m in at.markdown if "row-title" in str(m.value))
+    assert "ZZZZ" in rows and "3 headlines" in rows and "not scored" in rows
+
+
+def test_live_candidates_plumbing(monkeypatch):
+    """live_candidates with fake prices and fake yfinance news: both rules come back for the last closed day."""
+    import sys as _sys
+    import types
+    from datetime import UTC, datetime, timedelta
+
+    import app.live_lab as ll
+    import trading_sim.quant.data as qd
+    from app.sample import synthetic_prices
+    prices = synthetic_prices(["ZZZZ"], 120, 1)
+    monkeypatch.setattr(qd, "fetch_ohlcv", lambda tk, period: {"close": prices["ZZZZ" if tk != "SPY" else "SPY"]["Close"]})
+    now = datetime.now(UTC)
+    news = [{"content": {"title": "Big news", "pubDate": (now - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")}}]
+    fake_yf = types.SimpleNamespace(Ticker=lambda tk: types.SimpleNamespace(news=news))
+    monkeypatch.setitem(_sys.modules, "yfinance", fake_yf)
+    import importlib
+    real = importlib.reload(ll).live_candidates  # the conftest stub is undone at teardown either way
+    real.clear()
+    rows = real("ZZZZ")
+    assert [r["source"] for r in rows] == ["reversal", "news_split"]
+    assert all(r["live"] is True and 0.25 <= r["prob_up"] <= 0.75 for r in rows)
+    assert rows[0]["as_of"] == prices["ZZZZ"].index[-1].date()
