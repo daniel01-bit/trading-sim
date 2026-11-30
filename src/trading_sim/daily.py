@@ -39,6 +39,13 @@ def weight_to_prob(weight: float) -> float:
 # ---- quant (price) -------------------------------------------------------------------------
 
 
+def _until(series: pd.Series, as_of: date) -> pd.Series:
+    idx = pd.to_datetime(series.index)
+    if idx.tz is not None:
+        idx = idx.tz_localize(None)
+    return series[idx.normalize() <= pd.Timestamp(as_of)]
+
+
 def quant_signal(ticker: str, as_of: date, ohlcv: dict[str, pd.Series], spy_close: pd.Series) -> Signal:
     """Signal from the strategy chosen on the first 70% of history (in-sample only)."""
     from trading_sim.quant.indicators import compute_indicators
@@ -46,7 +53,12 @@ def quant_signal(ticker: str, as_of: date, ohlcv: dict[str, pd.Series], spy_clos
     from trading_sim.quant.performance import evaluate_strategy, pick_best_active_strategy
     from trading_sim.quant.signals import generate_signals
 
+    # never let a bar after as_of (e.g. today's intraday bar) into the forecast
+    ohlcv = {k: _until(v, as_of) for k, v in ohlcv.items()}
+    spy_close = _until(spy_close, as_of)
     close = ohlcv["close"]
+    if close.empty or close.index[-1].date() != as_of:
+        raise ValueError(f"no {ticker} close for {as_of}")
     ind = compute_indicators(ohlcv)
     strategies, _, _ = generate_signals(close, ind, benchmark_close=spy_close)
     results = {

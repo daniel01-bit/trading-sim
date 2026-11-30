@@ -112,3 +112,13 @@ def test_run_daily_without_council_records_quant_only(tmp_path):
     )
     assert report.recorded["quant"] == ["AAPL"] and report.recorded["combined"] == []
     assert report.scored == 0  # horizon not reached yet
+
+
+def test_quant_signal_ignores_bars_after_as_of():
+    o = _ohlcv("uptrend")
+    as_of = o["close"].index[-20].date()
+    base = quant_signal("NVDA", as_of, {k: v.iloc[:-19] for k, v in o.items()}, o["close"].iloc[:-19])
+    future = {k: v.copy() for k, v in o.items()}
+    future["close"].iloc[-19:] = future["close"].iloc[-19:] * 0.5  # a crash after as_of
+    same = quant_signal("NVDA", as_of, future, future["close"])
+    assert same.prob_up == base.prob_up and same.meta == base.meta

@@ -21,6 +21,18 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TICKERS = "NVDA,AAPL,MSFT,AMD,TSLA"
 
 
+def last_completed_session(index):
+    """The latest session whose close is final. Before 21:00 UTC (the US close, 16:00 ET in
+    winter) today's bar is still intraday, so the previous session is used instead."""
+    from datetime import datetime, timezone
+
+    now = datetime.now(timezone.utc)
+    days = [ts.date() for ts in index]
+    if days and days[-1] == now.date() and now.hour < 21:
+        days = days[:-1]
+    return days[-1]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--tickers", default=os.getenv("TICKERS", DEFAULT_TICKERS))
@@ -39,8 +51,8 @@ def main() -> int:
     def get_closes(ticker: str):
         return yf.Ticker(ticker).history(period="6mo", auto_adjust=False)["Close"]
 
-    spy = get_closes("SPY")
-    as_of = spy.dropna().index[-1].date()  # last completed US session
+    spy = get_closes("SPY").dropna()
+    as_of = last_completed_session(spy.index)
 
     async def go() -> int:
         async with AsyncExitStack() as stack:
