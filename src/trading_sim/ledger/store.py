@@ -137,8 +137,9 @@ class Ledger:
     def list_signals(
         self, start: date | None = None, end: date | None = None, source: Source | None = None
     ) -> pd.DataFrame:
-        """Columns: id, ticker, as_of (date), source, horizon_days, direction, prob_up, confidence."""
-        sql = ("SELECT id, ticker, as_of, source, horizon_days, direction, prob_up, confidence"
+        """Columns: id, ticker, as_of (date), source, horizon_days, direction, prob_up, confidence,
+        meta (dict)."""
+        sql = ("SELECT id, ticker, as_of, source, horizon_days, direction, prob_up, confidence, meta_json"
                " FROM signals WHERE 1=1")
         args: list = []
         if start is not None:
@@ -152,6 +153,7 @@ class Ledger:
             args.append(Source(source).value)
         df = pd.read_sql_query(sql + " ORDER BY as_of, id", self.conn, params=args)
         df["as_of"] = pd.to_datetime(df["as_of"]).dt.date
+        df["meta"] = df.pop("meta_json").map(json.loads)
         return df
 
     def list_outcomes(self) -> pd.DataFrame:

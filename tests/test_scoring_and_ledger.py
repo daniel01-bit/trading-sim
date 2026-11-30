@@ -69,6 +69,7 @@ def test_dashboard_read_api_and_scoreboard():
 
     sigs = led.list_signals(source=Source.COUNCIL)
     assert list(sigs["ticker"]) == ["NVDA"] and sigs["as_of"].iloc[0] == D
+    assert sigs["meta"].iloc[0] == {}
     assert len(led.list_signals(start=date(2026, 12, 2))) == 0
 
     outs = led.list_outcomes()
