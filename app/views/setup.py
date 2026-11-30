@@ -22,8 +22,8 @@ def t(en: str, th: str) -> str:
 
 st.title(tr("setup_title"))
 st.caption(t(
-    "Reading the dashboard needs no keys. To run the council from the dashboard, type a key on the Run council page (kept in your browser session only). The daily runner on GitHub Actions needs GEMINI_API_KEY as a repo secret. This page never shows a key's value, only whether it is set where this app runs.",
-    "ดู dashboard ไม่ต้องใช้ key ถ้าจะรัน council จาก dashboard ให้ใส่ key ที่หน้า รัน Council (เก็บแค่ใน session ของเบราว์เซอร์) "
+    "Reading the dashboard needs no keys. To run the council from the dashboard, type a key in the sidebar under API key (kept in your browser session only). The daily runner on GitHub Actions needs GEMINI_API_KEY as a repo secret. This page never shows a key's value, only whether it is set where this app runs.",
+    "ดู dashboard ไม่ต้องใช้ key ถ้าจะรัน council จาก dashboard ให้ใส่ key ที่แถบซ้ายในหัวข้อ API key (เก็บแค่ใน session ของเบราว์เซอร์) "
     "ตัวรันรายวันบน GitHub Actions ต้องใช้ GEMINI_API_KEY เป็น secret ของ repo "
     "หน้านี้ไม่แสดงค่า key แสดงแค่ว่าตั้งไว้แล้วหรือยังบนเครื่องที่รันแอปนี้",
 ))

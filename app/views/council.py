@@ -44,7 +44,7 @@ with st.container(key="sheet_run"):
     theme.sheet_head(t("Ask the council", "ให้ AI วิเคราะห์หุ้น"),
                      t("up to 5 stocks · keeps running if you switch pages", "สูงสุด 5 ตัว · สลับหน้าได้ ไม่หยุดรัน"))
     # "picked" survives page switches; the widget key is refilled from it on every run
-    ss.setdefault("picked", ["NVDA"])
+    ss.setdefault("picked", list(ss.get("watch") or []) or ["NVDA"])
     ss["run_sel"] = list(ss["picked"])
     options = list(dict.fromkeys(picker.all_tickers() + list(ss["picked"])))
     st.multiselect(t("Stocks to analyse (pick or type a symbol)", "หุ้นที่จะวิเคราะห์ (เลือก หรือพิมพ์ชื่อย่อเอง)"),

@@ -10,6 +10,8 @@ STRINGS: dict[str, tuple[str, str]] = {
     "nav_council": ("Council", "Council"),
     "nav_quant": ("Quant", "Quant"),
     "nav_history": ("History", "ประวัติ"),
+    "nav_guide": ("How to use", "คู่มือการใช้งาน"),
+    "watch_active": ("Showing only My stocks:", "แสดงเฉพาะหุ้นที่สนใจ:"),
     "dark_mode": ("Dark", "โหมดมืด"),
     "timeframe": ("Timeframe", "กรอบเวลา"),
     "all_tickers": ("All stocks", "ทุกหุ้น"),
