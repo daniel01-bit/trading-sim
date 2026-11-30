@@ -1,0 +1,105 @@
+"""Dashboard tests: helpers are pure; every page must render without an exception
+on the sample ledger and on a real ledger file."""
+
+from __future__ import annotations
+
+import sys
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+pytest.importorskip("streamlit")
+pytest.importorskip("plotly")
+
+from streamlit.testing.v1 import AppTest  # noqa: E402
+
+from app import charts, data  # noqa: E402
+from app.sample import build_sample  # noqa: E402
+from trading_sim.evaluation import score  # noqa: E402
+from trading_sim.ledger import Ledger  # noqa: E402
+from trading_sim.signals.schema import Signal, Source  # noqa: E402
+
+MAIN = str(ROOT / "app" / "main.py")
+PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/scoreboard.py"]
+
+
+@pytest.fixture(scope="module")
+def sample():
+    ledger, prices = build_sample()
+    yield ledger.list_signals(), ledger.list_outcomes(), prices
+    ledger.close()
+
+
+def test_sample_has_all_sources_and_pending(sample):
+    sig, out, prices = sample
+    assert set(sig["source"]) == {"council", "quant", "combined"}
+    assert 0 < len(out) < len(sig)  # the last 5 days are still awaiting T+5
+    assert "SPY" in prices and isinstance(sig["meta"].iloc[0], dict)
+
+
+def test_today_table_flags_disagreement():
+    d = date(2026, 11, 27)
+    sig = pd.DataFrame([
+        {"id": 1, "ticker": "AAA", "as_of": d, "source": "council", "direction": "up", "prob_up": 0.7},
+        {"id": 2, "ticker": "AAA", "as_of": d, "source": "quant", "direction": "down", "prob_up": 0.3},
+        {"id": 3, "ticker": "BBB", "as_of": d, "source": "council", "direction": "up", "prob_up": 0.6},
+        {"id": 4, "ticker": "BBB", "as_of": d, "source": "quant", "direction": "flat", "prob_up": 0.5},
+    ])
+    t = data.today_table(sig, d).set_index("ticker")
+    assert bool(t.loc["AAA", "disagree"]) and not bool(t.loc["BBB", "disagree"])
+
+
+def test_calibration_and_cumulative_shapes(sample):
+    _, out, _ = sample
+    cal = charts.calibration_bins(out)
+    assert cal["n"].sum() == len(out)
+    cb = charts.cumulative_brier(out)
+    last = cb.sort_values("as_of").groupby("source").last()
+    expected = out.groupby("source")["brier"].mean()
+    assert (last["brier"] - expected).abs().max() < 1e-12
+
+
+def test_markers_sorted_and_skip_flat(sample):
+    sig, _, _ = sample
+    m = charts.signal_markers(sig[sig["ticker"] == "AAPL"])
+    assert m == sorted(m, key=lambda x: x["time"])
+    assert len(m) == int(((sig["ticker"] == "AAPL") & (sig["direction"] != "flat")).sum())
+
+
+def _run(page: str, lang: str = "th") -> AppTest:
+    at = AppTest.from_file(MAIN, default_timeout=60)
+    at.session_state["lang"] = lang
+    at.run()
+    at.switch_page(page)
+    at.run()
+    return at
+
+
+@pytest.mark.parametrize("page", PAGES)
+@pytest.mark.parametrize("lang", ["th", "en"])
+def test_pages_render_on_sample(page, lang, monkeypatch):
+    monkeypatch.delenv(data.LEDGER_ENV, raising=False)
+    at = _run(page, lang)
+    assert not at.exception, at.exception
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_pages_render_on_ledger_file(page, tmp_path, monkeypatch):
+    path = tmp_path / "ledger.db"
+    led = Ledger(path)
+    for t, p in [("AAPL", 0.7), ("MSFT", 0.3)]:
+        for src in Source:
+            sid = led.record(Signal(ticker=t, as_of=date(2026, 11, 20), source=src, prob_up=p))
+            led.record_outcome(sid, score(Signal(ticker=t, as_of=date(2026, 11, 20), source=src, prob_up=p),
+                                          0.01, 0.005))
+    led.record(Signal(ticker="AAPL", as_of=date(2026, 11, 27), source=Source.COUNCIL, prob_up=0.6))
+    led.close()
+    monkeypatch.setenv(data.LEDGER_ENV, str(path))
+    monkeypatch.setattr(data, "fetch_prices", lambda *a, **k: None)  # no network in tests
+    at = _run(page)
+    assert not at.exception, at.exception
