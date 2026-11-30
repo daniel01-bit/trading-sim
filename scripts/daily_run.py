@@ -93,6 +93,29 @@ def main() -> int:
             elif not args.no_council:
                 print("::warning::GEMINI_API_KEY is not set; recording quant signals only.")
 
+            # news_split needs headlines published since the previous close; only valid live
+            get_news = news_window = None
+            if news_is_current:
+                from datetime import timedelta
+
+                from trading_sim.council.data_fetcher import _parse_news_items
+
+                prev = [ts.date() for ts in spy.index if ts.date() < as_of][-1]
+                news_window = (
+                    datetime.combine(prev, datetime.min.time(), timezone.utc) + timedelta(hours=20),
+                    datetime.now(timezone.utc),
+                )
+
+                def get_news(ticker: str):
+                    items = _parse_news_items(yf.Ticker(ticker).news or [], max_items=50)
+                    out = []
+                    for it in items:
+                        try:
+                            out.append(datetime.fromisoformat(it.published_at.replace("Z", "+00:00")))
+                        except ValueError:
+                            continue
+                    return out
+
             Path(args.ledger).parent.mkdir(parents=True, exist_ok=True)
             ledger = Ledger(args.ledger)
             try:
@@ -101,6 +124,8 @@ def main() -> int:
                     tickers=quant_tickers,
                     council_tickers=args.tickers.split(","),
                     llm_usage=llm_usage,
+                    get_news=get_news,
+                    news_window=news_window,
                     as_of=as_of,
                     get_ohlcv=lambda t: fetch_ohlcv(t, "2y"),
                     get_prices=get_prices,

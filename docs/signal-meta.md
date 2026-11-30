@@ -15,3 +15,5 @@ All keys are optional; pages show "no detail" when one is missing.
 | combined | `council_weight`, `council_prob`, `quant_prob` | float (written by `combine()`) |
 | random | `seed` | `"TICKER\|YYYY-MM-DD"` (baseline) |
 | always_up | (none) | baseline, prob_up is always 0.55 |
+| reversal | `z`, `rel_return` | float: as_of move vs SPY in stdevs, and raw |
+| news_split | `z`, `rel_return`, `n_news`, `has_news`, `window` | as reversal, plus headline count in `window` ([start, end] ISO UTC) |

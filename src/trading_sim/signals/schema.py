@@ -20,6 +20,9 @@ class Source(str, Enum):
     # baselines: a source must beat these, not only the 0.25 coin-flip Brier, to count as an edge
     RANDOM = "random"
     ALWAYS_UP = "always_up"
+    # candidates from docs/strategies-tried.md (added 2026-12-01)
+    REVERSAL = "reversal"
+    NEWS_SPLIT = "news_split"
 
 
 class Direction(str, Enum):

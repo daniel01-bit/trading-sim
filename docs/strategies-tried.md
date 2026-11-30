@@ -15,6 +15,8 @@ Add a row **before** a new source starts recording, and never delete a row.
 | `combined` | 2026-11-30 | 50/50 average of council and quant. | collecting |
 | `random` | 2026-11-27 | Baseline: uniform in [0.25, 0.75], seeded by ticker + date. | collecting |
 | `always_up` | 2026-11-27 | Baseline: fixed 0.55. | collecting |
+| `reversal` | 2026-12-01 | Candidate 3, price only. Fade the as_of move vs SPY: `z` = that day's return minus SPY's, over its 60-session stdev; prob = `0.5 - 0.125 * clip(z, -2, 2)`. 30 tickers. | collecting |
+| `news_split` | 2026-12-01 | Candidate 1. Same as `reversal` unless a headline was published since ~the previous close (20:00 UTC prior session); then follow the move: `0.5 + 0.125 * clip(z, -2, 2)`. Recorded only on live runs (news is not historical). 30 tickers. | collecting |
 
 ## Backtested only (legacy projects, before this repo)
 
@@ -27,9 +29,9 @@ Add a row **before** a new source starts recording, and never delete a row.
 
 Ordered by expected value for this project. Each needs its own row above before it starts.
 
-1. **News vs no-news large moves.** After a large move, follow through when there was news and fade it when there was none. Uses both halves of this project. Evidence: Chan (2003, monthly) finds drift after bad news and reversal after big moves with no public news; Boudoukh et al. find, at the daily level, that reversals happen on no-news days. Risk: yfinance's news history is thin, so "no news" can be wrong.
+1. **News vs no-news large moves** (recording as `news_split` since 2026-12-01). After a large move, follow through when there was news and fade it when there was none. Uses both halves of this project. Evidence: Chan (2003, monthly) finds drift after bad news and reversal after big moves with no public news; Boudoukh et al. find, at the daily level, that reversals happen on no-news days. Risk: yfinance's news history is thin, so "no news" can be wrong.
 2. **Cheap LLM news score, wider universe.** One LLM call per ticker's headlines instead of the 4-stage debate, run on more and smaller names with a liquidity filter. Evidence: Lopez-Lira & Tang find stronger predictability in small caps and after bad news, but the effect shrinks as LLM use spreads, and small caps cost more to trade. Also answers whether the 5-persona council adds anything over one call.
-3. **Short-term reversal (price only).** The control for idea 1: if splitting by news does not beat plain reversal, idea 1 adds nothing.
+3. **Short-term reversal (price only)** (recording as `reversal` since 2026-12-01). The control for idea 1: if splitting by news does not beat plain reversal, idea 1 adds nothing.
 
 ## Ruled out for now, and why
 
