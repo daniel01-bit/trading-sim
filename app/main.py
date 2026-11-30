@@ -16,6 +16,31 @@ for p in (ROOT, ROOT / "src"):
 
 import streamlit as st  # noqa: E402
 
+
+def _drop_stale_src_modules() -> None:
+    """Streamlit only reloads files under app/. After a redeploy the server process keeps the old
+    trading_sim modules from src/ in memory, so new names (e.g. scoreboard.CI_COLUMNS) fail to import.
+    When any src file is newer than our last load, forget those modules so they import fresh."""
+    if "streamlit.testing" in sys.modules:  # AppTest shares one process across tests: nothing is stale there
+        return
+    import time
+    src = ROOT / "src" / "trading_sim"
+    try:
+        newest = max(p.stat().st_mtime for p in src.rglob("*.py"))
+    except (OSError, ValueError):
+        return
+    loaded = getattr(sys, "_trading_sim_loaded_at", None)
+    if loaded is not None and newest > loaded:
+        # app modules hold references into the old ones, so they go too (except runs: it tracks live jobs)
+        for name in [n for n in sys.modules if n.split(".")[0] in ("trading_sim", "app") and n != "app.runs"]:
+            del sys.modules[name]
+        st.cache_data.clear()
+    if loaded is None or newest > loaded:
+        sys._trading_sim_loaded_at = time.time()
+
+
+_drop_stale_src_modules()
+
 from app import data, runs, theme  # noqa: E402
 from app.views.keys_panel import api_key_panel  # noqa: E402
 from app.i18n import tr  # noqa: E402

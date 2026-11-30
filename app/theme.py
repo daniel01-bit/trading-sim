@@ -218,6 +218,8 @@ section[data-testid="stSidebar"] span, [data-testid="stMarkdownContainer"] p, [d
 [data-baseweb="tab"] p, [data-testid="stCheckbox"] p, [data-testid="stRadio"] p,
 [data-testid="stSidebarNavLink"] span {{ color: {p.INK}; }}
 [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {{ color: {p.INK_MUTED} !important; }}
+[data-testid="stAlertContainer"] {{ background-color: {p.SURFACE} !important; border: 1px solid {p.INK_MUTED}33; }}
+[data-testid="stAlertContainer"] p, [data-testid="stAlertContainer"] div {{ color: {p.INK} !important; }}
 [data-baseweb="input"], [data-baseweb="input"] > div, [data-baseweb="base-input"], [data-testid="stTextInputRootElement"],
 [data-baseweb="select"] > div, [data-baseweb="textarea"],
 [data-testid="stNumberInputContainer"], [data-testid="stSelectbox"] [role="group"],

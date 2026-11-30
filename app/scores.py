@@ -14,7 +14,14 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from trading_sim.evaluation.scoreboard import CI_COLUMNS
+CI_COLUMNS = [  # same as trading_sim.evaluation.scoreboard.CI_COLUMNS (tests check they match)
+    "source", "n", "n_dates",
+    "brier", "brier_lo", "brier_hi",
+    "hit_rate", "hit_rate_lo", "hit_rate_hi",
+    "mean_excess", "mean_excess_lo", "mean_excess_hi",
+    "brier_vs_spy", "brier_vs_spy_lo", "brier_vs_spy_hi",
+    "hit_vs_spy", "hit_vs_spy_lo", "hit_vs_spy_hi",
+]
 
 # metric -> (outcome column, over non-FLAT signals only?)
 METRICS = {
