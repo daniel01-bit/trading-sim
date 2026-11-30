@@ -112,7 +112,8 @@ def test_key_status_reports_presence_only(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     assert is_set("GEMINI_API_KEY") and not is_set("OPENAI_API_KEY")
     assert is_set("OPENAI_API_KEY", {"OPENAI_API_KEY": "x"})
-    assert {"GEMINI_API_KEY", "ALPACA_API_KEY", "BINANCE_API_SECRET"} <= {k.name for k in KEYS}
+    assert "GEMINI_API_KEY" in {k.name for k in KEYS}
+    assert not any(k.name.startswith(("ALPACA", "BINANCE")) for k in KEYS)  # nothing reads broker keys yet
 
 
 def test_setup_page_never_shows_key_value(monkeypatch):

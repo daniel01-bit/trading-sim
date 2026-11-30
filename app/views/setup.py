@@ -22,9 +22,8 @@ def t(en: str, th: str) -> str:
 
 st.title(tr("setup_title"))
 st.caption(t(
-    "The dashboard itself needs no keys. Keys are used by the daily runner (council LLM calls) and, later, "
-    "by broker connections. This page never shows a key's value, only whether it is set where this app runs.",
-    "ตัว dashboard ไม่ต้องใช้ key ใด ๆ key ใช้กับตัวรันรายวัน (เรียก LLM ของ council) และการเชื่อมกระดานเทรดในอนาคต "
+    "The dashboard itself needs no keys. The daily runner needs GEMINI_API_KEY for the council's LLM calls. This page never shows a key's value, only whether it is set where this app runs.",
+    "ตัว dashboard ไม่ต้องใช้ key ใด ๆ ตัวรันรายวันต้องใช้ GEMINI_API_KEY สำหรับเรียก LLM ของ council "
     "หน้านี้ไม่แสดงค่า key แสดงแค่ว่าตั้งไว้แล้วหรือยังบนเครื่องที่รันแอปนี้",
 ))
 
@@ -59,9 +58,7 @@ with tab_local:
     ))
     st.code(
         "# LLM (council)\nGEMINI_API_KEY=your-gemini-key\n# OPENAI_API_KEY=\n# ANTHROPIC_API_KEY=\n"
-        "# DEFAULT_PROVIDER=gemini\n\n# Brokers (start with paper / testnet)\n"
-        "# ALPACA_API_KEY=\n# ALPACA_API_SECRET=\n# ALPACA_ENV=paper\n"
-        "# BINANCE_API_KEY=\n# BINANCE_API_SECRET=\n# BINANCE_ENV=testnet\n",
+        "# DEFAULT_PROVIDER=gemini\n",
         language="bash",
     )
 with tab_gh:
@@ -124,35 +121,37 @@ with st.expander("Ollama  ·  OLLAMA_BASE_URL  " + t("(free, runs on your comput
         "2. URL เริ่มต้นคือ `http://localhost:11434` ใช้ได้เฉพาะเมื่อตัวรันอยู่บนเครื่องเดียวกัน ใช้บน GitHub Actions ไม่ได้",
     ))
 
-st.markdown(f"#### {t('Trading accounts', 'กระดานเทรด')} &nbsp; {theme.pill(t('planned', 'กำลังจะมา'), 'warn')}",
+st.markdown(f"#### {t('Trading accounts', 'กระดานเทรด')} &nbsp; {theme.pill(t('not connected yet', 'ยังไม่เชื่อม'), 'warn')}",
             unsafe_allow_html=True)
 st.info(t(
-    "trading-sim trades on the built-in Local Paper broker today. Alpaca and Binance connections come from "
-    "Quant Workbench and are planned for after an edge is shown, so set them up in paper / testnet mode first.",
-    "ตอนนี้ trading-sim เทรดด้วย Local Paper ในตัว การเชื่อม Alpaca และ Binance จะย้ายมาจาก Quant Workbench "
-    "หลังพิสูจน์ได้ว่ามี edge ตั้งค่าแบบ paper / testnet ไว้ก่อนได้เลย",
+    "trading-sim trades only on the built-in Local Paper broker, which needs no keys. By plan, Alpaca and Binance "
+    "are connected only after the Scoreboard shows an edge, so trading-sim does not read any broker key yet. "
+    "The steps below prepare paper / testnet accounts; keep the keys somewhere safe (a password manager) until then.",
+    "ตอนนี้ trading-sim เทรดด้วย Local Paper ในตัวเท่านั้น ซึ่งไม่ต้องใช้ key ตามแผน Alpaca และ Binance จะเชื่อมหลัง "
+    "Scoreboard แสดงว่ามี edge แล้ว จึงยังไม่มีส่วนไหนอ่าน key ของกระดานเทรด ขั้นตอนด้านล่างใช้เตรียมบัญชี paper / testnet "
+    "ไว้ก่อน เก็บ key ไว้ในที่ปลอดภัย (เช่น password manager) จนกว่าจะเชื่อมจริง",
 ))
-with st.expander("Alpaca  ·  ALPACA_API_KEY / ALPACA_API_SECRET / ALPACA_ENV"):
+with st.expander("Alpaca (US stocks)"):
     st.markdown(t(
         "1. Sign up at [alpaca.markets](https://app.alpaca.markets). Paper trading is free and needs no deposit.\n"
         "2. Switch to the **Paper** account (top left) → **API Keys** on the right → **Generate New Keys**.\n"
-        "3. Copy both the Key ID and the Secret (the secret is shown once).\n"
-        "4. Set `ALPACA_API_KEY`, `ALPACA_API_SECRET`, `ALPACA_ENV=paper` (uses `paper-api.alpaca.markets`).",
+        "3. Copy both the Key ID and the Secret (the secret is shown once) and store them safely.\n"
+        "4. Paper keys talk to `paper-api.alpaca.markets`; live keys are separate and come later.",
         "1. สมัครที่ [alpaca.markets](https://app.alpaca.markets) บัญชี paper ใช้ฟรี ไม่ต้องฝากเงิน\n"
         "2. สลับไปบัญชี **Paper** (มุมซ้ายบน) → **API Keys** ด้านขวา → **Generate New Keys**\n"
-        "3. คัดลอกทั้ง Key ID และ Secret (Secret จะแสดงครั้งเดียว)\n"
-        "4. ตั้ง `ALPACA_API_KEY`, `ALPACA_API_SECRET`, `ALPACA_ENV=paper` (ใช้ `paper-api.alpaca.markets`)",
+        "3. คัดลอกทั้ง Key ID และ Secret (Secret จะแสดงครั้งเดียว) แล้วเก็บไว้ในที่ปลอดภัย\n"
+        "4. key ของ paper ใช้กับ `paper-api.alpaca.markets` ส่วน key บัญชีจริงแยกกัน ไว้ทำทีหลัง",
     ))
-with st.expander("Binance  ·  BINANCE_API_KEY / BINANCE_API_SECRET / BINANCE_ENV"):
+with st.expander("Binance (crypto)"):
     st.markdown(t(
         "1. For testing, log in at [testnet.binance.vision](https://testnet.binance.vision/) with GitHub → "
         "**Generate HMAC_SHA256 Key**. Testnet money is fake.\n"
-        "2. Set `BINANCE_API_KEY`, `BINANCE_API_SECRET`, `BINANCE_ENV=testnet`.\n"
+        "2. Store the API key and secret safely.\n"
         "3. For a real account later: Binance → **API Management** → create key, enable **Spot trading only**, "
         "never enable withdrawals, and restrict it to trusted IPs.",
         "1. สำหรับทดสอบ เข้าสู่ระบบที่ [testnet.binance.vision](https://testnet.binance.vision/) ด้วย GitHub → "
         "**Generate HMAC_SHA256 Key** เงินใน testnet เป็นเงินปลอม\n"
-        "2. ตั้ง `BINANCE_API_KEY`, `BINANCE_API_SECRET`, `BINANCE_ENV=testnet`\n"
+        "2. เก็บ API key และ secret ไว้ในที่ปลอดภัย\n"
         "3. ถ้าจะใช้บัญชีจริงทีหลัง: Binance → **API Management** → สร้าง key เปิดแค่ **Spot trading** "
         "ห้ามเปิดสิทธิ์ถอนเงิน และจำกัด IP ที่ใช้ได้",
     ))
