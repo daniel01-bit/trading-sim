@@ -1,6 +1,6 @@
 # trading-sim
 
-**Status: step 1 of 4 (scaffold). No forward results yet, and no evidence of predictive edge.**
+**Status: step 2 of 4 (port done, daily run next). No forward results yet, and no evidence of predictive edge.**
 
 trading-sim merges two earlier experiments into one project with one question:
 
@@ -34,6 +34,9 @@ src/trading_sim/
   signals/      Signal schema + pre-registered combiner (50/50)
   ledger/       SQLite store, read API for the dashboard
   evaluation/   scoring and per-source scoreboard
+  council/      news signal: news ranking, 4-stage LLM council, meta-judges
+  quant/        price signal: indicators, 4 strategies, walk-forward, universe scan
+  broker/       local paper broker + circuit breaker
 scripts/legacy/ step 0 collector helpers
 app/            Streamlit dashboard
 ```
