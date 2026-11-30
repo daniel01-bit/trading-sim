@@ -162,3 +162,24 @@ def test_typed_key_runs_in_background_and_is_never_rendered(monkeypatch, tmp_pat
     at.switch_page("views/history.py").run()
     assert not at.exception, at.exception
     assert "NVDA" in " ".join(str(m.value) for m in at.markdown)
+
+
+def test_today_watchlist_filters_and_runs(monkeypatch, tmp_path):
+    from app import runs
+    monkeypatch.setattr(cr, "run", _fake_runner)
+    monkeypatch.setenv(data.LEDGER_ENV, str(ROOT / "no-such-ledger.db"))
+    monkeypatch.setenv(data.URL_ENV, "")
+    monkeypatch.setenv(runs.RUNS_ENV, str(tmp_path))
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    at = AppTest.from_file(MAIN, default_timeout=60)
+    at.query_params["w"] = "NVDA,ZZZZ"
+    at.run()
+    assert not at.exception, at.exception
+    rows = [m.value for m in at.markdown if "row-title" in str(m.value)]
+    assert rows and all("AAPL" not in r for r in rows) and any("ZZZZ" in r for r in rows)
+    assert at.button(key="watch_run").disabled          # no key yet
+    at.text_input(key="key_gemini").input("sk-1").run()
+    at.button(key="watch_run").click().run()
+    assert not at.exception, at.exception
+    job = _wait(at.session_state["job_id"])
+    assert job.tickers == ["NVDA", "ZZZZ"]

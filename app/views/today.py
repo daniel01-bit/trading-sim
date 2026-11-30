@@ -7,16 +7,107 @@ import pandas as pd
 import streamlit as st
 
 from app import council_run as cr
-from app import data, theme
-from app.i18n import tr
+from app import data, picker, runs, theme
+from app.i18n import lang, tr
 from app.views.common import arrow, bar_color, ctx, fmt_date, freshness_line, price_chart
+from app.views.keys_panel import current as current_key
 
 MIN_N = 30
+ss = st.session_state
+
+
+def t(en: str, th: str) -> str:
+    return th if lang() == "th" else en
+
+
+def reason(source: str, prob: float, why: str) -> str:
+    """Short plain reason for the row's action."""
+    if source == "quant" and prob <= 0.26:
+        return t("Quant strategy holds no shares", "กลยุทธ์ Quant ไม่ถือหุ้นตัวนี้")
+    if source == "quant" and prob >= 0.74:
+        return t("Quant strategy fully invested", "กลยุทธ์ Quant ถือเต็มที่")
+    return tr(f"why_{why}")
+
+
+def _watch_changed() -> None:
+    ss["watch"] = list(ss["watch_sel"])
+    st.query_params["w"] = ",".join(ss["watch"]) if ss["watch"] else ""
+
+
+def _watch_add(sym: str) -> None:
+    if sym not in ss["watch"]:
+        ss["watch"] = ss["watch"] + [sym]
+        st.query_params["w"] = ",".join(ss["watch"])
+
 
 c = ctx()
 signals, outcomes = c["signals"], c["outcomes"]
+
+# ---- my stocks: the viewer picks what to follow (kept in the page link as ?w=NVDA,AAPL) -------
+if "watch" not in ss:
+    raw = st.query_params.get("w", "")
+    ss["watch"] = list(dict.fromkeys(x.strip().upper() for x in raw.split(",") if x.strip()))[:40]
+ss["watch_sel"] = list(ss["watch"])
+known = sorted(set(signals["ticker"])) if not signals.empty else []
+with st.container(key="sheet_watch"):
+    theme.sheet_head(t("My stocks", "หุ้นที่ฉันสนใจ"),
+                     t("empty = show everything the daily run covers", "ว่างไว้ = ดูทุกหุ้นที่ระบบรันให้"))
+    st.multiselect(t("Pick or type symbols", "เลือก หรือพิมพ์ชื่อย่อหุ้น"),
+                   list(dict.fromkeys(known + picker.all_tickers() + ss["watch"])), key="watch_sel",
+                   accept_new_options=True, on_change=_watch_changed, label_visibility="collapsed",
+                   placeholder=t("e.g. NVDA, AAPL, PTT.BK", "เช่น NVDA, AAPL, PTT.BK"))
+    with st.expander(t("Add by group", "เพิ่มตามกลุ่ม"), icon=":material/lightbulb:"):
+        group = st.segmented_control(
+            t("Group", "กลุ่ม"), list(picker.STOCK_GROUPS), default=list(picker.STOCK_GROUPS)[0], key="watch_group",
+            format_func=(picker.GROUP_TH.get if lang() == "th" else str), label_visibility="collapsed",
+        ) or list(picker.STOCK_GROUPS)[0]
+        with st.container(horizontal=True, gap="small"):
+            for sym in picker.STOCK_GROUPS[group]:
+                st.button(sym, key=f"w_{sym}", on_click=_watch_add, args=(sym,),
+                          type="primary" if sym in ss["watch"] else "secondary")
+    if ss["watch"]:
+        key = current_key()
+        todo = ss["watch"][: cr.MAX_TICKERS]
+        busy = (j := runs.get(ss.get("job_id"))) is not None and j.state == "running"
+        if st.button(t(f"Ask the AI council about {', '.join(todo)}", f"ให้ AI วิเคราะห์ {', '.join(todo)}"),
+                     icon=":material/play_arrow:", type="primary", disabled=busy or not key["ready"],
+                     key="watch_run", use_container_width=True):
+            ss["picked"] = list(todo)
+            ss["job_id"] = runs.start(key["provider"], key["model"], key["key"], todo, 1, base_url=key["base_url"])
+            st.switch_page("views/council.py")
+        if not key["ready"]:
+            st.caption("🔑 " + t("Put an API key in the sidebar to ask the AI.", "ใส่ API key ที่แถบซ้ายก่อน ถึงจะให้ AI วิเคราะห์ได้"))
+        elif len(ss["watch"]) > cr.MAX_TICKERS:
+            st.caption(t(f"The AI runs on the first {cr.MAX_TICKERS} at a time.",
+                         f"AI วิเคราะห์ได้ครั้งละ {cr.MAX_TICKERS} ตัวแรก"))
+
+watch = list(ss["watch"])
+if watch and not signals.empty:
+    signals = signals[signals["ticker"].isin(watch)]
+my_runs = {}
+for d in runs.list_runs():  # newest first: keep the latest run per ticker
+    if d.get("ok") and d["ticker"] not in my_runs:
+        my_runs[d["ticker"]] = d
+
 if signals.empty:
-    st.info(tr("no_data"))
+    if watch:
+        with st.container(key="sheet_watch_only"):
+            theme.sheet_head(t("Latest result", "ผลล่าสุด"))
+            cards = []
+            for tk in watch:
+                d = my_runs.get(tk)
+                if d is None:
+                    cards.append(theme.action_card(tk, "–", "", t("No result yet. Ask the AI above.",
+                                                                  "ยังไม่มีผล กดให้ AI วิเคราะห์ด้านบน")))
+                else:
+                    sg = d["signal"]
+                    a, why = cr.recommend(sg["prob_up"], sg["confidence"], sg["meta"].get("votes"))
+                    cards.append(theme.action_card(tk, a, tr(a), tr(f"why_{why}"),
+                                                   f"{d['finished_utc']} · prob {sg['prob_up']:.2f}"))
+            theme.action_cards(cards)
+            st.caption(tr("not_advice"))
+    else:
+        st.info(tr("no_data"))
     st.stop()
 
 days = sorted(signals["as_of"].unique())
@@ -57,15 +148,29 @@ with st.container(key="sheet_today"):
                 parts.append(f'{tr(s)} <span class="{d}">{arrow(d)} {table.at[r.ticker, f"{s}_prob"]:.2f}</span>')
         if bool(table.at[r.ticker, "disagree"]):
             parts.append(f'<span class="warn">⚠ {tr("disagree_tag")}</span>')
-        sub = f"{tr(r.source)}" + (" · " + " · ".join(parts) if parts else "")
-        kind = {"up": "up", "down": "down"}.get(r.direction, "")
         meta = r.meta if isinstance(getattr(r, "meta", None), dict) else {}
-        action, _ = cr.recommend(float(r.prob_up), float(r.confidence), meta.get("votes"))
+        action, why = cr.recommend(float(r.prob_up), float(r.confidence), meta.get("votes"))
+        sub = (f"{tr(r.source)} · <b>{theme.esc(reason(r.source, float(r.prob_up), why))}</b>"
+               + (" · " + " · ".join(parts) if parts else ""))
         items.append(theme.row_html(
             r.ticker, sub, f"{action} · {r.prob_up:.2f}", action,
             r.prob_up, bar_color(r.direction), f"{r.prob_up:.0%}",
         ))
+    for tk in [w for w in watch if w not in set(lead["ticker"])]:
+        d = my_runs.get(tk)
+        if d is None:
+            items.append(theme.row_html(tk, theme.esc(t("No signal this day. Ask the AI above.",
+                                                        "วันนี้ไม่มีสัญญาณ กดให้ AI วิเคราะห์ด้านบน")),
+                                        "–", "", None, "", ""))
+            continue
+        sg = d["signal"]
+        a, why = cr.recommend(sg["prob_up"], sg["confidence"], sg["meta"].get("votes"))
+        dd = "up" if sg["prob_up"] >= 0.5 else "down"
+        items.append(theme.row_html(
+            tk, theme.esc(f"{t('my run', 'ที่ฉันรัน')} {d['finished_utc']} · ") + f"<b>{theme.esc(tr('why_' + why))}</b>",
+            f"{a} · {sg['prob_up']:.2f}", a, sg["prob_up"], bar_color(dd), f"{sg['prob_up']:.0%}"))
     theme.rows(items)
+    st.caption(tr("not_advice"))
 
     # progress toward the pre-registered sample size
     frac = min(1.0, min_scored / MIN_N)

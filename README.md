@@ -20,7 +20,7 @@ trading-sim merges two earlier experiments into one project with one question:
 | Data so far | 1–2 days. Quant: 35 signals (30 tickers on 27 Nov from a test run, 5 on 30 Nov). Council: 0 signals; its first scheduled run is 30 Nov 21:30 UTC. Baselines: 30 "random" and 30 "always up" signals (27 Nov). Combined: 0 |
 | Scored signals | **0.** The first 5-day horizons close around 4 Dec 2026. Results are reported only at n ≥ 30 scored signals per source, and again at n ≥ 60 |
 | Predictive evidence | **None yet.** Earlier projects also had none: the council had 6 sessions and 0 forward-evaluated |
-| Tests | 85 `pytest` tests, all pass. LLM calls are mocked, so they check logic, not prediction quality |
+| Tests | 86 `pytest` tests, all pass. LLM calls are mocked, so they check logic, not prediction quality |
 | Size | ~9,900 lines of Python; no file over 500 lines |
 | Authorship | Code written almost entirely by an AI coding assistant (Claude). The author set the goals, the success criteria, the design direction, and reviewed the work |
 | Live demo | Streamlit Community Cloud (badge above). Viewing needs no API key. To run the council there, put your own key in the sidebar and press **Run council** on the Council page; those runs are saved in History as previews and are not added to the ledger |
@@ -67,7 +67,7 @@ A source that misses these is reported as "no edge found".
 
 ## Dashboard
 
-Five pages: **Today** (how strongly each stock points up or down, a BUY / HOLD / SELL / WAIT per ticker, price chart in 15m / 1h / 1D with signal markers), **Council** (pick up to 5 stocks with group and 7-day-mover helpers, run the council in the background, get a clear BUY / HOLD / SELL / WAIT; plus the scored daily council with each persona's vote, headlines and summary), **Quant** (strategy and market regime per ticker), **History** (every council run with its action, and the Scores tab: pass/fail per criterion per source) and **API keys** (setup guide). The API key goes in the sidebar and stays in your browser session. Dark mode and language toggles are pinned at the top. Thai / English, light / dark.
+Five pages: **Today** (pick **My stocks** to follow, kept in the page link; how strongly each stock points up or down, a BUY / HOLD / SELL / WAIT per ticker, price chart in 15m / 1h / 1D with signal markers), **Council** (pick up to 5 stocks with group and 7-day-mover helpers, run the council in the background, get a clear BUY / HOLD / SELL / WAIT; plus the scored daily council with each persona's vote, headlines and summary), **Quant** (strategy and market regime per ticker), **History** (every council run with its action, and the Scores tab: pass/fail per criterion per source) and **API keys** (setup guide). The API key goes in the sidebar and stays in your browser session. Dark mode and language toggles are pinned at the top. Thai / English, light / dark.
 
 | Today | Council | Scoreboard (dark) |
 | :---: | :---: | :---: |

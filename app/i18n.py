@@ -12,6 +12,7 @@ STRINGS: dict[str, tuple[str, str]] = {
     "nav_history": ("History", "ประวัติ"),
     "dark_mode": ("Dark", "โหมดมืด"),
     "timeframe": ("Timeframe", "กรอบเวลา"),
+    "all_tickers": ("All stocks", "ทุกหุ้น"),
     "ticker_bars_title": ("How strongly each stock points up or down (selected day)",
                           "แต่ละหุ้นชี้ขึ้นหรือลงแรงแค่ไหน (วันที่เลือก)"),
     "ticker_bars_hint": ("Bar above the line = expected up, below = down. Taller = more confident. Middle line = 50/50.",

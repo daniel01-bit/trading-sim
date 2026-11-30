@@ -55,9 +55,9 @@ with st.sidebar:
     if uses_filters and not sig.empty:
         with st.expander(tr("filters"), icon=":material/tune:"):
             lo, hi = sig["as_of"].min(), sig["as_of"].max()
-            picked = st.date_input(tr("date_range"), value=(lo, hi), min_value=lo, max_value=hi)
+            picked = st.date_input(tr("date_range"), value=(lo, hi), min_value=lo, max_value=hi, format="DD/MM/YYYY")
             start, end = (picked if isinstance(picked, tuple) and len(picked) == 2 else (lo, hi))
-            tickers = st.multiselect(tr("tickers"), sorted(sig["ticker"].unique()))
+            tickers = st.multiselect(tr("tickers"), sorted(sig["ticker"].unique()), placeholder=tr("all_tickers"))
             sources = st.multiselect(tr("sources"), data.SOURCES, default=data.SOURCES,
                                      format_func={s: tr(s) for s in data.SOURCES}.get) or sources
 

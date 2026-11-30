@@ -219,13 +219,17 @@ section[data-testid="stSidebar"] span, [data-testid="stMarkdownContainer"] p, [d
 [data-baseweb="input"], [data-baseweb="input"] > div, [data-baseweb="base-input"], [data-testid="stTextInputRootElement"],
 [data-baseweb="select"] > div, [data-baseweb="textarea"],
 [data-testid="stNumberInputContainer"], [data-testid="stSelectbox"] [role="group"],
-[data-testid="stMultiSelect"] [role="group"] {{
+[data-testid="stMultiSelect"] [role="group"], [data-testid="stDateInputField"], [data-testid="stTimeInput"] [role="group"] {{
     background-color: {p.PAPER_ALT} !important; border-color: {p.RULE} !important; }}
-input, textarea, [data-baseweb="select"] span {{ color: {p.INK} !important; -webkit-text-fill-color: {p.INK}; }}
+input, textarea, [data-baseweb="select"] span, [data-testid="stDateInputField"] span,
+[data-testid="stDateInputField"] svg {{ color: {p.INK} !important; -webkit-text-fill-color: {p.INK}; }}
 [data-testid^="stBaseButton-secondary"], [data-testid="stButtonGroup"] button, [data-testid="stNumberInput"] button {{
     background-color: {p.SURFACE} !important; color: {p.INK} !important; border-color: {p.RULE} !important; }}
 [data-testid^="stBaseButton-secondary"] p, [data-testid="stButtonGroup"] button p {{ color: {p.INK} !important; }}
 [data-testid="stButtonGroup"] button[kind$="Active"] {{ background-color: {p.SLATE_BG} !important; }}
+[data-testid^="stBaseButton"]:disabled {{ background-color: {p.SLATE_BG} !important; color: {p.INK_MUTED} !important;
+    border: 1px solid {p.RULE} !important; }}
+[data-testid^="stBaseButton"]:disabled p {{ color: {p.INK_MUTED} !important; }}
 [data-testid="stExpander"] details, [data-testid="stExpander"] summary {{ background-color: transparent !important; }}
 [data-testid="stExpander"] summary:hover {{ background-color: {p.SLATE_BG} !important; }}
 [data-testid="stCode"] pre, [data-testid="stCode"] code {{ background-color: {p.PAPER_ALT} !important; color: {p.INK}; }}
