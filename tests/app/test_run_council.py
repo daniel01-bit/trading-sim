@@ -183,3 +183,14 @@ def test_today_watchlist_filters_and_runs(monkeypatch, tmp_path):
     assert not at.exception, at.exception
     job = _wait(at.session_state["job_id"])
     assert job.tickers == ["NVDA", "ZZZZ"]
+
+
+def test_watchlist_capped_at_five(monkeypatch, tmp_path):
+    monkeypatch.setenv(data.LEDGER_ENV, str(ROOT / "no-such-ledger.db"))
+    monkeypatch.setenv(data.URL_ENV, "")
+    at = AppTest.from_file(MAIN, default_timeout=60)
+    at.query_params["w"] = "A,B,C,D,E,F,G"
+    at.run()
+    assert not at.exception, at.exception
+    assert at.session_state["watch"] == ["A", "B", "C", "D", "E"]
+    assert at.multiselect(key="watch_sel").value == ["A", "B", "C", "D", "E"]

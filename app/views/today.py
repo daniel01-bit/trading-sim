@@ -35,7 +35,7 @@ def _watch_changed() -> None:
 
 
 def _watch_add(sym: str) -> None:
-    if sym not in ss["watch"]:
+    if sym not in ss["watch"] and len(ss["watch"]) < cr.MAX_TICKERS:
         ss["watch"] = ss["watch"] + [sym]
         st.query_params["w"] = ",".join(ss["watch"])
 
@@ -46,15 +46,16 @@ signals, outcomes = c["signals"], c["outcomes"]
 # ---- my stocks: the viewer picks what to follow (kept in the page link as ?w=NVDA,AAPL) -------
 if "watch" not in ss:
     raw = st.query_params.get("w", "")
-    ss["watch"] = list(dict.fromkeys(x.strip().upper() for x in raw.split(",") if x.strip()))[:40]
+    ss["watch"] = list(dict.fromkeys(x.strip().upper() for x in raw.split(",") if x.strip()))[: cr.MAX_TICKERS]
 ss["watch_sel"] = list(ss["watch"])
 known = sorted(set(signals["ticker"])) if not signals.empty else []
 with st.container(key="sheet_watch"):
-    theme.sheet_head(t("My stocks", "หุ้นที่ฉันสนใจ"),
+    theme.sheet_head(t("My stocks (up to 5)", "หุ้นที่ฉันสนใจ (สูงสุด 5 ตัว)"),
                      t("empty = show everything the daily run covers", "ว่างไว้ = ดูทุกหุ้นที่ระบบรันให้"))
     st.multiselect(t("Pick or type symbols", "เลือก หรือพิมพ์ชื่อย่อหุ้น"),
                    list(dict.fromkeys(known + picker.all_tickers() + ss["watch"])), key="watch_sel",
                    accept_new_options=True, on_change=_watch_changed, label_visibility="collapsed",
+                   max_selections=cr.MAX_TICKERS,
                    placeholder=t("e.g. NVDA, AAPL, PTT.BK", "เช่น NVDA, AAPL, PTT.BK"))
     with st.expander(t("Add by group", "เพิ่มตามกลุ่ม"), icon=":material/lightbulb:"):
         group = st.segmented_control(
@@ -67,7 +68,7 @@ with st.container(key="sheet_watch"):
                           type="primary" if sym in ss["watch"] else "secondary")
     if ss["watch"]:
         key = current_key()
-        todo = ss["watch"][: cr.MAX_TICKERS]
+        todo = list(ss["watch"])
         busy = (j := runs.get(ss.get("job_id"))) is not None and j.state == "running"
         if st.button(t(f"Ask the AI council about {', '.join(todo)}", f"ให้ AI วิเคราะห์ {', '.join(todo)}"),
                      icon=":material/play_arrow:", type="primary", disabled=busy or not key["ready"],
@@ -77,9 +78,6 @@ with st.container(key="sheet_watch"):
             st.switch_page("views/council.py")
         if not key["ready"]:
             st.caption("🔑 " + t("Put an API key in the sidebar to ask the AI.", "ใส่ API key ที่แถบซ้ายก่อน ถึงจะให้ AI วิเคราะห์ได้"))
-        elif len(ss["watch"]) > cr.MAX_TICKERS:
-            st.caption(t(f"The AI runs on the first {cr.MAX_TICKERS} at a time.",
-                         f"AI วิเคราะห์ได้ครั้งละ {cr.MAX_TICKERS} ตัวแรก"))
 
 watch = list(ss["watch"])
 if watch and not signals.empty:

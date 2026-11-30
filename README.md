@@ -20,7 +20,7 @@ trading-sim merges two earlier experiments into one project with one question:
 | Data so far | 1–2 days. Quant: 35 signals (30 tickers on 27 Nov from a test run, 5 on 30 Nov). Council: 0 signals; its first scheduled run is 30 Nov 21:30 UTC. Baselines: 30 "random" and 30 "always up" signals (27 Nov). Combined: 0 |
 | Scored signals | **0.** The first 5-day horizons close around 4 Dec 2026. Results are reported only at n ≥ 30 scored signals per source, and again at n ≥ 60 |
 | Predictive evidence | **None yet.** Earlier projects also had none: the council had 6 sessions and 0 forward-evaluated |
-| Tests | 86 `pytest` tests, all pass. LLM calls are mocked, so they check logic, not prediction quality |
+| Tests | 87 `pytest` tests, all pass. LLM calls are mocked, so they check logic, not prediction quality |
 | Size | ~9,900 lines of Python; no file over 500 lines |
 | Authorship | Code written almost entirely by an AI coding assistant (Claude). The author set the goals, the success criteria, the design direction, and reviewed the work |
 | Live demo | Streamlit Community Cloud (badge above). Viewing needs no API key. To run the council there, put your own key in the sidebar and press **Run council** on the Council page; those runs are saved in History as previews and are not added to the ledger |
