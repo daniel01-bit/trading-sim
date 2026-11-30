@@ -17,8 +17,8 @@ trading-sim merges two earlier experiments into one project with one question:
 | Area | Status |
 | :--- | :--- |
 | Stage | Step 3 of 4: the daily run is built and collecting data |
-| Data so far | Quant: 35 signals over 30 tickers (27–30 Nov 2026). Council: 0 signals yet (needs the `GEMINI_API_KEY` secret; covers 5 tickers). Baselines "random" and "always up" are being added |
-| Scored signals | **0.** Results are reported only at n ≥ 30 scored signals per source, and again at n ≥ 60 |
+| Data so far | 1–2 days. Quant: 35 signals (30 tickers on 27 Nov from a test run, 5 on 30 Nov). Council: 0 signals; its first scheduled run is 30 Nov 21:30 UTC. Baselines: 30 "random" and 30 "always up" signals (27 Nov). Combined: 0 |
+| Scored signals | **0.** The first 5-day horizons close around 4 Dec 2026. Results are reported only at n ≥ 30 scored signals per source, and again at n ≥ 60 |
 | Predictive evidence | **None yet.** Earlier projects also had none: the council had 6 sessions and 0 forward-evaluated |
 | Tests | 73 `pytest` tests, all pass. LLM calls are mocked, so they check logic, not prediction quality |
 | Size | ~9,900 lines of Python; no file over 500 lines |
@@ -32,6 +32,9 @@ trading-sim merges two earlier experiments into one project with one question:
 - **Council (news):** from [AI-stock-council-sim](https://github.com/daniel01-bit/AI-stock-council-sim). Headlines are ranked by source tier and recency, then five LLM personas vote, debate under limited information and vote again. Its probability is the mean of the five final `prob_up_5d` votes. It never sees technical indicators.
 - **Quant (price):** from [mini-project-quant](https://github.com/daniel01-bit/mini-project-quant). Four strategies (`trend_atr_vol`, `regime_adaptive_v5`, `cross_sectional_mom`, `buy_hold`) with walk-forward selection, costs and slippage. The strategy with the best in-sample (first 70%) score is used; its latest position weight `w` maps to `prob_up = 0.5 + 0.25 * (2w - 1)`.
 - **Combined:** a 50/50 average of the two, fixed before any results.
+- **Baselines** (added in PR #5): `random` (prob drawn uniformly from [0.25, 0.75], seeded by ticker and date) and `always_up` (fixed 0.55). A source only counts as having an edge if it also beats both.
+
+**Coverage:** the council runs on 5 names (`TICKERS`: NVDA, AAPL, MSFT, AMD, TSLA) because each session costs LLM calls; quant and the baselines run on a 30-stock liquid universe (`QUANT_TICKERS`, empty = default). Each council signal stores its token use in `meta["llm_usage"]`.
 
 Every source emits the same `Signal` (ticker, date, source, `prob_up`, confidence, horizon). One SQLite ledger stores them. After 5 trading days each signal is scored on Brier score, hit-rate and excess return vs SPY after a 0.1% cost.
 
@@ -54,6 +57,7 @@ The daily run is `.github/workflows/daily.yml` (weekdays 21:30 UTC, 04:30 Bangko
 ## Success Criteria (fixed before any results)
 
 - Brier score at least 0.01 below the 0.25 coin-flip baseline
+- Better Brier score than both baselines (`random`, `always_up`) on the same tickers and dates
 - Hit-rate above 55%, and mean excess return vs SPY above 0 after costs
 - Measured forward only, reported at n ≥ 30 scored signals per source and again at n ≥ 60
 
