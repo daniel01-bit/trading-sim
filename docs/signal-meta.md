@@ -1,0 +1,14 @@
+# Signal `meta` keys
+
+`Signal.meta` is free-form, but the daily runner writes these keys so the dashboard can show detail.
+All keys are optional; pages show "no detail" when one is missing.
+
+| source | key | shape |
+| --- | --- | --- |
+| council | `votes` | list of `{persona, vote: "up"\|"down"\|"flat", prob_up, reason}` |
+| council | `headlines` | list of str |
+| council | `summary` | str |
+| quant | `strategy` | str |
+| quant | `regime` | str |
+| quant | `strategy_probs` | `{strategy name: prob_up}` |
+| combined | `council_weight`, `council_prob`, `quant_prob` | float (written by `combine()`) |

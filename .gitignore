@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+# local ledgers and caches (the daily run stores its data on the `collected-data` branch)
+*.db
+
+.DS_Store
+Thumbs.db
+data/
