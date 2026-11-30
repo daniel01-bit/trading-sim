@@ -26,6 +26,7 @@ def _lwc_source() -> str:
 
 def signal_markers(signals: pd.DataFrame) -> list[dict]:
     """One marker per non-flat signal: council = circle, quant = square, combined = arrow."""
+    p = theme.pal()
     shapes = {"council": "circle", "quant": "square", "combined": None}
     out = []
     for r in signals.sort_values("as_of").itertuples():
@@ -36,7 +37,7 @@ def signal_markers(signals: pd.DataFrame) -> list[dict]:
         out.append({
             "time": pd.Timestamp(r.as_of).strftime("%Y-%m-%d"),
             "position": "belowBar" if up else "aboveBar",
-            "color": theme.SOURCE_COLORS.get(r.source, theme.SLATE),
+            "color": p.SOURCE_COLORS.get(r.source, p.SLATE),
             "shape": shape,
             "size": 0.8 if r.source != "combined" else 1.2,
         })
@@ -46,6 +47,7 @@ def signal_markers(signals: pd.DataFrame) -> list[dict]:
 
 def tradingview_html(ticker: str, ohlc: pd.DataFrame, markers: list[dict], height: int = 420) -> str:
     """Self-contained HTML for st.components.v1.html. ohlc: index = dates, columns Open/High/Low/Close[/Volume]."""
+    p = theme.pal()
     candles = [
         {"time": pd.Timestamp(i).strftime("%Y-%m-%d"), "open": round(float(r.Open), 4),
          "high": round(float(r.High), 4), "low": round(float(r.Low), 4), "close": round(float(r.Close), 4)}
@@ -60,18 +62,18 @@ def tradingview_html(ticker: str, ohlc: pd.DataFrame, markers: list[dict], heigh
         ]
     chart_h = max(260, height - 44)
     legend = (
-        f'<span style="color:{theme.NAVY}">● Council</span> '
-        f'<span style="color:{theme.OCHRE}">■ Quant</span> '
-        f'<span style="color:{theme.FOREST}">▲ Combined</span>'
+        f'<span style="color:{p.NAVY}">● Council</span> '
+        f'<span style="color:{p.OCHRE}">■ Quant</span> '
+        f'<span style="color:{p.FOREST}">▲ Combined</span>'
     )
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"/>
 <style>
 html,body{{margin:0;padding:0;background:transparent;overflow:hidden;
   font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;}}
-.shell{{background:{theme.SURFACE};border:1px solid {theme.RULE};border-radius:8px;padding:10px 12px 8px;box-sizing:border-box;}}
-.legend{{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:{theme.INK};margin-bottom:6px;}}
+.shell{{background:{p.SURFACE};border:1px solid {p.RULE};border-radius:8px;padding:10px 12px 8px;box-sizing:border-box;}}
+.legend{{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:{p.INK};margin-bottom:6px;}}
 .title{{font-weight:700;letter-spacing:.03em;}}
-#ohlc{{color:{theme.INK_MUTED};font-variant-numeric:tabular-nums;}}
+#ohlc{{color:{p.INK_MUTED};font-variant-numeric:tabular-nums;}}
 #chart{{width:100%;height:{chart_h}px;}}
 </style></head><body>
 <div class="shell">
@@ -82,20 +84,20 @@ html,body{{margin:0;padding:0;background:transparent;overflow:hidden;
 <script>
 (function(){{
   const el = document.getElementById('chart');
-  if (!window.LightweightCharts) {{ el.innerHTML = '<p style="color:{theme.INK_MUTED};padding:24px">Chart library could not load.</p>'; return; }}
+  if (!window.LightweightCharts) {{ el.innerHTML = '<p style="color:{p.INK_MUTED};padding:24px">Chart library could not load.</p>'; return; }}
   const chart = LightweightCharts.createChart(el, {{
     autoSize: true,
-    layout: {{ background: {{ type: 'solid', color: '{theme.SURFACE}' }}, textColor: '{theme.INK}',
+    layout: {{ background: {{ type: 'solid', color: '{p.SURFACE}' }}, textColor: '{p.INK}',
               fontFamily: "'IBM Plex Mono', monospace" }},
-    grid: {{ vertLines: {{ color: 'rgba(213,207,196,0.65)' }}, horzLines: {{ color: 'rgba(213,207,196,0.65)' }} }},
-    rightPriceScale: {{ borderColor: '{theme.RULE}' }},
-    timeScale: {{ borderColor: '{theme.RULE}' }},
+    grid: {{ vertLines: {{ color: '{p.GRID}' }}, horzLines: {{ color: '{p.GRID}' }} }},
+    rightPriceScale: {{ borderColor: '{p.RULE}' }},
+    timeScale: {{ borderColor: '{p.RULE}' }},
     crosshair: {{ mode: 0 }},
   }});
   const candles = {json.dumps(candles)};
   const series = chart.addCandlestickSeries({{
-    upColor: '{theme.FOREST}', downColor: '{theme.OXBLOOD}', borderVisible: false,
-    wickUpColor: '{theme.FOREST}', wickDownColor: '{theme.OXBLOOD}' }});
+    upColor: '{p.FOREST}', downColor: '{p.OXBLOOD}', borderVisible: false,
+    wickUpColor: '{p.FOREST}', wickDownColor: '{p.OXBLOOD}' }});
   series.priceScale().applyOptions({{ scaleMargins: {{ top: 0.08, bottom: 0.24 }} }});
   series.setData(candles);
   const vols = {json.dumps(vols)};
@@ -152,20 +154,22 @@ def cumulative_excess(outcomes: pd.DataFrame) -> pd.DataFrame:
 
 
 def _lines(df: pd.DataFrame, y: str, names: dict[str, str], hover_fmt: str) -> go.Figure:
+    p = theme.pal()
     fig = go.Figure()
     for source, g in df.groupby("source"):
         fig.add_trace(go.Scatter(
             x=g["as_of"], y=g[y], mode="lines", name=names.get(source, source),
-            line=dict(color=theme.SOURCE_COLORS.get(source, theme.SLATE), width=2.2),
+            line=dict(color=p.SOURCE_COLORS.get(source, p.SLATE), width=2.2),
             hovertemplate=f"%{{x}}<br>{hover_fmt}<extra>{names.get(source, source)}</extra>",
         ))
     return fig
 
 
 def fig_cumulative_brier(outcomes: pd.DataFrame, names: dict[str, str], title: str) -> go.Figure:
+    p = theme.pal()
     fig = _lines(cumulative_brier(outcomes), "brier", names, "%{y:.3f}")
-    fig.add_hline(y=0.25, line=dict(color=theme.INK_MUTED, dash="dot"), annotation_text="0.25 coin flip")
-    fig.add_hline(y=0.24, line=dict(color=theme.FOREST, dash="dash"), annotation_text="0.24 target",
+    fig.add_hline(y=0.25, line=dict(color=p.INK_MUTED, dash="dot"), annotation_text="0.25 coin flip")
+    fig.add_hline(y=0.24, line=dict(color=p.FOREST, dash="dash"), annotation_text="0.24 target",
                   annotation_position="bottom right")
     fig.update_layout(**theme.plotly_layout(title=title))
     return fig
@@ -173,15 +177,16 @@ def fig_cumulative_brier(outcomes: pd.DataFrame, names: dict[str, str], title: s
 
 def fig_calibration(outcomes: pd.DataFrame, names: dict[str, str], title: str,
                     x_label: str, y_label: str, perfect: str) -> go.Figure:
+    p = theme.pal()
     cal = calibration_bins(outcomes)
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", name=perfect,
-                             line=dict(color=theme.INK_MUTED, dash="dot")))
+                             line=dict(color=p.INK_MUTED, dash="dot")))
     for source, g in cal.groupby("source"):
         fig.add_trace(go.Scatter(
             x=g["predicted"], y=g["actual"], mode="markers+lines", name=names.get(source, source),
-            marker=dict(size=6 + 2 * np.sqrt(g["n"]), color=theme.SOURCE_COLORS.get(source, theme.SLATE)),
-            line=dict(color=theme.SOURCE_COLORS.get(source, theme.SLATE), width=1.4),
+            marker=dict(size=6 + 2 * np.sqrt(g["n"]), color=p.SOURCE_COLORS.get(source, p.SLATE)),
+            line=dict(color=p.SOURCE_COLORS.get(source, p.SLATE), width=1.4),
             customdata=g["n"], hovertemplate="pred %{x:.2f} · actual %{y:.2f} · n=%{customdata}<extra></extra>",
         ))
     fig.update_layout(**theme.plotly_layout(title=title))
@@ -191,8 +196,9 @@ def fig_calibration(outcomes: pd.DataFrame, names: dict[str, str], title: str,
 
 
 def fig_cumulative_excess(outcomes: pd.DataFrame, names: dict[str, str], title: str) -> go.Figure:
+    p = theme.pal()
     fig = _lines(cumulative_excess(outcomes), "equity", names, "%{y:+.2%}")
-    fig.add_hline(y=0, line=dict(color=theme.INK_MUTED, dash="dot"))
+    fig.add_hline(y=0, line=dict(color=p.INK_MUTED, dash="dot"))
     fig.update_layout(**theme.plotly_layout(title=title))
     fig.update_yaxes(tickformat="+.1%")
     return fig

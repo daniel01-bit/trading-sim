@@ -38,10 +38,10 @@ if probs:
     names = list(probs)
     fig = go.Figure(go.Bar(
         x=[probs[n] - 0.5 for n in names], y=names, orientation="h", base=0.5,
-        marker_color=[theme.FOREST if probs[n] >= 0.5 else theme.OXBLOOD for n in names],
+        marker_color=[theme.pal().FOREST if probs[n] >= 0.5 else theme.pal().OXBLOOD for n in names],
         hovertemplate="%{y}: %{customdata:.2f}<extra></extra>", customdata=[probs[n] for n in names],
     ))
-    fig.add_vline(x=0.5, line=dict(color=theme.INK_MUTED, dash="dot"))
+    fig.add_vline(x=0.5, line=dict(color=theme.pal().INK_MUTED, dash="dot"))
     fig.update_layout(**theme.plotly_layout(title=tr("strategy_probs"), height=260))
     fig.update_xaxes(range=[0, 1])
     st.plotly_chart(fig, use_container_width=True)

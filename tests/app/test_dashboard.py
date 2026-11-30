@@ -25,7 +25,7 @@ from trading_sim.ledger import Ledger  # noqa: E402
 from trading_sim.signals.schema import Signal, Source  # noqa: E402
 
 MAIN = str(ROOT / "app" / "main.py")
-PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/scoreboard.py"]
+PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/scoreboard.py", "views/setup.py"]
 
 
 @pytest.fixture(scope="module")
@@ -102,5 +102,33 @@ def test_pages_render_on_ledger_file(page, tmp_path, monkeypatch):
     led.close()
     monkeypatch.setenv(data.LEDGER_ENV, str(path))
     monkeypatch.setattr(data, "fetch_prices", lambda *a, **k: None)  # no network in tests
+    at = _run(page)
+    assert not at.exception, at.exception
+
+
+def test_key_status_reports_presence_only(monkeypatch):
+    from app.keys import KEYS, is_set
+    monkeypatch.setenv("GEMINI_API_KEY", "abc")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert is_set("GEMINI_API_KEY") and not is_set("OPENAI_API_KEY")
+    assert is_set("OPENAI_API_KEY", {"OPENAI_API_KEY": "x"})
+    assert {"GEMINI_API_KEY", "ALPACA_API_KEY", "BINANCE_API_SECRET"} <= {k.name for k in KEYS}
+
+
+def test_setup_page_never_shows_key_value(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "sk-SECRET-VALUE-123")
+    monkeypatch.setenv(data.URL_ENV, "")
+    at = _run("views/setup.py")
+    assert not at.exception
+    rendered = " ".join(str(e.value) for e in at.dataframe) + " ".join(m.value for m in at.markdown)
+    assert "SECRET-VALUE" not in rendered
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_pages_render_in_dark_mode(page, monkeypatch):
+    from app import theme
+    monkeypatch.setattr(theme, "is_dark", lambda: True)
+    monkeypatch.setenv(data.LEDGER_ENV, str(ROOT / "no-such-ledger.db"))
+    monkeypatch.setenv(data.URL_ENV, "")
     at = _run(page)
     assert not at.exception, at.exception

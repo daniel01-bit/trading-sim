@@ -29,6 +29,7 @@ with st.sidebar:
     theme.brand("trading-sim", tr("brand_sub"))
     st.radio(tr("language"), ["th", "en"], key="lang", horizontal=True,
              format_func=lambda v: "ไทย" if v == "th" else "English")
+    st.caption("🌓 " + tr("theme_hint"))
     st.markdown(f"**{tr('filters')}**")
     sig = frames.signals
     if sig.empty:
@@ -62,6 +63,7 @@ pages = [
     st.Page("views/council.py", title=tr("nav_council"), icon="🏛️"),
     st.Page("views/quant.py", title=tr("nav_quant"), icon="📐"),
     st.Page("views/scoreboard.py", title=tr("nav_scoreboard"), icon="🎯"),
+    st.Page("views/setup.py", title=tr("nav_setup"), icon="🔑", url_path="setup"),
 ]
 nav = st.navigation(pages)
 if frames.mode == "sample":
