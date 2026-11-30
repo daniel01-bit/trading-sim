@@ -32,7 +32,7 @@ trading-sim รวมสองโปรเจกต์ทดลองเดิ�
 - **Council (ข่าว):** มาจาก [AI-stock-council-sim](https://github.com/daniel01-bit/AI-stock-council-sim) จัดอันดับข่าวตามความน่าเชื่อถือของแหล่งข่าวและความใหม่ แล้วให้ LLM 5 บุคลิกโหวต ถกเถียงภายใต้ข้อมูลจำกัด และโหวตใหม่ ความน่าจะเป็นคือค่าเฉลี่ย `prob_up_5d` ของโหวตรอบสุดท้าย 5 ตัว และไม่เคยเห็น technical indicators
 - **Quant (ราคา):** มาจาก [mini-project-quant](https://github.com/daniel01-bit/mini-project-quant) 4 กลยุทธ์ (`trend_atr_vol`, `regime_adaptive_v5`, `cross_sectional_mom`, `buy_hold`) เลือกแบบ walk-forward รวมค่าธรรมเนียมและ slippage ใช้กลยุทธ์ที่คะแนนดีที่สุดในช่วง 70% แรก แล้วแปลงน้ำหนักถือครองล่าสุด `w` เป็น `prob_up = 0.5 + 0.25 * (2w - 1)`
 - **รวม:** เฉลี่ย 50/50 ของสองฝั่ง กำหนดไว้ก่อนเห็นผล
-- **Baseline** (เพิ่มใน PR #5): `random` (สุ่ม prob จากช่วง [0.25, 0.75] โดยใช้หุ้นและวันที่เป็น seed) และ `always_up` (ค่าคงที่ 0.55) แหล่งสัญญาณจะนับว่ามี edge ได้ก็ต่อเมื่อชนะทั้งสองตัวนี้ด้วย
+- **Baseline:** `random` (สุ่ม prob จากช่วง [0.25, 0.75] โดยใช้หุ้นและวันที่เป็น seed) และ `always_up` (ค่าคงที่ 0.55) แหล่งสัญญาณจะนับว่ามี edge ได้ก็ต่อเมื่อชนะทั้งสองตัวนี้ด้วย
 
 **ขอบเขต:** council รันแค่ 5 หุ้น (`TICKERS`: NVDA, AAPL, MSFT, AMD, TSLA) เพราะแต่ละรอบเสียค่า LLM ส่วน quant และ baseline รันบนหุ้นสภาพคล่องสูง 30 ตัว (`QUANT_TICKERS` เว้นว่าง = ค่าเริ่มต้น) สัญญาณ council แต่ละตัวบันทึกจำนวน token ที่ใช้ไว้ใน `meta["llm_usage"]`
 

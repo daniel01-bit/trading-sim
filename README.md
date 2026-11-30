@@ -32,7 +32,7 @@ trading-sim merges two earlier experiments into one project with one question:
 - **Council (news):** from [AI-stock-council-sim](https://github.com/daniel01-bit/AI-stock-council-sim). Headlines are ranked by source tier and recency, then five LLM personas vote, debate under limited information and vote again. Its probability is the mean of the five final `prob_up_5d` votes. It never sees technical indicators.
 - **Quant (price):** from [mini-project-quant](https://github.com/daniel01-bit/mini-project-quant). Four strategies (`trend_atr_vol`, `regime_adaptive_v5`, `cross_sectional_mom`, `buy_hold`) with walk-forward selection, costs and slippage. The strategy with the best in-sample (first 70%) score is used; its latest position weight `w` maps to `prob_up = 0.5 + 0.25 * (2w - 1)`.
 - **Combined:** a 50/50 average of the two, fixed before any results.
-- **Baselines** (added in PR #5): `random` (prob drawn uniformly from [0.25, 0.75], seeded by ticker and date) and `always_up` (fixed 0.55). A source only counts as having an edge if it also beats both.
+- **Baselines:** `random` (prob drawn uniformly from [0.25, 0.75], seeded by ticker and date) and `always_up` (fixed 0.55). A source only counts as having an edge if it also beats both.
 
 **Coverage:** the council runs on 5 names (`TICKERS`: NVDA, AAPL, MSFT, AMD, TSLA) because each session costs LLM calls; quant and the baselines run on a 30-stock liquid universe (`QUANT_TICKERS`, empty = default). Each council signal stores its token use in `meta["llm_usage"]`.
 
