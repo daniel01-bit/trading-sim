@@ -60,9 +60,14 @@ if start is not None:
         "frames": frames,
         "signals": data.apply_filters(frames.signals, start, end, tickers, sources),
         "outcomes": data.apply_filters(frames.outcomes, start, end, tickers, sources),
+        "baselines": data.apply_filters(frames.outcomes, start, end, tickers, data.BASELINES),
         "sources": sources,
     }
 else:
-    st.session_state["ctx"] = {"frames": frames, "signals": frames.signals,
-                               "outcomes": frames.outcomes, "sources": sources}
+    st.session_state["ctx"] = {"frames": frames, "signals": frames.signals[frames.signals["source"].isin(sources)],
+                               "outcomes": frames.outcomes[frames.outcomes["source"].isin(sources)]
+                               if not frames.outcomes.empty else frames.outcomes,
+                               "baselines": frames.outcomes[frames.outcomes["source"].isin(data.BASELINES)]
+                               if not frames.outcomes.empty else frames.outcomes,
+                               "sources": sources}
 nav.run()

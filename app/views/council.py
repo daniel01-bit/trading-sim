@@ -27,9 +27,12 @@ with st.container(key="hero_council"):
     row = sig[(sig["ticker"] == ticker) & (sig["as_of"] == as_of)].iloc[0]
     meta = row["meta"] if isinstance(row.get("meta"), dict) else {}
     votes = meta.get("votes") or []
+    usage = meta.get("llm_usage") or {}
+    tok = (usage.get("prompt_tokens") or 0) + (usage.get("output_tokens") or 0)
+    usage_txt = f" · {usage.get('calls', 0)} {tr('llm_calls')} · {tok:,} {tr('tokens')}" if usage else ""
     with big:
         theme.hero_number(tr("council_prob"), f"{row['prob_up']:.2f}",
-                          f"{tr(row['direction'])} · conf {row['confidence']:.2f}")
+                          f"{tr(row['direction'])} · conf {row['confidence']:.2f}{usage_txt}")
     if votes:
         probs = [float(v.get("prob_up", 0.5)) for v in votes]
         strongest = max(range(len(probs)), key=lambda i: abs(probs[i] - 0.5))

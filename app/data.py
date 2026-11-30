@@ -20,6 +20,7 @@ DEFAULT_LEDGER = Path(__file__).resolve().parent.parent / "data" / "ledger.db"  
 URL_ENV = "TRADING_SIM_LEDGER_URL"  # set to "" to disable the download
 DEFAULT_URL = "https://raw.githubusercontent.com/daniel01-bit/trading-sim/collected-data/data/ledger.db"
 SOURCES = ["council", "quant", "combined"]
+BASELINES = ["random", "always_up"]  # reference sources every signal source must beat
 
 
 @dataclass
@@ -179,3 +180,15 @@ def up_share_per_day(df: pd.DataFrame, days: list) -> list[float]:
         return [0.0 for _ in days]
     share = (df["direction"] == "up").groupby(df["as_of"]).mean()
     return [float(share.get(d, 0.0)) for d in days]
+
+
+def baseline_brier(outcomes: pd.DataFrame, baselines: pd.DataFrame, source: str) -> dict[str, float | None]:
+    """Mean Brier of `source` and of each baseline on the same (ticker, as_of) pairs only."""
+    src = outcomes[outcomes["source"] == source][["ticker", "as_of", "brier"]]
+    out: dict[str, float | None] = {}
+    for b in BASELINES:
+        base = baselines[baselines["source"] == b][["ticker", "as_of", "brier"]]
+        m = src.merge(base, on=["ticker", "as_of"], suffixes=("", "_b"))
+        out[b] = None if m.empty else float(m["brier_b"].mean())
+        out[f"{source}_vs_{b}"] = None if m.empty else float(m["brier"].mean())
+    return out
