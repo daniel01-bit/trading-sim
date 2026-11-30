@@ -1,0 +1,329 @@
+{
+  "schema_version": "2.3",
+  "session_id": "b45b40a8",
+  "created_at_utc": "2026-11-30T22:46:58Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Amazon takes aim at Microsoft and Nvidia as its cloud conference kicks off",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-11-30T15:18:06Z",
+      "summary": "Amazon unveiled new office apps Monday to compete with Microsoft and Google as its annual cloud conference kicked off in Las Vegas.",
+      "url": "https://finance.yahoo.com/technology/article/amazon-takes-aim-at-microsoft-and-nvidia-as-its-cloud-conference-kicks-off-151806551.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.634,
+      "allocated_chars": 205
+    },
+    {
+      "title": "Is oversupply contributing to rising GPU prices, falling token costs?",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-11-30T22:06:21Z",
+      "summary": "Theory Ventures founder Tomasz Tunguz sits down…",
+      "url": "https://finance.yahoo.com/video/is-oversupply-contributing-to-rising-gpu-prices-falling-token-costs-220621933.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Billionaire Steve Cohen’s 5 Biggest Stock Bets for 2027",
+      "publisher": "Insider Monkey",
+      "published_at": "2026-11-30T21:53:08Z",
+      "summary": "In this article, we will be looking at Billionaire Steve…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/billionaire-steve-cohen-5-biggest-215308185.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 112
+    },
+    {
+      "title": "Anthropic Stock (ANT) Is Back Above Its IPO Price. Is It Time to Buy?",
+      "publisher": "TipRanks",
+      "published_at": "2026-11-30T21:19:00Z",
+      "summary": "Anthropic (ANT) stock is back above its initial…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-ant-back-above-211900077.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 117
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-11-30T22:24:41Z",
+    "price_start_7d": 492.5,
+    "price_start_date": "2026-11-23",
+    "price_end": 487.2,
+    "price_end_date": "2026-11-30",
+    "price_change_7d_pct": -1.08,
+    "executive_summary": "Microsoft's stock experienced a modest 7-day decline of 1.08%, moving from $492.50 to $487.20. Recent news flow highlights increasing competitive pressures in the cloud and office application sectors, alongside broader industry discussions on GPU supply and AI token costs.",
+    "verified_facts": [
+      "[T2] Amazon unveiled new office applications on Monday to compete directly with Microsoft and Google as its annual cloud conference kicked off in Las Vegas.",
+      "[T3] Retail commentary and market analyses discussed broader industry trends including GPU oversupply, falling token costs, billionaire portfolio selections, and Anthropic's stock performance relative to its IPO price."
+    ],
+    "key_catalysts": [
+      "Continued expansion and momentum within Microsoft's cloud and enterprise application ecosystems."
+    ],
+    "key_risks": [
+      "Heightened competition in office applications and cloud services from major rivals like Amazon."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 50.0,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The momentum is clearly sagging with a 1.08% drop and Amazon is aggressively crashing the party with new office apps. I am not sticking around to watch the cloud dominance get chipped away while the narrative shifts to GPU oversupply; I am selling now before the retail crowd panics."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "A minor 1.08% price pullback driven by standard competitive noise from rivals like Amazon does not alter Microsoft's multi-year earnings power, cloud moat, or enterprise stickiness. We must ignore short-term headline hype regarding office application competition and GPU cost dynamics since there is no material impact on fundamental cash flows or unit economics. Therefore, a patient HOLD is the only rational stance until concrete financial deterioration appears."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Microsoft is facing a pincer movement from Amazon's new office suite and the broader industry-wide margin compression caused by falling AI token costs. The market is ignoring the erosion of their moat, and this 1% dip is just the beginning of a long-overdue correction as the 'AI premium' evaporates."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 65,
+      "position_pct": 30,
+      "reasoning": "The market is overreacting to Amazon's predictable attempt to capture headlines at their own conference, ignoring Microsoft's deeply entrenched enterprise moat. A 1% dip on standard competitive noise is a classic setup for contrarians to capitalize on the herd's short-term anxiety regarding cloud competition."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 10,
+      "reasoning": "Microsoft remains the structural backbone of enterprise AI, but Amazon's aggressive push into office applications signals a tightening competitive landscape that could pressure margins in the productivity segment. While the long-term cloud tailwind is intact, the current market rotation and increased rivalry necessitate a cautious stance until we see how enterprise adoption of competing AI-integrated suites evolves."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Microsoft is finally looking stale while Amazon is making noise at their conference, and I am not sticking around to watch the cloud dominance erode. With the stock already bleeding over the last week, the momentum is clearly turning against us, so I am cutting my exposure now before this becomes a full-blown selloff."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A 1% price fluctuation driven by Amazon's predictable conference noise is immaterial to Microsoft's durable enterprise moat. I remain at HOLD because competitive posturing does not alter the fundamental cash flows or the long-term stickiness of the Azure ecosystem. The panic in this room ignores that Microsoft's competitive advantage is built on structural integration, not headline-grabbing announcements."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously delusional to dismiss Amazon's entry into the office productivity space as mere 'noise' when Microsoft's valuation is priced for perfection. With competitive erosion accelerating and GPU-related cost pressures mounting, this 1% decline is likely the start of a structural correction rather than a dip to be bought."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is predictably hyperventilating over Amazon's conference marketing, ignoring that a 1% dip is the perfect entry point for a dominant ecosystem that remains structurally superior to any new entrant. I am buying the fear because the market is mistaking routine competitive posturing for a fundamental erosion of Microsoft's enterprise moat."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are right to dismiss the noise, as a 1% weekly dip amidst standard cloud conference posturing ignores the structural stickiness of enterprise IT spending. Amazon launching competing office tools changes nothing about the macro tailwinds of multi-cloud architectures and entrenched enterprise software integration."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction because the momentum is clearly negative and the market is starting to price in real competition from Amazon. While others are dismissing the headline risk, I refuse to be the bag holder while the narrative shifts toward cloud saturation and competitive erosion."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have maintained my Stage 1 HOLD position. The 1% price movement is statistically insignificant noise, and Amazon's competitive posturing at a conference does not fundamentally degrade Microsoft's enterprise moat or long-term cash flow generation. I remain unconvinced by the reactionary panic, as the structural stickiness of the Azure and Office ecosystems remains intact."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote as the council's dismissal of Amazon's competitive entry ignores the fragility of Microsoft's premium valuation. The market is clearly sensitive to any crack in the cloud/productivity moat, and I remain convinced that the downside risk from margin compression and increased competition outweighs the stale narrative of enterprise stickiness."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 68,
+      "position_pct": 40,
+      "reasoning": "I am holding my Stage 1 BUY vote and increasing my conviction. The market's reaction to Amazon's conference noise is a classic display of herd mentality, providing an asymmetric entry point into a company whose enterprise moat remains fundamentally untouched by marketing-led competitive posturing."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 25,
+      "reasoning": "I have shifted from my Stage 1 HOLD to a BUY. The debate highlights that the market is overreacting to Amazon's predictable conference marketing, which fails to disrupt Microsoft's structural enterprise moat or the macro tailwinds of entrenched IT spending. A 1% dip provides an attractive entry point for a company whose ecosystem dominance remains insulated from short-term competitive posturing."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 68,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 3
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": true,
+      "confidence_delta": 1,
+      "prob_delta": 8
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.2,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.8,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 47.4,
+    "mean_prob_up_5d_stage3": 48.6,
+    "mean_position_pct_stage1": -8.0,
+    "mean_position_pct_stage3": -5.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 48.6,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": true,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=1.08% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=48.6% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.80 (limit < +1.5).",
+      "PASS Evidence Gate: quality=50/100 (T1=0, T2=1, T3=3).",
+      "FLAG Anti-FOMO Divergence: Retail FOMO opposes both Contrarian & Macro Analyst."
+    ]
+  },
+  "forward_eval": null
+}

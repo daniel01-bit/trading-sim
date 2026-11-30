@@ -1,0 +1,339 @@
+{
+  "schema_version": "2.3",
+  "session_id": "1c3c9081",
+  "created_at_utc": "2026-11-30T22:24:41Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Apple, Amgen Lead 5 Dow Jones Stocks Holding In Or Near Buy Zones",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-11-30T16:01:18Z",
+      "summary": "These Dow Jones components have show strong relative strength in a tricky market. Most are actionable now, including Apple stock.",
+      "url": "https://www.investors.com/news/apple-stock-amgen-dow-jones-stocks-buy-points-bullish-traits/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.643,
+      "allocated_chars": 194
+    },
+    {
+      "title": "Citi’s Top Global Smartphone Stocks to Watch in a Downcycle",
+      "publisher": "Investing.com",
+      "published_at": "2026-11-30T15:53:51Z",
+      "summary": "Investing.com -- Citi has released its updated outlook on global smartphone stocks, adjusting shipment forecasts and identifying its preferred picks as the sector navigates a downcycle.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/citi-top-global-smartphone-stocks-155351684.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.641,
+      "allocated_chars": 244
+    },
+    {
+      "title": "3 AI Stocks Retail Investors May Watch If SpaceX And Tesla Merge",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-11-30T20:09:59Z",
+      "summary": "A potential all stock merger between SpaceX and Tesla…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/3-ai-stocks-retail-investors-200959692.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Should Buy Rating Require Action From Coinbase (COIN) Investors?",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-11-30T19:08:37Z",
+      "summary": "Wirex announced it has rolled out tokenized versions…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/buy-rating-require-action-coinbase-190837327.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.288,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Is Jensen Huang's week in Washington a clearing event?",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-11-30T18:55:17Z",
+      "summary": "Market Hang previews Jensen Huang's testimony before Congress…",
+      "url": "https://finance.yahoo.com/video/is-jensen-huangs-week-in-washington-a-clearing-event-185517801.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 116
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-11-30T22:11:14Z",
+    "price_start_7d": 349.08,
+    "price_start_date": "2026-11-23",
+    "price_end": 354.0,
+    "price_end_date": "2026-11-30",
+    "price_change_7d_pct": 1.41,
+    "executive_summary": "Apple Inc. (AAPL) shares rose 1.41% over the past seven days, moving from $349.08 to $354.00. Financial press reports highlighted Apple as a Dow Jones component showing relative market strength while the broader smartphone sector navigates a downcycle.",
+    "verified_facts": [
+      "[T2] Apple was identified by Investor's Business Daily as one of the Dow Jones stocks holding in or near actionable buy zones with strong relative strength in a tricky market.",
+      "[T2] Citi updated its outlook on global smartphone stocks, adjusting shipment forecasts and identifying preferred picks as the sector navigates a downcycle."
+    ],
+    "key_catalysts": [
+      "Demonstrated relative market strength among Dow Jones components."
+    ],
+    "key_risks": [
+      "Broader smartphone sector navigating a downcycle with adjusted shipment forecasts by analysts."
+    ],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 62.4,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Apple is showing awesome relative strength right now and holding in actionable buy zones while the broader market is tricky! The momentum is clearly positive with a 1.41% gain over the last seven days, and we cannot afford to miss out on this Dow Jones leader. Let's ride this hype wave higher!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 1.41% price movement and brief mentions of relative strength or sector downcycles are short-term headline noise that do not materially alter Apple's long-term intrinsic earning power, unit economics, or durable competitive moat. Without concrete fundamental updates to cash flows or margins, I maintain a neutral stance and default to HOLD."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Apple's slight 1.41% uptick masks severe underlying vulnerabilities as the broader smartphone sector navigates a harsh downcycle with downward shipment revisions. Good news about relative strength is already fully priced in, and hidden landmines like declining device demand will soon crush margins. We are looking straight at a classic valuation trap waiting for a sharp correction."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 35,
+      "position_pct": -30,
+      "reasoning": "The crowd is getting overly euphoric, chasing Apple simply because it shows relative strength while ignoring the broader smartphone sector downcycle and downgraded shipment forecasts. I suspect herd mentality is blinding investors to a classic overreaction, creating an asymmetric short-term downside setup."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "While Apple demonstrates relative market strength and resilience as a Dow Jones component, it remains trapped against a broader industry headwind as the global smartphone sector navigates a structural downcycle with lowered shipment forecasts. Macro pressures and supply chain demand normalization argue against aggressive capital deployment until the wider ecosystem turns a corner."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are we seriously debating holding or selling while Apple is showing clear relative strength in a struggling sector? With the stock holding its ground in the Dow while smartphone shipments are being slashed elsewhere, the momentum is obviously on our side for a breakout. Quit overthinking the sector noise and ride this institutional strength before everyone else catches on."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Relative market strength and short-term price momentum do nothing to alter the fundamental multi-year earning power or the ongoing smartphone sector downcycle noted by Citi. Emotional chasing of a 1.41% weekly uptick ignores the core unit economics and leaves us at a justified HOLD."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is willfully blind to Citi slashing shipment forecasts as the broader smartphone sector navigates a treacherous downcycle. Good news like a modest 1.41% uptick is already priced in, leaving investors completely exposed to hidden landmines when this relative strength illusion shatters."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The crowd is dangerously euphoric about a meager 1.41 percent uptick, completely ignoring Citi's warning about a treacherous smartphone sector downcycle. This relative strength is a classic trap masking fundamental headwinds, which is why I am shorting this overextended herd."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO completely ignores the macro reality that Apple is attempting to swim against a severe tide while Citi slashes global smartphone shipment forecasts. A modest 1.41 percent weekly uptick doesn't override a sector-wide downcycle, making a cautious HOLD the only rational top-down stance."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "I am holding firm on my Stage 1 BUY prior and refusing to back down against the endless doom-and-gloom lectures from the skeptics. The stock is showing undeniable relative strength and holding near actionable buy zones while the crowd panics over sector noise. Momentum is moving us higher right now, so I am aggressively sticking with the trend."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. Short-term price momentum and relative strength do nothing to offset the fundamental risks of a broader smartphone sector downcycle noted by Citi, justifying a neutral stance."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL position because the market's obsession with relative strength is a classic trap ignoring the structural reality of a smartphone downcycle. Citi's shipment forecast adjustments are the real story, and I refuse to be lured into a valuation trap by retail momentum that ignores fundamental sector headwinds."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote as the crowd's obsession with 'relative strength' is a classic behavioral trap during a sector downcycle. The 1.41% gain is a mirage that ignores Citi's fundamental warnings, and I have increased my short position to capitalize on the inevitable correction when the market realizes this strength is unsustainable."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have maintained my Stage 1 HOLD stance. While the stock demonstrates resilience, the macro reality of a global smartphone sector downcycle, as highlighted by Citi's shipment forecast adjustments, creates a structural headwind that outweighs short-term relative strength. I remain skeptical that Apple can decouple from the broader industry cycle without a significant shift in the macro environment."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -2
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.6,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 48.4,
+    "mean_prob_up_5d_stage3": 47.0,
+    "mean_position_pct_stage1": 0.0,
+    "mean_position_pct_stage3": -2.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 47.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=1.41% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=47.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.60 (limit < +1.5).",
+      "PASS Evidence Gate: quality=62/100 (T1=0, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
