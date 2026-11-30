@@ -27,15 +27,24 @@ st.logo(str(ROOT / "app" / "static" / "logo.svg"), size="large")
 
 frames = data.load()
 
+# "My stocks": picked on Today, followed by every page; kept in the link as ?w=NVDA,AAPL
+if "watch" not in st.session_state:
+    _raw = st.query_params.get("w", "")
+    st.session_state["watch"] = list(dict.fromkeys(x.strip().upper() for x in _raw.split(",") if x.strip()))[:5]
+watch = list(st.session_state["watch"])
+if watch:
+    st.query_params["w"] = ",".join(watch)
+
 pages = [
     st.Page("views/today.py", title=tr("nav_today"), icon=":material/today:", default=True),
     st.Page("views/council.py", title=tr("nav_council"), icon=":material/forum:"),
     st.Page("views/quant.py", title=tr("nav_quant"), icon=":material/monitoring:"),
     st.Page("views/history.py", title=tr("nav_history"), icon=":material/history:", url_path="history"),
+    st.Page("views/guide.py", title=tr("nav_guide"), icon=":material/menu_book:", url_path="guide"),
     st.Page("views/setup.py", title=tr("nav_setup"), icon=":material/key:", url_path="setup"),
 ]
 nav = st.navigation(pages)
-uses_filters = nav.url_path not in ("setup", "history")
+uses_filters = nav.url_path not in ("setup", "history", "guide")
 
 sig = frames.signals
 start = end = None
@@ -61,6 +70,8 @@ with st.sidebar:
             sources = st.multiselect(tr("sources"), data.SOURCES, default=data.SOURCES,
                                      format_func={s: tr(s) for s in data.SOURCES}.get) or sources
 
+    if watch:
+        st.caption("⭐ " + tr("watch_active") + " " + ", ".join(watch))
     if frames.mode == "sample":
         st.caption(":orange[" + tr("sample_mode") + "]")
 
@@ -79,4 +90,9 @@ else:
                                "baselines": frames.outcomes[frames.outcomes["source"].isin(data.BASELINES)]
                                if not frames.outcomes.empty else frames.outcomes,
                                "sources": sources}
+if watch:  # every page follows My stocks
+    _c = st.session_state["ctx"]
+    for _k in ("signals", "outcomes"):
+        if not _c[_k].empty:
+            _c[_k] = _c[_k][_c[_k]["ticker"].isin(watch)]
 nav.run()

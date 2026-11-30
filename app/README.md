@@ -16,7 +16,9 @@ empty to disable). If none is found it shows a labelled sample ledger.
 Pages: **Today** (latest signals per source, council/quant disagreement, price chart with signal markers),
 **Council** (persona votes, Gate 5 headlines, debate summary), **Quant** (strategy, regime, per-strategy
 probabilities, paper equity), **History** (every council run with its action; a Scores tab with Brier, hit-rate, excess vs SPY per
-source against the pre-registered criteria, "too early" below n = 30).
+source against the pre-registered criteria, "too early" below n = 30)), **How to use** (`views/guide.py`, a Thai/English user guide) and **API keys**.
+
+My stocks: picked on Today (max 5, kept as `?w=NVDA,AAPL`). `main.py` filters the shared signals and outcomes to them, so every page follows; Quant computes a live signal (`app/live_quant.py`, same `quant_signal` as the daily run, shown only, never written to the ledger) for picked stocks the daily run does not cover, and the Council run picker starts from them.
 
 Layout: a dark hero panel (one big number + slim bar strip) above light rounded sheets of rows. Colors follow AI Stock Council Sim, in light and dark (follows the system setting until you flip the Dark toggle pinned at the top).
 

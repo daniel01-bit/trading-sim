@@ -31,7 +31,10 @@ def reason(source: str, prob: float, why: str) -> str:
 
 def _watch_changed() -> None:
     ss["watch"] = list(ss["watch_sel"])
-    st.query_params["w"] = ",".join(ss["watch"]) if ss["watch"] else ""
+    if ss["watch"]:
+        st.query_params["w"] = ",".join(ss["watch"])
+    else:
+        st.query_params.pop("w", None)
 
 
 def _watch_add(sym: str) -> None:
@@ -44,11 +47,10 @@ c = ctx()
 signals, outcomes = c["signals"], c["outcomes"]
 
 # ---- my stocks: the viewer picks what to follow (kept in the page link as ?w=NVDA,AAPL) -------
-if "watch" not in ss:
-    raw = st.query_params.get("w", "")
-    ss["watch"] = list(dict.fromkeys(x.strip().upper() for x in raw.split(",") if x.strip()))[: cr.MAX_TICKERS]
+ss.setdefault("watch", [])
 ss["watch_sel"] = list(ss["watch"])
-known = sorted(set(signals["ticker"])) if not signals.empty else []
+_all = c["frames"].signals
+known = sorted(set(_all["ticker"])) if not _all.empty else []
 with st.container(key="sheet_watch"):
     theme.sheet_head(t("My stocks (up to 5)", "หุ้นที่ฉันสนใจ (สูงสุด 5 ตัว)"),
                      t("empty = show everything the daily run covers", "ว่างไว้ = ดูทุกหุ้นที่ระบบรันให้"))

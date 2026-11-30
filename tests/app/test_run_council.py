@@ -194,3 +194,33 @@ def test_watchlist_capped_at_five(monkeypatch, tmp_path):
     assert not at.exception, at.exception
     assert at.session_state["watch"] == ["A", "B", "C", "D", "E"]
     assert at.multiselect(key="watch_sel").value == ["A", "B", "C", "D", "E"]
+
+
+def test_every_page_follows_my_stocks(monkeypatch, tmp_path):
+    """Quant and Council show only the picked stocks; Quant computes the ones the daily run lacks."""
+    import app.live_quant as lq
+    from app import runs
+    calls = []
+
+    def fake_live(tk):
+        calls.append(tk)
+        return {"ticker": tk, "as_of": __import__("datetime").date(2026, 1, 5), "source": "quant", "prob_up": 0.75, "confidence": 0.6,
+                "direction": "up", "meta": {"strategy": "trend", "regime": "bull"}, "live": True}
+
+    monkeypatch.setattr(lq, "live_quant", fake_live)
+    monkeypatch.setenv(data.LEDGER_ENV, str(ROOT / "no-such-ledger.db"))
+    monkeypatch.setenv(data.URL_ENV, "")
+    monkeypatch.setenv(runs.RUNS_ENV, str(tmp_path))
+    at = AppTest.from_file(MAIN, default_timeout=60)
+    at.query_params["w"] = "NVDA,ZZZZ"
+    at.run()
+    at.switch_page("views/quant.py").run()
+    assert not at.exception, at.exception
+    rows = " ".join(str(m.value) for m in at.markdown if "row-title" in str(m.value))
+    assert "NVDA" in rows and "ZZZZ" in rows and "AAPL" not in rows
+    assert calls == ["ZZZZ"]                      # NVDA comes from the daily run
+    assert set(at.selectbox[0].options) == {"NVDA", "ZZZZ"}
+    at.switch_page("views/council.py").run()
+    assert not at.exception, at.exception
+    assert at.multiselect(key="run_sel").value == ["NVDA", "ZZZZ"]   # run picker starts from My stocks
+    assert set(at.selectbox[0].options) <= {"NVDA", "ZZZZ"}
