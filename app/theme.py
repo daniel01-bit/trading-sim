@@ -5,6 +5,8 @@ Sim (paper, charcoal-navy ink, forest / ochre / oxblood). Light and dark palette
 from __future__ import annotations
 
 import html
+import json
+import re
 from dataclasses import dataclass
 
 import streamlit as st
@@ -75,7 +77,7 @@ def base_is_dark() -> bool:
 
 def is_dark() -> bool:
     """The dark-mode toggle in the top bar wins; until it is touched, follow the viewer's theme."""
-    v = st.session_state.get("dark_mode")
+    v = st.session_state.get("dark")  # plain key, not a widget key: widget keys can drop out on a page switch
     return base_is_dark() if v is None else bool(v)
 
 
@@ -243,6 +245,7 @@ input, textarea, [data-baseweb="select"] span, [data-testid="stDateInputField"] 
 
 TOPBAR_CSS = """
 <style>
+.st-key-theme_sync { display: none !important; }
 .st-key-topbar { position: fixed; top: 0.5rem; left: 50%; transform: translateX(-50%); z-index: 999991;
     width: auto !important; gap: 0.9rem; align-items: center; padding: 0.15rem 0.9rem; border-radius: 999px; }
 .st-key-topbar [data-testid="stWidgetLabel"] p, .st-key-topbar label p { font-size: 0.92rem; }
@@ -259,6 +262,18 @@ def inject() -> None:
     if is_dark() != base_is_dark():
         css += _base_override(p)
     st.markdown(css, unsafe_allow_html=True)
+    # Streamlit drops the page's elements (and this <style>) while it switches pages, e.g. when a council run
+    # starts, so a dark choice flashed back to light. Keep a copy at the end of <body>, outside the app's tree, which page switches leave alone.
+    with st.container(key="theme_sync"):
+        st.html(_head_style_js(css), unsafe_allow_javascript=True)
+
+
+def _head_style_js(css: str) -> str:
+    body = re.sub(r"</?style>", "", css)
+    payload = json.dumps(body).replace("</", "<\\/")
+    return ("<script>(function(){var d=window.document,s=d.getElementById('ts-theme');"
+            "if(!s){s=d.createElement('style');s.id='ts-theme';d.body.appendChild(s);}"
+            f"s.textContent={payload};}})();</script>")
 
 
 def esc(x) -> str:

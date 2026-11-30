@@ -224,3 +224,25 @@ def test_every_page_follows_my_stocks(monkeypatch, tmp_path):
     assert not at.exception, at.exception
     assert at.multiselect(key="run_sel").value == ["NVDA", "ZZZZ"]   # run picker starts from My stocks
     assert set(at.selectbox[0].options) <= {"NVDA", "ZZZZ"}
+
+
+def test_dark_mode_and_language_survive_a_run(monkeypatch, tmp_path):
+    """Starting a run switches pages; the dark / language choices must stay (they live in plain keys)."""
+    from app import runs
+    monkeypatch.setattr(cr, "run", _fake_runner)
+    monkeypatch.setenv(data.LEDGER_ENV, str(ROOT / "no-such-ledger.db"))
+    monkeypatch.setenv(data.URL_ENV, "")
+    monkeypatch.setenv(runs.RUNS_ENV, str(tmp_path))
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    at = AppTest.from_file(MAIN, default_timeout=60)
+    at.query_params["w"] = "NVDA"
+    at.run()
+    at.toggle(key="dark_toggle").set_value(True).run()
+    at.radio(key="lang_radio").set_value("en").run()
+    at.text_input(key="key_gemini").input("sk-1").run()
+    at.button(key="watch_run").click().run()
+    assert not at.exception, at.exception
+    _wait(at.session_state["job_id"])
+    at.run()
+    assert at.session_state["dark"] is True and at.session_state["lang"] == "en"
+    assert at.toggle(key="dark_toggle").value is True and at.radio(key="lang_radio").value == "en"
