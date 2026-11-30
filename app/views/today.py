@@ -1,14 +1,15 @@
-"""Today: one big number, signals per day, and every ticker's lead signal as a row."""
+"""Today: one big number, how strongly each stock points up or down, and every ticker's lead signal
+with a BUY / HOLD / SELL / WAIT."""
 
 from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
 
+from app import council_run as cr
 from app import data, theme
 from app.i18n import tr
-from app.views.common import (arrow, axis_labels, bar_color, ctx, fmt_date, freshness_line,
-                              price_chart)
+from app.views.common import arrow, bar_color, ctx, fmt_date, freshness_line, price_chart
 
 MIN_N = 30
 
@@ -32,16 +33,15 @@ with st.container(key="hero_today"):
     with right:
         theme.hero_number("", f"{n_day} {tr('signals_word')}",
                           f"{tr('scored_progress')} {min_scored}/{MIN_N} · {tr('lowest_n')}")
-    up_share = data.up_share_per_day(signals, days)
-    i = days.index(as_of)
-    theme.hero_bars(up_share, axis_labels(days), highlight=i, tag=f"{up_share[i]:.0%} {tr('up_share')}",
-                    scale=1.0, title=tr("up_share_title"))
+    day = signals[signals["as_of"] == as_of]
+    lead = data.lead_signal(day)
+    lead = lead.assign(conv=(lead["prob_up"] - 0.5).abs()).sort_values("conv", ascending=False)
+    strongest = lead.head(16).sort_values("prob_up", ascending=False)
+    theme.hero_diverging(strongest["prob_up"].astype(float).tolist(), strongest["ticker"].tolist(),
+                         title=tr("ticker_bars_title"), hint=tr("ticker_bars_hint"))
     freshness_line(signals)
 
-day = signals[signals["as_of"] == as_of]
 table = data.today_table(signals, as_of).set_index("ticker")
-lead = data.lead_signal(day)
-lead = lead.assign(conv=(lead["prob_up"] - 0.5).abs()).sort_values("conv", ascending=False)
 
 TOP = 10
 with st.container(key="sheet_today"):
@@ -59,8 +59,10 @@ with st.container(key="sheet_today"):
             parts.append(f'<span class="warn">⚠ {tr("disagree_tag")}</span>')
         sub = f"{tr(r.source)}" + (" · " + " · ".join(parts) if parts else "")
         kind = {"up": "up", "down": "down"}.get(r.direction, "")
+        meta = r.meta if isinstance(getattr(r, "meta", None), dict) else {}
+        action, _ = cr.recommend(float(r.prob_up), float(r.confidence), meta.get("votes"))
         items.append(theme.row_html(
-            r.ticker, sub, f"{tr(r.direction)} {r.prob_up:.2f}", kind,
+            r.ticker, sub, f"{action} · {r.prob_up:.2f}", action,
             r.prob_up, bar_color(r.direction), f"{r.prob_up:.0%}",
         ))
     theme.rows(items)

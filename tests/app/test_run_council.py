@@ -79,40 +79,86 @@ def test_run_returns_signal_and_hides_key_in_errors():
     assert not bad.ok and "sk-123" not in bad.error and "•••" in bad.error
 
 
-def _page(monkeypatch) -> AppTest:
+def test_recommend_actions():
+    up = [{"vote": "up"}] * 4 + [{"vote": "down"}]
+    split = [{"vote": "up"}] * 2 + [{"vote": "down"}] * 2 + [{"vote": "flat"}]
+    assert cr.recommend(0.70, 0.8, up)[0] == "BUY"
+    assert cr.recommend(0.30, 0.8, [{"vote": "down"}] * 5)[0] == "SELL"
+    assert cr.recommend(0.53, 0.8, up)[0] == "HOLD"
+    assert cr.recommend(0.70, 0.3, up) == ("WAIT", "low_conf")
+    assert cr.recommend(0.70, 0.8, split) == ("WAIT", "split")
+
+
+def _fake_runner(provider, model, key, tickers, rounds, on_progress=None, base_url=None):
+    on_progress("Stage 1", "votes")
+    return [cr.RunResult(t, True, {"prob_up": 0.7, "confidence": 0.8,
+                                   "meta": {"verdict": "BUY", "votes": [{"persona": "P", "vote": "up", "prob_up": 0.7,
+                                                                         "reason": "r"}] * 5, "headlines": ["h"]}},
+                         '{"x": 1}', usage={"calls": 2}, finished_utc="now") for t in tickers]
+
+
+def _wait(job_id):
+    import time
+    from app import runs
+    for _ in range(100):
+        if runs.get(job_id).state != "running":
+            return runs.get(job_id)
+        time.sleep(0.05)
+    raise AssertionError("job did not finish")
+
+
+def test_background_job_saves_history_and_delete(tmp_path, monkeypatch):
+    from app import runs
+    monkeypatch.setenv(runs.RUNS_ENV, str(tmp_path))
+    job = _wait(runs.start("gemini", "m", "sk-1", ["NVDA", "AMD"], runner=_fake_runner))
+    assert job.state == "done" and job.done == 2 and len(job.run_ids) == 2
+    docs = runs.list_runs()
+    assert {d["ticker"] for d in docs} == {"NVDA", "AMD"} and all(d["action"] == "BUY" for d in docs)
+    assert "sk-1" not in "".join(f.read_text() for f in tmp_path.iterdir())
+    assert runs.session_json(docs[0]["id"]) == '{"x": 1}'
+    assert runs.delete([docs[0]["id"], "../etc"]) == 1 and len(runs.list_runs()) == 1
+
+
+def _page(monkeypatch, tmp_path, page="views/council.py") -> AppTest:
+    from app import runs
     monkeypatch.setenv(data.LEDGER_ENV, str(ROOT / "no-such-ledger.db"))
     monkeypatch.setenv(data.URL_ENV, "")
+    monkeypatch.setenv(runs.RUNS_ENV, str(tmp_path))
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     at = AppTest.from_file(MAIN, default_timeout=60)
     at.run()
-    at.switch_page("views/run.py")
+    at.switch_page(page)
     at.run()
     return at
 
 
-def test_run_button_disabled_without_key(monkeypatch):
-    at = _page(monkeypatch)
+def test_run_button_disabled_without_key(monkeypatch, tmp_path):
+    at = _page(monkeypatch, tmp_path)
     assert not at.exception, at.exception
-    run_btn = next(b for b in at.button if "Council" in b.label)
-    assert run_btn.disabled
+    assert at.button(key="run_go").disabled
 
 
-def test_typed_key_runs_and_is_never_rendered(monkeypatch):
+def test_typed_key_runs_in_background_and_is_never_rendered(monkeypatch, tmp_path):
     seen = {}
 
-    def fake_run(provider, model, key, tickers, rounds, on_progress=None, base_url=None):
-        seen.update(provider=provider, key=key, tickers=tickers)
-        on_progress("Stage 1", "votes")
-        return [cr.RunResult(t, True, {"prob_up": 0.6, "confidence": 0.7,
-                                       "meta": {"verdict": "BUY", "votes": [], "headlines": ["h"]}},
-                             "{}", usage={"calls": 2}, finished_utc="now") for t in tickers]
+    def runner(provider, model, key, tickers, rounds, on_progress=None, base_url=None):
+        seen.setdefault("keys", set()).add(key)
+        return _fake_runner(provider, model, key, tickers, rounds, on_progress, base_url)
 
-    monkeypatch.setattr(cr, "run", fake_run)
-    at = _page(monkeypatch)
+    monkeypatch.setattr(cr, "run", runner)
+    at = _page(monkeypatch, tmp_path)
     at.text_input(key="key_gemini").input("sk-SECRET-XYZ").run()
-    at.text_input(key="run_tickers").input("nvda, amd").run()
-    next(b for b in at.button if "Council" in b.label).click().run()
+    assert not at.button(key="run_go").disabled
+    at.button(key="run_go").click().run()
+    from app import runs
+    _wait(at.session_state["job_id"])
+    at.switch_page("views/today.py").run()        # switching pages does not lose the run
+    at.switch_page("views/council.py").run()
     assert not at.exception, at.exception
-    assert seen == {"provider": "gemini", "key": "sk-SECRET-XYZ", "tickers": ["NVDA", "AMD"]}
+    assert seen["keys"] == {"sk-SECRET-XYZ"}
     shown = " ".join(str(m.value) for m in at.markdown) + " ".join(str(c.value) for c in at.caption)
-    assert "SECRET" not in shown and "NVDA" in shown
+    assert "SECRET" not in shown and "BUY" in shown
+    assert runs.list_runs() and runs.list_runs()[0]["ticker"] == "NVDA"
+    at.switch_page("views/history.py").run()
+    assert not at.exception, at.exception
+    assert "NVDA" in " ".join(str(m.value) for m in at.markdown)

@@ -15,11 +15,12 @@ empty to disable). If none is found it shows a labelled sample ledger.
 
 Pages: **Today** (latest signals per source, council/quant disagreement, price chart with signal markers),
 **Council** (persona votes, Gate 5 headlines, debate summary), **Quant** (strategy, regime, per-strategy
-probabilities, paper equity), **Scoreboard** (Brier, hit-rate, excess vs SPY per source against the
-pre-registered criteria; "too early" below n = 30).
+probabilities, paper equity), **History** (every council run with its action; a Scores tab with Brier, hit-rate, excess vs SPY per
+source against the pre-registered criteria, "too early" below n = 30).
 
-Layout: a dark hero panel (one big number + slim bar strip) above light rounded sheets of rows. Colors follow AI Stock Council Sim, in light and dark (follows the system setting; switch in ⋮ → Settings).
-**Run council** page: type a Gemini / OpenAI / Anthropic key (session only, never saved) or an Ollama URL, pick up to 5 tickers and run the council now. Results are previews and are not written to the ledger. On a deployed app a server-side key is used only if `TRADING_SIM_ALLOW_SERVER_KEY=1`; on localhost the `.env` key is used when nothing is typed.
+Layout: a dark hero panel (one big number + slim bar strip) above light rounded sheets of rows. Colors follow AI Stock Council Sim, in light and dark (follows the system setting until you flip the Dark toggle pinned at the top).
+
+**Council** page runs the council: put a Gemini / OpenAI / Anthropic key (session only, never saved) or an Ollama URL in the sidebar, pick up to 5 tickers (group and 7-day-mover helpers), press Run. The run is a background thread (`app/runs.py`), so it keeps going when you switch pages; each ticker is saved to `data/dashboard_runs/` (`TRADING_SIM_RUNS_DIR`) and shown in **History** with a BUY / HOLD / SELL / WAIT (`council_run.recommend`). Results are previews and are not written to the ledger. On a deployed app a server-side key is used only if `TRADING_SIM_ALLOW_SERVER_KEY=1`; on localhost the `.env` key is used when nothing is typed.
 
 **API keys & brokers** page: step-by-step guide for Gemini / OpenAI / Anthropic / Ollama keys, preparing Alpaca / Binance
 paper / testnet accounts (not connected yet, by plan), where to put them (.env, GitHub Actions secrets, Streamlit Cloud), and whether each is set

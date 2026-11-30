@@ -65,12 +65,18 @@ DARK = Palette(
 )
 
 
-def is_dark() -> bool:
-    """True when the viewer's active Streamlit theme is dark (⋮ → Settings, or their system setting)."""
+def base_is_dark() -> bool:
+    """The viewer's Streamlit theme (system setting or ⋮ → Settings)."""
     try:
         return st.context.theme.type == "dark"
     except Exception:
         return False
+
+
+def is_dark() -> bool:
+    """The dark-mode toggle in the top bar wins; until it is touched, follow the viewer's theme."""
+    v = st.session_state.get("dark_mode")
+    return base_is_dark() if v is None else bool(v)
 
 
 def pal() -> Palette:
@@ -162,6 +168,33 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 28px; padd
 .pill-flat {{ background: {p.SLATE_BG}; color: {p.SLATE}; }}
 .pill-warn {{ background: {p.OCHRE_BG}; color: {p.OCHRE}; }}
 .pill-navy {{ background: {p.NAVY}; color: {p.PAPER}; }}
+.acards {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.8rem; margin: 0.4rem 0 0.8rem 0; }}
+.acard {{ background: {p.SURFACE}; border: 1px solid {p.RULE}; border-radius: 22px; padding: 1rem 1.15rem; }}
+.acard .tk {{ font-size: 1.05rem; color: {p.INK_MUTED}; }}
+.acard .act {{ font-size: 2.3rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.1; margin: 0.15rem 0; }}
+.acard .act small {{ font-size: 1.0rem; font-weight: 400; color: {p.INK_MUTED}; margin-left: 0.4rem; }}
+.acard .why {{ font-size: 0.92rem; color: {p.INK}; }}
+.acard .meta {{ font-size: 0.82rem; color: {p.INK_MUTED}; margin-top: 0.35rem; }}
+.acard.BUY {{ border-left: 6px solid {p.FOREST}; }} .acard.BUY .act {{ color: {p.FOREST}; }}
+.acard.SELL {{ border-left: 6px solid {p.OXBLOOD}; }} .acard.SELL .act {{ color: {p.OXBLOOD}; }}
+.acard.HOLD {{ border-left: 6px solid {p.NAVY}; }} .acard.HOLD .act {{ color: {p.NAVY}; }}
+.acard.WAIT {{ border-left: 6px solid {p.OCHRE}; }} .acard.WAIT .act {{ color: {p.OCHRE}; }}
+.acard.ERR {{ border-left: 6px solid {p.SLATE}; }} .acard.ERR .act {{ color: {p.SLATE}; font-size: 1.4rem; }}
+.chip.BUY {{ background: {p.FOREST_BG}; color: {p.FOREST}; }} .chip.SELL {{ background: {p.OXBLOOD_BG}; color: {p.OXBLOOD}; }}
+.chip.HOLD {{ background: {p.SLATE_BG}; color: {p.NAVY}; }} .chip.WAIT {{ background: {p.OCHRE_BG}; color: {p.OCHRE}; }}
+.dbars {{ display: flex; align-items: stretch; gap: 6px; height: 170px; position: relative; margin-top: 0.8rem; }}
+.dbars .col {{ flex: 1 1 0; min-width: 14px; display: flex; flex-direction: column; position: relative; }}
+.dbars .half {{ flex: 1 1 0; display: flex; }}
+.dbars .half.top {{ align-items: flex-end; }} .dbars .half.bot {{ align-items: flex-start; }}
+.dbars .b {{ width: 100%; border-radius: 3px; }}
+.dbars .b.up {{ background: {p.FOREST}; }} .dbars .b.down {{ background: {p.OXBLOOD}; }}
+.dbars .val {{ position: absolute; left: 50%; transform: translateX(-50%); font-size: 0.72rem; color: {p.HERO_INK};
+    white-space: nowrap; }}
+.dbars .mid {{ position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed {p.HERO_MUTED}; opacity: 0.7; }}
+.dlabels {{ display: flex; gap: 6px; margin-top: 0.35rem; }}
+.dlabels span {{ flex: 1 1 0; min-width: 14px; text-align: center; font-size: 0.78rem; color: {p.HERO_INK};
+    overflow: hidden; text-overflow: clip; white-space: nowrap; }}
+.dhint {{ font-size: 0.82rem; color: {p.HERO_MUTED}; margin-top: 0.4rem; }}
 @media (max-width: 640px) {{
   .hero-big {{ font-size: 2.3rem !important; }} .row-title {{ font-size: 1.25rem; }}
   div[class*="st-key-hero"], div[class*="st-key-sheet"] {{ padding: 1.1rem 1.1rem 0.8rem 1.1rem; border-radius: 22px; }}
@@ -170,8 +203,58 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 28px; padd
 """
 
 
+def _base_override(p: Palette) -> str:
+    """Repaint Streamlit's own widgets when the toggle differs from the viewer's base theme."""
+    return f"""
+<style>
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stBottom"] > div {{
+    background-color: {p.PAPER} !important; color: {p.INK}; }}
+section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div {{ background-color: {p.PAPER_ALT} !important; }}
+[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label, section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span, [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] strong, [data-testid="stHeading"] *, [data-testid="stExpander"] summary *,
+[data-baseweb="tab"] p, [data-testid="stCheckbox"] p, [data-testid="stRadio"] p,
+[data-testid="stSidebarNavLink"] span {{ color: {p.INK}; }}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {{ color: {p.INK_MUTED} !important; }}
+[data-baseweb="input"], [data-baseweb="input"] > div, [data-baseweb="base-input"], [data-testid="stTextInputRootElement"],
+[data-baseweb="select"] > div, [data-baseweb="textarea"],
+[data-testid="stNumberInputContainer"], [data-testid="stSelectbox"] [role="group"],
+[data-testid="stMultiSelect"] [role="group"] {{
+    background-color: {p.PAPER_ALT} !important; border-color: {p.RULE} !important; }}
+input, textarea, [data-baseweb="select"] span {{ color: {p.INK} !important; -webkit-text-fill-color: {p.INK}; }}
+[data-testid^="stBaseButton-secondary"], [data-testid="stButtonGroup"] button, [data-testid="stNumberInput"] button {{
+    background-color: {p.SURFACE} !important; color: {p.INK} !important; border-color: {p.RULE} !important; }}
+[data-testid^="stBaseButton-secondary"] p, [data-testid="stButtonGroup"] button p {{ color: {p.INK} !important; }}
+[data-testid="stButtonGroup"] button[kind$="Active"] {{ background-color: {p.SLATE_BG} !important; }}
+[data-testid="stExpander"] details, [data-testid="stExpander"] summary {{ background-color: transparent !important; }}
+[data-testid="stExpander"] summary:hover {{ background-color: {p.SLATE_BG} !important; }}
+[data-testid="stCode"] pre, [data-testid="stCode"] code {{ background-color: {p.PAPER_ALT} !important; color: {p.INK}; }}
+[data-baseweb="popover"] ul, [data-baseweb="popover"] li, [data-baseweb="menu"] {{
+    background-color: {p.SURFACE} !important; color: {p.INK} !important; }}
+[data-testid="stSidebarNavLink"]:hover, [data-testid="stSidebarNavLink"][aria-current="page"] {{
+    background-color: {p.SLATE_BG} !important; }}
+</style>
+"""
+
+
+TOPBAR_CSS = """
+<style>
+.st-key-topbar { position: fixed; top: 0.5rem; left: 50%; transform: translateX(-50%); z-index: 999991;
+    width: auto !important; gap: 0.9rem; align-items: center; padding: 0.15rem 0.9rem; border-radius: 999px; }
+.st-key-topbar [data-testid="stWidgetLabel"] p, .st-key-topbar label p { font-size: 0.92rem; }
+@media (max-width: 640px) {
+  .st-key-topbar { left: auto; right: 0.8rem; transform: none; top: 3.4rem; gap: 0.5rem; }
+}
+</style>
+"""
+
+
 def inject() -> None:
-    st.markdown(_css(pal()), unsafe_allow_html=True)
+    p = pal()
+    css = _css(p) + TOPBAR_CSS
+    if is_dark() != base_is_dark():
+        css += _base_override(p)
+    st.markdown(css, unsafe_allow_html=True)
 
 
 def esc(x) -> str:
@@ -222,6 +305,26 @@ def hero_bars(values: list[float], axis: list[str], highlight: int | None = None
                 unsafe_allow_html=True)
 
 
+def hero_diverging(probs: list[float], labels: list[str], title: str = "", hint: str = "") -> None:
+    """One bar per stock around a 50/50 line: up bars rise (green), down bars drop (red)."""
+    if not probs:
+        return
+    top = max(max(abs(p - 0.5) for p in probs), 0.05)
+    cols = []
+    for p in probs:
+        h = 100.0 * abs(p - 0.5) / top
+        d = "up" if p >= 0.5 else "down"
+        bar = f'<div class="b {d}" style="height:{max(h, 2):.1f}%"></div>'
+        val = f'<span class="val" style="{"bottom:calc(50% + " + f"{h / 2:.1f}% + 2px)" if d == "up" else "top:calc(50% + " + f"{h / 2:.1f}% + 2px)"}">{p:.2f}</span>'
+        top_half = f'<div class="half top">{bar if d == "up" else ""}</div>'
+        bot_half = f'<div class="half bot">{bar if d == "down" else ""}</div>'
+        cols.append(f'<div class="col">{top_half}{bot_half}{val}</div>')
+    head = f'<div class="hero-eyebrow" style="margin:0.9rem 0 0 0">{esc(title)}</div>' if title else ""
+    lab = "".join(f"<span>{esc(x)}</span>" for x in labels)
+    st.markdown(f'{head}<div class="dbars"><div class="mid"></div>{"".join(cols)}</div><div class="dlabels">{lab}</div>'
+                + (f'<div class="dhint">{esc(hint)}</div>' if hint else ""), unsafe_allow_html=True)
+
+
 # ---- sheet pieces --------------------------------------------------------------------------
 
 def sheet_head(title: str, aside: str = "") -> None:
@@ -240,6 +343,18 @@ def row_html(title: str, sub_html: str, chip: str, chip_kind: str, frac: float |
     return (f'<div class="row"><div class="row-top"><div><div class="row-title">{esc(title)}</div>'
             f'<div class="row-sub">{sub_html}</div></div><span class="chip {chip_kind}">{esc(chip)}</span></div>'
             f'{bar}{extra_html}</div>')
+
+
+def action_card(ticker: str, action: str, local: str, why: str, meta: str = "") -> str:
+    """Big BUY / HOLD / SELL / WAIT card. `local` is the action in the viewer's language."""
+    kind = action if action in ("BUY", "HOLD", "SELL", "WAIT") else "ERR"
+    small = f"<small>{esc(local)}</small>" if local and local != action else ""
+    return (f'<div class="acard {kind}"><div class="tk">{esc(ticker)}</div><div class="act">{esc(action)}{small}</div>'
+            f'<div class="why">{esc(why)}</div>' + (f'<div class="meta">{esc(meta)}</div>' if meta else "") + "</div>")
+
+
+def action_cards(cards: list[str]) -> None:
+    st.markdown(f'<div class="acards">{"".join(cards)}</div>', unsafe_allow_html=True)
 
 
 def rows(items: list[str]) -> None:

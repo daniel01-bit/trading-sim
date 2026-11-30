@@ -1,6 +1,6 @@
 """Entry point: streamlit run app/main.py
 
-Shared sidebar (language, collapsible filters) and navigation. Each page reads the
+Pinned top bar (dark mode, language), sidebar (API key, collapsible filters) and navigation. Each page reads the
 filtered frames from st.session_state["ctx"].
 """
 
@@ -16,7 +16,8 @@ for p in (ROOT, ROOT / "src"):
 
 import streamlit as st  # noqa: E402
 
-from app import data, theme  # noqa: E402
+from app import data, runs, theme  # noqa: E402
+from app.views.keys_panel import api_key_panel  # noqa: E402
 from app.i18n import tr  # noqa: E402
 
 st.set_page_config(page_title="trading-sim", page_icon="📈", layout="wide", initial_sidebar_state="auto")
@@ -30,20 +31,27 @@ pages = [
     st.Page("views/today.py", title=tr("nav_today"), icon=":material/today:", default=True),
     st.Page("views/council.py", title=tr("nav_council"), icon=":material/forum:"),
     st.Page("views/quant.py", title=tr("nav_quant"), icon=":material/monitoring:"),
-    st.Page("views/scoreboard.py", title=tr("nav_scoreboard"), icon=":material/target:"),
-    st.Page("views/run.py", title=tr("nav_run"), icon=":material/play_circle:", url_path="run"),
+    st.Page("views/history.py", title=tr("nav_history"), icon=":material/history:", url_path="history"),
     st.Page("views/setup.py", title=tr("nav_setup"), icon=":material/key:", url_path="setup"),
 ]
 nav = st.navigation(pages)
-uses_filters = nav.url_path not in ("setup", "run")
+uses_filters = nav.url_path not in ("setup", "history")
 
 sig = frames.signals
 start = end = None
 tickers: list[str] = []
 sources = list(data.SOURCES)
-with st.sidebar:
+# pinned top-right: dark mode + language, on every page
+with st.container(key="topbar", horizontal=True):
+    st.toggle(tr("dark_mode"), key="dark_mode", value=theme.base_is_dark())
     st.radio(tr("language"), ["th", "en"], key="lang", horizontal=True, label_visibility="collapsed",
-             format_func=lambda v: "ไทย" if v == "th" else "English")
+             format_func=lambda v: "ไทย" if v == "th" else "EN")
+
+with st.sidebar:
+    api_key_panel()
+    _job = runs.get(st.session_state.get("job_id"))
+    if _job is not None and _job.state == "running":
+        st.caption(f"⏳ Council: {_job.current or '…'} ({_job.done}/{len(_job.tickers)})")
     if uses_filters and not sig.empty:
         with st.expander(tr("filters"), icon=":material/tune:"):
             lo, hi = sig["as_of"].min(), sig["as_of"].max()
@@ -52,7 +60,7 @@ with st.sidebar:
             tickers = st.multiselect(tr("tickers"), sorted(sig["ticker"].unique()))
             sources = st.multiselect(tr("sources"), data.SOURCES, default=data.SOURCES,
                                      format_func={s: tr(s) for s in data.SOURCES}.get) or sources
-    st.caption(tr("theme_hint"))
+
     if frames.mode == "sample":
         st.caption(":orange[" + tr("sample_mode") + "]")
 
