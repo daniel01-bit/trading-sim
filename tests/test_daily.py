@@ -226,3 +226,48 @@ def test_old_ledger_gets_new_outcome_columns(tmp_path):
     led = Ledger(path)
     cols = {r["name"] for r in led.conn.execute("PRAGMA table_info(outcomes)")}
     assert {"beat_spy", "brier_vs_spy", "hit_vs_spy", "cc_return", "spy_cc_return"} <= cols
+
+
+def test_reversal_and_news_split_differ_only_on_news_days():
+    from datetime import datetime, timezone
+
+    from trading_sim.strategies.reversal import news_split_signal, reversal_signal
+
+    idx = pd.bdate_range("2026-08-03", periods=80)
+    rng = np.random.default_rng(3)
+    spy = pd.Series(100 * np.cumprod(1 + rng.normal(0, 0.01, 80)), index=idx)
+    stock = spy * np.cumprod(1 + rng.normal(0, 0.01, 80))
+    stock.iloc[-1] = stock.iloc[-2] * (spy.iloc[-1] / spy.iloc[-2]) * 1.06  # +6% vs SPY on as_of
+    as_of = idx[-1].date()
+    rev = reversal_signal("XYZ", as_of, stock, spy)
+    assert rev.source is Source.REVERSAL and rev.prob_up == 0.25  # big up move -> fade, capped
+    win = (datetime(2026, 11, 19, 20, tzinfo=timezone.utc), datetime(2026, 11, 20, 21, 30, tzinfo=timezone.utc))
+    quiet = news_split_signal("XYZ", as_of, stock, spy, [datetime(2026, 11, 18, tzinfo=timezone.utc)], win)
+    assert quiet.prob_up == rev.prob_up and quiet.meta["has_news"] is False
+    newsy = news_split_signal("XYZ", as_of, stock, spy, [datetime(2026, 11, 20, 14, tzinfo=timezone.utc)], win)
+    assert newsy.prob_up == 0.75 and newsy.meta["n_news"] == 1  # same move with news -> follow
+    # no bar after as_of may be used
+    later = pd.concat([stock, pd.Series([1.0], index=[idx[-1] + pd.offsets.BDay()])])
+    assert reversal_signal("XYZ", as_of, later, spy).prob_up == rev.prob_up
+
+
+def test_run_daily_records_candidates(tmp_path):
+    from datetime import datetime, timezone
+
+    ohlcv = _ohlcv("uptrend")
+    spy_o = _ohlcv("sideways")
+    pick = lambda t: spy_o if t == "SPY" else ohlcv  # noqa: E731
+    as_of = ohlcv["close"].index[-1].date()
+    win = (datetime(2000, 1, 1, tzinfo=timezone.utc), datetime(2100, 1, 1, tzinfo=timezone.utc))
+    led = Ledger()
+    report = asyncio.run(
+        run_daily(ledger=led, tickers=["AAPL"], as_of=as_of, get_ohlcv=pick,
+                  get_prices=lambda t: _frame(ohlcv), run_council=None,
+                  get_news=lambda t: [], news_window=win)
+    )
+    assert report.recorded["reversal"] == ["AAPL"] and report.recorded["news_split"] == ["AAPL"]
+    no_news = asyncio.run(
+        run_daily(ledger=Ledger(), tickers=["AAPL"], as_of=as_of, get_ohlcv=pick,
+                  get_prices=lambda t: _frame(ohlcv), run_council=None)
+    )
+    assert no_news.recorded["reversal"] == ["AAPL"] and no_news.recorded["news_split"] == []

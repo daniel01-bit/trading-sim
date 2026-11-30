@@ -10,7 +10,7 @@ import hashlib
 import logging
 from collections.abc import Awaitable, Callable, Iterable
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 
 import pandas as pd
 
@@ -236,6 +236,28 @@ class RunReport:
         return out
 
 
+def _record_candidates(ledger, report, ticker, as_of, get_ohlcv, spy, get_news, news_window) -> None:
+    """reversal and news_split; a failure here never blocks quant or the council."""
+    from trading_sim.strategies.reversal import news_split_signal, reversal_signal
+
+    try:
+        close = get_ohlcv(ticker)["close"]
+        ledger.record(reversal_signal(ticker, as_of, close, spy))
+        report.recorded["reversal"].append(ticker)
+    except Exception as exc:
+        log.warning("reversal failed for %s: %s", ticker, exc)
+        report.failed["reversal"].append(ticker)
+        return
+    if get_news is None or news_window is None:
+        return
+    try:
+        ledger.record(news_split_signal(ticker, as_of, close, spy, get_news(ticker), news_window))
+        report.recorded["news_split"].append(ticker)
+    except Exception as exc:
+        log.warning("news_split failed for %s: %s", ticker, exc)
+        report.failed["news_split"].append(ticker)
+
+
 def _usage_delta(before: dict[str, int], after: dict[str, int]) -> dict[str, int]:
     return {k: int(after.get(k, 0)) - int(before.get(k, 0)) for k in after}
 
@@ -250,6 +272,8 @@ async def run_daily(
     run_council: Callable[[str], Awaitable[object]] | None,
     council_tickers: Iterable[str] | None = None,
     llm_usage: Callable[[], dict[str, int]] | None = None,
+    get_news: Callable[[str], list[datetime]] | None = None,
+    news_window: tuple[datetime, datetime] | None = None,
 ) -> RunReport:
     """Record today's signals for each ticker, then score everything that is due.
 
@@ -258,6 +282,9 @@ async def run_daily(
     council session costs LLM calls. `run_council` is None when no LLM key is configured.
     `llm_usage` returns the LLM client's running token totals; each council signal stores the
     difference for its session in meta["llm_usage"].
+
+    `reversal` is recorded with quant. `news_split` also needs `get_news` (ticker -> headline
+    publish times, UTC) and `news_window`; leave them None when the news is not current.
     """
     report = RunReport(as_of=as_of)
     norm = lambda ts: [t.strip().upper() for t in ts if t.strip()]  # noqa: E731
@@ -290,6 +317,7 @@ async def run_daily(
             except Exception as exc:
                 log.warning("quant failed for %s: %s", ticker, exc)
                 report.failed["quant"].append(ticker)
+            _record_candidates(ledger, report, ticker, as_of, get_ohlcv, spy, get_news, news_window)
         if wants_council and (ticker, "council") not in already:
             try:
                 before = dict(llm_usage()) if llm_usage else {}
