@@ -6,6 +6,10 @@ name: daily
 on:
   schedule:
     - cron: "30 21 * * 1-5"   # 21:30 UTC, after the US close (04:30 Bangkok time)
+    # GitHub can delay or drop scheduled runs under load. Two fallbacks the same UTC day; a run
+    # skips tickers already recorded for as_of, so a repeat only fills gaps.
+    - cron: "15 22 * * 1-5"
+    - cron: "45 23 * * 1-5"
   workflow_dispatch:
     inputs:
       no_council:
