@@ -22,8 +22,9 @@ def t(en: str, th: str) -> str:
 
 st.title(tr("setup_title"))
 st.caption(t(
-    "The dashboard itself needs no keys. The daily runner needs GEMINI_API_KEY for the council's LLM calls. This page never shows a key's value, only whether it is set where this app runs.",
-    "ตัว dashboard ไม่ต้องใช้ key ใด ๆ ตัวรันรายวันต้องใช้ GEMINI_API_KEY สำหรับเรียก LLM ของ council "
+    "Reading the dashboard needs no keys. To run the council from the dashboard, type a key on the Run council page (kept in your browser session only). The daily runner on GitHub Actions needs GEMINI_API_KEY as a repo secret. This page never shows a key's value, only whether it is set where this app runs.",
+    "ดู dashboard ไม่ต้องใช้ key ถ้าจะรัน council จาก dashboard ให้ใส่ key ที่หน้า รัน Council (เก็บแค่ใน session ของเบราว์เซอร์) "
+    "ตัวรันรายวันบน GitHub Actions ต้องใช้ GEMINI_API_KEY เป็น secret ของ repo "
     "หน้านี้ไม่แสดงค่า key แสดงแค่ว่าตั้งไว้แล้วหรือยังบนเครื่องที่รันแอปนี้",
 ))
 
@@ -76,9 +77,9 @@ with tab_gh:
     ))
 with tab_cloud:
     st.markdown(t(
-        "Only needed if a deployed page must call an API. The dashboard reads the ledger only, so usually skip this.\n\n"
+        "Usually skip this: on the public app each visitor types their own key on the Run council page. A key saved here is used by Run council only if you also set `TRADING_SIM_ALLOW_SERVER_KEY = \"1\"`, and then anyone who opens the app can spend your quota.\n\n"
         "On [share.streamlit.io](https://share.streamlit.io): your app → **⋮ → Settings → Secrets**, then paste TOML:",
-        "จำเป็นเฉพาะเมื่อหน้าเว็บที่ deploy ต้องเรียก API เอง ปกติ dashboard อ่านแค่ ledger จึงข้ามข้อนี้ได้\n\n"
+        "ปกติข้ามข้อนี้ได้ บนแอปสาธารณะ ผู้ใช้แต่ละคนใส่ key ของตัวเองที่หน้า รัน Council ได้เลย key ที่ใส่ตรงนี้จะถูกใช้ในหน้า รัน Council ก็ต่อเมื่อตั้ง `TRADING_SIM_ALLOW_SERVER_KEY = \"1\"` ด้วย ซึ่งจะทำให้ใครก็ตามที่เปิดแอปใช้โควตาของคุณได้\n\n"
         "ที่ [share.streamlit.io](https://share.streamlit.io): เลือกแอป → **⋮ → Settings → Secrets** แล้ววางแบบ TOML:",
     ))
     st.code('GEMINI_API_KEY = "your-gemini-key"', language="toml")
@@ -158,11 +159,11 @@ with st.expander("Binance (crypto)"):
 
 st.subheader(t("Safety rules", "กฎความปลอดภัย"))
 st.markdown(t(
-    "- Never paste a key into code, an issue, a chat or a screenshot; only into `.env` or a secrets page.\n"
+    "- Never paste a key into code, an issue, a chat or a screenshot; only into `.env`, a secrets page or the Run council page.\n"
     "- Start every broker in paper / testnet mode. Switch to live only after the Scoreboard shows an edge.\n"
     "- If a key leaks, delete it at the provider right away and create a new one.\n"
     "- Give trading keys the smallest permissions: no withdrawals, IP-restricted.",
-    "- ห้ามวาง key ในโค้ด, issue, แชต หรือภาพหน้าจอ ใส่ได้แค่ใน `.env` หรือหน้า secrets\n"
+    "- ห้ามวาง key ในโค้ด, issue, แชต หรือภาพหน้าจอ ใส่ได้แค่ใน `.env` หน้า secrets หรือหน้า รัน Council\n"
     "- เริ่มทุกกระดานด้วยโหมด paper / testnet และเปลี่ยนเป็นเงินจริงหลัง Scoreboard แสดงว่ามี edge แล้วเท่านั้น\n"
     "- ถ้า key หลุด ให้ลบที่ผู้ให้บริการทันทีแล้วสร้างใหม่\n"
     "- ให้สิทธิ์ key เทรดน้อยที่สุด: ห้ามถอนเงิน และจำกัด IP",

@@ -25,7 +25,8 @@ from trading_sim.ledger import Ledger  # noqa: E402
 from trading_sim.signals.schema import Signal, Source  # noqa: E402
 
 MAIN = str(ROOT / "app" / "main.py")
-PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/scoreboard.py", "views/setup.py"]
+PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/scoreboard.py", "views/setup.py",
+         "views/run.py"]
 
 
 @pytest.fixture(scope="module")
