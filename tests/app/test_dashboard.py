@@ -83,7 +83,8 @@ def _run(page: str, lang: str = "th") -> AppTest:
 @pytest.mark.parametrize("page", PAGES)
 @pytest.mark.parametrize("lang", ["th", "en"])
 def test_pages_render_on_sample(page, lang, monkeypatch):
-    monkeypatch.delenv(data.LEDGER_ENV, raising=False)
+    monkeypatch.setenv(data.LEDGER_ENV, str(ROOT / "no-such-ledger.db"))
+    monkeypatch.setenv(data.URL_ENV, "")  # no download in tests
     at = _run(page, lang)
     assert not at.exception, at.exception
 

@@ -17,8 +17,8 @@ STRINGS: dict[str, tuple[str, str]] = {
     "sources": ("Signal sources", "แหล่งสัญญาณ"),
     "language": ("Language", "ภาษา"),
     "sample_mode": (
-        "Sample data: no ledger found. Set TRADING_SIM_LEDGER to a ledger .db file to see real signals.",
-        "ข้อมูลตัวอย่าง: ยังไม่พบ ledger ตั้งค่า TRADING_SIM_LEDGER ให้ชี้ไปที่ไฟล์ .db เพื่อดูสัญญาณจริง",
+        "Sample data: no ledger found yet (data/ledger.db, TRADING_SIM_LEDGER, or the collected-data branch).",
+        "ข้อมูลตัวอย่าง: ยังไม่พบ ledger (data/ledger.db, TRADING_SIM_LEDGER หรือ branch collected-data)",
     ),
     "ledger_mode": ("Ledger", "Ledger"),
     "no_data": ("No signals match the filters.", "ไม่มีสัญญาณตรงกับตัวกรอง"),

@@ -4,9 +4,12 @@ Streamlit dashboard over the forward-evaluation ledger. Read-only: it never writ
 
 ```bash
 pip install -e '.[app]'
-TRADING_SIM_LEDGER=path/to/ledger.db streamlit run app/main.py   # real ledger
-streamlit run app/main.py                                        # sample data (no ledger set)
+streamlit run app/main.py
 ```
+
+Ledger lookup: `$TRADING_SIM_LEDGER`, else `data/ledger.db` (same default as the daily runner), else
+`data/ledger.db` downloaded hourly from the `collected-data` branch (`$TRADING_SIM_LEDGER_URL`, set it to
+empty to disable). If none is found it shows a labelled sample ledger.
 
 Pages: **Today** (latest signals per source, council/quant disagreement, price chart with signal markers),
 **Council** (persona votes, Gate 5 headlines, debate summary), **Quant** (strategy, regime, per-strategy

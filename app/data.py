@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import tempfile
+import time
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -13,6 +15,9 @@ import streamlit as st
 from trading_sim.ledger import Ledger
 
 LEDGER_ENV = "TRADING_SIM_LEDGER"
+DEFAULT_LEDGER = Path(__file__).resolve().parent.parent / "data" / "ledger.db"  # same default as the daily runner
+URL_ENV = "TRADING_SIM_LEDGER_URL"  # set to "" to disable the download
+DEFAULT_URL = "https://raw.githubusercontent.com/daniel01-bit/trading-sim/collected-data/data/ledger.db"
 SOURCES = ["council", "quant", "combined"]
 
 
@@ -26,8 +31,32 @@ class Frames:
 
 
 def ledger_path() -> Path | None:
+    """$TRADING_SIM_LEDGER, else data/ledger.db, else a copy downloaded from the collected-data branch."""
     p = os.environ.get(LEDGER_ENV, "").strip()
-    return Path(p) if p and Path(p).is_file() else None
+    local = Path(p) if p else DEFAULT_LEDGER
+    if local.is_file():
+        return local
+    url = os.environ.get(URL_ENV, DEFAULT_URL).strip()
+    if not url:
+        return None
+    hour = int(time.time() // 3600)  # refresh at most hourly
+    path = _download(url, hour)
+    return Path(path) if path else None
+
+
+@st.cache_data(show_spinner=False)
+def _download(url: str, hour: int) -> str | None:
+    import urllib.request
+    target = Path(tempfile.gettempdir()) / "trading-sim-ledger.db"
+    try:
+        with urllib.request.urlopen(url, timeout=10) as r:
+            body = r.read()
+    except Exception:
+        return None
+    if not body.startswith(b"SQLite format 3"):
+        return None
+    target.write_bytes(body)
+    return str(target)
 
 
 @st.cache_data(show_spinner=False)
