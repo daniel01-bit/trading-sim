@@ -80,6 +80,16 @@ STRINGS: dict[str, tuple[str, str]] = {
     "council": ("Council", "Council"),
     "quant": ("Quant", "Quant"),
     "combined": ("Combined", "รวม"),
+    "reversal": ("Reversal", "กลับตัว (Reversal)"),
+    "news_split": ("News split", "แยกตามข่าว (News split)"),
+    "candidates_title": ("Candidate strategies (research)", "กลยุทธ์ที่กำลังทดลอง"),
+    "candidates_aside": ("scored the same way; not used for BUY / SELL", "นับคะแนนแบบเดียวกัน แต่ไม่ใช้ให้คำแนะนำซื้อ/ขาย"),
+    "ci_rule": ("✓ only when the whole 95% range clears the bar. Numbers in [ ] are that range (block bootstrap over "
+                "signal dates). vs SPY = did the stock beat SPY over the 5 days; shown, not part of the verdict yet.",
+                "✓ เมื่อช่วงความเชื่อมั่น 95% ทั้งช่วงผ่านเกณฑ์เท่านั้น ตัวเลขใน [ ] คือช่วงนั้น (bootstrap ตามบล็อกวันที่) "
+                "vs SPY = หุ้นชนะ SPY ใน 5 วันหรือไม่ แสดงไว้ให้ดู ยังไม่นับในคำตัดสิน"),
+    "returns_from_open": ("Returns run from the next open to the close 5 sessions later.",
+                          "ผลตอบแทนวัดจากราคาเปิดวันถัดไป ถึงราคาปิด 5 วันทำการหลังสัญญาณ"),
     "up": ("UP", "ขึ้น"),
     "down": ("DOWN", "ลง"),
     "flat": ("FLAT", "ทรงตัว"),

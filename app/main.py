@@ -87,6 +87,7 @@ if start is not None:
         "signals": data.apply_filters(frames.signals, start, end, tickers, sources),
         "outcomes": data.apply_filters(frames.outcomes, start, end, tickers, sources),
         "baselines": data.apply_filters(frames.outcomes, start, end, tickers, data.BASELINES),
+        "candidates": data.apply_filters(frames.outcomes, start, end, tickers, data.CANDIDATES),
         "sources": sources,
     }
 else:
@@ -95,10 +96,12 @@ else:
                                if not frames.outcomes.empty else frames.outcomes,
                                "baselines": frames.outcomes[frames.outcomes["source"].isin(data.BASELINES)]
                                if not frames.outcomes.empty else frames.outcomes,
+                               "candidates": frames.outcomes[frames.outcomes["source"].isin(data.CANDIDATES)]
+                               if not frames.outcomes.empty else frames.outcomes,
                                "sources": sources}
 if watch:  # every page follows My stocks
     _c = st.session_state["ctx"]
-    for _k in ("signals", "outcomes"):
+    for _k in ("signals", "outcomes", "baselines", "candidates"):
         if not _c[_k].empty:
             _c[_k] = _c[_k][_c[_k]["ticker"].isin(watch)]
 nav.run()

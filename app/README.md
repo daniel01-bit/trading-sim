@@ -16,7 +16,7 @@ empty to disable). If none is found it shows a labelled sample ledger.
 Pages: **Today** (latest signals per source, council/quant disagreement, price chart with signal markers),
 **Council** (persona votes, Gate 5 headlines, debate summary), **Quant** (strategy, regime, per-strategy
 probabilities, paper equity), **History** (every council run with its action; a Scores tab with Brier, hit-rate, excess vs SPY per
-source against the pre-registered criteria, "too early" below n = 30)), **How to use** (`views/guide.py`, a Thai/English user guide) and **API keys**.
+source against the pre-registered criteria, each with a 95% block-bootstrap range from `app/scores.py` (same numbers as `evaluation.scoreboard_ci`, computed from per-date sums so it takes under a second); a criterion is met only when the whole range clears the bar, and beating a baseline means the range of the matched-pair Brier gap is below 0; `reversal` / `news_split` are listed apart and never decide the verdict; "too early" below n = 30)), **How to use** (`views/guide.py`, a Thai/English user guide) and **API keys**.
 
 My stocks: picked on Today (max 5, kept as `?w=NVDA,AAPL`). `main.py` filters the shared signals and outcomes to them, so every page follows; Quant computes a live signal (`app/live_quant.py`, same `quant_signal` as the daily run, shown only, never written to the ledger) for picked stocks the daily run does not cover, and the Council run picker starts from them.
 

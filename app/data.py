@@ -21,6 +21,7 @@ URL_ENV = "TRADING_SIM_LEDGER_URL"  # set to "" to disable the download
 DEFAULT_URL = "https://raw.githubusercontent.com/daniel01-bit/trading-sim/collected-data/data/ledger.db"
 SOURCES = ["council", "quant", "combined"]
 BASELINES = ["random", "always_up"]  # reference sources every signal source must beat
+CANDIDATES = ["reversal", "news_split"]  # research candidates: scored, but no BUY / SELL on Today
 
 
 @dataclass

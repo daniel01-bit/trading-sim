@@ -5,13 +5,14 @@ from __future__ import annotations
 
 import math
 
+import pandas as pd
 import streamlit as st
 
 from app import charts, data, runs, theme
+from app.scores import cached_scores, scoreboard_ci_fast
 from app import council_run as cr
 from app.i18n import lang, tr
 from app.views.common import axis_labels, ctx, fmt_date, source_names
-from trading_sim.evaluation import scoreboard
 
 # Pre-registered in the project plan and README; do not change after results exist.
 MIN_N = 30
@@ -20,26 +21,29 @@ HIT_MIN = 0.55
 EXCESS_MIN = 0.0
 
 
-def beats_baselines(source: str, outcomes, baselines) -> bool | None:
-    """True if the source's Brier is lower than every baseline's on the same tickers and dates;
-    None when there is nothing to compare yet."""
-    if baselines is None or baselines.empty:
+def beats_baselines(gaps: dict | None) -> bool | None:
+    """True if the source's Brier is lower than every baseline's on the same tickers and dates, with the whole 95%
+    interval of the gap below 0; None when there is nothing to compare yet."""
+    if not gaps or any(gaps.get(b) is None for b in data.BASELINES):
         return None
-    b = data.baseline_brier(outcomes, baselines, source)
-    pairs = [(b[f"{source}_vs_{k}"], b[k]) for k in data.BASELINES if b.get(k) is not None]
-    if len(pairs) < len(data.BASELINES):
+    if any(math.isnan(gaps[b]["hi"]) for b in data.BASELINES):
         return None
-    return all(mine < theirs for mine, theirs in pairs)
+    return all(gaps[b]["hi"] < 0 for b in data.BASELINES)
+
+
+def _nan(x) -> bool:
+    return x is None or (isinstance(x, float) and math.isnan(x))
 
 
 def checks(row, beats: bool | None = None) -> dict[str, bool | None]:
-    """Per-criterion result; None when the metric is undefined (no non-flat signals / no baselines)."""
-    hit, exc = row["hit_rate"], row["mean_excess"]
+    """Per-criterion result, judged on the whole 95% interval (README, Success Criteria): a criterion is met only
+    when the interval clears the bar. None when the interval is undefined (too few dates / no non-flat signals)."""
+    b_hi, h_lo, e_lo = row.get("brier_hi"), row.get("hit_rate_lo"), row.get("mean_excess_lo")
     return {
         "n": row["n"] >= MIN_N,
-        "brier": row["brier"] <= BRIER_MAX,
-        "hit": None if math.isnan(hit) else hit > HIT_MIN,
-        "excess": None if math.isnan(exc) else exc > EXCESS_MIN,
+        "brier": None if _nan(b_hi) else b_hi <= BRIER_MAX,
+        "hit": None if _nan(h_lo) else h_lo > HIT_MIN,
+        "excess": None if _nan(e_lo) else e_lo > EXCESS_MIN,
         "baselines": beats,
     }
 
@@ -61,6 +65,20 @@ def overall(sb, beats: dict[str, bool | None]) -> tuple[str, list[str]]:
     if v and all(x == "fail" for x in v.values()):
         return "none", []
     return "early", []
+
+
+def fmt_ci(row, name: str, kind: str) -> str:
+    """'0.231 [0.210–0.252]' for brier, '58% [51–64%]' for rates, '+0.40% [−0.20…+1.00%]' for returns."""
+    v, lo, hi = row.get(name), row.get(f"{name}_lo"), row.get(f"{name}_hi")
+    if _nan(v):
+        return "–"
+    if kind == "brier":
+        main, rng = f"{v:.3f}", (None if _nan(lo) else f"{lo:.3f}–{hi:.3f}")
+    elif kind == "rate":
+        main, rng = f"{v:.0%}", (None if _nan(lo) else f"{lo * 100:.0f}–{hi:.0%}")
+    else:
+        main, rng = f"{v:+.2%}", (None if _nan(lo) else f"{lo:+.2%} … {hi:+.2%}")
+    return main + (f" [{rng}]" if rng else "")
 
 
 def t(en: str, th: str) -> str:
@@ -174,11 +192,18 @@ with tab_scores:
         st.info(tr("no_outcomes"))
         st.stop()
 
-    sb = scoreboard(out)
-    sb = sb.set_index("source").reindex([s for s in data.SOURCES if s in set(sb["source"])]).reset_index()
-    beats = {src: beats_baselines(src, out, base_out) for src in sb["source"]}
+    cand = c.get("candidates")
+    cand = cand if cand is not None and not cand.empty else None
+    order = [x for x in data.SOURCES + data.CANDIDATES if x in set(out["source"]) | set(
+        cand["source"] if cand is not None else [])]
+    allout = out if cand is None else pd.concat([out, cand], ignore_index=True)
+    with st.spinner(t("Computing 95% ranges…", "กำลังคำนวณช่วงความเชื่อมั่น 95%…")):
+        sb_all, gaps = cached_scores(allout, base_out, tuple(order))
+    sb_all = sb_all.set_index("source").reindex(order).reset_index()
+    beats = {src: beats_baselines(gaps.get(src)) for src in sb_all["source"]}
+    sb = sb_all[sb_all["source"].isin(data.SOURCES)]
     state, winners = overall(sb, beats)
-    min_n = int(sb["n"].min())
+    min_n = int(sb["n"].min()) if not sb.empty else 0
     headline = {"edge": f"{tr('verdict_edge')}: " + ", ".join(tr(w) for w in winners),
                 "none": tr("verdict_none"), "early": tr("verdict_early")}[state]
 
@@ -188,18 +213,19 @@ with tab_scores:
         counts = data.per_day(out, days)
         theme.hero_bars(counts, axis_labels(days), highlight=len(days) - 1,
                         tag=str(counts[-1]), title=tr("scored_per_day"))
-        theme.hero_meta(theme.esc(tr("sb_criteria")), "")
+        theme.hero_meta(theme.esc(tr("sb_criteria")), theme.esc(tr("returns_from_open")))
 
-    with st.container(key="sheet_sources"):
-        theme.sheet_head(tr("sources_title"))
+    def source_rows(frame) -> list[str]:
         items = []
-        for _, r in sb.iterrows():
+        for _, r in frame.iterrows():
             v = verdict(r, beats.get(r["source"]))
             chip = {"early": tr("too_early"), "pass": tr("pass"), "fail": tr("fail")}[v]
             kind = {"early": "warn", "pass": "up", "fail": "down"}[v]
-            hit = "–" if math.isnan(r["hit_rate"]) else f"{r['hit_rate']:.0%}"
-            exc = "–" if math.isnan(r["mean_excess"]) else f"{r['mean_excess']:+.2%}"
-            sub = f"Brier {r['brier']:.3f} · Hit {hit} · Excess {exc}"
+            sub = theme.esc(f"Brier {fmt_ci(r, 'brier', 'brier')} · Hit {fmt_ci(r, 'hit_rate', 'rate')} · "
+                            f"Excess {fmt_ci(r, 'mean_excess', 'ret')}")
+            sub += "<br>" + theme.esc(f"vs SPY: Brier {fmt_ci(r, 'brier_vs_spy', 'brier')} · "
+                                      f"Hit {fmt_ci(r, 'hit_vs_spy', 'rate')} · {int(r['n_dates'])} "
+                                      + t("days", "วัน"))
             ck = checks(r, beats.get(r["source"]))
             labels = {"n": f"n ≥ {MIN_N}", "brier": f"Brier ≤ {BRIER_MAX}", "hit": f"Hit > {HIT_MIN:.0%}",
                       "excess": "Excess > 0", "baselines": tr("beats_baselines")}
@@ -211,10 +237,21 @@ with tab_scores:
             frac = min(1.0, r["n"] / MIN_N)
             items.append(theme.row_html(tr(r["source"]), sub, chip, kind, frac, theme.pal().ACCENT,
                                         f"{int(r['n'])}/{MIN_N}", f'<div class="checks">{chips}</div>'))
-        theme.rows(items)
+        return items
+
+    with st.container(key="sheet_sources"):
+        theme.sheet_head(tr("sources_title"))
+        theme.rows(source_rows(sb))
+        st.caption(tr("ci_rule"))
+
+    cand_sb = sb_all[sb_all["source"].isin(data.CANDIDATES)]
+    if not cand_sb.empty:
+        with st.container(key="sheet_candidates"):
+            theme.sheet_head(tr("candidates_title"), tr("candidates_aside"))
+            theme.rows(source_rows(cand_sb))
 
     if base_out is not None and not base_out.empty:
-        bsb = scoreboard(base_out)
+        bsb = scoreboard_ci_fast(base_out, n_boot=0)
         with st.container(key="sheet_baselines"):
             theme.sheet_head(tr("baselines_title"), tr("baselines_aside"))
             items = []
