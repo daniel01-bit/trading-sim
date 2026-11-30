@@ -9,7 +9,7 @@ import pytest
 
 from trading_sim.daily import council_signal, horizon_return, quant_signal, run_daily, weight_to_prob
 from trading_sim.ledger import Ledger
-from trading_sim.signals import Source
+from trading_sim.signals import Signal, Source
 
 sys.path.insert(0, str(Path(__file__).parent / "council"))
 sys.path.insert(0, str(Path(__file__).parent / "quant"))
@@ -165,3 +165,22 @@ def test_council_runs_only_on_council_tickers_and_logs_usage(tmp_path):
     assert report.llm_usage == {"calls": 3, "prompt_tokens": 1000, "output_tokens": 200}
     council = led.list_signals(source="council")
     assert council.iloc[0]["meta"]["llm_usage"]["prompt_tokens"] == 1000
+
+
+def test_combined_uses_quant_already_in_ledger(tmp_path):
+    ohlcv = _ohlcv("uptrend")
+    as_of = ohlcv["close"].index[-1].date()
+    led = Ledger()
+    led.record(Signal(ticker="NVDA", as_of=as_of, source=Source.QUANT, prob_up=0.3))  # earlier run
+    rec = _council_record(tmp_path)
+
+    async def fake_council(ticker):
+        return rec
+
+    report = asyncio.run(
+        run_daily(ledger=led, tickers=["NVDA"], as_of=as_of, get_ohlcv=lambda t: ohlcv,
+                  get_closes=lambda t: ohlcv["close"], run_council=fake_council)
+    )
+    assert report.recorded["quant"] == [] and report.recorded["combined"] == ["NVDA"]
+    comb = led.list_signals(source="combined").iloc[0]
+    assert comb["meta"]["quant_prob"] == 0.3

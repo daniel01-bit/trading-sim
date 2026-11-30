@@ -243,16 +243,22 @@ async def run_daily(
             log.info("%s already recorded for %s", ticker, as_of)
             continue
         q = c = None
-        try:
-            q = quant_signal(ticker, as_of, get_ohlcv(ticker), spy)
-            ledger.record(q)
-            report.recorded["quant"].append(ticker)
-            for b in baseline_signals(ticker, as_of):
-                ledger.record(b)
-                report.recorded[b.source.value].append(ticker)
-        except Exception as exc:
-            log.warning("quant failed for %s: %s", ticker, exc)
-            report.failed["quant"].append(ticker)
+        if (ticker, "quant") in already:
+            # first write wins: combine with the quant signal already in the ledger, not a fresh one
+            row = done[(done["ticker"] == ticker) & (done["source"] == "quant")].iloc[0]
+            q = Signal(ticker=ticker, as_of=as_of, source=Source.QUANT, prob_up=row["prob_up"],
+                       confidence=row["confidence"], horizon_days=int(row["horizon_days"]), meta=row["meta"])
+        else:
+            try:
+                q = quant_signal(ticker, as_of, get_ohlcv(ticker), spy)
+                ledger.record(q)
+                report.recorded["quant"].append(ticker)
+                for b in baseline_signals(ticker, as_of):
+                    ledger.record(b)
+                    report.recorded[b.source.value].append(ticker)
+            except Exception as exc:
+                log.warning("quant failed for %s: %s", ticker, exc)
+                report.failed["quant"].append(ticker)
         if wants_council and (ticker, "council") not in already:
             try:
                 before = dict(llm_usage()) if llm_usage else {}
