@@ -1,17 +1,147 @@
-"""Council: pick a ticker and a date; see the council's probability, each persona's vote,
-the headlines that passed Gate 5 and the debate summary."""
+"""Council: run the LLM council on chosen stocks (keeps running if you switch pages), see a clear
+BUY / HOLD / SELL / WAIT for each, then browse the official daily council results from the ledger."""
 
 from __future__ import annotations
 
 import streamlit as st
 
-from app import theme
-from app.i18n import tr
+from app import council_run as cr
+from app import picker, runs, theme
+from app.i18n import lang, tr
 from app.views.common import bar_color, ctx, fmt_date, price_chart
+from app.views.keys_panel import current as current_key
 
+ss = st.session_state
+
+
+def t(en: str, th: str) -> str:
+    return th if lang() == "th" else en
+
+
+def card_for(ticker: str, prob: float, conf: float, votes: list | None, meta_line: str) -> str:
+    action, why = cr.recommend(prob, conf, votes)
+    return theme.action_card(ticker, action, tr(action), tr(f"why_{why}"), meta_line)
+
+
+def run_card(doc: dict) -> str:
+    if not doc.get("ok"):
+        return theme.action_card(doc.get("ticker", "?"), t("Failed", "ล้มเหลว"), "", doc.get("error", "")[:160])
+    sig = doc["signal"]
+    u = doc.get("usage") or {}
+    tok = int(u.get("prompt_tokens", 0)) + int(u.get("output_tokens", 0))
+    meta = f"prob {sig['prob_up']:.2f} · conf {sig['confidence']:.2f}" + (f" · {tok:,} tokens" if tok else "")
+    return card_for(doc["ticker"], sig["prob_up"], sig["confidence"], sig["meta"].get("votes"), meta)
+
+
+def add_ticker(sym: str) -> None:
+    sel = list(ss.get("picked") or [])
+    if sym not in sel and len(sel) < cr.MAX_TICKERS:
+        ss["picked"] = sel + [sym]
+
+
+# ---- 1. run the council ---------------------------------------------------------------------
+with st.container(key="sheet_run"):
+    theme.sheet_head(t("Ask the council", "ให้ AI วิเคราะห์หุ้น"),
+                     t("up to 5 stocks · keeps running if you switch pages", "สูงสุด 5 ตัว · สลับหน้าได้ ไม่หยุดรัน"))
+    # "picked" survives page switches; the widget key is refilled from it on every run
+    ss.setdefault("picked", ["NVDA"])
+    ss["run_sel"] = list(ss["picked"])
+    options = list(dict.fromkeys(picker.all_tickers() + list(ss["picked"])))
+    st.multiselect(t("Stocks to analyse (pick or type a symbol)", "หุ้นที่จะวิเคราะห์ (เลือก หรือพิมพ์ชื่อย่อเอง)"),
+                   options, key="run_sel", max_selections=cr.MAX_TICKERS, accept_new_options=True,
+                   placeholder="NVDA, AAPL, PTT.BK …",
+                   on_change=lambda: ss.update(picked=list(ss["run_sel"])))
+    with st.expander(t("Help me pick", "ตัวช่วยเลือกหุ้น"), icon=":material/lightbulb:"):
+        tab_groups, tab_hot = st.tabs([t("By group", "ตามกลุ่ม"), t("Hot this week", "ขยับแรงสัปดาห์นี้")])
+        with tab_groups:
+            group = st.segmented_control(
+                t("Group", "กลุ่ม"), list(picker.STOCK_GROUPS), default=list(picker.STOCK_GROUPS)[0], key="pick_group",
+                format_func=(picker.GROUP_TH.get if lang() == "th" else str), label_visibility="collapsed",
+            ) or list(picker.STOCK_GROUPS)[0]
+            with st.container(horizontal=True, gap="small"):
+                for sym in picker.STOCK_GROUPS[group]:
+                    st.button(sym, key=f"pick_{sym}", on_click=add_ticker, args=(sym,),
+                              type="primary" if sym in ss["picked"] else "secondary")
+        with tab_hot:
+            st.caption(t("Ranks the stocks in all groups by how much they moved in 7 days (no indicators). "
+                         "Big moves give the council more to debate.",
+                         "เรียงหุ้นทุกกลุ่มตามขนาดการขยับของราคาใน 7 วัน (ไม่ใช้ indicator) หุ้นที่ขยับแรงมักมีข่าวให้ council ถกกันเยอะ"))
+            if st.button(t("Scan 7-day movers", "สแกนหุ้นที่ขยับแรง 7 วัน"), icon=":material/radar:", key="scan_hot"):
+                with st.spinner(t("Scanning…", "กำลังสแกน…")):
+                    ss["hot_rows"] = picker.hot_7d(tuple(picker.all_tickers()))
+                if not ss["hot_rows"]:
+                    st.caption(t("Could not load prices right now.", "โหลดราคาไม่ได้ในตอนนี้"))
+            with st.container(horizontal=True, gap="small"):
+                for sym, move in ss.get("hot_rows", []):
+                    st.button(f"{picker.heat(move)} {sym} {move:+.1f}%", key=f"hot_{sym}", on_click=add_ticker,
+                              args=(sym,), type="primary" if sym in ss["picked"] else "secondary")
+
+    key = current_key()
+    job = runs.get(ss.get("job_id"))
+    busy = job is not None and job.state == "running"
+    a, b = st.columns([3, 1], vertical_alignment="bottom")
+    with b:
+        rounds = st.number_input(t("Debate rounds", "รอบดีเบต"), min_value=1, max_value=3, value=1, key="run_rounds")
+    tickers = cr.parse_tickers(",".join(ss.get("picked") or []))
+    with a:
+        go = st.button(t("Run council", "รัน Council") + (f" ({len(tickers)})" if tickers else ""), type="primary",
+                       icon=":material/play_arrow:", use_container_width=True, key="run_go",
+                       disabled=busy or not tickers or not key["ready"])
+    if not key["ready"]:
+        st.caption("🔑 " + t("Put an API key in the sidebar (API key) first.", "ใส่ API key ที่แถบด้านซ้าย (API key) ก่อน"))
+    if go and tickers and key["ready"] and not busy:
+        ss["job_id"] = runs.start(key["provider"], key["model"], key["key"], tickers, int(rounds),
+                                  base_url=key["base_url"])
+        st.rerun()
+
+
+@st.fragment(run_every=2)
+def job_status() -> None:
+    job = runs.get(ss.get("job_id"))
+    if job is None:
+        return
+    if job.state == "running":
+        n = len(job.tickers)
+        st.progress(job.done / n if n else 0.0,
+                    text=t(f"Council is meeting on {job.current or '…'} ({job.done}/{n} done)",
+                           f"Council กำลังวิเคราะห์ {job.current or '…'} (เสร็จแล้ว {job.done}/{n})"))
+        if job.lines:
+            st.caption(" · ".join(job.lines[-1].split(" · ")[1:]))
+        return
+    if ss.get("job_shown") != job.id:  # finished while we were polling: redraw the page once
+        ss["job_shown"] = job.id
+        st.rerun(scope="app")
+
+
+job_status()
+
+job = runs.get(ss.get("job_id"))
+if job is not None and job.state != "running":
+    docs = [d for d in runs.list_runs() if d["id"] in set(job.run_ids)]
+    with st.container(key="sheet_result"):
+        theme.sheet_head(t("What to do", "ควรทำอะไร"), f"{job.started_utc} · {job.provider}")
+        if job.error:
+            st.error(job.error)
+        theme.action_cards([run_card(d) for d in sorted(docs, key=lambda d: d["ticker"])])
+        st.caption(tr("not_advice") + " " + t("These runs are saved in History and are not scored.",
+                                              "ผลรอบนี้บันทึกไว้ในหน้า ประวัติ และไม่ถูกนับคะแนน"))
+        for d in docs:
+            if not d.get("ok"):
+                continue
+            meta = d["signal"]["meta"]
+            with st.expander(f"{d['ticker']} · " + t("votes, headlines and summary", "โหวต ข่าว และสรุป")):
+                for v in meta.get("votes", []):
+                    st.markdown(f"**{v['persona']}** · {tr(v['vote'])} · {v['prob_up']:.2f}  \n{v['reason']}")
+                if meta.get("summary"):
+                    st.markdown("**" + tr("summary") + "**  \n" + str(meta["summary"]))
+                if meta.get("headlines"):
+                    st.markdown("**" + tr("headlines") + "**\n\n" + "\n".join(f"- {h}" for h in meta["headlines"]))
+
+# ---- 2. official daily council (ledger) -----------------------------------------------------
 c = ctx()
 allsig = c["signals"]
 sig = allsig[allsig["source"] == "council"]
+st.subheader(t("Daily council (scored)", "Council รอบรายวัน (นับคะแนน)"))
 if sig.empty:
     st.info(tr("no_data"))
     st.stop()
@@ -30,14 +160,18 @@ with st.container(key="hero_council"):
     usage = meta.get("llm_usage") or {}
     tok = (usage.get("prompt_tokens") or 0) + (usage.get("output_tokens") or 0)
     usage_txt = f" · {usage.get('calls', 0)} {tr('llm_calls')} · {tok:,} {tr('tokens')}" if usage else ""
+    action, _why = cr.recommend(float(row["prob_up"]), float(row["confidence"]), votes)
     with big:
-        theme.hero_number(tr("council_prob"), f"{row['prob_up']:.2f}",
-                          f"{tr(row['direction'])} · conf {row['confidence']:.2f}{usage_txt}")
+        theme.hero_number(tr("council_prob"), f"{action} · {row['prob_up']:.2f}",
+                          f"{tr(action)} · {tr(row['direction'])} · conf {row['confidence']:.2f}{usage_txt}")
     if votes:
         probs = [float(v.get("prob_up", 0.5)) for v in votes]
         strongest = max(range(len(probs)), key=lambda i: abs(probs[i] - 0.5))
         theme.hero_bars(probs, [str(v.get("persona", "?")).split()[0] for v in votes], highlight=strongest,
                         tag=f"{probs[strongest]:.2f}", scale=1.0, midline="0.50")
+
+theme.action_cards([card_for(ticker, float(row["prob_up"]), float(row["confidence"]), votes,
+                             f"{fmt_date(as_of, year=True)} · prob {row['prob_up']:.2f}")])
 
 with st.container(key="sheet_votes"):
     theme.sheet_head(tr("votes"), f"{len(votes)} personas")

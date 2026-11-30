@@ -72,10 +72,22 @@ def axis_labels(days: list, k: int = 5) -> list[str]:
     return [fmt_date(days[i]) for i in idx]
 
 
-def price_chart(ticker: str, signals: pd.DataFrame, show_sources: list[str]) -> None:
-    ohlc = data.prices_for(ctx()["frames"], ticker)
+INTERVALS = ["15m", "1h", "1D"]
+
+
+def price_chart(ticker: str, signals: pd.DataFrame, show_sources: list[str], key: str = "chart") -> None:
+    """TradingView candles with signal markers. 15m / 1h show the last weeks in detail; 1D the whole period."""
+    interval = st.segmented_control(tr("timeframe"), INTERVALS, default="1h", key=f"{key}_tf",
+                                    label_visibility="collapsed") or "1D"
+    frames = ctx()["frames"]
+    ohlc = None
+    if interval != "1D" and ticker not in frames.prices:  # sample data is daily only
+        ohlc = data.fetch_intraday(ticker, interval)
+    if ohlc is None or ohlc.empty:
+        interval = "1D"
+        ohlc = data.prices_for(frames, ticker)
     if ohlc is None or ohlc.empty:
         st.caption(tr("no_prices"))
         return
     sel = signals[(signals["ticker"] == ticker) & signals["source"].isin(show_sources)]
-    components.html(charts.tradingview_html(ticker, ohlc, charts.signal_markers(sel)), height=440)
+    components.html(charts.tradingview_html(ticker, ohlc, charts.signal_markers(sel), interval=interval), height=440)

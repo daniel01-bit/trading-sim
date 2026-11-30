@@ -45,11 +45,35 @@ def signal_markers(signals: pd.DataFrame) -> list[dict]:
     return sorted(out, key=lambda m: m["time"])
 
 
-def tradingview_html(ticker: str, ohlc: pd.DataFrame, markers: list[dict], height: int = 420) -> str:
-    """Self-contained HTML for st.components.v1.html. ohlc: index = dates, columns Open/High/Low/Close[/Volume]."""
+def _bar_time(ts, intraday: bool):
+    ts = pd.Timestamp(ts)
+    return int(ts.timestamp()) if intraday else ts.strftime("%Y-%m-%d")
+
+
+def snap_markers(markers: list[dict], ohlc: pd.DataFrame) -> list[dict]:
+    """Intraday bars: move each daily marker to the last bar of its day (markers must sit on a bar)."""
+    if ohlc.empty:
+        return []
+    idx = pd.DatetimeIndex(ohlc.index)
+    out = []
+    for m in markers:
+        day_end = pd.Timestamp(m["time"]) + pd.Timedelta(days=1)
+        bars = idx[idx < day_end]
+        if len(bars) and bars[-1] >= pd.Timestamp(m["time"]):
+            out.append({**m, "time": int(bars[-1].timestamp())})
+    return sorted(out, key=lambda m: m["time"])
+
+
+def tradingview_html(ticker: str, ohlc: pd.DataFrame, markers: list[dict], height: int = 420,
+                     interval: str = "1D") -> str:
+    """Self-contained HTML for st.components.v1.html. ohlc: index = timestamps, columns Open/High/Low/Close[/Volume].
+    interval "1D" uses date strings; anything else (15m, 1h) uses unix seconds and snaps markers to bars."""
     p = theme.pal()
+    intraday = interval != "1D"
+    if intraday:
+        markers = snap_markers(markers, ohlc)
     candles = [
-        {"time": pd.Timestamp(i).strftime("%Y-%m-%d"), "open": round(float(r.Open), 4),
+        {"time": _bar_time(i, intraday), "open": round(float(r.Open), 4),
          "high": round(float(r.High), 4), "low": round(float(r.Low), 4), "close": round(float(r.Close), 4)}
         for i, r in ohlc.iterrows()
     ]
@@ -77,7 +101,7 @@ html,body{{margin:0;padding:0;background:transparent;overflow:hidden;
 #chart{{width:100%;height:{chart_h}px;}}
 </style></head><body>
 <div class="shell">
-  <div class="legend"><div><span class="title">{json.dumps(ticker.upper())[1:-1]} · 1D</span>&nbsp;&nbsp;{legend}</div><div id="ohlc"></div></div>
+  <div class="legend"><div><span class="title">{json.dumps(ticker.upper())[1:-1]} · {interval}</span>&nbsp;&nbsp;{legend}</div><div id="ohlc"></div></div>
   <div id="chart"></div>
 </div>
 <script>{_lwc_source()}</script>
@@ -91,7 +115,7 @@ html,body{{margin:0;padding:0;background:transparent;overflow:hidden;
               fontFamily: "Outfit, sans-serif" }},
     grid: {{ vertLines: {{ color: '{p.GRID}' }}, horzLines: {{ color: '{p.GRID}' }} }},
     rightPriceScale: {{ borderColor: '{p.RULE}' }},
-    timeScale: {{ borderColor: '{p.RULE}' }},
+    timeScale: {{ borderColor: '{p.RULE}', timeVisible: {str(intraday).lower()}, secondsVisible: false }},
     crosshair: {{ mode: 0 }},
   }});
   const candles = {json.dumps(candles)};

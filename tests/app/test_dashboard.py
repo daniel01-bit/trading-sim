@@ -25,8 +25,7 @@ from trading_sim.ledger import Ledger  # noqa: E402
 from trading_sim.signals.schema import Signal, Source  # noqa: E402
 
 MAIN = str(ROOT / "app" / "main.py")
-PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/scoreboard.py", "views/setup.py",
-         "views/run.py"]
+PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/history.py", "views/setup.py"]
 
 
 @pytest.fixture(scope="module")
@@ -152,7 +151,7 @@ def test_baseline_brier_uses_matched_pairs_only():
 
 
 def test_scoreboard_requires_beating_baselines():
-    src = (ROOT / "app" / "views" / "scoreboard.py").read_text().split("\nc = ctx()")[0]
+    src = (ROOT / "app" / "views" / "history.py").read_text().split("\n# ---- page")[0]
     ns: dict = {}
     exec(compile(src, "scoreboard_defs", "exec"), ns)
     row = {"n": 40, "brier": 0.20, "hit_rate": 0.60, "mean_excess": 0.01}

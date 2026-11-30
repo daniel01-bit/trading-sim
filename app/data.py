@@ -95,6 +95,25 @@ def fetch_prices(ticker: str, start: date) -> pd.DataFrame | None:
     return df[[c for c in ["Open", "High", "Low", "Close", "Volume"] if c in df.columns]]
 
 
+INTRADAY_PERIOD = {"15m": "1mo", "1h": "6mo"}
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def fetch_intraday(ticker: str, interval: str) -> pd.DataFrame | None:
+    """15-minute or hourly OHLCV from yfinance (exchange wall-clock time), else None."""
+    try:
+        import yfinance as yf
+        df = yf.Ticker(ticker).history(period=INTRADAY_PERIOD.get(interval, "1mo"), interval=interval,
+                                       auto_adjust=True)
+    except Exception:
+        return None
+    if df is None or df.empty:
+        return None
+    idx = pd.to_datetime(df.index)
+    df.index = idx.tz_localize(None) if idx.tz is not None else idx
+    return df[[c for c in ["Open", "High", "Low", "Close", "Volume"] if c in df.columns]]
+
+
 def load() -> Frames:
     path = ledger_path()
     if path is not None:

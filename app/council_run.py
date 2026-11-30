@@ -138,3 +138,33 @@ async def _run_async(provider: str, model: str, key: str, tickers: list[str], ro
 def run(provider: str, model: str, key: str, tickers: list[str], rounds: int = 1,
         on_progress: ProgressFn | None = None, base_url: str | None = None, **kw) -> list[RunResult]:
     return asyncio.run(_run_async(provider, model, key, tickers, rounds, on_progress, base_url, **kw))
+
+
+# ---- what to do -----------------------------------------------------------------------------
+
+ACTIONS = ("BUY", "HOLD", "SELL", "WAIT")
+BUY_AT = 0.58     # mean council prob_up at or above this, with agreement and confidence -> BUY
+SELL_AT = 0.42    # at or below -> SELL
+MIN_CONF = 0.5    # mean confidence (0-1) below this -> WAIT
+MIN_AGREE = 0.6   # share of personas on the majority side below this -> WAIT
+
+
+def recommend(prob_up: float, confidence: float, votes: list[dict] | None = None) -> tuple[str, str]:
+    """One plain action from a signal: (action, reason code).
+
+    BUY / SELL need a clear probability, enough confidence and most personas on the same side.
+    WAIT = the signal is too weak or the council is split, so do nothing new.
+    HOLD = leaning but not strong: keep what you have, do not add.
+    """
+    votes = votes or []
+    dirs = [str(v.get("vote", "flat")) for v in votes]
+    agree = max((dirs.count(d) for d in ("up", "down", "flat")), default=0) / len(dirs) if dirs else 1.0
+    if confidence < MIN_CONF:
+        return "WAIT", "low_conf"
+    if dirs and agree < MIN_AGREE:
+        return "WAIT", "split"
+    if prob_up >= BUY_AT:
+        return "BUY", "strong_up"
+    if prob_up <= SELL_AT:
+        return "SELL", "strong_down"
+    return "HOLD", "lean"
