@@ -24,13 +24,17 @@ concurrency:
 env:
   TICKERS: NVDA,AAPL,MSFT,AMD,TSLA
   QUANT_TICKERS: ""
+  # Stay under the Gemini free-tier per-minute limit (30 Nov: 110 of 149 calls got 429 with 5
+  # parallel calls). ~13 calls/min; one council session is ~16 calls, so 5 sessions ~7 min.
+  GEMINI_MAX_CONCURRENT_PER_MODEL: "2"
+  GEMINI_MIN_CALL_INTERVAL_SEC: "4.5"
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   TRADING_SIM_DATA_DIR: ${{ github.workspace }}/store/data
   TRADING_SIM_LEDGER: ${{ github.workspace }}/store/data/ledger.db
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
