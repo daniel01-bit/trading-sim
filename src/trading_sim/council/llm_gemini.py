@@ -68,6 +68,18 @@ class GeminiLLMClient:
         self._pace_lock: asyncio.Lock | None = None
         self._last_call_monotonic: float = 0.0
         self._client = genai.Client(api_key=resolved_key)
+        # running totals of successful calls, read by the daily run to log cost per council session
+        self.usage: dict[str, int] = {"calls": 0, "prompt_tokens": 0, "output_tokens": 0}
+
+    def _count_usage(self, response) -> None:
+        meta = getattr(response, "usage_metadata", None)
+        self.usage["calls"] += 1
+        if meta is None:
+            return
+        self.usage["prompt_tokens"] += int(getattr(meta, "prompt_token_count", 0) or 0)
+        self.usage["output_tokens"] += int(getattr(meta, "candidates_token_count", 0) or 0) + int(
+            getattr(meta, "thoughts_token_count", 0) or 0
+        )
 
     async def _pace_call(self) -> None:
         if self._min_call_interval <= 0.0:
@@ -120,6 +132,7 @@ class GeminiLLMClient:
                             ),
                             timeout=self.timeout_seconds,
                         )
+                    self._count_usage(response)
                     return _extract_validated_model(response, response_schema)
                 except Exception as exc:
                     last_error = exc

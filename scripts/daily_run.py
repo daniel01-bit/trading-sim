@@ -1,8 +1,9 @@
-"""Daily run (step 3): record council, quant and combined signals, then score what is due.
+"""Daily run (step 3): record council, quant, combined and baseline signals, then score what is due.
 
 Usage:
-    python scripts/daily_run.py --tickers NVDA,AAPL,MSFT,AMD,TSLA
-    python scripts/daily_run.py --no-council        # quant only, no LLM calls
+    python scripts/daily_run.py                         # council on 5 names, quant on 30
+    python scripts/daily_run.py --tickers NVDA,AAPL     # council on these
+    python scripts/daily_run.py --no-council            # quant + baselines only, no LLM calls
 
 The ledger path comes from TRADING_SIM_LEDGER (default: data/ledger.db).
 """
@@ -35,7 +36,12 @@ def last_completed_session(index):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--tickers", default=os.getenv("TICKERS", DEFAULT_TICKERS))
+    ap.add_argument("--tickers", default=os.getenv("TICKERS", DEFAULT_TICKERS), help="council tickers")
+    ap.add_argument(
+        "--quant-tickers",
+        default=os.getenv("QUANT_TICKERS", ""),
+        help="quant + baseline tickers (default: the 30-stock liquid universe); council tickers are always included",
+    )
     ap.add_argument("--ledger", default=os.getenv("TRADING_SIM_LEDGER", str(ROOT / "data" / "ledger.db")))
     ap.add_argument("--no-council", action="store_true", help="skip the LLM council (quant only)")
     ap.add_argument("--rounds", type=int, default=1, help="council debate rounds")
@@ -47,6 +53,9 @@ def main() -> int:
     from trading_sim.daily import run_daily
     from trading_sim.ledger import Ledger
     from trading_sim.quant.data import fetch_ohlcv
+    from trading_sim.quant.universe import LIQUID_UNIVERSE_30
+
+    quant_tickers = args.quant_tickers.split(",") if args.quant_tickers.strip() else list(LIQUID_UNIVERSE_30)
 
     def get_closes(ticker: str):
         return yf.Ticker(ticker).history(period="6mo", auto_adjust=False)["Close"]
@@ -57,6 +66,7 @@ def main() -> int:
     async def go() -> int:
         async with AsyncExitStack() as stack:
             run_council = None
+            llm_usage = None
             from datetime import datetime, timezone
 
             news_is_current = as_of == datetime.now(timezone.utc).date()
@@ -79,6 +89,7 @@ def main() -> int:
                     )
 
                 run_council = _council
+                llm_usage = lambda: client.usage  # noqa: E731
             elif not args.no_council:
                 print("::warning::GEMINI_API_KEY is not set; recording quant signals only.")
 
@@ -87,7 +98,9 @@ def main() -> int:
             try:
                 report = await run_daily(
                     ledger=ledger,
-                    tickers=args.tickers.split(","),
+                    tickers=quant_tickers,
+                    council_tickers=args.tickers.split(","),
+                    llm_usage=llm_usage,
                     as_of=as_of,
                     get_ohlcv=lambda t: fetch_ohlcv(t, "2y"),
                     get_closes=get_closes,
