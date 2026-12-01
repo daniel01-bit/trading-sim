@@ -273,6 +273,23 @@ def test_run_daily_records_candidates(tmp_path):
     assert no_news.recorded["reversal"] == ["AAPL"] and no_news.recorded["news_split"] == []
 
 
+def test_slow_council_never_blocks_price_sources():
+    ohlcv = _ohlcv("uptrend")
+    as_of = ohlcv["close"].index[-1].date()
+
+    async def stuck(ticker):
+        await asyncio.sleep(10)
+
+    led = Ledger()
+    report = asyncio.run(
+        run_daily(ledger=led, tickers=["AAPL", "MSFT"], council_tickers=["AAPL", "NVDA"], as_of=as_of,
+                  get_ohlcv=lambda t: ohlcv, get_prices=lambda t: _frame(ohlcv), run_council=stuck,
+                  council_timeout_s=0.05, council_budget_s=0.08)
+    )
+    assert report.recorded["quant"] == ["AAPL", "MSFT", "NVDA"]
+    assert report.recorded["council"] == [] and report.failed["council"] == ["AAPL", "NVDA"]
+
+
 def test_tradable_return_handles_duplicate_dates():
     from trading_sim.daily import tradable_return
 

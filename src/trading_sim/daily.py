@@ -6,6 +6,7 @@ logic is testable offline. `scripts/daily_run.py` wires in the real sources.
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import logging
 from collections.abc import Awaitable, Callable, Iterable
@@ -241,13 +242,13 @@ class RunReport:
         return out
 
 
-def _record_candidates(ledger, report, ticker, as_of, get_ohlcv, spy, get_news, news_window, already) -> None:
+def _record_candidates(ledger, report, ticker, as_of, get_ohlcv, spy, get_news, news_window, already=()) -> None:
     """reversal and news_split; a failure here never blocks quant or the council."""
     from trading_sim.strategies.reversal import news_split_signal, reversal_signal
 
     need_rev = (ticker, "reversal") not in already
     need_ns = get_news is not None and news_window is not None and (ticker, "news_split") not in already
-    if not need_rev and not need_ns:
+    if not (need_rev or need_ns):
         return
     try:
         close = get_ohlcv(ticker)["close"]
@@ -304,6 +305,8 @@ async def run_daily(
     llm_usage: Callable[[], dict[str, int]] | None = None,
     get_news: Callable[[str], list[datetime]] | None = None,
     news_window: tuple[datetime, datetime] | None = None,
+    council_timeout_s: float = 600.0,
+    council_budget_s: float = 2400.0,
 ) -> RunReport:
     """Record today's signals for each ticker, then score everything that is due.
 
@@ -315,52 +318,72 @@ async def run_daily(
 
     `reversal` is recorded with quant. `news_split` also needs `get_news` (ticker -> headline
     publish times, UTC) and `news_window`; leave them None when the news is not current.
+
+    All price-based sources are recorded first; the council runs after, each session capped
+    at `council_timeout_s` and all of them at `council_budget_s`, so a rate-limited LLM can
+    cost council signals but never the rest of the day's data.
     """
     report = RunReport(as_of=as_of)
     norm = lambda ts: [t.strip().upper() for t in ts if t.strip()]  # noqa: E731
     quant_list = norm(tickers)
-    council_set = set(norm(council_tickers)) if council_tickers is not None else set(quant_list)
-    quant_list += [t for t in sorted(council_set) if t not in quant_list]
+    council_list = norm(council_tickers) if council_tickers is not None else list(quant_list)
+    quant_list += [t for t in council_list if t not in quant_list]
     spy = get_ohlcv("SPY")["close"]
     done = ledger.list_signals(start=as_of, end=as_of)
     already = {(r.ticker, r.source) for r in done.itertuples()}
     usage_start = dict(llm_usage()) if llm_usage else {}
+
+    # Phase 1: every price-based source for every ticker. Cheap and fast, so it never waits
+    # behind a slow or rate-limited LLM.
+    quants: dict[str, Signal] = {}
     for ticker in quant_list:
-        wants_council = run_council is not None and ticker in council_set
-        q = c = None
         if (ticker, "quant") in already:
-            # first write wins: combine with the quant signal already in the ledger, not a fresh one
-            q = _existing_signal(done, ticker, Source.QUANT, as_of)
+            # first write wins: reuse the quant signal already in the ledger, not a fresh one
+            quants[ticker] = _existing_signal(done, ticker, Source.QUANT, as_of)
         else:
             try:
-                q = quant_signal(ticker, as_of, get_ohlcv(ticker), spy)
-                ledger.record(q)
+                quants[ticker] = quant_signal(ticker, as_of, get_ohlcv(ticker), spy)
+                ledger.record(quants[ticker])
                 report.recorded["quant"].append(ticker)
-                for b in baseline_signals(ticker, as_of):
-                    if (ticker, b.source.value) not in already:
-                        ledger.record(b)
-                        report.recorded[b.source.value].append(ticker)
             except Exception as exc:
                 log.warning("quant failed for %s: %s", ticker, exc)
                 report.failed["quant"].append(ticker)
+        if ticker in quants:
+            for b in baseline_signals(ticker, as_of):
+                if (ticker, b.source.value) not in already:
+                    ledger.record(b)
+                    report.recorded[b.source.value].append(ticker)
         _record_candidates(ledger, report, ticker, as_of, get_ohlcv, spy, get_news, news_window, already)
-        if wants_council:
+
+    # Phase 2: the council, one session per ticker, each capped in time.
+    if run_council is not None:
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + council_budget_s
+        for ticker in council_list:
+            c = None
             if (ticker, "council") in already:
                 c = _existing_signal(done, ticker, Source.COUNCIL, as_of)
             else:
+                left = deadline - loop.time()
+                if left <= 0:
+                    log.warning("council time budget used up; skipping %s", ticker)
+                    report.failed["council"].append(ticker)
+                    continue
                 try:
                     before = dict(llm_usage()) if llm_usage else {}
-                    c = council_signal(await run_council(ticker), as_of)
+                    rec = await asyncio.wait_for(run_council(ticker), timeout=min(council_timeout_s, left))
+                    c = council_signal(rec, as_of)
                     if llm_usage:
                         c = c.model_copy(update={"meta": {**c.meta, "llm_usage": _usage_delta(before, llm_usage())}})
                     ledger.record(c)
                     report.recorded["council"].append(ticker)
                 except Exception as exc:
-                    log.warning("council failed for %s: %s", ticker, exc)
+                    log.warning("council failed for %s: %s", ticker, exc or type(exc).__name__)
                     report.failed["council"].append(ticker)
-        if q is not None and c is not None and (ticker, "combined") not in already:
-            ledger.record(combine(c, q))
-            report.recorded["combined"].append(ticker)
+                    continue
+            if c is not None and ticker in quants and (ticker, "combined") not in already:
+                ledger.record(combine(c, quants[ticker]))
+                report.recorded["combined"].append(ticker)
     if llm_usage:
         report.llm_usage = _usage_delta(usage_start, llm_usage())
     report.scored = score_due(ledger, get_prices)

@@ -164,7 +164,7 @@ def test_baseline_brier_uses_matched_pairs_only():
 
 
 def test_scoreboard_requires_beating_baselines():
-    src = (ROOT / "app" / "views" / "history.py").read_text().split("\n# ---- page")[0]
+    src = (ROOT / "app" / "views" / "history.py").read_text(encoding="utf-8").split("\n# ---- page")[0]
     ns: dict = {}
     exec(compile(src, "scoreboard_defs", "exec"), ns)
     row = {"n": 40, "brier": 0.20, "brier_lo": 0.18, "brier_hi": 0.23, "hit_rate": 0.60, "hit_rate_lo": 0.56,

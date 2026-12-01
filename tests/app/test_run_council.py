@@ -114,7 +114,7 @@ def test_background_job_saves_history_and_delete(tmp_path, monkeypatch):
     assert job.state == "done" and job.done == 2 and len(job.run_ids) == 2
     docs = runs.list_runs()
     assert {d["ticker"] for d in docs} == {"NVDA", "AMD"} and all(d["action"] == "BUY" for d in docs)
-    assert "sk-1" not in "".join(f.read_text() for f in tmp_path.iterdir())
+    assert "sk-1" not in "".join(f.read_text(encoding="utf-8") for f in tmp_path.iterdir())
     assert runs.session_json(docs[0]["id"]) == '{"x": 1}'
     assert runs.delete([docs[0]["id"], "../etc"]) == 1 and len(runs.list_runs()) == 1
 

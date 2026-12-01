@@ -20,7 +20,7 @@ trading-sim merges two earlier experiments into one project with one question:
 | Data so far | 2 trading days (27 Nov & 30 Nov 2026 on `collected-data`). Quant: 60 (30/day). Baselines: 60 `random`, 60 `always_up`. Candidates: 30 `reversal`, 30 `news_split` (30 Nov). Council: 2 (AAPL, MSFT on 30 Nov — 3 of 5 tickers missed the first run due to Gemini free-tier 429 retries hitting the 45-min workflow timeout; pacing added in `daily.yml`). Combined: 2 |
 | Scored signals | **0.** The first 5-day horizons close around 4 Dec 2026. Results are reported only at n ≥ 30 scored signals per source, and again at n ≥ 60 |
 | Predictive evidence | **None yet.** Earlier projects also had none: the council had 6 sessions and 0 forward-evaluated |
-| Tests | 114 `pytest` tests, all pass (verified on Windows; CI runs Ubuntu 3.11/3.12 and Windows 3.12). LLM calls are mocked, so they check logic, not prediction quality |
+| Tests | 115 `pytest` tests, all pass (verified on Windows; CI runs Ubuntu 3.11/3.12 and Windows 3.12). LLM calls are mocked, so they check logic, not prediction quality |
 | Size | ~12,000 lines of source Python (no source file over 500 lines) + ~2,400 lines of tests |
 | Authorship | Code written primarily by AI coding assistants (Claude, with later bugfixes/audits by Antigravity). The author set the goals, the success criteria, the design direction, and reviewed the work |
 | Live demo | Streamlit Community Cloud (badge above). Viewing needs no API key. To run the council there, put your own key in the sidebar and press **Run council** on the Council page; those runs are saved in History as previews and are not added to the ledger |
@@ -32,7 +32,7 @@ trading-sim merges two earlier experiments into one project with one question:
 - **Honest error bars.** Every metric now comes with a 95% block-bootstrap interval; a criterion only passes when the whole interval clears the bar.
 - **Two new candidate strategies**, recorded daily on the 30-stock universe at no API cost: `reversal` and `news_split` (see How It Works below).
 - **Every strategy tried is logged** in [docs/strategies-tried.md](docs/strategies-tried.md), with the ideas ruled out and a cost check.
-- **Reliability & Windows fixes.** Fixed a POSIX-only date format (`%-d`) that crashed English-mode dashboard pages on Windows and added Windows to CI; paced Gemini calls in `daily.yml` (2 concurrent, 4s interval) to prevent free-tier 429 timeouts; hardened `run_daily` retries so missing candidates/`combined` backfill without re-running `quant`/`council`; deduplicated price indices in return scoring; made ledger downloads atomic.
+- **Reliability & Windows fixes.** Fixed a POSIX-only date format (`%-d`) that crashed English-mode dashboard pages on Windows and added Windows to CI; split `run_daily` into price-sources-first + time-capped council (10 min/session, 40 min budget) so LLM rate limits never block price data; paced Gemini calls in `daily.yml` (2 concurrent, 4.5s interval, 60 min timeout + fallback crons at 22:15 & 23:45 UTC); hardened `run_daily` retries so missing baselines/candidates/`combined` backfill without re-running `quant`/`council`; deduplicated price indices in return scoring; made ledger downloads atomic.
 
 These rules were changed before any signal was scored, and are frozen from 4 Dec, when the first signals reach their horizon.
 
