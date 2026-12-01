@@ -58,7 +58,7 @@ def main() -> int:
     quant_tickers = args.quant_tickers.split(",") if args.quant_tickers.strip() else list(LIQUID_UNIVERSE_30)
 
     def get_prices(ticker: str):
-        return yf.Ticker(ticker).history(period="6mo", auto_adjust=False)[["Open", "Close"]]
+        return yf.Ticker(ticker).history(period="6mo", auto_adjust=True)[["Open", "Close"]]
 
     spy = get_prices("SPY")["Close"].dropna()
     as_of = last_completed_session(spy.index)

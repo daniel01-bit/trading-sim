@@ -58,7 +58,9 @@ def _download(url: str, hour: int) -> str | None:
         return None
     if not body.startswith(b"SQLite format 3"):
         return None
-    target.write_bytes(body)
+    tmp = target.with_suffix(".db.tmp")
+    tmp.write_bytes(body)
+    os.replace(tmp, target)
     return str(target)
 
 

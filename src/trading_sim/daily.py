@@ -152,6 +152,7 @@ def _norm_prices(prices: pd.DataFrame | pd.Series) -> pd.DataFrame:
     if idx.tz is not None:
         idx = idx.tz_localize(None)
     df.index = idx.normalize()
+    df = df[~df.index.duplicated(keep="last")].sort_index()
     return df
 
 
@@ -162,10 +163,13 @@ def horizon_return(closes: pd.Series, as_of: date, horizon: int) -> float | None
     ts = pd.Timestamp(as_of)
     if ts not in s.index:
         return None
-    i = s.index.get_loc(ts)
+    i = int(s.index.get_loc(ts))
     if i + horizon >= len(s):
         return None
-    return float(s.iloc[i + horizon] / s.iloc[i] - 1.0)
+    entry, exit_px = float(s.iloc[i]), float(s.iloc[i + horizon])
+    if pd.isna(entry) or entry <= 0 or pd.isna(exit_px) or exit_px <= 0:
+        return None
+    return float(exit_px / entry - 1.0)
 
 
 def tradable_return(prices: pd.DataFrame, as_of: date, horizon: int) -> float | None:
@@ -177,13 +181,14 @@ def tradable_return(prices: pd.DataFrame, as_of: date, horizon: int) -> float | 
     ts = pd.Timestamp(as_of)
     if ts not in df.index:
         return None
-    i = df.index.get_loc(ts)
+    i = int(df.index.get_loc(ts))
     if i + horizon >= len(df):
         return None
     entry = df["open"].iloc[i + 1]
-    if pd.isna(entry) or entry <= 0:
+    exit_px = df["close"].iloc[i + horizon]
+    if pd.isna(entry) or entry <= 0 or pd.isna(exit_px) or exit_px <= 0:
         return None
-    return float(df["close"].iloc[i + horizon] / entry - 1.0)
+    return float(exit_px / entry - 1.0)
 
 
 def score_due(ledger: Ledger, get_prices: PriceFetcher, benchmark: str = "SPY") -> int:
@@ -241,31 +246,51 @@ def _record_candidates(ledger, report, ticker, as_of, get_ohlcv, spy, get_news, 
     """reversal and news_split; a failure here never blocks quant or the council."""
     from trading_sim.strategies.reversal import news_split_signal, reversal_signal
 
-    want_rev = (ticker, "reversal") not in already
-    want_news = get_news is not None and news_window is not None and (ticker, "news_split") not in already
-    if not (want_rev or want_news):
+    need_rev = (ticker, "reversal") not in already
+    need_ns = get_news is not None and news_window is not None and (ticker, "news_split") not in already
+    if not (need_rev or need_ns):
         return
     try:
         close = get_ohlcv(ticker)["close"]
-        if want_rev:
+    except Exception as exc:
+        log.warning("candidates price fetch failed for %s: %s", ticker, exc)
+        if need_rev:
+            report.failed["reversal"].append(ticker)
+        if need_ns:
+            report.failed["news_split"].append(ticker)
+        return
+    if need_rev:
+        try:
             ledger.record(reversal_signal(ticker, as_of, close, spy))
             report.recorded["reversal"].append(ticker)
-    except Exception as exc:
-        log.warning("reversal failed for %s: %s", ticker, exc)
-        report.failed["reversal"].append(ticker)
-        return
-    if not want_news:
-        return
-    try:
-        ledger.record(news_split_signal(ticker, as_of, close, spy, get_news(ticker), news_window))
-        report.recorded["news_split"].append(ticker)
-    except Exception as exc:
-        log.warning("news_split failed for %s: %s", ticker, exc)
-        report.failed["news_split"].append(ticker)
+        except Exception as exc:
+            log.warning("reversal failed for %s: %s", ticker, exc)
+            report.failed["reversal"].append(ticker)
+            return
+    if need_ns:
+        try:
+            ledger.record(news_split_signal(ticker, as_of, close, spy, get_news(ticker), news_window))
+            report.recorded["news_split"].append(ticker)
+        except Exception as exc:
+            log.warning("news_split failed for %s: %s", ticker, exc)
+            report.failed["news_split"].append(ticker)
 
 
 def _usage_delta(before: dict[str, int], after: dict[str, int]) -> dict[str, int]:
     return {k: int(after.get(k, 0)) - int(before.get(k, 0)) for k in after}
+
+
+def _existing_signal(done: pd.DataFrame, ticker: str, source: Source, as_of: date) -> Signal:
+    row = done[(done["ticker"] == ticker) & (done["source"] == source.value)].iloc[0]
+    return Signal(
+        ticker=ticker,
+        as_of=as_of,
+        source=source,
+        prob_up=row["prob_up"],
+        confidence=row["confidence"],
+        horizon_days=int(row["horizon_days"]),
+        meta=row["meta"],
+    )
 
 
 async def run_daily(
@@ -314,10 +339,7 @@ async def run_daily(
     for ticker in quant_list:
         if (ticker, "quant") in already:
             # first write wins: reuse the quant signal already in the ledger, not a fresh one
-            row = done[(done["ticker"] == ticker) & (done["source"] == "quant")].iloc[0]
-            quants[ticker] = Signal(ticker=ticker, as_of=as_of, source=Source.QUANT, prob_up=row["prob_up"],
-                                    confidence=row["confidence"], horizon_days=int(row["horizon_days"]),
-                                    meta=row["meta"])
+            quants[ticker] = _existing_signal(done, ticker, Source.QUANT, as_of)
         else:
             try:
                 quants[ticker] = quant_signal(ticker, as_of, get_ohlcv(ticker), spy)
@@ -338,26 +360,28 @@ async def run_daily(
         loop = asyncio.get_running_loop()
         deadline = loop.time() + council_budget_s
         for ticker in council_list:
+            c = None
             if (ticker, "council") in already:
-                continue
-            left = deadline - loop.time()
-            if left <= 0:
-                log.warning("council time budget used up; skipping %s", ticker)
-                report.failed["council"].append(ticker)
-                continue
-            try:
-                before = dict(llm_usage()) if llm_usage else {}
-                rec = await asyncio.wait_for(run_council(ticker), timeout=min(council_timeout_s, left))
-                c = council_signal(rec, as_of)
-                if llm_usage:
-                    c = c.model_copy(update={"meta": {**c.meta, "llm_usage": _usage_delta(before, llm_usage())}})
-                ledger.record(c)
-                report.recorded["council"].append(ticker)
-            except Exception as exc:
-                log.warning("council failed for %s: %s", ticker, exc or type(exc).__name__)
-                report.failed["council"].append(ticker)
-                continue
-            if ticker in quants:
+                c = _existing_signal(done, ticker, Source.COUNCIL, as_of)
+            else:
+                left = deadline - loop.time()
+                if left <= 0:
+                    log.warning("council time budget used up; skipping %s", ticker)
+                    report.failed["council"].append(ticker)
+                    continue
+                try:
+                    before = dict(llm_usage()) if llm_usage else {}
+                    rec = await asyncio.wait_for(run_council(ticker), timeout=min(council_timeout_s, left))
+                    c = council_signal(rec, as_of)
+                    if llm_usage:
+                        c = c.model_copy(update={"meta": {**c.meta, "llm_usage": _usage_delta(before, llm_usage())}})
+                    ledger.record(c)
+                    report.recorded["council"].append(ticker)
+                except Exception as exc:
+                    log.warning("council failed for %s: %s", ticker, exc or type(exc).__name__)
+                    report.failed["council"].append(ticker)
+                    continue
+            if c is not None and ticker in quants and (ticker, "combined") not in already:
                 ledger.record(combine(c, quants[ticker]))
                 report.recorded["combined"].append(ticker)
     if llm_usage:

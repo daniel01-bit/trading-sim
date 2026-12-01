@@ -17,21 +17,22 @@ trading-sim merges two earlier experiments into one project with one question:
 | Area | Status |
 | :--- | :--- |
 | Stage | Step 3 of 4: the daily run is built and collecting data |
-| Data so far | 1–2 days. Quant: 35 signals (30 tickers on 27 Nov from a test run, 5 on 30 Nov). Council: 0 signals; its first scheduled run is 30 Nov 21:30 UTC. Baselines: 30 "random" and 30 "always up" signals (27 Nov). Combined: 0 |
+| Data so far | 2 trading days (27 Nov & 30 Nov 2026 on `collected-data`). Quant: 60 (30/day). Baselines: 60 `random`, 60 `always_up`. Candidates: 30 `reversal`, 30 `news_split` (30 Nov). Council: 2 (AAPL, MSFT on 30 Nov — 3 of 5 tickers missed the first run due to Gemini free-tier 429 retries hitting the 45-min workflow timeout; pacing added in `daily.yml`). Combined: 2 |
 | Scored signals | **0.** The first 5-day horizons close around 4 Dec 2026. Results are reported only at n ≥ 30 scored signals per source, and again at n ≥ 60 |
 | Predictive evidence | **None yet.** Earlier projects also had none: the council had 6 sessions and 0 forward-evaluated |
-| Tests | 99 `pytest` tests, all pass. LLM calls are mocked, so they check logic, not prediction quality |
-| Size | ~9,900 lines of Python; no file over 500 lines |
-| Authorship | Code written almost entirely by an AI coding assistant (Claude). The author set the goals, the success criteria, the design direction, and reviewed the work |
+| Tests | 115 `pytest` tests, all pass (verified on Windows; CI runs Ubuntu 3.11/3.12 and Windows 3.12). LLM calls are mocked, so they check logic, not prediction quality |
+| Size | ~12,000 lines of source Python (no source file over 500 lines) + ~2,400 lines of tests |
+| Authorship | Code written primarily by AI coding assistants (Claude, with later bugfixes/audits by Antigravity). The author set the goals, the success criteria, the design direction, and reviewed the work |
 | Live demo | Streamlit Community Cloud (badge above). Viewing needs no API key. To run the council there, put your own key in the sidebar and press **Run council** on the Council page; those runs are saved in History as previews and are not added to the ledger |
 
 ### What's new (1 Dec 2026)
 
-- **Scoring now counts only tradable returns.** A signal is made after the close, so its return runs from the next session's open, not from the close it was made at. This stops the council getting credit for after-hours jumps (for example earnings released after 16:00 ET) that nobody could buy at the close. Close-to-close is still stored as a secondary number.
+- **Scoring now counts only tradable returns (total-return adjusted).** A signal is made after the close, so its return runs from the next session's open, not from the close it was made at, using `auto_adjust=True` (splits + dividends) for both the ticker and SPY. This stops the council getting credit for after-hours jumps (for example earnings released after 16:00 ET) that nobody could buy at the close, and avoids miscounting ex-dividend drops as losses. Close-to-close is still stored as a secondary number.
 - **Scored against SPY as well.** Each outcome also records whether the stock beat SPY over the window (`hit_vs_spy`, `brier_vs_spy`), which measures stock-picking rather than riding the market.
 - **Honest error bars.** Every metric now comes with a 95% block-bootstrap interval; a criterion only passes when the whole interval clears the bar.
 - **Two new candidate strategies**, recorded daily on the 30-stock universe at no API cost: `reversal` and `news_split` (see How It Works below).
 - **Every strategy tried is logged** in [docs/strategies-tried.md](docs/strategies-tried.md), with the ideas ruled out and a cost check.
+- **Reliability & Windows fixes.** Fixed a POSIX-only date format (`%-d`) that crashed English-mode dashboard pages on Windows and added Windows to CI; split `run_daily` into price-sources-first + time-capped council (10 min/session, 40 min budget) so LLM rate limits never block price data; paced Gemini calls in `daily.yml` (2 concurrent, 4.5s interval, 60 min timeout + fallback crons at 22:15 & 23:45 UTC); hardened `run_daily` retries so missing baselines/candidates/`combined` backfill without re-running `quant`/`council`; deduplicated price indices in return scoring; made ledger downloads atomic.
 
 These rules were changed before any signal was scored, and are frozen from 4 Dec, when the first signals reach their horizon.
 
@@ -111,7 +112,8 @@ The dashboard reads `TRADING_SIM_LEDGER`, else `data/ledger.db`, else downloads 
 
 - **Small and young sample.** Five council tickers, 30 quant tickers, a few days of data. Weeks of daily runs are needed before any number is meaningful.
 - **No historical news.** yfinance only gives recent headlines, so the council cannot be backtested; it can only be measured forward.
-- **LLM cost and quota.** The council makes 6–10 calls per ticker per day on the Gemini free tier, which limits how many tickers it can cover.
+- **LLM cost and quota.** With 1 debate round, the council makes **16 LLM calls per ticker per day** (1 researcher + 5 blind votes + 5 debate turns + 5 final votes; ~15k prompt / ~1.7k output tokens observed on 30 Nov) on the Gemini free tier, which limits how many tickers it can cover and caused 3 of 5 tickers to time out before pacing was added.
+- **Simplified cost & calibration model.** Scoring charges a flat 0.1% round-trip cost and does not model short-borrow fees or FX (~0.3% realistic for a Thai retail account; see [docs/strategies-tried.md](docs/strategies-tried.md)). Also, `brier_vs_spy` evaluates `prob_up` (defined as P(return > 0)) against beating SPY directly, which is slightly conservative because SPY has positive drift.
 - **Paper only.** Trades go to a local paper broker. Alpaca and Binance are not connected, by design, until an edge is shown.
 - **Not investment advice.** This is a research project.
 
