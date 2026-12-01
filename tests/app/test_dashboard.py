@@ -72,6 +72,18 @@ def test_markers_sorted_and_skip_flat(sample):
     assert len(m) == int(((sig["ticker"] == "AAPL") & (sig["direction"] != "flat")).sum())
 
 
+def test_fmt_date_cross_platform(monkeypatch):
+    from app.views import common
+
+    d = date(2026, 12, 1)
+    monkeypatch.setattr(common, "lang", lambda: "en")
+    assert common.fmt_date(d) == "Dec 1"
+    assert common.fmt_date(d, year=True) == "Dec 1, 2026"
+    monkeypatch.setattr(common, "lang", lambda: "th")
+    assert common.fmt_date(d) == "1 ธ.ค."
+    assert common.fmt_date(d, year=True) == "1 ธ.ค. 2026"
+
+
 def _run(page: str, lang: str = "th") -> AppTest:
     at = AppTest.from_file(MAIN, default_timeout=60)
     at.session_state["lang"] = lang

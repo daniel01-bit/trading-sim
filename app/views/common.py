@@ -30,7 +30,7 @@ def direction_pill(direction: str) -> str:
 def fmt_date(d: date, year: bool = False) -> str:
     if lang() == "th":
         return f"{d.day} {TH_MONTHS[d.month - 1]}" + (f" {d.year}" if year else "")
-    return d.strftime("%b %-d" + (", %Y" if year else ""))
+    return f"{d.strftime('%b')} {d.day}" + (f", {d.year}" if year else "")
 
 
 def fmt_run(dt_utc: datetime) -> str:

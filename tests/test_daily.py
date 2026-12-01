@@ -271,3 +271,38 @@ def test_run_daily_records_candidates(tmp_path):
                   get_prices=lambda t: _frame(ohlcv), run_council=None)
     )
     assert no_news.recorded["reversal"] == ["AAPL"] and no_news.recorded["news_split"] == []
+
+
+def test_tradable_return_handles_duplicate_dates():
+    from trading_sim.daily import tradable_return
+
+    idx = pd.bdate_range("2026-11-02", periods=8)
+    px = pd.DataFrame({"Open": np.arange(200.0, 208.0), "Close": np.arange(100.0, 108.0)}, index=idx)
+    dup = pd.concat([px.iloc[:2], px])  # duplicate early bars (as yfinance occasionally emits)
+    assert tradable_return(dup, date(2026, 11, 2), 5) == pytest.approx(105 / 201 - 1)
+
+
+def test_run_daily_retry_backfills_missing_candidates_and_combined():
+    from datetime import datetime, timezone
+
+    ohlcv = _ohlcv("uptrend")
+    spy_o = _ohlcv("sideways")
+    pick = lambda t: spy_o if t == "SPY" else ohlcv  # noqa: E731
+    as_of = ohlcv["close"].index[-1].date()
+    win = (datetime(2000, 1, 1, tzinfo=timezone.utc), datetime(2100, 1, 1, tzinfo=timezone.utc))
+    led = Ledger()
+    led.record(Signal(ticker="AAPL", as_of=as_of, source=Source.QUANT, prob_up=0.4))
+    led.record(Signal(ticker="AAPL", as_of=as_of, source=Source.COUNCIL, prob_up=0.6))
+
+    async def boom(ticker):
+        raise AssertionError("council must not re-run when already recorded")
+
+    report = asyncio.run(
+        run_daily(ledger=led, tickers=["AAPL"], as_of=as_of, get_ohlcv=pick,
+                  get_prices=lambda t: _frame(ohlcv), run_council=boom,
+                  get_news=lambda t: [], news_window=win)
+    )
+    assert report.recorded["quant"] == [] and report.recorded["council"] == []
+    assert report.recorded["combined"] == ["AAPL"]
+    assert report.recorded["reversal"] == ["AAPL"] and report.recorded["news_split"] == ["AAPL"]
+    assert led.list_signals(source="combined").iloc[0]["prob_up"] == pytest.approx(0.5)
