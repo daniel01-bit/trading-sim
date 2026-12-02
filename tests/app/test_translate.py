@@ -68,6 +68,8 @@ def _council_page(lang, monkeypatch, key=None):
     at.run()
     at.switch_page("views/council.py").run()
     assert not at.exception, at.exception
+    at.button(key="daily_council_toggle").click().run()
+    assert not at.exception, at.exception
     return at
 
 

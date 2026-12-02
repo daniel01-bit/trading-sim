@@ -223,6 +223,9 @@ def test_every_page_follows_my_stocks(monkeypatch, tmp_path):
     at.switch_page("views/council.py").run()
     assert not at.exception, at.exception
     assert at.multiselect(key="run_sel").value == ["NVDA", "ZZZZ"]   # run picker starts from My stocks
+    assert len(at.selectbox) == 1                                    # daily council is hidden by default (only sidebar provider selectbox)
+    at.button(key="daily_council_toggle").click().run()
+    assert not at.exception, at.exception
     assert set(at.selectbox[0].options) <= {"NVDA", "ZZZZ"}
 
 
@@ -265,3 +268,26 @@ def test_list_runs_ignores_stray_json_files(monkeypatch, tmp_path):
     assert len(docs) == 1 and docs[0]["ticker"] == "NVDA"
     at.switch_page("views/history.py").run()
     assert not at.exception, at.exception
+
+
+def test_daily_council_toggle_and_persona_labels(monkeypatch, tmp_path):
+    """Daily council starts collapsed, toggles open/closed, and drops leading 'The ' on bar labels."""
+    from trading_sim.council.personas import INVESTOR_PERSONAS
+
+    at = _page(monkeypatch, tmp_path)
+    assert not at.exception, at.exception
+    assert not at.session_state.get("show_daily_council")
+    at.button(key="daily_council_toggle").click().run()
+    assert not at.exception, at.exception
+    assert at.session_state["show_daily_council"] is True
+    at.button(key="daily_council_toggle").click().run()
+    assert not at.exception, at.exception
+    assert at.session_state["show_daily_council"] is False
+
+    # verify leading 'The ' is stripped for real council personas
+    src = (ROOT / "app" / "views" / "council.py").read_text(encoding="utf-8")
+    fn_src = src[src.index("def _persona_short"):src.index("# ---- 2.")]
+    ns: dict = {}
+    exec(compile(fn_src, "persona_short", "exec"), ns)
+    labels = [ns["_persona_short"](p.name) for p in INVESTOR_PERSONAS]
+    assert all(lbl != "The" for lbl in labels) and len(set(labels)) == len(INVESTOR_PERSONAS)

@@ -139,11 +139,32 @@ if job is not None and job.state != "running":
                 if meta.get("headlines"):
                     st.markdown("**" + tr("headlines") + "**\n\n" + "\n".join(f"- {th(h)}" for h in meta["headlines"]))
 
+def _persona_short(name: str) -> str:
+    """Short bar-chart label: drop leading 'The ' so real personas don't all become 'The'."""
+    parts = [w for w in str(name or "?").split() if w]
+    if len(parts) > 1 and parts[0].lower() == "the":
+        parts = parts[1:]
+    return parts[0] if parts else "?"
+
+
 # ---- 2. official daily council (ledger) -----------------------------------------------------
 c = ctx()
 allsig = c["signals"]
 sig = allsig[allsig["source"] == "council"]
-st.subheader(t("Daily council (scored)", "Council รอบรายวัน (นับคะแนน)"))
+show_daily = bool(ss.get("show_daily_council", False))
+h_title, h_btn = st.columns([4, 1], vertical_alignment="center")
+with h_title:
+    st.subheader(t("Daily council (scored)", "Council รอบรายวัน (นับคะแนน)"))
+with h_btn:
+    lbl = t("Hide", "ซ่อน") if show_daily else t("Show", "แสดง")
+    ico = ":material/expand_less:" if show_daily else ":material/expand_more:"
+    if st.button(lbl, icon=ico, key="daily_council_toggle", use_container_width=True):
+        ss["show_daily_council"] = not show_daily
+        st.rerun()
+if not show_daily:
+    st.caption(t("Hidden by default. Click Show to inspect the scored daily council from the ledger.",
+                 "ซ่อนไว้เป็นค่าเริ่มต้น กดปุ่ม แสดง เพื่อดูผล Council รอบรายวันจาก ledger"))
+    st.stop()
 if sig.empty:
     st.info(tr("no_data"))
     st.stop()
@@ -170,7 +191,7 @@ with st.container(key="hero_council"):
     if votes:
         probs = [float(v.get("prob_up", 0.5)) for v in votes]
         strongest = max(range(len(probs)), key=lambda i: abs(probs[i] - 0.5))
-        theme.hero_bars(probs, [str(v.get("persona", "?")).split()[0] for v in votes], highlight=strongest,
+        theme.hero_bars(probs, [_persona_short(v.get("persona", "?")) for v in votes], highlight=strongest,
                         tag=f"{probs[strongest]:.2f}", scale=1.0, midline="0.50")
 
 theme.action_cards([card_for(ticker, float(row["prob_up"]), float(row["confidence"]), votes,
