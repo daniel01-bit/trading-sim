@@ -53,6 +53,17 @@ def server_key(provider: str) -> str:
     return os.environ.get(env, "").strip() if env else ""
 
 
+def ollama_allowed(host: str | None) -> bool:
+    """Ollama takes a URL the viewer types and the server then calls it. On a public deployment that lets anyone
+    point the server at any address and feed back whatever text they like, so it is only offered on localhost or
+    when the owner opts in with TRADING_SIM_ALLOW_SERVER_KEY=1 (a private deployment)."""
+    return server_key_allowed(host)
+
+
+def providers_for(host: str | None) -> list[str]:
+    return [p for p in PROVIDERS if p != "ollama" or ollama_allowed(host)]
+
+
 def resolve_key(provider: str, typed: str | None, host: str | None) -> tuple[str, str]:
     """(key, where) — where is 'typed', 'server' or '' when no key is usable."""
     typed = (typed or "").strip()

@@ -1,8 +1,9 @@
 """Thai translation of the council's own words (persona reasons, summary, headlines) when the site is in Thai.
 
 The council writes in English. When the viewer picks Thai, the texts on the page are sent in one batch to the AI
-provider whose key is in the sidebar, and the answers are kept (in memory and in the runs folder) so the same text
-is never paid for twice. Without a key the English stays and a one-line hint says how to get Thai.
+provider whose key is in the sidebar, and the answers are kept in that viewer's session only (never shared with other
+viewers or written to disk, since they come from a source the viewer controls), so a text is paid for once per
+session. Without a key the English stays and a one-line hint says how to get Thai.
 Nothing here touches the ledger, and the key is never shown or logged: a failure shows a generic message.
 """
 
@@ -11,8 +12,6 @@ from __future__ import annotations
 import asyncio
 import json
 import re
-import threading
-from pathlib import Path
 
 import streamlit as st
 from pydantic import BaseModel
@@ -21,7 +20,6 @@ from app.i18n import lang
 
 BATCH = 20
 _THAI = re.compile(r"[฀-๿]")
-_LOCK = threading.Lock()
 
 SYSTEM_PROMPT = (
     "You translate stock-market commentary from English into natural, clear Thai for retail investors. "
@@ -34,27 +32,10 @@ class Translations(BaseModel):
     items: list[str]
 
 
-def _file() -> Path:
-    from app import runs
-    return runs.runs_dir() / "translations_th.json"
-
-
-@st.cache_resource(show_spinner=False)
 def _store() -> dict[str, str]:
-    """English -> Thai, shared by every viewer of this app process (the texts are public council output)."""
-    try:
-        return dict(json.loads(_file().read_text(encoding="utf-8")))
-    except Exception:
-        return {}
-
-
-def _save(store: dict[str, str]) -> None:
-    try:
-        p = _file()
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(store, ensure_ascii=False), encoding="utf-8")
-    except Exception:
-        pass
+    """English -> Thai for THIS viewer only. The translation comes from the viewer's own key (or, locally, their
+    own Ollama URL), so it must never reach other viewers: no shared cache, no file."""
+    return st.session_state.setdefault("_tr_th", {})
 
 
 def needs_translation(text: str) -> bool:
@@ -106,9 +87,7 @@ def prefetch(texts) -> None:
         except Exception:  # never show the error text: it could carry the key
             st.caption("แปลเป็นไทยไม่สำเร็จ ตอนนี้แสดงเป็นภาษาอังกฤษไปก่อน (ลองเปลี่ยนโมเดลหรือ key ที่แถบซ้าย)")
             return
-    with _LOCK:
-        store.update(zip(todo, done))
-        _save(store)
+    store.update(zip(todo, done))
 
 
 def th(text) -> str:

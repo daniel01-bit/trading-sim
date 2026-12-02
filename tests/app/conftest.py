@@ -23,7 +23,6 @@ def _no_live_prices(monkeypatch, tmp_path):
     import app.translate as tl
     from app import runs
     monkeypatch.setenv(runs.RUNS_ENV, str(tmp_path / "runs"))
-    tl._store.clear()
 
     def _no_ai(*a, **k):
         raise AssertionError("translate() called without a fake")
