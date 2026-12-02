@@ -117,14 +117,17 @@ with st.container(key="sheet_guide_read"):
 with st.container(key="sheet_guide_tips"):
     theme.sheet_head(t("Tips and limits", "เคล็ดลับและข้อจำกัด"))
     st.markdown(t(
-        "- **Dark mode and language** are the switches pinned at the top of every page.\n"
+        "- **Dark mode and language** are the switches pinned at the top of every page. In Thai, the council's "
+        "reasons, summary and headlines are translated by the AI whose key is in the sidebar (once per text; "
+        "without a key they stay in English).\n"
         "- **Filters** (date range, stocks, sources) are in the sidebar on Today, Council and Quant.\n"
         "- To **see everything** the daily run covers, clear *My stocks* on Today.\n"
         "- Up to **5 stocks per run**. Each AI run uses your provider's tokens; Gemini has a free tier.\n"
         "- Runs started here are kept until the app restarts. Download the JSON from History to keep one.\n"
         "- The daily run happens after each US trading day, around 04:30 Thai time.\n"
         "- This is an experiment. Nothing here is investment advice.",
-        "- **โหมดมืดและภาษา** เป็นปุ่มที่ปักไว้ด้านบนของทุกหน้า\n"
+        "- **โหมดมืดและภาษา** เป็นปุ่มที่ปักไว้ด้านบนของทุกหน้า เมื่อเลือกภาษาไทย เหตุผล บทสรุป และหัวข้อข่าวของ council "
+        "จะถูกแปลเป็นไทยโดย AI ตาม key ที่ใส่ไว้ที่แถบซ้าย (แปลครั้งเดียวต่อข้อความ ถ้าไม่มี key จะแสดงเป็นภาษาอังกฤษ)\n"
         "- **ตัวกรอง** (ช่วงวันที่ หุ้น แหล่งสัญญาณ) อยู่ที่แถบซ้ายในหน้า วันนี้ Council และ Quant\n"
         "- ถ้าอยาก **ดูทุกหุ้น** ที่ระบบรันรายวัน ให้ลบหุ้นในช่อง *หุ้นที่ฉันสนใจ* ที่หน้าวันนี้ออกให้หมด\n"
         "- รันได้ **ครั้งละไม่เกิน 5 ตัว** ทุกครั้งที่ให้ AI วิเคราะห์จะใช้ token ของเจ้าที่คุณใส่ key (Gemini มีแบบฟรี)\n"

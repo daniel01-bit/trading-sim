@@ -10,6 +10,7 @@ import streamlit as st
 
 from app import charts, data, runs, theme
 from app.scores import cached_scores, scoreboard_ci_fast
+from app.translate import council_texts, prefetch, th
 from app import council_run as cr
 from app.i18n import lang, tr
 from app.views.common import axis_labels, ctx, fmt_date, source_names
@@ -151,13 +152,14 @@ def render_history() -> None:
         action, why = cr.recommend(x["prob"], x["conf"], x["votes"])
         theme.action_cards([theme.action_card(x["ticker"], action, tr(action), tr(f"why_{why}"),
                                               f"{x['when']} · prob {x['prob']:.2f}")])
+        prefetch(council_texts(x["meta"]))
         for v in x["votes"] or []:
             st.markdown(f"**{v.get('persona', '?')}** · {tr(v.get('vote', 'flat'))} · {float(v.get('prob_up', 0.5)):.2f}"
-                        f"  \n{v.get('reason', '')}")
+                        f"  \n{th(v.get('reason', ''))}")
         if x["meta"].get("summary"):
-            st.markdown("**" + tr("summary") + "**  \n" + str(x["meta"]["summary"]))
+            st.markdown("**" + tr("summary") + "**  \n" + th(x["meta"]["summary"]))
         if x["meta"].get("headlines"):
-            st.markdown("**" + tr("headlines") + "**\n\n" + "\n".join(f"- {h}" for h in x["meta"]["headlines"]))
+            st.markdown("**" + tr("headlines") + "**\n\n" + "\n".join(f"- {th(h)}" for h in x["meta"]["headlines"]))
         if x["kind"] == "dashboard":
             js = runs.session_json(x["id"])
             if js:
