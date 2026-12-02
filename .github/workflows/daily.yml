@@ -5,11 +5,15 @@
 name: daily
 on:
   schedule:
-    - cron: "30 21 * * 1-5"   # 21:30 UTC, after the US close (04:30 Bangkok time)
-    # GitHub can delay or drop scheduled runs under load. Two fallbacks the same UTC day; a run
-    # skips tickers already recorded for as_of, so a repeat only fills gaps.
-    - cron: "15 22 * * 1-5"
-    - cron: "45 23 * * 1-5"
+    - cron: "37 21 * * 1-5"   # ~21:37 UTC, after the US close (04:37 Bangkok time)
+    # GitHub delays or drops scheduled runs under load (1 Dec: none of three fired; one from the day
+    # before ran 12 h late). Off-the-hour minutes are less congested. Each later run only fills gaps
+    # and exits 0 when as_of is already recorded. The council needs as_of == today (UTC), so the
+    # retries stay before midnight UTC.
+    - cron: "11 22 * * 1-5"
+    - cron: "43 22 * * 1-5"
+    - cron: "19 23 * * 1-5"
+    - cron: "49 23 * * 1-5"
   workflow_dispatch:
     inputs:
       no_council:

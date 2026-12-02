@@ -52,6 +52,7 @@ def main() -> int:
 
     from trading_sim.daily import run_daily
     from trading_sim.ledger import Ledger
+    from trading_sim.signals.schema import Source
     from trading_sim.quant.data import fetch_ohlcv
     from trading_sim.quant.universe import LIQUID_UNIVERSE_30
 
@@ -131,10 +132,17 @@ def main() -> int:
                     get_prices=get_prices,
                     run_council=run_council,
                 )
+                # a repeat run (fallback cron, late schedule) finds as_of already recorded: not a failure
+                already = not ledger.list_signals(start=as_of, end=as_of, source=Source.QUANT).empty
             finally:
                 ledger.close()
             print("\n".join(report.lines()))
-            return 0 if any(report.recorded.values()) or report.scored else 1
+            if any(report.recorded.values()) or report.scored:
+                return 0
+            if already and not any(report.failed.values()):
+                print(f"as_of {as_of} was already recorded by an earlier run; nothing new to do.")
+                return 0
+            return 1
 
     return asyncio.run(go())
 
