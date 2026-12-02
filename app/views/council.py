@@ -7,6 +7,7 @@ import streamlit as st
 
 from app import council_run as cr
 from app import picker, runs, theme
+from app.translate import council_texts, prefetch, th
 from app.i18n import lang, tr
 from app.views.common import bar_color, ctx, fmt_date, price_chart
 from app.views.keys_panel import current as current_key
@@ -118,6 +119,7 @@ job_status()
 job = runs.get(ss.get("job_id"))
 if job is not None and job.state != "running":
     docs = [d for d in runs.list_runs() if d["id"] in set(job.run_ids)]
+    prefetch([x for d in docs if d.get("ok") for x in council_texts(d["signal"]["meta"])])
     with st.container(key="sheet_result"):
         theme.sheet_head(t("What to do", "ควรทำอะไร"), f"{job.started_utc} · {job.provider}")
         if job.error:
@@ -131,11 +133,11 @@ if job is not None and job.state != "running":
             meta = d["signal"]["meta"]
             with st.expander(f"{d['ticker']} · " + t("votes, headlines and summary", "โหวต ข่าว และสรุป")):
                 for v in meta.get("votes", []):
-                    st.markdown(f"**{v['persona']}** · {tr(v['vote'])} · {v['prob_up']:.2f}  \n{v['reason']}")
+                    st.markdown(f"**{v['persona']}** · {tr(v['vote'])} · {v['prob_up']:.2f}  \n{th(v['reason'])}")
                 if meta.get("summary"):
-                    st.markdown("**" + tr("summary") + "**  \n" + str(meta["summary"]))
+                    st.markdown("**" + tr("summary") + "**  \n" + th(meta["summary"]))
                 if meta.get("headlines"):
-                    st.markdown("**" + tr("headlines") + "**\n\n" + "\n".join(f"- {h}" for h in meta["headlines"]))
+                    st.markdown("**" + tr("headlines") + "**\n\n" + "\n".join(f"- {th(h)}" for h in meta["headlines"]))
 
 # ---- 2. official daily council (ledger) -----------------------------------------------------
 c = ctx()
@@ -157,6 +159,7 @@ with st.container(key="hero_council"):
     row = sig[(sig["ticker"] == ticker) & (sig["as_of"] == as_of)].iloc[0]
     meta = row["meta"] if isinstance(row.get("meta"), dict) else {}
     votes = meta.get("votes") or []
+    prefetch(council_texts(meta))
     usage = meta.get("llm_usage") or {}
     tok = (usage.get("prompt_tokens") or 0) + (usage.get("output_tokens") or 0)
     usage_txt = f" · {usage.get('calls', 0)} {tr('llm_calls')} · {tok:,} {tr('tokens')}" if usage else ""
@@ -181,7 +184,7 @@ with st.container(key="sheet_votes"):
     for v in votes:
         d = v.get("vote", "flat")
         prob = v.get("prob_up")
-        reason = str(v.get("reason", ""))
+        reason = th(v.get("reason", ""))
         short = reason if len(reason) <= 90 else reason[:87] + "…"
         has_p = isinstance(prob, (int, float))
         items.append(theme.row_html(
@@ -190,17 +193,17 @@ with st.container(key="sheet_votes"):
             f"{prob:.0%}" if has_p else "",
         ))
     theme.rows(items)
-    if any(len(str(v.get("reason", ""))) > 90 for v in votes):
+    if any(len(th(v.get("reason", ""))) > 90 for v in votes):
         with st.expander(tr("read_reasons")):
             for v in votes:
-                st.markdown(f"**{v.get('persona', '?')}** · {tr(v.get('vote', 'flat'))}\n\n{v.get('reason', '')}")
+                st.markdown(f"**{v.get('persona', '?')}** · {tr(v.get('vote', 'flat'))}\n\n{th(v.get('reason', ''))}")
 
 with st.container(key="sheet_news"):
     theme.sheet_head(tr("headlines"))
     heads = meta.get("headlines") or []
-    st.markdown("\n".join(f"- {h}" for h in heads) if heads else f"_{tr('no_detail')}_")
+    st.markdown("\n".join(f"- {th(h)}" for h in heads) if heads else f"_{tr('no_detail')}_")
     theme.sheet_head(tr("summary"))
-    st.markdown(meta.get("summary") or f"_{tr('no_detail')}_")
+    st.markdown(th(meta.get("summary")) or f"_{tr('no_detail')}_")
 
 with st.container(key="sheet_council_chart"):
     theme.sheet_head(tr("price_chart"), ticker)
