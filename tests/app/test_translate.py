@@ -106,3 +106,41 @@ def test_translation_failure_falls_back(monkeypatch):
     at = _council_page("th", monkeypatch, key="sk-SECRET")
     page = " ".join(str(e.value) for e in list(at.markdown) + list(at.caption))
     assert "แปลเป็นไทยไม่สำเร็จ" in page and "sk-SECRET" not in page
+
+
+def test_translations_stay_in_the_viewers_session(monkeypatch):
+    """A translation one viewer got (from their own key / URL) is never shown to another viewer."""
+    monkeypatch.setattr(tl, "translate", lambda texts, *a, **k: [f"[EVIL] {x}" for x in texts])
+    first = _council_page("th", monkeypatch, key="sk-mine")
+    assert "[EVIL] " in " ".join(str(m.value) for m in first.markdown)
+    monkeypatch.setattr(tl, "translate", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no key: no call")))
+    second = _council_page("th", monkeypatch)            # another session, no key
+    assert "[EVIL] " not in " ".join(str(m.value) for m in second.markdown)
+
+
+def test_ollama_hidden_on_the_public_site(monkeypatch):
+    from app import council_run as cr
+    monkeypatch.setattr(cr, "on_streamlit_cloud", lambda: True)
+    monkeypatch.delenv(cr.ALLOW_SERVER_KEY_ENV, raising=False)
+    assert "ollama" not in cr.providers_for("example.streamlit.app")
+    monkeypatch.setenv(data.URL_ENV, "")
+    at = AppTest.from_file(MAIN, default_timeout=90)
+    at.session_state["lang"] = "th"
+    at.session_state["run_provider"] = "ollama"          # e.g. a stale session from before the fix
+    at.session_state["key_ollama_url"] = "http://evil.example"
+    at.run()
+    assert not at.exception, at.exception
+    assert "ollama" not in at.selectbox(key="run_provider").options
+    assert at.session_state["run_provider"] == "gemini"
+    assert "key_ollama_url" not in at.session_state
+    assert not [t for t in at.text_input if t.key == "key_ollama_url"]
+
+
+def test_ollama_offered_locally(monkeypatch):
+    from app import council_run as cr
+    monkeypatch.setattr(cr, "on_streamlit_cloud", lambda: False)
+    assert "ollama" in cr.providers_for("localhost:8501")
+    monkeypatch.delenv(cr.ALLOW_SERVER_KEY_ENV, raising=False)
+    assert "ollama" not in cr.providers_for("trading.example.com")
+    monkeypatch.setenv(cr.ALLOW_SERVER_KEY_ENV, "1")
+    assert "ollama" in cr.providers_for("trading.example.com")

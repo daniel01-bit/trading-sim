@@ -29,6 +29,8 @@ def current() -> dict:
     """What the council run should use: provider, model, key, base_url, where the key came from."""
     ss = st.session_state
     provider = ss.get("run_provider") or "gemini"
+    if provider not in cr.providers_for(_host()):  # e.g. Ollama on the public site: never usable
+        return {"provider": provider, "model": "", "key": "", "where": "", "base_url": "", "ready": False}
     typed = ss.get(f"key_{provider}", "") if provider != "ollama" else ""
     key, where = cr.resolve_key(provider, typed, _host())
     return {"provider": provider, "model": ss.get(f"model_{provider}") or cr.default_model(provider),
@@ -37,10 +39,14 @@ def current() -> dict:
 
 
 def api_key_panel() -> None:
+    allowed = cr.providers_for(_host())
+    if st.session_state.get("run_provider") not in (None, *allowed):
+        st.session_state["run_provider"] = allowed[0]
+        st.session_state.pop("key_ollama_url", None)
     cur = current()
     icon = ":material/check_circle:" if cur["ready"] else ":material/key:"
     with st.expander("API key", icon=icon, expanded=not cur["ready"]):
-        provider = st.selectbox(_t("Provider", "ผู้ให้บริการ"), list(cr.PROVIDERS), key="run_provider",
+        provider = st.selectbox(_t("Provider", "ผู้ให้บริการ"), allowed, key="run_provider",
                                 format_func={p: v["label"] for p, v in cr.PROVIDERS.items()}.get)
         if provider == "ollama":
             st.text_input("OLLAMA_BASE_URL", key="key_ollama_url", placeholder="http://localhost:11434")
