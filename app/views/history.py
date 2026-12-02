@@ -90,9 +90,12 @@ def history_rows(frames, dashboard_runs: list[dict]) -> list[dict]:
     """One list, newest first: dashboard runs (preview) and daily council signals (scored)."""
     out = []
     for d in dashboard_runs:
+        rid = d.get("id") if isinstance(d, dict) else None
+        if not isinstance(rid, str) or not rid:
+            continue
         sig = d.get("signal") or {}
-        out.append({"id": d["id"], "kind": "dashboard", "ticker": d.get("ticker", "?"), "when": d.get("finished_utc", ""),
-                    "sort": d["id"][:15], "ok": d.get("ok", False), "prob": sig.get("prob_up"),
+        out.append({"id": rid, "kind": "dashboard", "ticker": d.get("ticker", "?"), "when": d.get("finished_utc", ""),
+                    "sort": rid[:15], "ok": d.get("ok", False), "prob": sig.get("prob_up"),
                     "conf": sig.get("confidence"), "votes": (sig.get("meta") or {}).get("votes"),
                     "meta": sig.get("meta") or {}, "error": d.get("error", ""), "hit": None,
                     "model": d.get("model", "")})

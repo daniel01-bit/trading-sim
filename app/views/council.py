@@ -118,13 +118,13 @@ job_status()
 
 job = runs.get(ss.get("job_id"))
 if job is not None and job.state != "running":
-    docs = [d for d in runs.list_runs() if d["id"] in set(job.run_ids)]
+    docs = [d for d in runs.list_runs() if d.get("id") in set(job.run_ids)]
     prefetch([x for d in docs if d.get("ok") for x in council_texts(d["signal"]["meta"])])
     with st.container(key="sheet_result"):
         theme.sheet_head(t("What to do", "ควรทำอะไร"), f"{job.started_utc} · {job.provider}")
         if job.error:
             st.error(job.error)
-        theme.action_cards([run_card(d) for d in sorted(docs, key=lambda d: d["ticker"])])
+        theme.action_cards([run_card(d) for d in sorted(docs, key=lambda d: d.get("ticker", ""))])
         st.caption(tr("not_advice") + " " + t("These runs are saved in History and are not scored.",
                                               "ผลรอบนี้บันทึกไว้ในหน้า ประวัติ และไม่ถูกนับคะแนน"))
         for d in docs:

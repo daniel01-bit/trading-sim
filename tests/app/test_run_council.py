@@ -246,3 +246,22 @@ def test_dark_mode_and_language_survive_a_run(monkeypatch, tmp_path):
     at.run()
     assert at.session_state["dark"] is True and at.session_state["lang"] == "en"
     assert at.toggle(key="dark_toggle").value is True and at.radio(key="lang_radio").value == "en"
+
+
+def test_list_runs_ignores_stray_json_files(monkeypatch, tmp_path):
+    """Leftover non-run JSON files (e.g. legacy translations_th.json) must not crash Council or History."""
+    from app import runs
+    (tmp_path / "translations_th.json").write_text('{"Strong momentum": "โมเมนตัมแรง"}', encoding="utf-8")
+    (tmp_path / "stray_list.json").write_text("[1, 2, 3]", encoding="utf-8")
+    (tmp_path / "broken.json").write_text("{not json", encoding="utf-8")
+    monkeypatch.setattr(cr, "run", _fake_runner)
+    at = _page(monkeypatch, tmp_path)
+    at.text_input(key="key_gemini").input("sk-1").run()
+    at.button(key="run_go").click().run()
+    _wait(at.session_state["job_id"])
+    at.switch_page("views/council.py").run()
+    assert not at.exception, at.exception
+    docs = runs.list_runs()
+    assert len(docs) == 1 and docs[0]["ticker"] == "NVDA"
+    at.switch_page("views/history.py").run()
+    assert not at.exception, at.exception

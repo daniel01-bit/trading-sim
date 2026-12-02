@@ -39,9 +39,14 @@ def save(result: cr.RunResult, provider: str, model: str) -> str:
            "finished_utc": result.finished_utc or datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
            "signal": sig, "usage": result.usage, "error": result.error,
            "action": action if result.ok else "", "action_reason": why if result.ok else ""}
-    (runs_dir() / f"{rid}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    out_dir = runs_dir()
+    tmp = out_dir / f"{rid}.json.tmp"
+    tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, out_dir / f"{rid}.json")
     if result.record_json:
-        (runs_dir() / f"{rid}.session.json").write_text(result.record_json, encoding="utf-8")
+        stmp = out_dir / f"{rid}.session.json.tmp"
+        stmp.write_text(result.record_json, encoding="utf-8")
+        os.replace(stmp, out_dir / f"{rid}.session.json")
     return rid
 
 
@@ -51,10 +56,12 @@ def list_runs() -> list[dict]:
         if f.name.endswith(".session.json"):
             continue
         try:
-            out.append(json.loads(f.read_text(encoding="utf-8")))
+            doc = json.loads(f.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-    return sorted(out, key=lambda d: d.get("id", ""), reverse=True)
+        if isinstance(doc, dict) and isinstance(doc.get("id"), str) and doc["id"] and isinstance(doc.get("ticker"), str):
+            out.append(doc)
+    return sorted(out, key=lambda d: d["id"], reverse=True)
 
 
 def session_json(rid: str) -> str:
