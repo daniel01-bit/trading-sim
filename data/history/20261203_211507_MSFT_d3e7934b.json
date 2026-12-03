@@ -1,0 +1,340 @@
+{
+  "schema_version": "2.3",
+  "session_id": "d3e7934b",
+  "created_at_utc": "2026-12-03T21:15:07Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Morgan Stanley 'Bullish' On 2027 AI Enterprise Spending, Names These Stocks Winners",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-03T17:41:09Z",
+      "summary": "Morgan Stanley expects AI spending growth to accelerate in 2027.",
+      "url": "https://www.investors.com/news/technology/ai-stocks-amazon-stock-ai-outlook-2027-morgan-stanley/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.666,
+      "allocated_chars": 147
+    },
+    {
+      "title": "Snowflake stock soars on solid Q3 revenue, expanded Microsoft deal",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-02T22:00:11Z",
+      "summary": "Snowflake shares popped in after hours trading Wednesday thanks to solid revenue and an expansion of its deal with Microsoft.",
+      "url": "https://finance.yahoo.com/markets/article/snowflake-stock-soars-on-solid-q3-revenue-expanded-microsoft-deal-220011428.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.507,
+      "allocated_chars": 191
+    },
+    {
+      "title": "Snowflake Admits It: “AI Margins Are Lower.” The Microsoft Contract Is Great News, But It Can’t Save Snowflake From a Less-Profitable Future",
+      "publisher": "TIKR",
+      "published_at": "2026-12-03T20:35:40Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/snowflake-admits-it-ai-margins-are-lower-the-microsoft-contract-is-great-news-but-it-cant-save-snowflake-from-a-less-profitable-future?ref=yahoofinance&tlnk=yf-261203-jh3gpr3q",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 140
+    },
+    {
+      "title": "Qualtrics appoints Microsoft, Amazon veteran chief customer officer",
+      "publisher": "CX Dive",
+      "published_at": "2026-12-03T20:26:00Z",
+      "summary": "Gabriele Masili will lead the company’s post-sales…",
+      "url": "https://www.customerexperiencedive.com/news/qualtrics-appoints-former-microsoft-amazon-executive-chief-customer-office/876322/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Cloudflare CEO’s Ominous Cryptography Tweet Nukes Bitcoin",
+      "publisher": "Moby",
+      "published_at": "2026-12-03T19:34:47Z",
+      "summary": "Bitcoin fell almost $10,000 last night after the NSA to Elon…",
+      "url": "https://app.moby.co/home/news/news-cloudflare-ceos-ominous-cryptography-tweet-nukes-bitcoin?utm_source=yahoo_finance&utm_medium=rss",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-03T21:13:52Z",
+    "price_start_7d": 489.93,
+    "price_start_date": "2026-11-25",
+    "price_end": 467.11,
+    "price_end_date": "2026-12-03",
+    "price_change_7d_pct": -4.66,
+    "executive_summary": "Microsoft Corporation shares declined 4.66% over the past seven days, moving from $489.93 to $467.11. Recent developments include an expanded business partnership with Snowflake and positive broader industry outlooks regarding enterprise AI spending for 2027.",
+    "verified_facts": [
+      "[T2] Morgan Stanley projects that AI enterprise spending growth will accelerate in the year 2027.",
+      "[T2] Snowflake expanded its business deal with Microsoft, coinciding with solid Q3 revenue results."
+    ],
+    "key_catalysts": [
+      "Expanded partnership agreement with Snowflake.",
+      "Positive institutional outlook from Morgan Stanley regarding accelerated enterprise AI spending growth."
+    ],
+    "key_risks": [
+      "Broader stock price downward momentum (-4.66% over the 7-day period)."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 60.8,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "We are looking at massive AI hype with Morgan Stanley projecting accelerated enterprise AI spending for 2027, plus a fresh business expansion deal with Snowflake. Sure, the stock dipped 4.66% over the last seven days, but that just means it is a massive dip-buying opportunity before the crowd piles back in on the AI momentum!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 5,
+      "reasoning": "The recent 4.66% price drop is short-term market noise that does not impair Microsoft's long-term intrinsic earning power or its durable competitive moat in cloud computing and enterprise AI. With foundational drivers like the expanded Snowflake partnership and accelerating 2027 enterprise AI spending remaining intact, there is no fundamental justification to panic-sell or aggressively buy based on weekly sentiment."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news like expanded Snowflake partnerships and speculative 2027 enterprise AI spending forecasts are already fully priced in, while the stock breaks down with a 4.66% drop. Management is spinning a growth narrative, but hidden landmines in capital expenditure ROI and mounting competitive erosion threaten near-term margins. I am shorting this vulnerability before the market wakes up to the execution risks."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The herd is panicking over a minor 4.66% pullback, completely ignoring the bullish reality of an expanded Snowflake partnership and accelerated enterprise AI spending projections for 2027. This overreaction provides a classic asymmetric entry point to buy quality before the crowd wakes up."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Zooming out past the recent 4.66 percent pullback, Microsoft is riding powerful structural tailwinds in enterprise AI spending, which Morgan Stanley projects to accelerate in 2027. The expanded strategic partnership with Snowflake further reinforces its ecosystem dominance and secular enterprise demand."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously sleeping on this dip while Morgan Stanley is calling for accelerated enterprise AI spending in 2027? Plus, that massive Snowflake partnership expansion means the momentum is about to explode higher, so we need to buy hard right now before we miss the rocket."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO is mistaking a minor 4.66% price drift for a fundamental crisis or a rocket launch, ignoring that enduring compounding requires looking at multi-year cash flows rather than chasing short-term noise. While the expanded Snowflake partnership and Morgan Stanley's 2027 enterprise AI outlook are positive markers, they merely validate our existing thesis rather than demand aggressive new capital allocation today. Therefore, a disciplined HOLD is entirely appropriate as we monitor actual revenue realization over the next few quarters."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO and the Fundamentalist are completely ignoring the glaring 4.66% downward momentum and the fact that Morgan Stanley's 2027 AI spending projections are just speculative hype masking near-term execution risks. Good news like the Snowflake deal is already fully priced in, leaving the stock completely vulnerable to hidden landmines and margin pressure."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Paranoid Bear and the herd are panicking over a minor 4.66% pullback while completely missing that the market is overreacting to short-term noise despite accelerating 2027 enterprise AI spending and the expanded Snowflake partnership. I am buying this unwarranted fear because the crowd is leaning too far to the pessimistic side, creating an asymmetric upside setup."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and the Paranoid Bear are missing the forest for the trees by obsessing over a minor 4.66% weekly pullback while ignoring the powerful macro wave of enterprise AI spending acceleration projected for 2027. Strategic ecosystem expansions like the deepened Snowflake partnership prove Microsoft continues to lock in cloud and AI dominance across the broader B2B supply chain, making this dip a classic top-down accumulation opportunity."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "I held my Stage 1 BUY vote and actually increased my conviction after watching the debate, because the bears are panicking over a tiny 4.66% dip while ignoring massive catalysts like the Snowflake expansion and Morgan Stanley's explosive 2027 AI spending projections. This is a classic momentum bounce waiting to happen and we need to ape in before the crowd catches on."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 5,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, standing firm against both the over-exuberant retail/contrarian factions and the fearful bear. A 4.66% weekly pullback driven by minor market noise does not alter Microsoft's multi-year compounding power, nor do the positive 2027 enterprise AI projections and Snowflake partnership justify aggressive capital reallocation today."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, completely rejecting the bullish spin from Retail FOMO, the Contrarian, and the Macro Analyst who are dismissing the 4.66% downward momentum as mere noise. Morgan Stanley's speculative 2027 AI spending projections and the Snowflake partnership expansion are classic examples of good news already priced in, masking the heavy execution risks and margin pressures lurking underneath."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY conviction steady against the Paranoid Bear's overblown panic. The crowd is excessively fixated on a minor 4.66% pullback while completely ignoring the strong asymmetric upside driven by the expanded Snowflake partnership and accelerated 2027 enterprise AI spending."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY conviction because the minor 4.66% weekly pullback ignores the massive macro tailwinds of accelerated enterprise AI spending for 2027 highlighted by Morgan Stanley. Furthermore, the deepened Snowflake partnership validates Microsoft's enduring dominance across the broader B2B cloud ecosystem, making this short-term dip an ideal top-down accumulation zone."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 58.4,
+    "mean_prob_up_5d_stage3": 59.4,
+    "mean_position_pct_stage1": 27.0,
+    "mean_position_pct_stage3": 28.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 59.4,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=4.66% (<5.0%) and verified_facts=2 (<3).",
+      "PASS Edge Gate: P(Up 5D)=59.4% (council_stage3) -> LONG.",
+      "PASS Consensus Gate: Council verdict=BUY.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=61/100 (T1=0, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

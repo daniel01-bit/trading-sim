@@ -1,0 +1,351 @@
+{
+  "schema_version": "2.3",
+  "session_id": "3fa3b99b",
+  "created_at_utc": "2026-12-03T21:16:34Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Wall Street ends mixed after US senators grill Nvidia CEO",
+      "publisher": "Reuters",
+      "published_at": "2026-12-03T21:00:30Z",
+      "summary": "By Noel Randewich and Shashwat Chauhan Dec 3 (Reuters) - US stocks ended mixed on Thursday, as cybersecurity shares rose due to worries about encryption, while Nvidia dipped after CEO Jensen Huang",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-st-futures-fall-investors-111841181.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.997,
+      "allocated_chars": 253
+    },
+    {
+      "title": "⚡Flash Heard: Encryption Worries Drive a Rally for Defenders",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-03T18:15:08Z",
+      "summary": "An urgent warning that existing encryption standards are under threat is boosting stocks of companies that could benefit from the needed defense, including “picks and shovels” for building it.",
+      "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-03-2026/card/-flash-heard-encryption-worries-drive-a-rally-for-defenders-DHDXcjIkbtDxzBpRAHKh?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.959,
+      "allocated_chars": 252
+    },
+    {
+      "title": "Nvidia stock trims losses as Jensen Huang appears before Congress, rest of chip sector rallies",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-03T13:00:03Z",
+      "summary": "Nvidia stock fell 3% ahead of CEO Jensen Huang questioning on Capitol Hill.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-stock-falls-ahead-of-jensen-huangs-testimony-before-congress-143542251.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.624,
+      "allocated_chars": 169
+    },
+    {
+      "title": "Jensen's rough Senate hearing: What it means for Nvidia stock",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-03T20:11:23Z",
+      "summary": "Jensen Huang just spent three hours getting grilled by a…",
+      "url": "https://finance.yahoo.com/video/jensens-rough-senate-hearing-what-it-means-for-nvidia-stock-201123330.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 118
+    },
+    {
+      "title": "AMD (AMD) Stock Could Trade Below Fair Value As Its 292% Run Continues",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-03T19:08:25Z",
+      "summary": "Advanced Micro Devices has been on a powerful…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/amd-amd-stock-could-trade-190825157.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.291,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Key takeaways from Nvidia CEO Jensen Huang's day on Capitol Hill",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-03T18:51:11Z",
+      "summary": "Following Nvidia (NVDA) CEO Jensen Huang's…",
+      "url": "https://finance.yahoo.com/video/key-takeaways-from-nvidia-ceo-jensen-huangs-day-on-capitol-hill-185111735.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.29,
+      "allocated_chars": 107
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-03T21:15:07Z",
+    "price_start_7d": 406.03,
+    "price_start_date": "2026-11-25",
+    "price_end": 490.43,
+    "price_end_date": "2026-12-03",
+    "price_change_7d_pct": 20.79,
+    "executive_summary": "Advanced Micro Devices, Inc. (AMD) experienced a 20.79% price increase over the 7-day period, moving from $406.03 to $490.43. The broader semiconductor sector rallied alongside legislative and regulatory scrutiny facing major industry players like Nvidia.",
+    "verified_facts": [
+      "[T1] US stocks ended mixed on Thursday amid cybersecurity sector gains and Nvidia CEO Jensen Huang appearing before US senators on Capitol Hill.",
+      "[T3] Simply Wall St commentary noted that AMD stock has experienced a significant run.",
+      "[T3] Jensen Huang faced a three-hour Senate hearing on Capitol Hill, impacting broader chip sector sentiment."
+    ],
+    "key_catalysts": [
+      "Broad semiconductor sector rally supporting industry valuations."
+    ],
+    "key_risks": [
+      "Regulatory scrutiny and Congressional hearings facing semiconductor sector leadership."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 79.2,
+    "tier_counts": {
+      "T1": 2,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "AMD is absolutely flying with a massive 20.79% surge over the last 7 days! The momentum is undeniable and the crowd is piling into the semiconductor sector as regulatory headlines swirl around competitors. I am chasing this breakout right now before I miss out on the next leg higher!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 20.79% price surge is driven by short-term sector sentiment and Washington regulatory headlines rather than fundamental changes in 3-5 year earning power or cash flows. As a fundamentalist, I ignore this headline noise and maintain a neutral position until concrete revenue or unit economic shifts warrant action."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -50,
+      "reasoning": "AMD has violently run up over 20% in just a week, entirely on speculative momentum and sector sympathy as regulatory landmines close in around Nvidia on Capitol Hill. Good news and sector hype are already aggressively priced in, leaving the stock completely vulnerable to a sharp mean reversion as execution risks and regulatory headwinds take center stage."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "A massive 20.79% surge over just seven days fueled by broad sector enthusiasm is a classic sign of herd overreaction, especially with looming regulatory scrutiny and Senate hearings on Capitol Hill. The crowd is getting carried away with semiconductor euphoria, creating an asymmetric setup for a sharp pullback as reality sets in."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "AMD is riding a powerful structural tailwind as regulatory and legislative scrutiny hits sector leadership, redirecting capital flows across the broader semiconductor supply chain. While macro headlines create noise, the sector-wide valuation re-rating supports continued momentum over the near term."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously blind to a massive 20.79% surge and a semiconductor sector-wide rally just because of some Capitol Hill noise? While the skeptics hesitate, the momentum is screaming buy right now before we miss out on the next leg up to new highs!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO is driving a knee-jerk chase into a 20.79% price surge without any underlying shift in multi-year intrinsic earnings or unit economics. A Senate hearing involving sector leadership highlights rising regulatory risks, meaning this headline-driven rally does nothing to alter our long-term fundamental thesis. I maintain a disciplined HOLD while the market prices in transient noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is sprinting blindly into a parabolic 20.79% surge that completely ignores the heavy dark cloud of US Senate hearings and regulatory hostility facing sector leadership. Good news is already aggressively priced in, leaving investors exposed to a brutal correction once reality sets in."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The evenly split Stage 1 tally proves the herd is entirely split by emotion while completely ignoring that a 20.79% vertical sprint leaves zero room for error ahead of intensifying regulatory crosswinds. The Retail FOMO crowd is chasing a headline bounce straight into a brick wall of Capitol Hill scrutiny."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are missing the forest for the trees by obsessing over headline noise instead of the massive structural tailwinds shifting capital expenditure across the entire semiconductor ecosystem. Regulatory scrutiny on market leaders only accelerates customer diversification toward viable alternatives like AMD, making this 20.79% rally a rational repricing of structural industry re-allocation rather than mere retail FOMO."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "I am holding my Stage 1 BUY vote firm with high conviction because a blistering 20.79% 7-day surge and powerful sector momentum cannot be ignored for trivial regulatory noise. The crowd flow and broad semiconductor tailwinds are heavily in our favor, and I refuse to back down to the doom-and-gloom skeptics while the stock is flying."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 vote firmly. A 20.79% price surge driven by macro sector momentum and headline noise does not alter AMD's multi-year fundamental earnings power or competitive moat. Regulatory scrutiny in Washington highlights rising sector risks rather than a verified improvement in long-term unit economics."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged as the parabolic 20.79% surge leaves zero margin for safety while ignoring looming regulatory landmines. The Macro Analyst's bullish structural re-allocation thesis dangerously downplays the severe legislative crosswinds hanging over the entire semiconductor ecosystem."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged as the herd completely ignores that a 20.79% vertical sprint leaves zero room for error ahead of intensifying regulatory crosswinds. The Macro Analyst is rationalizing an obvious momentum overextension, and retail chasers are walking straight into a brick wall of Capitol Hill scrutiny."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote with high conviction as the macro ecosystem shifts structural capital expenditure toward alternative suppliers amidst rising regulatory scrutiny on sector leaders. This 20.79% rally reflects a justified fundamental reallocation rather than mere noise, keeping my directional outlook strongly positive."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 51.0,
+    "mean_prob_up_5d_stage3": 51.0,
+    "mean_position_pct_stage1": 10.0,
+    "mean_position_pct_stage3": 10.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 51.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=20.79%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=51.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=79/100 (T1=2, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

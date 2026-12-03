@@ -1,0 +1,352 @@
+{
+  "schema_version": "2.3",
+  "session_id": "79856dd5",
+  "created_at_utc": "2026-12-03T21:13:52Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Crypto billionaire presses Cloudflare CEO over mysterious government briefing",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-03T19:10:00Z",
+      "summary": "Cloudflare’s CEO says he was briefed on something big, but won’t say what.",
+      "url": "https://www.thestreet.com/crypto/markets/crypto-billionaire-presses-cloudflare-ceo-over-mysterious-government-briefing",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.68,
+      "allocated_chars": 151
+    },
+    {
+      "title": "Meta considers smartphone and 'constellation' of other AI devices",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-03T18:57:35Z",
+      "summary": "Meta is open to developing a smartphone-like device.",
+      "url": "https://finance.yahoo.com/technology/article/meta-considers-smartphone-and-constellation-of-other-ai-devices-185735414.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.678,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Wall Street Adds Crypto Risks to Fed and Tech Angst. The December Rally Is at Risk.",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-03T18:01:00Z",
+      "summary": "Bitcoin’s slide adds to Wall Street’s worries as Nvidia’s CEO faces Senate scrutiny and markets await Friday’s jobs report.",
+      "url": "https://www.barrons.com/articles/stock-market-december-rally-bitcoin-nvidia-fed-7b116dd7?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.67,
+      "allocated_chars": 206
+    },
+    {
+      "title": "What Will Greg Abel Do With Berkshire Hathaway's $377.4 Billion Cash Pile After Warren Buffett?",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-03T20:35:01Z",
+      "summary": "Berkshire's cash and…",
+      "url": "https://www.fool.com/investing/2026/12/03/what-will-greg-abel-do-with-berkshire-hathaway-s-usd377-4-billion-cash-pile-after-warren-buffett/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Dave Ramsey Knows People Who Sold Their Companies to Warren Buffett. Here's What Buffett Did Next",
+      "publisher": "Benzinga",
+      "published_at": "2026-12-03T19:50:13Z",
+      "summary": "",
+      "url": "https://finance.yahoo.com/small-business/articles/dave-ramsey-knows-people-sold-195013565.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 97
+    },
+    {
+      "title": "Cloudflare CEO’s Ominous Cryptography Tweet Nukes Bitcoin",
+      "publisher": "Moby",
+      "published_at": "2026-12-03T19:34:47Z",
+      "summary": "Bitcoin fell almost $10,000 last night after the NSA to Elon…",
+      "url": "https://app.moby.co/home/news/news-cloudflare-ceos-ominous-cryptography-tweet-nukes-bitcoin?utm_source=yahoo_finance&utm_medium=rss",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-03T21:12:26Z",
+    "price_start_7d": 355.58,
+    "price_start_date": "2026-11-25",
+    "price_end": 346.85,
+    "price_end_date": "2026-12-03",
+    "price_change_7d_pct": -2.46,
+    "executive_summary": "Over the past 7 days, Apple Inc. (AAPL) experienced a price decrease of 2.46%, moving from $355.58 to $346.85. The broader market environment reflects increased investor caution due to tech sector angst, macroeconomic data monitoring, and crypto market volatility.",
+    "verified_facts": [
+      "[T2] Wall Street is managing heightened tech sector anxieties alongside crypto risk considerations and upcoming macroeconomic data releases such as the jobs report.",
+      "[T2] Competitor activity includes Meta exploring potential development of a smartphone and other AI-centric hardware devices.",
+      "[T2] Broader technology sector sentiment is currently being tested by regulatory scrutiny and market pressures affecting major industry players."
+    ],
+    "key_catalysts": [
+      "Potential new hardware and AI device competition driving industry innovation."
+    ],
+    "key_risks": [
+      "Broader tech sector angst and market-wide sentiment pressures affecting large-cap technology valuations.",
+      "Macroeconomic uncertainties including upcoming employment data releases."
+    ],
+    "discarded_noise_count": 5,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 73.4,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -50,
+      "reasoning": "Apple is down over the past week and the headlines are screaming about tech sector angst, regulatory scrutiny, and looming macro risks like the jobs report. We can't ignore the scary momentum and bad vibes right now, so I'm jumping ship before this pullback turns into a full-blown crash!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 2.46% price movement is driven entirely by short-term macroeconomic anxieties, crypto volatility, and general tech sector sentiment rather than any material deterioration in Apple's underlying revenue, cash flows, or durable competitive moat. Headline hype surrounding competitor hardware explorations does not alter intrinsic earning power over a 3-5 year horizon. Therefore, defaulting to a disciplined hold."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news and high valuations are already entirely priced into Apple, leaving the stock dangerously exposed to escalating regulatory scrutiny and broad tech sector angst. With Meta aggressively pushing into proprietary smartphones and AI hardware, competitive erosion is a massive hidden landmine while macroeconomic uncertainties mount."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The crowd is letting broad tech sector angst, crypto volatility, and macro worries overrate a minor 2.46% dip in Apple. This is a classic knee-jerk overreaction to external noise rather than any fundamental deterioration in AAPL itself. I am stepping in to buy the fear while the herd panics over headlines."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Apple is currently grappling with macro-driven tech sector anxieties and looming employment data releases rather than company-specific fundamental deterioration. While competitor hardware initiatives and regulatory headwinds create a challenging backdrop, the broader ecosystem remains resilient. I am neutral as we wait for macro data and sector sentiment to stabilize."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Apple is down nearly two and a half percent over the past week while tech sector angst and macro panic are clearly taking over the tape. Anyone holding right now is totally ignoring the immediate downside momentum and the scary vibe in the market. I'm shorting this drop before the crowd completely abandons ship!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO is panicking over a trivial 2.46% weekly noise dip driven by transient tech sector angst rather than any destruction of Apple's underlying cash flows or competitive moat. Knee-jerk panic selling based on macro sentiment and headline anxiety completely ignores long-term intrinsic earning power."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist dismisses a 2.46% drop as mere noise, but ignores active landmines like Meta pushing into smartphones and severe regulatory scrutiny threatening large-cap valuations. With macroeconomic uncertainty and tech sector angst mounting, good news is already priced in and hidden downside risks are about to explode."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is completely blinded by minor tech sector angst, resulting in a split Stage 1 vote that absurdly prices in panic over a tiny 2.46% dip. This manufactured fear over macro data and Meta's hardware ambitions is a classic market overreaction, creating a prime asymmetric buying opportunity while the crowd looks the other way."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are right to dismiss the 2.46% drop as noise, but they are ignoring the broader macro headwinds and impending employment data that govern large-cap valuations. We are caught in a classic top-down sentiment squeeze driven by sector-wide tech angst and regulatory pressure, making a neutral stance the only rational play right now."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -50,
+      "reasoning": "I held my Stage 1 vote to SELL because the 7-day downward momentum of 2.46% combined with tech sector angst and competitor hardware threats makes this an easy short. The skeptics talking about long-term value are ignoring the immediate negative narrative driving the tape right now."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 vote, resisting both the panic of short-term traders and the temptation of opportunistic buyers. A 2.46% dip driven by general tech sector angst, macro data watching, and early competitor noise does nothing to impair Apple's long-term intrinsic earning power or cash-flow generation."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly at high conviction because the Fundamentalist and Contrarian are dangerously blind to looming structural threats. Meta entering the smartphone arena and mounting regulatory scrutiny combined with tech sector angst create a lethal combination that justifies maintaining a short posture."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I am holding my original Stage 1 BUY vote and conviction steady. The crowd and the panicked retail and bear camps are completely overreacting to a minor 2.46% dip driven by transient tech sector angst and Meta's distant hardware ambitions. This manufactured fear represents a textbook market overreaction and an asymmetric buying opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote. While the fundamental cash flows remain sound and the 2.46% dip is purely top-down noise, mounting macro uncertainties, impending employment data, and sector-wide regulatory pressures justify a neutral stance until the broader tech sentiment stabilizes."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 5,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 45.0,
+    "mean_prob_up_5d_stage3": 45.0,
+    "mean_position_pct_stage1": -13.0,
+    "mean_position_pct_stage3": -13.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 45.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=2.46%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=45.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=73/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

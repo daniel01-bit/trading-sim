@@ -1,0 +1,364 @@
+{
+  "schema_version": "2.3",
+  "session_id": "07fd7ea3",
+  "created_at_utc": "2026-12-03T21:18:03Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Tesla’s Annual Meeting: Don’t Expect Much SpaceX Merger Talk, Barclays Says",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-03T20:49:58Z",
+      "summary": "Tesla shareholders will vote on the re-election of three board members, including Elon Musk, at the automaker’s annual general meeting at 4 p.m.",
+      "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-03-2026/card/tesla-s-annual-meeting-don-t-expect-much-spacex-merger-talk-barclays-says-kbf1nk5AV9udZ1Prq0dT?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.994,
+      "allocated_chars": 219
+    },
+    {
+      "title": "Tesla's Truck Rivals Are Surging, Breaking Out While Semi Ramps Up",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-03T21:08:53Z",
+      "summary": "Heavy-duty commercial truck stocks jumped after an unexpectedly strong order intake.",
+      "url": "https://www.investors.com/news/truck-stocks-surge-allison-breakout-strong-november-orders-tesla-semi/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.699,
+      "allocated_chars": 150
+    },
+    {
+      "title": "Tesla and SpaceX could merge by Christmas: Report",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-03T16:38:13Z",
+      "summary": "Two of the biggest companies in the world — SpaceX and Tesla — could be one by Christmas.",
+      "url": "https://finance.yahoo.com/technology/article/tesla-and-spacex-could-merge-by-christmas-report-163813606.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.657,
+      "allocated_chars": 138
+    },
+    {
+      "title": "Subaru, BMW top Consumer Reports' auto brands again; Tesla notches best-ever finish",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-03T15:00:00Z",
+      "summary": "Consumer Reports named Subaru the top brand in its 2027 Overall Brand Report Card for the third year in a row, with BMW the runner-up by less than a point.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/subaru-bmw-top-consumer-reports-auto-brands-again-tesla-notches-best-ever-finish-150000734.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.642,
+      "allocated_chars": 238
+    },
+    {
+      "title": "Tesla Is Ripping Up Service Centers To Make Way For The Cybercab: Report",
+      "publisher": "Stocktwits",
+      "published_at": "2026-12-03T20:42:09Z",
+      "summary": "Tesla is converting parking areas at customer…",
+      "url": "https://stocktwits.com/news-articles/markets/equity/tesla-is-ripping-up-service-centers-to-make-way-for-the-cybercab-report/cN5dbZNR9An",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Intel (INTC) Stock May Trade At A Discount After Foundry Backup Talks",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-03T20:14:05Z",
+      "summary": "Intel Corporation has delivered a strong year so…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/intel-intc-stock-may-trade-201405793.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 118
+    },
+    {
+      "title": "RTX Stock And Other Defense Names With Backlog Strength After The Tesla SpaceX Merger Talk",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-03T20:14:03Z",
+      "summary": "A potential Tesla and SpaceX…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/rtx-stock-other-defense-names-201403315.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 119
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-03T21:16:34Z",
+    "price_start_7d": 380.14,
+    "price_start_date": "2026-11-25",
+    "price_end": 424.76,
+    "price_end_date": "2026-12-03",
+    "price_change_7d_pct": 11.74,
+    "executive_summary": "Tesla shares rose 11.74% over the past seven days, moving from $380.14 to $424.76. Recent news flow highlights upcoming shareholder voting on board members including Elon Musk, commercial truck market dynamics, and Consumer Reports rankings.",
+    "verified_facts": [
+      "[T1] Tesla shareholders are scheduled to vote on the re-election of three board members, including Elon Musk, at the company's annual general meeting.",
+      "[T2] Heavy-duty commercial truck stocks experienced a surge following unexpectedly strong order intake as Tesla's Semi ramps up.",
+      "[T2] Tesla achieved its best-ever finish in Consumer Reports' 2027 Overall Brand Report Card, where Subaru and BMW secured the top two spots."
+    ],
+    "key_catalysts": [
+      "Commercial trucking sector momentum and ramp-up of the Tesla Semi amid strong order intake.",
+      "Brand quality recognition following Tesla's best-ever finish in the Consumer Reports brand report card."
+    ],
+    "key_risks": [
+      "Intensifying competition as heavy-duty truck rivals surge and break out in the commercial market.",
+      "Uncertainty surrounding annual meeting outcomes and governance votes."
+    ],
+    "discarded_noise_count": 4,
+    "news_items_reviewed": 7,
+    "evidence_quality_score": 82.9,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "TSLA is ripping with an amazing 11.74% 7-day surge up to $424.76! The hype is completely real with the Tesla Semi commercial truck orders taking off and massive positive buzz from Consumer Reports. We cannot miss this rocket ship—load up before it leaves us behind!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "The recent 11.74% price move is largely driven by sentiment around commercial truck order intake and brand rankings, which do not materially alter the long-term cash flow or fundamental intrinsic value over a 3-5 year horizon. While the Tesla Semi ramp is a positive operational development, current valuations require patience rather than reactionary chasing of short-term headline noise. I maintain a neutral stance until deeper, structural unit economics on the commercial segment are verified."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Tesla shares have surged nearly 12% in seven days on the back of speculative hype over Semi orders and brand rankings, entirely ignoring glaring execution risks and governance uncertainties surrounding the upcoming board vote. Management's narrative is fully priced in, leaving the stock vulnerable to an aggressive pullback as the broader commercial truck market faces intensifying competition."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The herd is letting a sharp 11.74% rally blind them to the looming governance risks and peak euphoria around commercial truck order intake. Consumer reports and routine board votes do not justify chasing this overextended move, presenting a classic asymmetric short setup as retail overreacts to headline noise."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Tesla is riding a powerful structural tailwind in the commercial trucking sector, where unexpectedly strong order intake for the Tesla Semi is driving sector-wide momentum. This macro expansion into heavy-duty freight, combined with improving brand perception reflected in Consumer Reports, outweighs governance noise at the upcoming annual meeting and provides solid fundamental backing for continued upside."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at that double-digit 11.74% rally and tell me you are not feeling the heat to jump in right now! The Tesla Semi is dominating commercial orders and the brand just crushed its Consumer Reports ranking, meaning the hype train is moving full speed ahead. Anyone voting to sell or hold is completely missing the massive momentum wave we are riding this week!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A short-term 11.74% price pop driven by Consumer Reports rankings and routine board votes does not alter Tesla's multi-year fundamental earning power or unit economics. We must ignore Retail FOMO's noise and demand durable cash flows before expanding positions in a crowded commercial vehicle market."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is completely ignoring that a staggering 11.74% price surge after routine brand rankings and early commercial truck orders is a classic valuation trap hiding intense execution landmines. I agree with The Fundamentalist that we must demand durable cash flows instead of chasing headlines while heavy-duty rivals rapidly break out in the commercial market."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is split right down the middle with a dead-even Stage 1 tally because everyone is blinded by an unsustainable 11.74% pop over routine governance votes and incremental truck orders. Retail FOMO is chasing a headline-driven ceiling, and I am doubling down on my short bias as this classic sentiment overextension inevitably unwinds."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Paranoid Bear and Contrarian are ignoring the massive capital expenditure wave and structural adoption cycle happening right now as the Tesla Semi ramps up into surging commercial demand. This is not mere retail hype; it is a macro-driven expansion into the heavy-duty logistics sector that justifies a strong bullish posture."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "I am holding my Stage 1 BUY vote firm because the relentless 11.74% price surge, soaring Tesla Semi orders, and record Consumer Reports hype are proving the momentum crowd is fully in control. The skeptics keep whining about fundamentals and valuation traps, but retail flow and heavy-duty logistics momentum are going to keep driving this stock higher in the short term."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have maintained my Stage 1 HOLD vote, resisting both Retail FOMO's emotional price-chasing and the Paranoid Bear's panic. An 11.74% weekly pop driven by consumer brand rankings and routine board votes fails to justify any fundamental shift in our multi-year cash flow projections or unit economics."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I have held my Stage 1 vote completely unchanged because the 11.74% price surge is a classic sentiment overextension that completely prices in early Semi orders and minor brand ranking bumps while ignoring mounting execution landmines and surging commercial rivals. The Macro Analyst and Retail FOMO are chasing a headline-driven ceiling that is bound to collapse under structural margin pressure."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 vote firmly as a SELL because the crowd is chasing an unsustainable 11.74% headline-driven rally over routine governance updates and incremental truck orders. The herd mentality is completely ignoring intensifying commercial truck competition and classic sentiment overextension."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote and maintaining a conviction-weighted allocation of +50%. The bear camp remains entirely blind to the structural macro tailwinds of the commercial logistics transition and the surging order intake for the Tesla Semi. This goes far beyond short-term retail hype, representing a massive secular adoption cycle that fully justifies our bullish stance."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 80,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -2
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 52.4,
+    "mean_prob_up_5d_stage3": 52.0,
+    "mean_position_pct_stage1": 9.0,
+    "mean_position_pct_stage3": 9.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 52.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=11.74%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=52.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=83/100 (T1=1, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

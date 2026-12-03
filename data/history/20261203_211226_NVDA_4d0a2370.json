@@ -1,0 +1,351 @@
+{
+  "schema_version": "2.3",
+  "session_id": "4d0a2370",
+  "created_at_utc": "2026-12-03T21:12:26Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Nvidia hearing: The most striking things we heard in Jensen Huang's congressional testimony today",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-03T20:53:44Z",
+      "summary": "Nvidia CEO Jensen Huang saw 'no red flags' with Megaspeed. Senators weren't buying it.",
+      "url": "https://finance.yahoo.com/technology/ai/article/nvidia-hearing-the-most-striking-things-we-heard-in-jensen-huangs-congressional-testimony-today-205344790.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.697,
+      "allocated_chars": 183
+    },
+    {
+      "title": "Nvidia CEO Jensen Huang faces bruising questions in chip smuggling testimony",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-03T19:19:00Z",
+      "summary": "Nvidia CEO Jensen Huang faced sharp questions from members of the Senate Banking Committee Thursday.",
+      "url": "https://finance.yahoo.com/technology/article/nvidia-ceo-jensen-huang-faces-bruising-questions-in-chip-smuggling-testimony-191900277.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.682,
+      "allocated_chars": 176
+    },
+    {
+      "title": "Jensen Huang offers new details on his contacts with the Trump administration during a blistering day of hearings",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-03T18:32:18Z",
+      "summary": "Jensen Huang acknowledged two calls with President Trump during a day of questioning that revealed an array of new details on how Huang and the Trump administration interacted before and after his brief…",
+      "url": "https://finance.yahoo.com/economy/policy/article/jensen-huang-offers-new-details-on-his-contacts-with-the-trump-administration-during-a-blistering-day-of-hearings-183218448.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.675,
+      "allocated_chars": 316
+    },
+    {
+      "title": "Jensen's rough Senate hearing: What it means for Nvidia stock",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-03T20:11:23Z",
+      "summary": "Jensen Huang just spent three hours getting grilled by a…",
+      "url": "https://finance.yahoo.com/video/jensens-rough-senate-hearing-what-it-means-for-nvidia-stock-201123330.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Why Jensen Huang's 2 main defenses don't really add up",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-03T19:24:32Z",
+      "summary": "Nvidia (NVDA) CEO Jensen Huang testified before the Senate…",
+      "url": "https://finance.yahoo.com/video/why-jensen-huangs-2-main-defenses-dont-really-add-up-192432991.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 113
+    },
+    {
+      "title": "Senate committee votes to subpoena Commerce Sec. Howard Lutnick if he skips hearing",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-03T19:03:30Z",
+      "summary": "Nvidia (NVDA) CEO Jensen Huang…",
+      "url": "https://finance.yahoo.com/video/senate-committee-votes-to-subpoena-commerce-sec-howard-lutnick-if-he-skips-hearing-190330597.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.291,
+      "allocated_chars": 114
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-03T21:11:00Z",
+    "price_start_7d": 149.06,
+    "price_start_date": "2026-11-25",
+    "price_end": 150.57,
+    "price_end_date": "2026-12-03",
+    "price_change_7d_pct": 1.01,
+    "executive_summary": "Nvidia shares experienced a modest 7-day gain of 1.01% as CEO Jensen Huang faced intense questioning and gave congressional testimony before the Senate Banking Committee regarding chip smuggling and contacts with the Trump administration. Lawmakers closely scrutinized Huang's assertions regarding Megaspeed and interactions with government officials, creating a prominent focus on regulatory and political oversight for the company.",
+    "verified_facts": [
+      "[T2] Nvidia CEO Jensen Huang testified before the Senate Banking Committee during a hearing addressing chip smuggling and regulatory inquiries.",
+      "[T2] Huang stated he saw 'no red flags' with Megaspeed, though members of the Senate expressed skepticism regarding his testimony.",
+      "[T2] During the congressional hearings, Huang acknowledged two telephone calls with President Trump that occurred before and after a brief period of interactions."
+    ],
+    "key_catalysts": [
+      "Continued fundamental demand and market positioning in the artificial intelligence and advanced computing hardware sectors."
+    ],
+    "key_risks": [
+      "Heightened regulatory scrutiny and political pressure following congressional testimony and chip smuggling inquiries involving executive leadership."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 73.6,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Jensen Huang is dominating the headlines and the entire market is talking about Nvidia right now, which is pure unadulterated momentum! Who cares about political noise when the AI hype train is unstoppable and the stock is already green over the last 7 days? We are chasing this rocket before FOMO kicks in for everyone else!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Congressional testimony and political scrutiny regarding chip smuggling create headline noise, but political posturing does not materially alter Nvidia's durable competitive moat, unit economics, or underlying long-term demand for AI infrastructure. As a fundamentalist, I ignore short-term regulatory grandstanding and default to a HOLD until concrete financial impacts on cash flows or revenue are demonstrated."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Jensen Huang's congressional testimony before the Senate Banking Committee regarding chip smuggling and direct calls with the Trump administration exposes severe regulatory and political landmines that the bullish narrative completely glosses over. Good news is already priced in, and these intensifying legal and political headwinds create immediate downside risk. I am initiating a short position to exploit this glaring blind spot."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is hyperventilating over political grandstanding and congressional testimony regarding routine regulatory inquiries, completely missing the underlying fundamental demand for AI hardware. This overreaction to headline noise presents a classic asymmetric buying opportunity while the herd panics over nothing."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "While Nvidia's fundamental position in the structural AI hardware capex wave remains intact, the immediate macro and regulatory headwinds are intensifying. Increased political scrutiny from congressional testimony regarding chip smuggling and administration contacts introduce severe policy risks that offset near-term ecosystem momentum."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you all seriously sleeping on Jensen Huang testifying before the Senate while the stock is still green? This AI momentum train is unstoppable, and a little political theater isn't going to stop the retail crowd from piling in right now!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Congressional hearings and political grandstanding regarding chip smuggling or phone calls do not alter the underlying cash flows or the durability of Nvidia's hardware moat. Retail momentum chasing headline noise is an emotional distraction, which is why a prudent HOLD remains the only logical stance for a long-term investor."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO and Fundamentalist are dangerously blinded by past revenue while ignoring that Senate Banking Committee investigations into executive calls and chip smuggling introduce catastrophic regulatory landmines. Good news is fully priced in, and political crosshairs on Jensen Huang are an obvious signal to unload this vulnerable position before the looming compliance shoe drops."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is completely missing the asymmetric setup here, split right down the middle with a confused Stage 1 tally while panicking over routine political theater. The Paranoid Bear is overreacting to congressional grandstanding just like the market did, ignoring that the stock barely budged and fundamental AI demand remains utterly untouched. This mild regulatory noise creates a fantastic buy-the-dip opportunity before the crowd realizes political inquiries never dent actual hardware monopolies."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are missing the forest for the trees by reducing Washington's scrutiny to mere political theater, ignoring that escalating Senate investigations into executive contacts and chip smuggling represent a permanent structural shift in regulatory risk. When lawmakers aggressively target semiconductor supply chains and leadership directly, macro policy headwinds can override even the strongest capex wave, justifying our cautious HOLD position."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "I am holding my Stage 1 BUY conviction because the stock is holding green despite high-profile congressional hearings, proving that the retail hype train and AI momentum are completely unfazed by Washington noise. The Paranoid Bear and Macro Analyst are overreacting to routine political theater while ignoring that the crowd only cares about the unstoppable chip demand."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD prior because the congressional testimony and political posturing from the Senate Banking Committee do not materially damage Nvidia's underlying cash flows, earning power, or structural hardware moat. While the Paranoid Bear and Macro Analyst overreact to regulatory theater, short-term political noise does not justify either aggressive buying or selling of long-term intrinsic value."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL prior with high conviction because the Contrarian and Fundamentalist are dangerously ignoring the direct regulatory landmines exposed by Jensen Huang's Senate testimony regarding chip smuggling and executive calls. When political crosshairs target leadership and supply chains, the good news is already fully priced in, leaving the stock highly vulnerable to looming compliance shocks."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote firm, refusing to be swayed by the Paranoid Bear and Macro Analyst who are hyperventilating over routine political theater in Washington. The herd is overpricing regulatory noise while ignoring that the stock barely moved and Nvidia's core hardware demand remains totally unaffected."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote rather than shifting, as the unfolding Senate Banking Committee scrutiny and executive-level investigations represent a structural macro headwind that counterbalances Nvidia's fundamental hardware tailwinds. While the Contrarian dismisses this as mere theater, direct legislative and regulatory focus on supply chain compliance and leadership contacts introduces policy risks that justify a cautious, flat stance rather than aggressive positioning."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 55.0,
+    "mean_prob_up_5d_stage3": 55.0,
+    "mean_position_pct_stage1": 16.0,
+    "mean_position_pct_stage3": 16.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 55.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=1.01%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=55.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=74/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
