@@ -323,3 +323,19 @@ def test_run_daily_retry_backfills_missing_candidates_and_combined():
     assert report.recorded["combined"] == ["AAPL"]
     assert report.recorded["reversal"] == ["AAPL"] and report.recorded["news_split"] == ["AAPL"]
     assert led.list_signals(source="combined").iloc[0]["prob_up"] == pytest.approx(0.5)
+
+
+
+def test_later_run_combines_with_council_already_recorded():
+    """3 Dec: the evening run recorded the council but quant failed; a later run with the council
+    off (news no longer current) must still record combined from the council in the ledger."""
+    ohlcv = _ohlcv("uptrend")
+    as_of = ohlcv["close"].index[-1].date()
+    led = Ledger()
+    led.record(Signal(ticker="NVDA", as_of=as_of, source=Source.COUNCIL, prob_up=0.7))  # earlier run
+    report = asyncio.run(
+        run_daily(ledger=led, tickers=["NVDA"], as_of=as_of, get_ohlcv=lambda t: ohlcv,
+                  get_prices=lambda t: _frame(ohlcv), run_council=None)
+    )
+    assert report.recorded["quant"] == ["NVDA"] and report.recorded["combined"] == ["NVDA"]
+    assert report.recorded["council"] == []
