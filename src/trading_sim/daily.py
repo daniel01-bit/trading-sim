@@ -355,35 +355,37 @@ async def run_daily(
                     report.recorded[b.source.value].append(ticker)
         _record_candidates(ledger, report, ticker, as_of, get_ohlcv, spy, get_news, news_window, already)
 
-    # Phase 2: the council, one session per ticker, each capped in time.
-    if run_council is not None:
-        loop = asyncio.get_running_loop()
-        deadline = loop.time() + council_budget_s
-        for ticker in council_list:
-            c = None
-            if (ticker, "council") in already:
-                c = _existing_signal(done, ticker, Source.COUNCIL, as_of)
-            else:
-                left = deadline - loop.time()
-                if left <= 0:
-                    log.warning("council time budget used up; skipping %s", ticker)
-                    report.failed["council"].append(ticker)
-                    continue
-                try:
-                    before = dict(llm_usage()) if llm_usage else {}
-                    rec = await asyncio.wait_for(run_council(ticker), timeout=min(council_timeout_s, left))
-                    c = council_signal(rec, as_of)
-                    if llm_usage:
-                        c = c.model_copy(update={"meta": {**c.meta, "llm_usage": _usage_delta(before, llm_usage())}})
-                    ledger.record(c)
-                    report.recorded["council"].append(ticker)
-                except Exception as exc:
-                    log.warning("council failed for %s: %s", ticker, exc or type(exc).__name__)
-                    report.failed["council"].append(ticker)
-                    continue
-            if c is not None and ticker in quants and (ticker, "combined") not in already:
-                ledger.record(combine(c, quants[ticker]))
-                report.recorded["combined"].append(ticker)
+    # Phase 2: the council, one session per ticker, each capped in time. A council already in the
+    # ledger is reused, so a later run (even one with the council off) still records combined.
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + council_budget_s
+    for ticker in council_list:
+        c = None
+        if (ticker, "council") in already:
+            c = _existing_signal(done, ticker, Source.COUNCIL, as_of)
+        elif run_council is None:
+            continue
+        else:
+            left = deadline - loop.time()
+            if left <= 0:
+                log.warning("council time budget used up; skipping %s", ticker)
+                report.failed["council"].append(ticker)
+                continue
+            try:
+                before = dict(llm_usage()) if llm_usage else {}
+                rec = await asyncio.wait_for(run_council(ticker), timeout=min(council_timeout_s, left))
+                c = council_signal(rec, as_of)
+                if llm_usage:
+                    c = c.model_copy(update={"meta": {**c.meta, "llm_usage": _usage_delta(before, llm_usage())}})
+                ledger.record(c)
+                report.recorded["council"].append(ticker)
+            except Exception as exc:
+                log.warning("council failed for %s: %s", ticker, exc or type(exc).__name__)
+                report.failed["council"].append(ticker)
+                continue
+        if c is not None and ticker in quants and (ticker, "combined") not in already:
+            ledger.record(combine(c, quants[ticker]))
+            report.recorded["combined"].append(ticker)
     if llm_usage:
         report.llm_usage = _usage_delta(usage_start, llm_usage())
     report.scored = score_due(ledger, get_prices)

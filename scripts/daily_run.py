@@ -61,6 +61,15 @@ def main() -> int:
     def get_prices(ticker: str):
         return yf.Ticker(ticker).history(period="6mo", auto_adjust=True)[["Open", "Close"]]
 
+    # Always download fresh bars once per ticker per run. The SQLite price cache counts as fresh for
+    # the whole UTC day, so a run after midnight UTC (3 Dec) left the evening run on bars without
+    # the new session and quant failed with "no close for as_of".
+    from functools import lru_cache
+
+    @lru_cache(maxsize=None)
+    def get_ohlcv(ticker: str):
+        return fetch_ohlcv(ticker, "2y", force_refresh=True)
+
     spy = get_prices("SPY")["Close"].dropna()
     as_of = last_completed_session(spy.index)
 
@@ -128,7 +137,7 @@ def main() -> int:
                     get_news=get_news,
                     news_window=news_window,
                     as_of=as_of,
-                    get_ohlcv=lambda t: fetch_ohlcv(t, "2y"),
+                    get_ohlcv=get_ohlcv,
                     get_prices=get_prices,
                     run_council=run_council,
                 )
