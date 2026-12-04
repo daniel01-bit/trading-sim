@@ -11,7 +11,8 @@ import hashlib
 import logging
 from collections.abc import Awaitable, Callable, Iterable
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
@@ -221,6 +222,27 @@ def score_due(ledger: Ledger, get_prices: PriceFetcher, benchmark: str = "SPY") 
 
 
 # ---- the whole run -------------------------------------------------------------------------
+
+
+NEW_YORK = ZoneInfo("America/New_York")
+MARKET_OPEN = time(9, 30)
+
+
+def next_open_after(as_of: date) -> datetime:
+    """09:30 New York time on the first weekday after `as_of`, as an aware datetime (zoneinfo
+    handles DST). Exchange holidays are not modelled: on a holiday this is earlier than the real
+    open, which only makes the cutoff stricter."""
+    d = as_of + timedelta(days=1)
+    while d.weekday() >= 5:
+        d += timedelta(days=1)
+    return datetime.combine(d, MARKET_OPEN, NEW_YORK)
+
+
+def news_is_current(as_of: date, now: datetime) -> bool:
+    """Whether news fetched at `now` is fair to use for signals dated `as_of` (the council and
+    news_split). Returns are scored from the next open, so headlines up to that open could be
+    traded on; anything later is look-ahead. `now` must be timezone-aware."""
+    return now < next_open_after(as_of)
 
 
 @dataclass

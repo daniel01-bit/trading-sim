@@ -14,6 +14,7 @@ dependencies = [
   "yfinance>=0.2.50",
   "google-genai>=1.0.0",
   "python-dotenv>=1.0.0",
+  "tzdata; sys_platform == 'win32'",  # zoneinfo has no system tz database on Windows
 ]
 
 [project.optional-dependencies]

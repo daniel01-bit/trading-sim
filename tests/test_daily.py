@@ -339,3 +339,28 @@ def test_later_run_combines_with_council_already_recorded():
     )
     assert report.recorded["quant"] == ["NVDA"] and report.recorded["combined"] == ["NVDA"]
     assert report.recorded["council"] == []
+
+
+def test_news_is_current_until_next_open():
+    """The council and news_split may run until 09:30 New York time on the next weekday after
+    as_of (returns are scored from that open), DST included, and are skipped after it."""
+    from datetime import datetime, timezone
+
+    from trading_sim.daily import news_is_current, next_open_after
+
+    utc = timezone.utc
+    thu = date(2026, 12, 3)  # winter: 09:30 ET = 14:30 UTC on Fri 4 Dec
+    assert next_open_after(thu) == datetime(2026, 12, 4, 14, 30, tzinfo=utc)
+    assert news_is_current(thu, datetime(2026, 12, 3, 21, 40, tzinfo=utc))  # usual run
+    assert news_is_current(thu, datetime(2026, 12, 4, 0, 16, tzinfo=utc))  # past midnight UTC
+    assert news_is_current(thu, datetime(2026, 12, 4, 14, 29, tzinfo=utc))  # just before the open
+    assert not news_is_current(thu, datetime(2026, 12, 4, 14, 30, tzinfo=utc))  # market open
+    assert not news_is_current(thu, datetime(2026, 12, 4, 20, 0, tzinfo=utc))
+
+    fri = date(2026, 12, 4)  # next open is Monday
+    assert news_is_current(fri, datetime(2026, 12, 7, 14, 0, tzinfo=utc))
+    assert not news_is_current(fri, datetime(2026, 12, 7, 14, 31, tzinfo=utc))
+
+    summer = date(2026, 7, 9)  # EDT: 09:30 ET = 13:30 UTC
+    assert news_is_current(summer, datetime(2026, 7, 10, 13, 29, tzinfo=utc))
+    assert not news_is_current(summer, datetime(2026, 7, 10, 13, 30, tzinfo=utc))

@@ -70,7 +70,9 @@ flowchart LR
     L --> D["Streamlit dashboard"]
 ```
 
-The daily run is `.github/workflows/daily.yml` (weekdays 21:30 UTC, 04:30 Bangkok time, after the US close). Data lives on the `collected-data` branch.
+The daily run is `.github/workflows/daily.yml` (weekdays from 21:37 UTC, 04:37 Bangkok time, after the US close, with fallback crons until 23:49 UTC and a backup dispatch at 21:52 UTC). A repeat run only fills gaps. Data lives on the `collected-data` branch.
+
+**News cutoff.** The council and `news_split` read live headlines, so they run only while the news is still tradable: until **09:30 New York time on the next weekday after `as_of`** (the open that returns are scored from; DST handled by `zoneinfo`, so 14:30 UTC in winter and 13:30 UTC in summer). A run that starts later, for example a cron GitHub delayed into the next session, still records the price-only sources but skips these two and prints a warning. Exchange holidays are not modelled, which only makes the cutoff earlier. The check is `trading_sim.daily.news_is_current`.
 
 ## Success Criteria (fixed before any results)
 

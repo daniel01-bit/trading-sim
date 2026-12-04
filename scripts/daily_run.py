@@ -79,10 +79,16 @@ def main() -> int:
             llm_usage = None
             from datetime import datetime, timezone
 
-            news_is_current = as_of == datetime.now(timezone.utc).date()
+            from trading_sim.daily import next_open_after
+            from trading_sim.daily import news_is_current as _news_ok
+
+            # news after the next open would describe trading we score: a look-ahead leak
+            news_is_current = _news_ok(as_of, datetime.now(timezone.utc))
             if not args.no_council and not news_is_current:
-                # today's news would describe days after as_of: a look-ahead leak for the council
-                print(f"::warning::as_of {as_of} is not today (UTC); skipping the council to avoid news look-ahead.")
+                print(
+                    f"::warning::the market opened after as_of {as_of} (cutoff {next_open_after(as_of).isoformat()});"
+                    " skipping the council and news_split to avoid news look-ahead."
+                )
             elif not args.no_council and os.getenv("GEMINI_API_KEY", "").strip():
                 from trading_sim.council import config
                 from trading_sim.council.llm_client import GeminiLLMClient
