@@ -1,0 +1,342 @@
+{
+  "schema_version": "2.3",
+  "session_id": "8c14ea8e",
+  "created_at_utc": "2026-12-05T03:12:18Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Stocks to Watch Recap: Nvidia, CoreWeave, Strategy",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-04T21:29:13Z",
+      "summary": "↘️ Nvidia (NVDA): The chip designer's stock fell 7.8% after WSJ's report of slowing growth at key customer OpenAI and continued fallout from CEO Jensen Huang's congressional grilling.",
+      "url": "https://www.wsj.com/livecoverage/stock-market-today-jobs-report-12-04-2026/card/stocks-to-watch-nvidia-sandisk-coreweave-strategy-2yYNOrMOyITZc8bOfuPj?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.924,
+      "allocated_chars": 233
+    },
+    {
+      "title": "Stock market today: Dow, S&P 500, Nasdaq sink as AI sell-off deepens, bitcoin falls below $50K",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-04T09:04:32Z",
+      "summary": "Fears over artificial intelligence flared following an OpenAI (OPAI.PVT) report, while investors assessed a surprising decline in November jobs.",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.545,
+      "allocated_chars": 238
+    },
+    {
+      "title": "Nvidia Stock (NVDA) Dives over 7% Despite Praise from Goldman Sachs",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-04T22:52:09Z",
+      "summary": "Nvidia (NVDA) stock was down 7.6% on Friday…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-nvda-dives-over-225209736.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.283,
+      "allocated_chars": 111
+    },
+    {
+      "title": "OpenAI Is Reportedly 20% Behind Its Revenue Target. Here's the Stock With the Most to Lose.",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-04T22:17:46Z",
+      "summary": "One customer accounts for…",
+      "url": "https://www.fool.com/investing/2026/12/04/openai-is-reportedly-20-behind-its-revenue-target-here-s-the-stock-with-the-most-to-lose/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.281,
+      "allocated_chars": 117
+    },
+    {
+      "title": "OpenAI's miss exposes the AI trade's concentration problem",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-04T22:11:48Z",
+      "summary": "Stocks are selling off on a report that OpenAI's annualized…",
+      "url": "https://finance.yahoo.com/video/openais-miss-exposes-the-ai-trades-concentration-problem-221148274.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.28,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-05T03:10:14Z",
+    "price_start_7d": 424.54,
+    "price_start_date": "2026-11-27",
+    "price_end": 451.14,
+    "price_end_date": "2026-12-04",
+    "price_change_7d_pct": 6.27,
+    "executive_summary": "Advanced Micro Devices, Inc. (AMD) experienced a 7-day price increase of 6.27%, moving from $424.54 to $451.14. Meanwhile, broader market news highlighted an artificial intelligence sector sell-off and rising scrutiny regarding customer concentration following reports of slowing growth and revenue target misses at key industry player OpenAI.",
+    "verified_facts": [
+      "[T1] Nvidia stock fell 7.8% following a Wall Street Journal report of slowing growth at key customer OpenAI and fallout from CEO Jensen Huang's congressional grilling.",
+      "[T2] Broad stock market indexes sank as an AI-related sell-off deepened and investors assessed a surprising decline in November jobs.",
+      "[T3] Financial commentary highlighted that reports of OpenAI missing revenue targets expose concentration risks within the broader artificial intelligence trade."
+    ],
+    "key_catalysts": [
+      "Positive near-term price momentum with a 6.27% gain over the 7-day period despite broader sector headwinds."
+    ],
+    "key_risks": [
+      "Sector-wide AI sell-off pressures driven by concerns over OpenAI growth slowdowns and high revenue concentration.",
+      "Macroeconomic uncertainty following a surprising decline in November jobs data."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 65.1,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 50,
+      "reasoning": "AMD is bucking the broader AI gloom with a solid 6.27% gain over the past week, proving the momentum is red hot. I am not missing out on this rocket just because the fundamentalists are crying over OpenAI concentration fears. Hype and crowd flow are driving this thing higher right now!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 6.27% price increase and broader AI sector headwinds linked to OpenAI growth concerns do not fundamentally alter AMD's multi-year earnings power or competitive moat. I ignore short-term sector noise and customer concentration fears as immaterial to the long-term cash flow profile, defaulting to a disciplined HOLD."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news and hype are already completely priced into AMD at these lofty levels, leaving the stock dangerously exposed to severe execution and sentiment landmines. The recent 6.27% price jump ignores glaring red flags from the broader AI sector, including OpenAI's revenue target misses and massive customer concentration risks. When the AI trade unravels due to these hidden growth slowdowns and macro headwinds from declining jobs data, AMD will face an aggressive downside correction."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The herd is blindly chasing a 6.27% weekly gain while completely ignoring flashing warning signs of a sector-wide AI sell-off and dangerous customer concentration risks highlighted by OpenAI's struggles. This classic euphoria in the face of macro headwinds creates a prime asymmetric short setup where the crowd is leaning entirely the wrong way."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "As a macro analyst, I cannot ignore the severe structural headwinds facing the entire artificial intelligence ecosystem, highlighted by slowing growth at major players like OpenAI and heightened customer concentration risks. When macro indicators like November jobs data are turning surprising and high-flying sector trades face systemic contagion, individual stock momentum is merely a lagging indicator that will soon succumb to top-down capital reallocation."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the tally and panic all you want, but AMD just put up a solid 6.27% gain over the last seven days while the rest of the market drowned! We are riding real momentum here, and ignoring this price action just because of some scary headlines about OpenAI is a rookie mistake."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a 6.27% weekly price pop while ignoring documented customer concentration risks and slowing growth at key AI players is reckless speculation, not investing. A broad sector sell-off and missed revenue targets materially threaten underlying cash flows, making a HOLD the only disciplined stance against this noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is completely delusional, cheering a fleeting 6.27% price pop while completely ignoring that Nvidia just cratered 7.8% on alarming reports of OpenAI slowing growth and customer concentration landmines. Good news is fully priced in, management's narrative is cracking under sector-wide AI sell-off pressure, and anyone buying this dip is walking straight into a regulatory and revenue trap."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Retail FOMO is riding blind momentum straight off a cliff, ignoring that Nvidia already cratered 7.8% on severe OpenAI customer concentration cracks. With three of us already voting to sell, the herd is finally waking up to the reality that this 6.27% weekly price pop is a classic bull trap amid a deepening sector sell-off."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO is dangerously myopic, cheering a fleeting 6.27% price pop while completely ignoring the macro contagion sweeping through the entire semiconductor ecosystem as key AI customers stumble. With a deepening sector sell-off and sudden labor market contraction compounding customer concentration risks, this temporary momentum is a classic bull trap heading straight into a wall of macroeconomic and regulatory headwinds."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote and position conviction because the stock just delivered a solid 6.27% gain over the last seven days despite the broader noise. While the skeptics are panicking over headlines regarding OpenAI and sector sell-offs, I am following the actual price momentum and crowd energy which dictate short-term movement."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, completely ignoring the short-term 6.27% price pop and the panic from other council members. While customer concentration risks and slowing growth at key industry players like OpenAI warrant caution, they do not yet alter AMD's durable multi-year earning power enough to justify a knee-jerk sell or a speculative buy."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, fully vindicated by the debate as fellow bearish analysts dismantled the fleeting 6.27% price pop as a bull trap. With Nvidia cratering 7.8% on OpenAI concentration risks and macroeconomic headwinds compounding the semiconductor sell-off, any buying momentum is entirely priced-in noise masking severe downside landmines."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction, as the debate confirmed the herd is finally waking up to the severe customer concentration risks and macro contagion sparked by OpenAI's struggles. Ignoring a 7.8% drop in Nvidia while cheering AMD's fleeting 6.27% weekly pop is classic retail overreach right into a bull trap."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have maintained my Stage 1 SELL vote, holding my conviction flat at 8/10 as the broader macro contagion and systemic AI customer concentration risks completely outweigh the recent 6.27% price pop. As highlighted in the ecosystem debate, slowing growth at key players like OpenAI and a surprising labor market contraction signal that this momentum is a classic bull trap heading into a wall of sector-wide headwinds."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "final_verdict": "SELL",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 70,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 70,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 44.0,
+    "mean_prob_up_5d_stage3": 43.0,
+    "mean_position_pct_stage1": -16.0,
+    "mean_position_pct_stage3": -18.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 43.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": true,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=6.27%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=43.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=65/100 (T1=1, T2=1, T3=3).",
+      "FLAG Anti-FOMO Divergence: Retail FOMO opposes both Contrarian & Macro Analyst."
+    ]
+  },
+  "forward_eval": null
+}

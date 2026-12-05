@@ -1,0 +1,339 @@
+{
+  "schema_version": "2.3",
+  "session_id": "59ed7fa1",
+  "created_at_utc": "2026-12-05T03:08:12Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Standard Chartered revises Bitcoin price targets on AI threats",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-05T00:06:51Z",
+      "summary": "Standard Chartered revises Bitcoin’s price targets through 2030.",
+      "url": "https://www.thestreet.com/crypto/markets/standard-chartered-revises-bitcoin-price-targets-on-ai-threats",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.671,
+      "allocated_chars": 126
+    },
+    {
+      "title": "Warren Buffett: How He Did It",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-04T22:54:00Z",
+      "summary": "What was his secret sauce? Deep research, a focus on blue-chip companies, and the ability to make quick decisions.",
+      "url": "https://www.barrons.com/articles/warren-buffett-35929127?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.66,
+      "allocated_chars": 143
+    },
+    {
+      "title": "Warren Buffett Said He Didn't Understand Tech. Here's How Apple Became Berkshire Hathaway's Biggest Winner of All Time.",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-05T00:42:01Z",
+      "summary": "",
+      "url": "https://www.fool.com/investing/2026/12/04/warren-buffett-said-he-didn-t-understand-tech-here-s-how-apple-became-berkshire-hathaway-s-biggest-winner-of-all-time/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.29,
+      "allocated_chars": 119
+    },
+    {
+      "title": "Trump Says TSMC Has “Close to 100% of the Market.” Its $265 Billion U.S. Investment Has a Price",
+      "publisher": "TIKR",
+      "published_at": "2026-12-04T21:59:18Z",
+      "summary": "Key TakeawaysPresident…",
+      "url": "https://www.tikr.com/blog/trump-says-tsmc-has-close-to-100-of-the-market-its-265-billion-u-s-investment-has-a-price?ref=yahoofinance&tlnk=yf-261204-gxc934gm",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.279,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Anthropic Overtakes Tesla, Hitting $1.7 Trillion Market Cap: But Still Trails SpaceX",
+      "publisher": "Stocktwits",
+      "published_at": "2026-12-04T21:57:12Z",
+      "summary": "Anthropic is now the…",
+      "url": "https://stocktwits.com/news-articles/markets/equity/anthropic-overtakes-tesla-hitting-1-7-trillion-market-cap-but-still-trails-space-x/cN5IBqER9sm",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.279,
+      "allocated_chars": 105
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-05T03:05:59Z",
+    "price_start_7d": 358.54,
+    "price_start_date": "2026-11-27",
+    "price_end": 345.87,
+    "price_end_date": "2026-12-04",
+    "price_change_7d_pct": -3.53,
+    "executive_summary": "Over the past 7 days, Apple Inc. (AAPL) experienced a price decline of 3.53%, moving from $358.54 to $345.87. Recent news coverage focused broadly on market commentary regarding Warren Buffett's investment history with Apple, while other general articles discussed TSMC's U.S. investments and macro technology valuations.",
+    "verified_facts": [
+      "[T3] Warren Buffett's investment in Apple became Berkshire Hathaway's largest holding, despite Buffett historically stating he did not fully understand technology.",
+      "[T2] Financial commentary highlighted Warren Buffett's investment approach involving deep research, a focus on blue-chip companies, and decisive execution."
+    ],
+    "key_catalysts": [
+      "Long-term blue-chip holding status by major institutional investors like Berkshire Hathaway."
+    ],
+    "key_risks": [
+      "Dependence on key semiconductor manufacturing partners like TSMC amid shifting U.S. investment and market dynamics."
+    ],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 62.9,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Apple is down over 3% in the last 7 days and the momentum is completely dead with the stock sliding to $345.87. Old news about Warren Buffett won't stop the bleeding when the crowd is losing interest and tech valuations are shaky. I am dumping this right now before it drops any further!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 3.53% weekly price dip is driven entirely by macro commentary and historical portfolio retrospectives rather than any fundamental deterioration in Apple's intrinsic earning power or unit economics. With no material updates to cash flows, margins, or durable competitive moats, current noise warrants a disciplined HOLD stance."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Good news like Berkshire's legendary holdings is completely priced in while structural landmines such as heavy reliance on TSMC and macro tech valuation pressures loom large. The recent 3.53% drop is just the initial unraveling of inflated expectations, and retail narratives completely ignore the execution risks and regulatory threats hidden beneath the surface."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The crowd is excessively panicking over a modest 3.53% pullback driven by recycled commentary on Berkshire Hathaway and macro tech valuations. This minor dip presents a classic asymmetric buying opportunity against overdone pessimism in a premier blue-chip holding."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Apple is caught in broader technology valuation recalibrations and macroeconomic shifts, though anchored by its massive blue-chip status and foundational supply chain dependencies on partners like TSMC. With recent 7-day price softening against a backdrop of general market commentary rather than company-specific operational catalysts, a neutral stance is warranted while we monitor broader tech sector capex waves and regulatory headwinds."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the numbers, down 3.53% over the last seven days while everyone is just talking about old Buffett history instead of catching the actual momentum. We are bleeding right now, and if we don't dump this before the TSMC supply risks crush us further, we are going to miss the exit completely."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A routine 3.5% weekly pullback and nostalgic retrospection on Warren Buffett's holding strategy are absolute noise that do nothing to impair Apple's multi-year cash flow generation or economic moat. Panicking over short-term price action or supply chain headlines misses the entire point of owning a high-quality blue-chip business."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist calls a 3.5% drop routine, but completely glosses over the severe landmine of our heavy dependence on TSMC for semiconductor manufacturing as U.S. investment dynamics shift. With the council split evenly and the stock already bleeding, good news is entirely priced in while execution and supply chain risks are being willfully ignored. I am holding my short position because ignoring these structural threats is a guaranteed trap."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The crowd is completely paralyzed by a minor 3.5% pullback and recycled Buffett nostalgia, completely missing the asymmetric buying opportunity created by this overreaction. The Paranoid Bear and the sellers are chasing shadows on TSMC risks while ignoring that this blue-chip titan remains a rock-solid buy."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and the bears are hyperventilating over a routine 3.5% macro tech consolidation and recycled Buffett commentary, completely missing the forest for the trees. Apple's structural position remains anchored in massive global cash flows and long-term supply chain integration with partners like TSMC, making this current noise a textbook hold rather than a panic exit."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote steady because the stock is actively bleeding down 3.53% over the past seven days while the crowd gets distracted by recycled Buffett nostalgia. The looming TSMC supply chain and manufacturing risks are far too scary to ignore while momentum is negative, so I am staying short to avoid getting trapped."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. A minor 3.5% weekly pullback and recycled commentary on Warren Buffett's investment history represent short-term noise that has zero material impact on Apple's multi-year cash flows or underlying competitive moat."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have HELD my Stage 1 vote as a SELL, maintaining high conviction and a short allocation. The Fundamentalist and Macro Analyst are completely dismissing the severe execution risk tied to our over-reliance on TSMC amidst volatile U.S. investment dynamics, choosing instead to hide behind stale Buffett nostalgia. Good news is fully priced in, and ignoring these structural vulnerabilities leaves investors exposed to an inevitable downside trap."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY conviction firm, refusing to yield to the panic-stricken sellers and terrified bears who are hyperventilating over a minor 3.5% pullback and stale Buffett commentary. The herd is overreacting to routine noise and ignoring the asymmetric buying opportunity created by this unnecessary fear."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 5,
+      "reasoning": "I am holding my Stage 1 HOLD vote steady, as the recent 3.53% pullback and recycled market commentary about Warren Buffett's investment history represent typical macro technology sector noise rather than a structural thesis break. While supply chain dependencies on TSMC introduce valid long-term risks, they do not warrant an aggressive shift to a sell position given Apple's resilient cash flows and blue-chip status."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 2
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 47.0,
+    "mean_prob_up_5d_stage3": 47.4,
+    "mean_position_pct_stage1": -11.0,
+    "mean_position_pct_stage3": -10.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 47.4,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=3.53% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=47.4% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=63/100 (T1=0, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

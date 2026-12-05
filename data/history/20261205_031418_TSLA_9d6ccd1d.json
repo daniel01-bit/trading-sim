@@ -1,0 +1,353 @@
+{
+  "schema_version": "2.3",
+  "session_id": "9d6ccd1d",
+  "created_at_utc": "2026-12-05T03:14:18Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Tesla's Optimus V3 robot is 8 months late, and Musk still isn't saying when we'll see it",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-04T17:09:18Z",
+      "summary": "One of Tesla's (TSLA) biggest upcoming products still doesn't have a reveal date.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/teslas-optimus-v3-robot-is-8-months-late-and-musk-still-isnt-saying-when-well-see-it-170918981.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.609,
+      "allocated_chars": 169
+    },
+    {
+      "title": "What a combined Tesla and SpaceX would look like in one chart",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-04T16:21:56Z",
+      "summary": "Tesla and SpaceX, together worth about $3.6 trillion, are still in talks to merge. Their latest results show what Tesla shareholders would be buying into.",
+      "url": "https://finance.yahoo.com/technology/article/what-a-combined-tesla-and-spacex-would-look-like-in-one-chart-162156624.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.602,
+      "allocated_chars": 215
+    },
+    {
+      "title": "Tesla's Elon Musk on grimy robotaxis, naps behind the wheel, and the future of bitcoin",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-04T13:39:42Z",
+      "summary": "During Tesla's 90-minute annual shareholder meeting on Thursday, Tesla CEO Elon Musk talked about everything except the $3.6 trillion elephant in the room: the potential merger with Musk's other company, SpaceX.",
+      "url": "https://finance.yahoo.com/technology/article/teslas-elon-musk-on-grimy-robotaxis-naps-behind-the-wheel-and-the-future-of-bitcoin-143622278.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.58,
+      "allocated_chars": 297
+    },
+    {
+      "title": "Musk Says Taxi Life Is Hard. That's Exactly Why Cybercab Might Work.",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-05T01:11:34Z",
+      "summary": "Tesla's two-seat robotaxi is built for punishing…",
+      "url": "https://www.fool.com/investing/2026/12/04/musk-says-taxi-life-is-hard-that-s-exactly-why-cybercab-might-work/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 117
+    },
+    {
+      "title": "ASML Holding (ENXTAM:ASML) Machine Delay Slows A Major Customer’s AI Chip Ramp",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-05T00:19:35Z",
+      "summary": "ASML Holding (ENXTAM:ASML) is facing…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/asml-holding-enxtam-asml-machine-001935739.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.288,
+      "allocated_chars": 115
+    },
+    {
+      "title": "Space Exploration Technologies (SPCX) Rethinks Chip Plans As Terafab Delays Force Partner Search",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-05T00:17:39Z",
+      "summary": "",
+      "url": "https://finance.yahoo.com/technology/ai/articles/space-exploration-technologies-spcx-rethinks-001739134.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.288,
+      "allocated_chars": 96
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-05T03:12:19Z",
+    "price_start_7d": 400.0,
+    "price_start_date": "2026-11-27",
+    "price_end": 410.65,
+    "price_end_date": "2026-12-04",
+    "price_change_7d_pct": 2.66,
+    "executive_summary": "Tesla (TSLA) experienced a 2.66% price increase over the past week, moving from $400.00 to $410.65. Recent news flow highlights ongoing discussions regarding a potential merger between Tesla and SpaceX, alongside updates on the Optimus V3 robot delay and topics from the annual shareholder meeting.",
+    "verified_facts": [
+      "[T2] Tesla's Optimus V3 robot is reported to be eight months late with no specific reveal date announced yet by CEO Elon Musk.",
+      "[T2] Tesla and SpaceX, which are valued at a combined approximately $3.6 trillion, are in talks regarding a potential merger.",
+      "[T2] During Tesla's 90-minute annual shareholder meeting, CEO Elon Musk discussed topics including robotaxis and bitcoin, while the potential SpaceX merger went unmentioned during the formal presentation."
+    ],
+    "key_catalysts": [
+      "Potential merger discussions between Tesla and SpaceX representing a combined valuation of approximately $3.6 trillion.",
+      "Ongoing development and future positioning of the Cybercab robotaxi platform."
+    ],
+    "key_risks": [
+      "Delays in major product development schedules, specifically the Optimus V3 robot being eight months late.",
+      "Uncertainties and integration complexities surrounding the potential Tesla and SpaceX merger talks."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 70.1,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 100,
+      "reasoning": "Are you kidding me? A potential merger with SpaceX creates an absolute monster $3.6 trillion tech titan that the retail crowd is going to chase to the moon! Momentum is already green with a 2.66% weekly pump, and chatter about robotaxis and SpaceX synergy is viral rocket fuel—stop overthinking the delayed robot and buy this breakout now before we miss the ride!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The potential merger with SpaceX is speculative noise that lacks concrete financial structure, while the Optimus V3 delay is a predictable operational hurdle. Neither factor fundamentally alters Tesla's core automotive margins or long-term cash flow generation today, warranting a wait-and-see approach."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news is completely priced in with the stock trading near $410 while hidden landmines like the eight-month delay on the Optimus V3 robot loom large. Furthermore, talks of a massive merger with SpaceX introduce extreme integration complexities and governance risks that the market is blindly ignoring. I am aggressively shorting this hype before reality hits."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The crowd is getting overly euphoric and distracted by grandiose merger talks between Tesla and SpaceX, completely ignoring tangible execution risks like the eight-month delay of the Optimus V3 robot. This is a classic market overreaction to speculative hype where smart money should fade the herd mentality."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "While the macro narrative around autonomous robotaxis and a potential merger with SpaceX underscores massive structural ambitions, product delays like the Optimus V3 introduce execution friction. We must weigh these high-level capital allocation and ecosystem shifts against near-term supply chain and development headwinds before committing fresh capital."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you serious with this hesitation when a potential Tesla and SpaceX merger involving a mind-blowing 3.6 trillion dollars is actively on the table? The crowd is waking up to this massive narrative, and chasing this momentum right now is the only logical play before everyone piles in!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a fleeting $3.6 trillion merger headline or panicking over an eight-month delay in the Optimus V3 program misses the forest for the trees. A durable fundamental thesis demands we evaluate multi-year cash flow generation and core automotive and energy unit economics, not emotional momentum."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is completely blind to execution landmines like the Optimus V3 program being eight months late with zero reveal date in sight. A speculative mega-merger talk for a combined $3.6 trillion valuation is classic management distraction while core timelines slip, leaving the stock completely exposed to a massive valuation trap."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Retail FOMO crowd is completely caught up in the euphoric $3.6 trillion merger headline, ignoring the reality that the Optimus V3 is already eight months late. This speculative hype cycle creates a textbook asymmetric trap where the market is ignoring severe execution risks, making this a prime fade."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "While retail chases the euphoric $3.6 trillion merger headline, we must zoom out to the broader capital allocation cycle and structural supply chain realities. Management is leaning heavily on speculative mega-merger narratives to distract from tangible product delays like the eight-month setback in the Optimus V3 program, creating a precarious macro environment."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 100,
+      "reasoning": "I am holding my Stage 1 BUY vote firmly, completely unfazed by the boring fundamentalists and paranoid bears whining about execution risks and product delays. The jaw-dropping 3.6 trillion dollar SpaceX merger narrative is an absolute juggernaut that will continue to drive intense crowd momentum and chase energy over the next week."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. The 2.66% weekly move and speculative headlines regarding a $3.6 trillion merger or an eight-month delay in the Optimus V3 program do not alter the company's multi-year fundamental earning power or core unit economics. I reject both retail FOMO and panic, demanding concrete cash flow substance before adjusting positioning."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote steady at high conviction. The Retail FOMO crowd is completely ignoring that the Optimus V3 program is already eight months late, while management tosses around speculative $3.6 trillion mega-merger talks with SpaceX to mask severe execution landmines and trap unsuspecting buyers."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, as the Retail FOMO crowd remains blindly euphoric over the speculative $3.6 trillion merger headline while completely ignoring tangible product execution failures like the eight-month delay in the Optimus V3 program. This classic hype cycle presents a severe downside asymmetric setup that I will continue to fade."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote. Zooming out to the broader capital expenditure and product execution cycle, the hype around a speculative $3.6 trillion merger with SpaceX acts as a smoke screen for tangible product delays like the eight-month setback in the Optimus V3 program, justifying a neutral stance."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 51.0,
+    "mean_prob_up_5d_stage3": 51.0,
+    "mean_position_pct_stage1": 2.0,
+    "mean_position_pct_stage3": 2.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 51.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=2.66%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=51.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=70/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

@@ -1,0 +1,340 @@
+{
+  "schema_version": "2.3",
+  "session_id": "97ee7370",
+  "created_at_utc": "2026-12-05T03:10:14Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "CoreWeave borrows like a blue chip as its bonds trade like junk",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-05T02:37:00Z",
+      "summary": "Lenders rushed into CoreWeave’s newest deal and still cut its price. The reason has less to do with CoreWeave than with one of its customers.",
+      "url": "https://www.thestreet.com/investing/coreweave-borrows-like-blue-chip-bonds-trade-like-junk",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.695,
+      "allocated_chars": 204
+    },
+    {
+      "title": "Standard Chartered revises Bitcoin price targets on AI threats",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-05T00:06:51Z",
+      "summary": "Standard Chartered revises Bitcoin’s price targets through 2030.",
+      "url": "https://www.thestreet.com/crypto/markets/standard-chartered-revises-bitcoin-price-targets-on-ai-threats",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.671,
+      "allocated_chars": 126
+    },
+    {
+      "title": "Taking a Tech Giant’s Buyout at 58, He Plans to Wait Until 70 for His Biggest Social Security Check. His Wife, 4 Years Older, Can’t Collect Her Spousal Check Until He Files: The Wait Costs Her $151,200",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-05T00:32:13Z",
+      "summary": "",
+      "url": "https://247wallst.com/personal-finance/social-security/2026/12/04/taking-a-tech-giants-buyout-at-58-he-plans-to-wait-until-70-for-his-biggest-social-security-check-his-wife-4-years-older-cant-collect-her-spousal-check-until-he-files-the-wait-costs-her-151/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.289,
+      "allocated_chars": 201
+    },
+    {
+      "title": "Nebius Group Maps Out Financing for $45 Billion AI Buildout and 1-Gigawatt Expansion",
+      "publisher": "MarketBeat",
+      "published_at": "2026-12-05T00:12:09Z",
+      "summary": "Nebius Group (NASDAQ:NBIS) plans…",
+      "url": "https://www.marketbeat.com/instant-alerts/event-nebius-group-maps-out-financing-for-45-billion-ai-buildout-and-1-gigawatt-expansion-2026-12-04/?utm_source=yahoofinance&utm_medium=yahoofinance",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.288,
+      "allocated_chars": 117
+    },
+    {
+      "title": "OpenAI Is Reportedly 20% Behind Its Revenue Target. Here's the Stock With the Most to Lose.",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-04T22:17:46Z",
+      "summary": "One customer accounts for…",
+      "url": "https://www.fool.com/investing/2026/12/04/openai-is-reportedly-20-behind-its-revenue-target-here-s-the-stock-with-the-most-to-lose/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.281,
+      "allocated_chars": 117
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-05T03:08:12Z",
+    "price_start_7d": 492.85,
+    "price_start_date": "2026-11-27",
+    "price_end": 450.0,
+    "price_end_date": "2026-12-04",
+    "price_change_7d_pct": -8.69,
+    "executive_summary": "Microsoft Corporation shares declined by 8.69% over the 7-day period from $492.85 to $450.00. Recent news flow highlights market concerns surrounding the financing conditions of major AI infrastructure providers and revenue trajectory questions regarding key artificial intelligence partners.",
+    "verified_facts": [
+      "[T2] Lenders participated in CoreWeave's newest bond deal while pricing was adjusted, with market commentary linking the situation to one of its major customers.",
+      "[T3] Commentary from Motley Fool noted that OpenAI is reportedly trailing its revenue target by 20%, raising questions about potential impacts on closely tied corporate partners."
+    ],
+    "key_catalysts": [
+      "Continued demand and scaling of enterprise AI initiatives and cloud infrastructure integration."
+    ],
+    "key_risks": [
+      "Potential downstream vulnerabilities from AI infrastructure spending pressures and heavy reliance on partner revenue trajectories like OpenAI.",
+      "Macro market volatility and tightened debt financing conditions for AI data center buildouts."
+    ],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 63.6,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "The stock is crashing hard with an 8.69% drop in just 7 days, and scary headlines about OpenAI missing revenue targets by 20% and shaky AI debt financing are everywhere. Everyone is panicking, and I am not getting left holding the bag while the momentum is completely dead!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 8.69% price decline is driven by short-term market noise regarding AI infrastructure debt and partner revenue softness rather than fundamental damage to Microsoft's core earning power. Until these headwinds materially alter cash flows, unit economics, or the durable enterprise moat, knee-jerk selling is unwarranted and a disciplined hold is required."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news is completely priced in, and the underlying landmines are finally breaking the surface. With CoreWeave's bond pricing adjustments and OpenAI trailing its revenue target by 20%, the heavy reliance on vulnerable AI infrastructure partners exposes massive hidden execution risks and impending margin pressure. I am aggressively shorting this narrative spin before the broader market wakes up to the downstream contagion."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The market is exhibiting typical herd panic, overreacting by nearly 9% down on broad AI financing jitters and minor revenue misses from private partners. This represents a classic panic-driven mispricing by short-sighted retail and financial press commentary. I am stepping in to buy the overdone pessimism as the crowd flees."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "We are witnessing the early tremors of a tightening credit cycle and structural capex fatigue rippling through the AI ecosystem. When primary infrastructure providers like CoreWeave face bond pricing adjustments and key partners like OpenAI miss revenue targets by 20%, it signals severe downstream vulnerabilities for Microsoft's massive enterprise AI monetization curve and cloud-dependent valuation."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at that brutal 8.69% plunge and tell me you are not terrified of OpenAI missing its targets by 20%! I am slamming the sell button because debt financing fears for AI infrastructure are exploding everywhere right now and crowd momentum is totally dead."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Panic selling an 8.69% drop driven by short-term partner revenue noise and debt pricing adjustments completely ignores Microsoft's multi-layered enterprise moat and diversified cash flows. Unless minor partner friction structurally impairs Microsoft's multi-year cloud compounding power, this temporary pullback is merely background noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously dismissing concrete landmines like CoreWeave bond pricing adjustments and OpenAI missing revenue targets by 20% as mere background noise. Good news is fully priced into past valuations, and heavy reliance on stressed AI partners leaves Microsoft entirely exposed to a vicious cycle of financing freezes."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking in lockstep with three sell votes over minor partner friction and debt pricing adjustments, which is a classic sign of peak capitulation. Microsoft is being wrongfully punished by association for OpenAI and CoreWeave noise while its core enterprise cloud engine remains intact, creating a prime asymmetric buying opportunity."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are dangerously ignoring the macro reality that Microsoft's valuation was built on an uninterrupted AI capital expenditure wave that is now hitting severe debt financing friction. When CoreWeave bond pricing adjustments and an OpenAI 20% revenue shortfall converge, it signals a systemic sector-wide capex indigestion rather than isolated partner noise."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -75,
+      "reasoning": "I am holding and strengthening my Stage 1 sell vote because the macro reality and severe financing headwinds for AI infrastructure are completely overwhelming any hope of a quick bounce. When OpenAI misses revenue targets by 20% and CoreWeave faces bond pricing stress, crowd momentum turns toxic instantly, making it foolish to fight the tape."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, firmly rejecting both the knee-jerk panic of the bears and the premature buying of the contrarian. Short-term friction regarding OpenAI's revenue trajectory and CoreWeave's bond pricing does not materially damage Microsoft's multi-year enterprise cloud moat or intrinsic earning power. Until there is verified evidence of structural impairment to core cash flows, this short-term drawdown is merely noise."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at 9/10 confidence, as the debate only reinforced my conviction that bullish council members are ignoring systemic financing landmines. CoreWeave bond pricing adjustments and OpenAI's 20% revenue shortfall are not minor noise, but flashing red lights indicating that the entire AI capex model is hitting severe friction."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY conviction because the crowd is panicking over transient AI partner noise and bond pricing adjustments. This overreaction creates a classic asymmetric buying opportunity while the underlying enterprise engine remains robust."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I have maintained my Stage 1 SELL vote unchanged, as the debate reinforces my macro view that tightening debt financing conditions for AI infrastructure and OpenAI's 20% revenue shortfall represent systemic sector-wide headwinds rather than isolated noise. Microsoft's valuation remains excessively tethered to an overextended capex cycle that is now hitting severe macro friction."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "final_verdict": "SELL",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 20,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 41.0,
+    "mean_prob_up_5d_stage3": 40.0,
+    "mean_position_pct_stage1": -22.0,
+    "mean_position_pct_stage3": -25.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "SHORT",
+    "horizon_days": 5,
+    "alloc_pct": 10.0,
+    "effective_prob_up_5d": 40.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=8.69%, verified_facts=2.",
+      "PASS Edge Gate: P(Up 5D)=40.0% (council_stage3) -> SHORT.",
+      "PASS Consensus Gate: Council verdict=SELL.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=64/100 (T1=0, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
