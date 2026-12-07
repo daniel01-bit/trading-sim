@@ -1,0 +1,354 @@
+{
+  "schema_version": "2.3",
+  "session_id": "f665f061",
+  "created_at_utc": "2026-12-07T21:57:59Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "JPMorgan: 'The AI supercycle remains intact' despite the sell-off in AI stocks",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-07T20:25:16Z",
+      "summary": "Wall Street has buried the AI trade, but JPMorgan's research team thinks investors are missing the bigger picture.",
+      "url": "https://finance.yahoo.com/technology/article/jpmorgan-the-ai-supercycle-remains-intact-despite-the-sell-off-in-ai-stocks-202516943.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.685,
+      "allocated_chars": 192
+    },
+    {
+      "title": "GE Vernova Stock Downgraded Again. Wall Street Is Worried About the AI Boom.",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-07T19:48:00Z",
+      "summary": "Analysts question where the power equipment maker is in its business cycle.",
+      "url": "https://www.barrons.com/articles/ge-vernova-stock-downgrade-rating-ai-f074032e?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.68,
+      "allocated_chars": 151
+    },
+    {
+      "title": "Microsoft stock is getting crushed. OpenAI's slowdown may be to blame",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-07T10:52:51Z",
+      "summary": "MSFT shares weaken in large because of OpenAI.",
+      "url": "https://finance.yahoo.com/markets/article/microsoft-stock-is-getting-crushed-openais-slowdown-may-be-to-blame-105251901.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.601,
+      "allocated_chars": 115
+    },
+    {
+      "title": "Wall Street is getting pickier about the AI build-out. Here's how.",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-07T21:38:21Z",
+      "summary": "CoreWeave (CRWV), Oracle (ORCL), Nebius (NBIS), and…",
+      "url": "https://finance.yahoo.com/video/wall-street-is-getting-pickier-about-the-ai-build-out-heres-how-213821210.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 118
+    },
+    {
+      "title": "International Business Machines vs. ServiceNow: Which Tech Stock Is a Better Buy for 2027?",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-07T21:35:25Z",
+      "summary": "Two AI-focused enterprise…",
+      "url": "https://www.fool.com/coverage/better-buy/2026/12/07/international-business-machines-vs-servicenow-which-tech-stock-is-a-better-buy-for-2027/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Why the AI labs want to slow down, and what it means for you",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-07T21:30:57Z",
+      "summary": "AI has hit a fork in the road: Anthropic and OpenAI are…",
+      "url": "https://finance.yahoo.com/video/why-the-ai-labs-want-to-slow-down-and-what-it-means-for-you-213057616.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 116
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-07T21:55:59Z",
+    "price_start_7d": 487.2,
+    "price_start_date": "2026-11-30",
+    "price_end": 458.57,
+    "price_end_date": "2026-12-07",
+    "price_change_7d_pct": -5.88,
+    "executive_summary": "Microsoft Corporation shares declined 5.88% over the past seven days, dropping from $487.20 to $458.57 amid a broader sell-off in artificial intelligence stocks. Reports point to potential headwinds from an AI slowdown and growing Wall Street scrutiny regarding the AI build-out cycle, though major institutions like JPMorgan maintain that the underlying AI supercycle remains intact.",
+    "verified_facts": [
+      "[T2] Microsoft stock experienced a notable decline amid reports pointing to a slowdown related to OpenAI.",
+      "[T2] JPMorgan's research team stated that the AI supercycle remains intact despite the recent broader sell-off in AI stocks.",
+      "[T2] Wall Street analysts are questioning various segments of the AI build-out and the business cycle for equipment and technology providers.",
+      "[T3] Commentary from retail and opinion sources indicates that AI labs such as OpenAI and Anthropic are facing decisions about slowing down their development pace."
+    ],
+    "key_catalysts": [
+      "Institutional backing from firms like JPMorgan asserting that the long-term AI supercycle remains intact despite recent market pullbacks."
+    ],
+    "key_risks": [
+      "Market concerns regarding a potential slowdown or bottleneck at key AI partners like OpenAI affecting Microsoft's outlook.",
+      "Increasing selectivity and scrutiny from Wall Street regarding the pace and return on investment of the broader AI build-out."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 72.8,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -60,
+      "reasoning": "We are getting hammered with a 5.88% drop and terrifying headlines about an AI slowdown and OpenAI bottlenecks! Wall Street is suddenly turning on the whole AI build-out cycle, and I am not sticking around to watch the momentum completely die. Panic is in the air, so I am heading for the exits before the crowd crushes my portfolio."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 5.88% pullback is driven by short-term market noise and broader AI sentiment fluctuations rather than any fundamental destruction of Microsoft's core earning power. While Wall Street scrutiny on the AI build-out cycle is increasing, institutional consensus from firms like JPMorgan suggests the underlying multi-year infrastructure supercycle remains intact. We maintain a HOLD as we await concrete data on long-term unit economics and return on invested capital before making any major allocation adjustments."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news like JPMorgan's institutional spin is already fully priced in, while hidden landmines are emerging around an OpenAI development slowdown and aggressive Wall Street scrutiny of the AI build-out cycle. Management's narrative is cracking under margin pressure and execution risks, making this a clear short-bias play as the recent 5.88% drop is just the beginning of a broader valuation reset."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The herd is panicking over minor headwinds and rumors of an AI slowdown, driving a sharp 5.88% pullback that ignores institutional backing from firms like JPMorgan. This is a classic overreaction, presenting an asymmetric buying opportunity as the market excessively prices in transient fears."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "The recent 5.88% sell-off reflects short-term macro noise and Wall Street scrutiny over the AI build-out cycle, but fundamental institutional backing confirms the broader AI supercycle remains intact. Microsoft is well-positioned to ride this structural tailwind past near-term partner headwinds as the capital expenditure wave matures."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the numbers, down nearly six percent in seven days as panic hits the AI build-out narrative! OpenAI slowdown fears are real, and I am running for the exits before this momentum drags us down any further."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Panic over short-term AI lab headwinds ignores Microsoft's durable enterprise moat and multi-year structural cash flows. Wall Street's cyclical scrutiny changes nothing about the fundamental multi-year earnings power, making a knee-jerk exit completely irrational."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist's dismissal of Wall Street's mounting scrutiny ignores the core execution and capital return risks threatening Microsoft's AI build-out cycle. With OpenAI and Anthropic facing potential development slowdowns, all that priced-in optimism is about to violently deflate."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The evenly split stage-one tally proves the herd is panicking over transient headlines about an OpenAI slowdown while completely ignoring JPMorgan's confirmation that the structural AI supercycle is fully intact. This sharp six percent pullback is a classic overreaction by short-term traders, creating an asymmetric buy-the-dip opportunity before sentiment inevitably pivots back to fundamentals."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and the Paranoid Bear are myopically obsessing over micro-level headlines regarding OpenAI's development pace, completely missing the macro forest for the trees. As JPMorgan rightly highlights, the structural AI supercycle remains entirely intact, meaning this six percent sector-wide pullback is just a temporary capitalization wave digestion rather than a thesis-breaking secular decline."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote because the seven-day momentum is violently negative and scary headlines about OpenAI slowdowns are dominating the tape. While the fundamentalists and macro analysts preach patience, retail crowds panic when the narrative cracks, and I am not sticking around to catch a falling knife."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, as the 5.88% pullback is driven by short-term sentiment and Wall Street scrutiny over AI build-out cycles rather than any material destruction of Microsoft's long-term earning power or cash flow fundamentals. The fundamental business moat remains entirely intact, and knee-jerk panic over OpenAI headlines does not justify altering a structural, multi-year thesis."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction after watching the fundamentalists and macro apologists dismiss valid Wall Street scrutiny regarding AI ROI and OpenAI bottlenecks. Good news about an intact 'supercycle' is just management-friendly spin masking real execution landmines and capital allocation risks."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have held my Stage 1 BUY vote unchanged, firmly rejecting the panic peddled by the Retail FOMO and Paranoid Bear. The six percent weekly drop is a classic overreaction to temporary headlines about OpenAI's development pace, entirely masking the resilient structural AI supercycle validated by institutional backing like JPMorgan."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "I have maintained my Stage 1 BUY vote unchanged. The six percent pullback is a macro digestion phase of the broader AI capital expenditure wave rather than a structural break, and institutional confirmation from JPMorgan underscores that the multi-year AI supercycle remains fully intact despite short-term market noise."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 47.0,
+    "mean_prob_up_5d_stage3": 46.0,
+    "mean_position_pct_stage1": -5.0,
+    "mean_position_pct_stage3": -7.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 46.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": true,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=5.88%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=46.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=73/100 (T1=0, T2=3, T3=3).",
+      "FLAG Anti-FOMO Divergence: Retail FOMO opposes both Contrarian & Macro Analyst."
+    ]
+  },
+  "forward_eval": null
+}

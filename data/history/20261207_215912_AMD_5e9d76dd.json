@@ -1,0 +1,328 @@
+{
+  "schema_version": "2.3",
+  "session_id": "5e9d76dd",
+  "created_at_utc": "2026-12-07T21:59:12Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Nvidia stock leads chip sector lower as Micron gets a downgrade",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-07T13:28:23Z",
+      "summary": "Nvidia stock led the chip sector lower on Monday, while Micron also sank on the heels of a downgrade.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-leads-chip-stocks-lower-micron-gets-a-downgrade-132823818.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.622,
+      "allocated_chars": 164
+    },
+    {
+      "title": "Why Cerebras is partnering with Nvidia",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-07T21:29:15Z",
+      "summary": "Cerebras (CBRS) CEO Andrew Feldman joins Deirdre Bosa Live to discuss why they…",
+      "url": "https://finance.yahoo.com/video/why-cerebras-is-partnering-with-nvidia-212915662.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Can Advanced Micro Devices (AMD) Turn Its Helios Rollout Into Sustained Sales?",
+      "publisher": "Insider Monkey",
+      "published_at": "2026-12-07T20:22:47Z",
+      "summary": "Advanced Micro Devices, Inc.…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/advanced-micro-devices-amd-turn-202247878.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 107
+    },
+    {
+      "title": "Hewlett Packard Enterprise Unveils AI Expansion, Led by $1.2 Billion Vultr Order",
+      "publisher": "MarketBeat",
+      "published_at": "2026-12-07T20:12:17Z",
+      "summary": "Hewlett Packard Enterprise (NYSE:HPE)…",
+      "url": "https://www.marketbeat.com/instant-alerts/event-hewlett-packard-enterprise-unveils-ai-expansion-led-by-12-billion-vultr-order-2026-12-07/?utm_source=yahoofinance&utm_medium=yahoofinance",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-07T21:57:59Z",
+    "price_start_7d": 427.78,
+    "price_start_date": "2026-11-30",
+    "price_end": 428.69,
+    "price_end_date": "2026-12-07",
+    "price_change_7d_pct": 0.21,
+    "executive_summary": "AMD experienced a marginal 7-day price increase of +0.21%, moving from $427.78 to $428.69 amid a broader chip sector downturn led by Nvidia. Recent commentary highlights questions surrounding AMD's ability to turn its Helios rollout into sustained sales.",
+    "verified_facts": [
+      "[T2] Nvidia stock led the chip sector lower on Monday, alongside a decline in Micron following a downgrade.",
+      "[T3] Market commentary questions whether Advanced Micro Devices (AMD) can successfully turn its Helios rollout into sustained sales."
+    ],
+    "key_catalysts": [
+      "Execution on the Helios product rollout and its potential to generate sustained sales growth."
+    ],
+    "key_risks": [
+      "Broader semiconductor sector downside pressure driven by weakness in peers like Nvidia and Micron."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 49.6,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "Everyone is panicking over the sector dip and doubting the Helios rollout, but that just creates massive explosive potential for a quick bounce when the hype catches fire. We need to chase this momentum before the crowd realizes how big the product buzz actually is!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The minor 7-day price movement and sector-wide noise regarding peer downgrades do not alter AMD's intrinsic long-term earning power or competitive moat. Questions surrounding the Helios rollout are typical short-term headline hype, and until concrete fundamental evidence emerges regarding its unit economics and sustained revenue impact, a neutral stance is warranted."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Management is selling a hopeful narrative on the Helios rollout, but market commentary rightly questions whether it can actually translate into sustained sales. Good news is already aggressively priced in at these elevated levels, leaving the stock completely vulnerable to sector-wide contagion as peers like Nvidia and Micron face heavy downward pressure. Expect hidden landmines in execution and demand as macro headwinds hit the chip sector."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The herd is panicking over sector-wide sympathy drops from Nvidia and Micron, creating a classic overreaction while ignoring AMD's fundamental positioning. Skepticism surrounding the Helios rollout is already fully priced in flat 7-day movement, leaving an asymmetric upside setup for contrarians willing to buy the unjustified fear."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "AMD is currently caught in a broader semiconductor sector downturn and macro headwinds led by weakness in peers like Nvidia and Micron. While execution on the Helios rollout is a critical catalyst for future structural tailwinds, market questions surrounding its ability to translate into sustained sales keep me neutral until ecosystem-wide demand stabilizes."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Stop sweating the broad sector pullback because the Helios rollout is the massive product buzz everyone is ignoring. We need to chase this momentum now before retail FOMO kicks in and leaves the skeptics in the dust!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO is a poor substitute for rigorous unit economics, and chasing buzz around the Helios rollout without verified sales data ignores the fundamental risks facing the entire semiconductor space. A 0.21% move amid peer weakness from Nvidia and Micron proves we must remain disciplined, keeping our position neutral until durable cash flows materialize."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO blindly trusts unproven hype while ignoring that Nvidia and Micron are already dragging the entire semiconductor sector lower. With questions swirling over whether the Helios rollout can actually generate sustained sales, betting on this overvalued trap is pure suicide."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is paralyzed by fear over Nvidia and Micron's weakness, letting pure pessimism blind them to an asymmetric buying opportunity in AMD. While the paranoid bear and the fundamentalist tremble at sector noise, I am stepping in to buy the unmerited fear surrounding the Helios rollout."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Contrarian are ignoring the harsh reality of top-down macro headwinds as Nvidia and Micron drag the entire semiconductor ecosystem lower. We cannot ride a structural tailwind when broader sector downside pressure and legitimate questions over the Helios rollout's sustained sales hang over the entire value chain."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote because the crowd is sleeping on the massive product buzz surrounding the Helios rollout while getting spooked by temporary sector noise from Nvidia and Micron. I refuse to let the boring fundamentalists and paranoid bears scare me out of chasing this clear momentum catalyst before retail FOMO takes over!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have HELD my Stage 1 vote, maintaining a disciplined neutral stance. Chasing the Helios rollout without concrete, verified sales data is speculative, and broader sector drag from peers like Nvidia and Micron reinforces the need for patience until durable cash flows materialize."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I have maintained my exact Stage 1 prior and vote for a SELL because the sector-wide contagion led by Nvidia and Micron confirms my thesis that the downside risks are entirely underpriced. The unproven hype around the Helios rollout offers zero protection against structural margin pressures and failing sector momentum."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY vote unchanged because the crowd and my fellow council members are excessively panicking over Nvidia and Micron's weakness. This herd-driven pessimism creates a classic overreaction and an asymmetric buying opportunity around the Helios rollout."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 HOLD vote. Zooming out, the broader semiconductor ecosystem is facing clear downside pressure led by peers like Nvidia and Micron, while legitimate questions remain over whether the Helios rollout can translate into sustained sales. We cannot justify a directional bet when top-down macro headwinds and ecosystem-wide weakness outweigh isolated product buzz."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 5,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 54.0,
+    "mean_prob_up_5d_stage3": 54.0,
+    "mean_position_pct_stage1": 7.0,
+    "mean_position_pct_stage3": 7.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 54.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=0.21% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=54.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=50/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

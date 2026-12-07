@@ -1,0 +1,366 @@
+{
+  "schema_version": "2.3",
+  "session_id": "df14ad19",
+  "created_at_utc": "2026-12-07T21:54:42Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Nvidia's 'secret agreement,' shareholder lawsuit send stock lower",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-07T21:13:22Z",
+      "summary": "Nvidia stock faced additional headwinds on Monday.",
+      "url": "https://finance.yahoo.com/technology/article/nvidias-secret-agreement-shareholder-lawsuit-send-stock-lower-211322549.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.694,
+      "allocated_chars": 115
+    },
+    {
+      "title": "Jensen Huang's odds of exiting Nvidia again are nearly a coin flip as a key Nvidia filing deadline looms",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-07T17:56:47Z",
+      "summary": "Nvidia's stock has erased its comeback rally as bettors price a real chance Huang leaves again.",
+      "url": "https://finance.yahoo.com/markets/article/jensen-huangs-odds-of-exiting-nvidia-again-are-nearly-a-coin-flip-as-a-key-nvidia-filing-deadline-looms-175647763.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.663,
+      "allocated_chars": 199
+    },
+    {
+      "title": "Former Intel CEO Brian Krzanich has a message for Nvidia's Jensen Huang after his own scandal",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-07T16:04:50Z",
+      "summary": "Some helpful advice to Jensen Huang from a top tech exec that has been there.",
+      "url": "https://finance.yahoo.com/markets/article/former-intel-ceo-brian-krzanich-has-a-message-for-nvidias-jensen-huang-after-his-own-scandal-160450371.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.645,
+      "allocated_chars": 170
+    },
+    {
+      "title": "CoreWeave, Nebius, and Iren stocks sink as analyst cuts neocloud spending forecast",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-07T15:50:17Z",
+      "summary": "Neocloud stocks fell on Monday as the AI trade remained under pressure.",
+      "url": "https://finance.yahoo.com/markets/article/coreweave-nebius-and-iren-stocks-sink-as-analyst-cuts-neocloud-spending-forecast-155017936.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.643,
+      "allocated_chars": 153
+    },
+    {
+      "title": "What Vance's call for stronger export controls could mean for open source AI",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-07T21:40:54Z",
+      "summary": "US Vice President JD Vance has called on…",
+      "url": "https://finance.yahoo.com/video/what-vances-call-for-stronger-export-controls-could-mean-for-open-source-ai-214054553.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Wall Street is getting pickier about the AI build-out. Here's how.",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-07T21:38:21Z",
+      "summary": "CoreWeave (CRWV), Oracle (ORCL), Nebius (NBIS), and…",
+      "url": "https://finance.yahoo.com/video/wall-street-is-getting-pickier-about-the-ai-build-out-heres-how-213821210.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Why Cerebras is partnering with Nvidia",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-07T21:29:15Z",
+      "summary": "Cerebras (CBRS) CEO Andrew Feldman joins Deirdre Bosa Live to discuss why they…",
+      "url": "https://finance.yahoo.com/video/why-cerebras-is-partnering-with-nvidia-212915662.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 117
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-07T21:53:26Z",
+    "price_start_7d": 152.31,
+    "price_start_date": "2026-11-30",
+    "price_end": 130.87,
+    "price_end_date": "2026-12-07",
+    "price_change_7d_pct": -14.07,
+    "executive_summary": "Over the past 7 days, NVIDIA Corporation's stock fell 14.07% from $152.31 to $130.87 amid downward pressure on the broader AI trade. News coverage highlighted a shareholder lawsuit, a secret agreement, a looming filing deadline regarding executive leadership continuity, and analyst-led cuts to neocloud spending forecasts.",
+    "verified_facts": [
+      "[T2] Nvidia stock experienced downward pressure and headwinds following a shareholder lawsuit and a reported secret agreement.",
+      "[T2] A key Nvidia filing deadline is looming, with market participants weighing the potential impact on executive leadership.",
+      "[T2] Neocloud stocks including CoreWeave, Nebius, and Iren sank following an analyst cut to the neocloud spending forecast.",
+      "[T3] Wall Street reports indicate investors are becoming more selective regarding the ongoing AI infrastructure build-out.",
+      "[T3] Cerebras CEO Andrew Feldman discussed partnership details with Nvidia in a recent media appearance."
+    ],
+    "key_catalysts": [
+      "Ongoing hardware partnerships and collaborations, such as with Cerebras, supporting technology integration in the AI space."
+    ],
+    "key_risks": [
+      "Shareholder lawsuits and scrutiny regarding company agreements.",
+      "Uncertainty surrounding executive leadership and upcoming filing deadlines.",
+      "Analyst reductions in neocloud spending forecasts leading to downward pressure on AI-related infrastructure trades."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 7,
+    "evidence_quality_score": 80.0,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 4,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 15,
+      "position_pct": -80,
+      "reasoning": "Everyone is panicking and dumping! With the stock crashing over 14 percent in just a week, shareholder lawsuits piling up, and spending forecasts being slashed, the massive AI hype train is derailing right now. I am running for the exits before things get even uglier!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 14 percent price drop is driven by short-term market noise, including shareholder lawsuits, executive leadership filing deadlines, and minor adjustments to neocloud spending forecasts. None of these headlines materially impair NVIDIA's long-term earning power, unit economics, or durable competitive moat. Therefore, I maintain a neutral stance until concrete fundamental degradation or a more compelling valuation entry point presents itself."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "A 14.07% drop is not a discount; it is the early warning sign of a collapsing momentum trade as neocloud spending forecasts are slashed. Management is hiding behind upbeat PR like the Cerebras partnership while facing heavy landmines: a shareholder lawsuit, a secretive agreement, and looming executive leadership continuity questions. Good news is fully priced in, and these regulatory and structural legal threats guarantee further downside pressure."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The herd is panicking over a sharp 14.07% drop driven by a routine shareholder lawsuit, looming executive filing deadlines, and short-term cuts to neocloud spending forecasts. This headline-driven pessimism represents a classic market overreaction to a fundamentally strong AI infrastructure leader, creating an attractive asymmetric buying opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "NVIDIA is currently suffering the fallout from a major macro shift in the AI trade, marked by analyst-led cuts to neocloud spending forecasts and tightening investor selectivity on infrastructure build-outs. This sector-wide capex re-evaluation combined with executive leadership uncertainty and shareholder lawsuits creates severe structural headwinds that outweigh any near-term hardware partnerships."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys blind?! NVDA just plunged over 14 percent in a week amid nasty shareholder lawsuits, executive leadership panic, and cratering neocloud spending forecasts! I am smashing that sell button because this momentum is completely toxic and the hype train is officially derailed."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO is panicking over a temporary 14% sentiment dip and noise regarding shareholder lawsuits and neocloud spending adjustments, completely ignoring the fundamental cash-generating power of Nvidia's hardware partnerships. Short-term narrative swings and analyst forecast cuts do not impair the company's multi-year competitive moat or intrinsic earning potential."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously naive to dismiss a 14% plunge, shareholder lawsuits, and slashed neocloud spending forecasts as mere noise. Those spending cuts directly threaten the capital velocity of the entire AI infrastructure build-out, leaving hidden landmines beneath every upbeat partnership headline."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The sell-heavy Stage 1 tally is a textbook example of herd panic overreacting to a routine 14% sentiment shakeout and headline noise about neocloud forecasts. While the crowd bails out on temporary lawsuits and analyst cuts, I am stepping in to buy the asymmetric dip because the underlying hardware partnerships remain entirely intact."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are dangerously myopic, ignoring how a cut in neocloud spending forecasts exposes the fragile leverage propping up the entire AI infrastructure capex wave. When financing and spending assumptions for secondary buyers like CoreWeave and Nebius crack, the contagion flows right back upstream to choke Nvidia's capital expenditure cycle."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 15,
+      "position_pct": -80,
+      "reasoning": "I am holding my original Stage 1 SELL vote and conviction because a steep 14 percent drop combined with toxic headlines about shareholder lawsuits, looming executive uncertainty, and cratering neocloud spending forecasts makes this a complete momentum trap. The fundamentalists and contrarians are ignoring raw crowd fear and downside velocity, and I refuse to catch a falling knife while the hype train is actively derailing."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, refusing to join the knee-jerk panic over short-term sentiment drops, shareholder lawsuits, or analyst neocloud cuts. These headline noises do not materially dismantle Nvidia's multi-year competitive moat or intrinsic earning power."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction after listening to the delusional optimism of the bulls. The macro risks of crashing neocloud spending, looming leadership filing deadlines, and active shareholder litigation create an undeniable cocktail of landmines that the market is only beginning to price in."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote firm because the crowd and bearish council members are once again suffering from extreme recency bias, overreacting to a routine 14 percent sentiment dip and headline noise. While the herd panics over temporary neocloud spending cuts and lawsuits, the core hardware partnerships remain robust and present an asymmetric bounce opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have HELD my Stage 1 vote, maintaining a conviction-weighted short position of -40% and a 35% probability of a 5-day upside. The fundamentalist and contrarian views continue to dangerously underestimate how systemic risks in neocloud financing and trimmed capex forecasts threaten the macro-level durability of the entire AI hardware cycle."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "final_verdict": "SELL",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 15,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 15,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 39.0,
+    "mean_prob_up_5d_stage3": 38.0,
+    "mean_position_pct_stage1": -24.0,
+    "mean_position_pct_stage3": -26.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "SHORT",
+    "horizon_days": 5,
+    "alloc_pct": 12.0,
+    "effective_prob_up_5d": 38.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=14.07%, verified_facts=5.",
+      "PASS Edge Gate: P(Up 5D)=38.0% (council_stage3) -> SHORT.",
+      "PASS Consensus Gate: Council verdict=SELL.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=80/100 (T1=0, T2=4, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
