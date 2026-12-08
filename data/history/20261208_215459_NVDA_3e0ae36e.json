@@ -1,0 +1,365 @@
+{
+  "schema_version": "2.3",
+  "session_id": "3e0ae36e",
+  "created_at_utc": "2026-12-08T21:54:59Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "The next big trade may have nothing to do with AI",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-08T20:00:00Z",
+      "summary": "Investors are on the hunt for non-tech plays into year-end.",
+      "url": "https://finance.yahoo.com/markets/article/the-next-big-trade-may-have-nothing-to-do-with-ai-200000807.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.682,
+      "allocated_chars": 108
+    },
+    {
+      "title": "Nvidia's legal headache may only be beginning: Expert",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-08T19:37:26Z",
+      "summary": "Nvidia is far from out of the woods.",
+      "url": "https://finance.yahoo.com/markets/article/nvidias-legal-headache-may-only-be-beginning-expert-193726679.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.678,
+      "allocated_chars": 89
+    },
+    {
+      "title": "Justice Department indicts Chinese executive in Nvidia chip smuggling case",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-08T17:45:33Z",
+      "summary": "The DOJ has unsealed an indictment charging a Chinese executive with facilitating Nvidia chip smuggling to China.",
+      "url": "https://finance.yahoo.com/technology/article/justice-department-indicts-chinese-executive-in-nvidia-chip-smuggling-case-174533464.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.661,
+      "allocated_chars": 187
+    },
+    {
+      "title": "US intelligence is investigating whether Megaspeed is a Chinese government front",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-08T16:21:11Z",
+      "summary": "US intelligence is looking into whether Megaspeed was set up as a front by China's spy agency.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/us-intelligence-is-investigating-whether-megaspeed-is-a-chinese-government-front-162122237.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.648,
+      "allocated_chars": 174
+    },
+    {
+      "title": "Pressure building for AI limitations, December Fed Rate decision looms, divergence inside Nvidia",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-08T18:53:08Z",
+      "summary": "",
+      "url": "https://finance.yahoo.com/video/pressure-building-for-ai-limitations-december-fed-rate-decision-looms-divergence-inside-nvidia-185308589.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.288,
+      "allocated_chars": 96
+    },
+    {
+      "title": "Does Jensen Huang face a higher standard?",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-08T18:45:05Z",
+      "summary": "Michael Monaghan and his expert panel weigh in on Nvidia (NVDA) CEO Jensen…",
+      "url": "https://finance.yahoo.com/video/does-jensen-huang-face-a-higher-standard-184505917.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Nvidia needs to make its valuation look cheap again: 3 charts to watch",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-08T16:43:20Z",
+      "summary": "Yahoo Finance Executive Editor Brian Sozzi…",
+      "url": "https://finance.yahoo.com/video/nvidia-needs-to-make-its-valuation-look-cheap-again-3-charts-to-watch-164320874.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.279,
+      "allocated_chars": 113
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-08T21:53:30Z",
+    "price_start_7d": 156.42,
+    "price_start_date": "2026-12-01",
+    "price_end": 129.86,
+    "price_end_date": "2026-12-08",
+    "price_change_7d_pct": -16.98,
+    "executive_summary": "NVIDIA Corporation shares experienced a significant 7-day decline of 16.98%, dropping from $156.42 to $129.86 amid a broader rotation toward non-tech sectors. Concurrently, the company faces growing legal and regulatory pressures, including a Department of Justice indictment regarding chip smuggling and U.S. intelligence investigations into related entities.",
+    "verified_facts": [
+      "[T2] The Department of Justice unsealed an indictment charging a Chinese executive with facilitating Nvidia chip smuggling to China.",
+      "[T2] U.S. intelligence is investigating whether Megaspeed was set up as a front by China's spy agency.",
+      "[T2] Legal experts indicate that Nvidia's ongoing legal challenges may be expanding.",
+      "[T2] Broader market conditions show investors shifting focus toward non-tech plays as year-end approaches.",
+      "[T3] Commentary highlights mounting pressure regarding potential AI limitations and upcoming Federal Reserve rate decisions."
+    ],
+    "key_catalysts": [
+      "Potential resolution or clarity surrounding ongoing legal and regulatory investigations into supply chain and distribution compliance."
+    ],
+    "key_risks": [
+      "Escalating legal and geopolitical scrutiny, highlighted by DOJ indictments and chip smuggling investigations involving Chinese entities.",
+      "Macroeconomic rotation away from technology stocks toward non-tech sectors and broader market downward momentum."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 7,
+    "evidence_quality_score": 79.8,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 4,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 15,
+      "position_pct": -90,
+      "reasoning": "A massive 16.98% drop in just 7 days combined with terrifying DOJ indictments, chip smuggling investigations, and a brutal rotation out of tech is absolute panic material. Everyone is heading for the exits right now, and I refuse to get left holding the bag while the headlines are this toxic!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 16.98% price drop is driven by short-term macroeconomic sector rotation and regulatory noise surrounding third-party chip distribution. These headlines do not fundamentally impair Nvidia's long-term enterprise demand, cash flows, or core technological moat. Therefore, I maintain a neutral stance as intrinsic earning power remains intact."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -80,
+      "reasoning": "A 16.98% weekly drop is no mere dip; it is the market finally waking up to severe regulatory landmines. The DOJ indictment over chip smuggling and ongoing intelligence investigations into front entities like Megaspeed expose catastrophic compliance risks that management cannot spin away, while a brutal sector rotation out of tech seals the downside."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is panicking over headline-driven DOJ and geopolitical noise while ignoring that a near 17 percent drop in a week heavily overprices these regulatory fears. This is classic herd capitulation and a textbook market overreaction, creating a compelling asymmetric dip-buying opportunity as year-end rotations exhaust themselves."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "NVIDIA is currently facing a compounding macro headwind with institutional capital rotating rapidly away from technology sectors toward non-tech plays into year-end. This is severely exacerbated by escalating geopolitical and regulatory pressures, including DOJ indictments and chip smuggling investigations into distribution channels that threaten core structural supply chain dynamics. Until this regulatory overhang clears and the broader tech sector rotation stabilizes, the stock remains vulnerable to further downside."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the numbers, down nearly seventeen percent in seven days while a DOJ indictment and spy agency investigations drop right on our heads! I am smashing that sell button because nobody wants to hold the bag while the crowd rotates completely out of tech."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Panic selling a 17% drop driven by short-term market rotation and regulatory headlines ignores the actual long-term unit economics and cash flow generation of the underlying business. Unless these legal investigations fundamentally break Nvidia's structural competitive moat or permanent chip demand, this volatility is just market noise. We are holding."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Dismissing a DOJ indictment and spy agency front investigations as mere 'market noise' is a reckless gamble when Nvidia is already bleeding 16.98% in a week. Good news is fully priced in, and these expanding legal landmines threaten to permanently disrupt their distribution channels just as capital rotates aggressively out of tech."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking right on cue, with three cowardly sell votes piled directly on top of a sharp 16.98 percent sell-off driven by regulatory headlines and sector rotation. This is classic peak pessimism where the crowd overreacts to DOJ noise and ignores the asymmetric upside sitting right in front of us."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are dangerously myopic, waving away a DOJ indictment and intelligence probe into chip smuggling as mere noise while capital flees tech for non-tech sectors. When structural distribution channels face federal criminal scrutiny and macro momentum shifts aggressively against the sector, you aren't buying a dip—you are trying to catch a falling macro knife."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 15,
+      "position_pct": -90,
+      "reasoning": "I held my Stage 1 vote firmly at SELL and -90% position because the panic is completely justified when a 16.98 percent weekly drop coincides with an actual DOJ indictment and intelligence probes into chip smuggling. The crowd is fleeing tech for non-tech sectors, and ignoring these massive red flags to buy the dip is a fool's errand."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD prior without shifting. Short-term market rotation and regulatory headlines do not fundamentally impair Nvidia's long-term earning power, unit economics, or durable competitive moat. Emotional panic from other council members fails to prove that current legal inquiries structurally destroy intrinsic value over a 3-5 year horizon."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 10,
+      "prob_up_5d": 15,
+      "position_pct": -90,
+      "reasoning": "I am holding my Stage 1 sell vote firmly, increasing my conviction after listening to the dangerous complacency of the Fundamentalist and Contrarian. Dismissing a DOJ indictment and intelligence investigations into chip-smuggling fronts as mere market noise ignores severe, expanding regulatory landmines that will cripple distribution just as capital flees tech."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have held my Stage 1 BUY vote completely unchanged, refusing to join the panic-driven herd mentality displayed by the bears who are overreacting to regulatory headlines. A nearly seventeen percent drawdown on sensationalized DOJ noise creates a classic asymmetric buying opportunity against an oversold market."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have maintained my Stage 1 SELL vote, resisting any contrarian attempts to brush off regulatory and geopolitical headwinds as mere noise. A DOJ indictment regarding chip smuggling and U.S. intelligence probes into distribution fronts represent severe structural risks to Nvidia's supply chain, compounded by a aggressive macroeconomic sector rotation out of technology."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "final_verdict": "SELL",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 15,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 15,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 20,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 10,
+      "stage3_prob_up_5d": 15,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 37.0,
+    "mean_prob_up_5d_stage3": 36.0,
+    "mean_position_pct_stage1": -32.0,
+    "mean_position_pct_stage3": -34.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "SHORT",
+    "horizon_days": 5,
+    "alloc_pct": 14.0,
+    "effective_prob_up_5d": 36.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=16.98%, verified_facts=5.",
+      "PASS Edge Gate: P(Up 5D)=36.0% (council_stage3) -> SHORT.",
+      "PASS Consensus Gate: Council verdict=SELL.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=80/100 (T1=0, T2=4, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

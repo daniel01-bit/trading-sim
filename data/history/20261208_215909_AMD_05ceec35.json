@@ -1,0 +1,343 @@
+{
+  "schema_version": "2.3",
+  "session_id": "05ceec35",
+  "created_at_utc": "2026-12-08T21:59:09Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Citi sees 77% upside in TSMC after Arizona milestone",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-08T19:05:03Z",
+      "summary": "Citi kept its Buy rating and NT$4,000 target on TSMC, saying locked-in AI demand makes a spending pullback unlikely.",
+      "url": "https://www.thestreet.com/investing/stocks/citi-sees-77-upside-in-tsmc-after-arizona-milestone",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.673,
+      "allocated_chars": 168
+    },
+    {
+      "title": "Nvidia stock posts 5th day of losses as Trump defends company, chip sector rebound fades",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-08T13:38:34Z",
+      "summary": "Nvidia stock was on pace to snap a four-day losing streak on Tuesday.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-stock-poised-to-snap-4-day-losing-streak-as-trump-defends-company-chip-sector-rises-133924753.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.624,
+      "allocated_chars": 157
+    },
+    {
+      "title": "Billionaires Are Quietly Buying These 10 AI Stocks With a Little-Known Options Trick",
+      "publisher": "Insider Monkey",
+      "published_at": "2026-12-08T20:59:40Z",
+      "summary": "A Bloomberg report published on…",
+      "url": "https://finance.yahoo.com/markets/options/articles/billionaires-quietly-buying-10-ai-205940120.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Advanced Micro Devices vs. Arm: Which Stock Is the Better Buy for 2027?",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-08T20:37:02Z",
+      "summary": "One of these chip companies sells the GPUs and…",
+      "url": "https://www.fool.com/coverage/better-buy/2026/12/08/advanced-micro-devices-vs-arm-which-stock-is-the-better-buy-for-2027/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 118
+    },
+    {
+      "title": "The Call Advanced Micro Devices Bulls Got Right Before A 94% Rally",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-08T20:10:39Z",
+      "summary": "If Advanced Micro Devices sat on your watchlist…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/call-advanced-micro-devices-bulls-201039357.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 114
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-08T21:57:48Z",
+    "price_start_7d": 463.7,
+    "price_start_date": "2026-12-01",
+    "price_end": 418.96,
+    "price_end_date": "2026-12-08",
+    "price_change_7d_pct": -9.65,
+    "executive_summary": "Over the past 7 days, AMD's stock price declined by 9.65% from $463.70 to $418.96 amid broader chip sector headwinds and losses in peers like Nvidia. Recent news flow includes commentary on foundational foundry partners like TSMC maintaining strong AI demand, alongside general retail and opinion articles evaluating AMD's position relative to competitors.",
+    "verified_facts": [
+      "[T2] Citi maintained its positive outlook on TSMC, citing locked-in AI demand that makes a spending pullback unlikely.",
+      "[T2] Nvidia stock experienced recent downward pressure and consecutive days of losses amid fading sector rebounds.",
+      "[T3] Retail financial publications discussed AMD's historical performance, valuation, and competitive positioning against peers such as Arm for 2027."
+    ],
+    "key_catalysts": [
+      "Sustained foundational foundry capacity and robust AI demand from key partners like TSMC.",
+      "Continued market interest in AMD's GPU product offerings and positioning in the artificial intelligence hardware market."
+    ],
+    "key_risks": [
+      "Macro chip sector pullbacks and negative momentum affecting peer companies like Nvidia.",
+      "Broader downward price volatility, evidenced by AMD's 9.65% decline over the trailing 7-day period."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 62.9,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -50,
+      "reasoning": "The stock just plunged 9.65% over the last seven days and is bleeding alongside Nvidia amidst a brutal sector-wide pullback. I am not sticking around to watch the momentum drain completely—we need to panic-sell before the crowd stampedes out the door."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 9.65% weekly price decline is driven by short-term sector headwinds and peer volatility rather than any structural deterioration in AMD's intrinsic earning power or unit economics. Foundational foundry demand remains intact, and until there is a material change in long-term cash flows or competitive moat, this noisy price action warrants patience rather than knee-jerk buying or selling."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -80,
+      "reasoning": "AMD has cratered 9.65% over the past week alongside severe sector-wide downward momentum and losses in key peers like Nvidia. Management's rosy narratives about AI demand cannot mask hidden landmines, systemic macro chip pullbacks, and brutal valuation traps lurking beneath the surface. Good news is entirely priced in, and this falling knife has plenty of downside left."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The herd is panicking over a nearly 10 percent drop in seven days simply because peer stocks like Nvidia are experiencing downward pressure and sector headwinds. This is a classic overreaction given that foundational foundry partners like TSMC confirm robust and locked-in AI demand. I am stepping in against the prevailing pessimism to buy the asymmetric dip."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 25,
+      "reasoning": "Zooming out from the recent 9.65% pullback driven by broader sector headwinds and peer volatility, foundational supply chain data confirms robust, locked-in AI demand at TSMC. AMD is well-positioned to ride this structural hardware tailwind despite short-term macro noise."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the tally, folks; half the council is still asleep while AMD just crashed nearly ten percent in seven days alongside Nvidia's losses. I am shorting this momentum right now because red numbers and sector pullbacks mean the crowd is fleeing, and I refuse to hold the bag while everyone else panics."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO wants to panic over a 9.65% weekly drop driven by short-term sector momentum, but noise does not dictate intrinsic value. Foundry partners like TSMC confirm that foundational AI demand remains locked in and completely unchanged. We maintain a disciplined HOLD because short-term price drawdowns without fundamental impairment offer no reason to alter our multi-year thesis."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist dismisses a brutal 9.65% drop as mere noise, completely ignoring that sector-wide headwinds and peer bloodbath like Nvidia's losses expose severe vulnerabilities in high-multiple chip stocks. Good news about TSMC capacity is already fully priced in, and betting on retail FOMO fading while the stock craters is a guaranteed way to catch a falling knife."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is once again paralyzed by fear, splitting the blind vote right down the middle because of a predictable 9.65 percent pullback driven by peer contagion. While the Paranoid Bear and Retail FOMO chase shadows, foundational AI demand from TSMC remains completely intact, creating a textbook overreaction and a prime asymmetric buying opportunity."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Paranoid Bear and Retail FOMO are myopically fixated on a 9.65% weekly drawdown while completely ignoring the macro supply chain reality confirmed by TSMC that foundational AI infrastructure demand remains locked in. We are riding a multi-year semiconductor capital expenditure wave, making this cyclical pullback a textbook macro overreaction rather than a fundamental break in the secular trend."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction because AMD crashed nearly 10% in seven days alongside Nvidia, proving the crowd is panicking and fleeing. The slower fundamentalists and macro analysts can talk about foundry demand all they want, but red momentum and failing sector rebounds mean I am getting out before I get left holding the bag."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote as nothing in the recent 9.65% price pullback materially alters AMD's multi-year earnings power or the robust foundational AI demand confirmed by TSMC. Short-term sector momentum and peer contagion do not constitute a fundamental impairment of business value, justifying patience over reactionary trading."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -80,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at 9/10 confidence, as the Fundamentalist and Macro Analyst still blindly trust expensive narratives while ignoring the brutal 9.65% weekly collapse. TSMC's locked-in demand is entirely priced in, and the ongoing contagion from Nvidia's losses confirms that downside momentum and valuation traps are just beginning to unwind."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I have held my Stage 1 vote firmly at BUY because the 9.65 percent pullback is a classic crowd overreaction driven by peer contagion rather than any fundamental deterioration. With TSMC confirming robust, locked-in AI demand, the herd's panic creates an asymmetric entry point that I refuse to abandon."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 25,
+      "reasoning": "I have held my Stage 1 BUY vote and conviction, as my top-down macro thesis remains completely unchanged by short-term sector contagion. While the Retail FOMO and Paranoid Bear panic over a 9.65% weekly drawdown, foundational foundry reports from TSMC confirm that the multi-year semiconductor capital expenditure wave and underlying AI infrastructure demand are robust and locked in."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 20,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 45.0,
+    "mean_prob_up_5d_stage3": 44.0,
+    "mean_position_pct_stage1": -14.0,
+    "mean_position_pct_stage3": -16.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 44.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": true,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=9.65%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=44.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=63/100 (T1=0, T2=2, T3=3).",
+      "FLAG Anti-FOMO Divergence: Retail FOMO opposes both Contrarian & Macro Analyst."
+    ]
+  },
+  "forward_eval": null
+}

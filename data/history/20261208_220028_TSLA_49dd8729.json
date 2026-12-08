@@ -1,0 +1,398 @@
+{
+  "schema_version": "2.3",
+  "session_id": "49dd8729",
+  "created_at_utc": "2026-12-08T22:00:28Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Dow Jones Futures: Stocks Bounce But Watch These Levels With Fed Rate Hike, Nvidia 10-Q Ahead",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-08T21:45:15Z",
+      "summary": "The major indexes face key support and resistance. A Fed rate hike and, probably, Nvidia's 10-Q filing are on tap.",
+      "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-stocks-bounce-fed-rate-hike-nvidia-10-q/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.698,
+      "allocated_chars": 207
+    },
+    {
+      "title": "Stock Market Today: Dow's Gains Exceed 300 Points; Cybersecurity Companies Flying High",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-08T21:39:36Z",
+      "summary": "Earnings movers include Ollie's Bargain Outlet, AutoZone, Toll Brothers and SailPoint.",
+      "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-fed-meeting-nvidia-nvda-tesla-tsla/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.697,
+      "allocated_chars": 172
+    },
+    {
+      "title": "Musk Makes Merger Jokes As Space Force Taps SpaceX, Rocket Lab For Mission. ARK Buys SPCX Stock.",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-08T21:16:57Z",
+      "summary": "Elon Musk makes light of canceled merger. Space Force taps SpaceX, Rocket Lab for mission. Cathie Wood's ARK buys SPCX stock.",
+      "url": "https://www.investors.com/news/elon-musk-comments-spacex-telsa-merger-snuffed-ussf-mission/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.693,
+      "allocated_chars": 221
+    },
+    {
+      "title": "Why Tesla Stock Could Drop to $300 Now That a SpaceX Deal Is Dead",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-08T21:10:00Z",
+      "summary": "Tesla shares face a difficult couple of weeks now that a potential merger with SpaceX won’t happen anytime soon. One analyst says it’s time to sell the stock.",
+      "url": "https://www.barrons.com/articles/tesla-stock-price-spacex-deal-0bdc1d6d?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.692,
+      "allocated_chars": 223
+    },
+    {
+      "title": "Why Tesla was so hard to value in the SpaceX merger talks",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-08T19:58:19Z",
+      "summary": "\"Tesla's valuation is based on a belief that they will create entirely new trillion dollar markets in robotics and self-driving cars — places where they're not necessarily the market leader,\" Gautam Mukunda, an executive fellow at the Yale School of Management…",
+      "url": "https://finance.yahoo.com/technology/article/why-tesla-was-so-hard-to-value-in-the-spacex-merger-talks-195819140.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.68,
+      "allocated_chars": 318
+    },
+    {
+      "title": "Tesla stock slides again as Elon Musk's SpaceX merger dream falls apart",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-08T10:07:41Z",
+      "summary": "Tesla shares are still under pressure following a failed SpaceX merger.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/tesla-stock-slides-again-as-elon-musks-spacex-merger-dream-falls-apart-100741499.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.594,
+      "allocated_chars": 142
+    },
+    {
+      "title": "Tesla's record $168 billion wipeout erases its entire SpaceX merger run",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-07T21:38:53Z",
+      "summary": "Tesla stock suffered its biggest one-day wipeout as SpaceX merger talks fell apart.",
+      "url": "https://finance.yahoo.com/markets/article/tesla-stock-sees-record-176b-wipeout-as-spacex-merger-talks-collapse-213853748.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.499,
+      "allocated_chars": 154
+    },
+    {
+      "title": "Tesla Is Selling a $29,990 Robotaxi With a $299 Monthly Fee. Here's the Math That Matters for Shareholders.",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-08T21:50:01Z",
+      "summary": "",
+      "url": "https://www.fool.com/investing/2026/12/08/tesla-is-selling-a-29990-robotaxi-with-a-299-monthly-fee-heres-the-math-that-matters-for-shareholders/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 107
+    },
+    {
+      "title": "US stocks advance ahead of Fed decision",
+      "publisher": "AFP",
+      "published_at": "2026-12-08T21:33:53Z",
+      "summary": "Wall Street stocks rose following a mid-session swoon as most leading…",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mostly-rise-two-025642471.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 109
+    },
+    {
+      "title": "Why Tesla's valuation may have been too hard to price for a SpaceX merger",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-08T15:06:40Z",
+      "summary": "Gautam Mukunda, Yale School of Management…",
+      "url": "https://finance.yahoo.com/video/why-teslas-valuation-may-have-been-too-hard-to-price-for-a-spacex-merger-150640710.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.273,
+      "allocated_chars": 115
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-08T21:59:09Z",
+    "price_start_7d": 424.46,
+    "price_start_date": "2026-12-01",
+    "price_end": 364.7,
+    "price_end_date": "2026-12-08",
+    "price_change_7d_pct": -14.08,
+    "executive_summary": "Tesla experienced a sharp 14.08% drop over the past 7 days, falling from $424.46 to $364.70 amid a massive $168 billion market value wipeout. The decline was heavily driven by the collapse of proposed merger talks between Tesla and SpaceX.",
+    "verified_facts": [
+      "[T2] Tesla shares suffered a record-breaking $168 billion one-day wipeout, erasing its entire rally driven by SpaceX merger speculation.",
+      "[T2] Potential merger talks between Tesla and SpaceX have fallen apart and will not happen anytime soon.",
+      "[T2] Analysts noted that Tesla's valuation is heavily tied to speculative markets in robotics and self-driving cars.",
+      "[T3] Commentary and analysis highlighted challenges in pricing Tesla for a potential merger structure."
+    ],
+    "key_catalysts": [
+      "Future developments in Tesla's self-driving and robotics markets.",
+      "Potential corporate structure updates or strategic pivots following the canceled SpaceX merger."
+    ],
+    "key_risks": [
+      "Downward pressure and bearish analyst sentiment following the end of SpaceX merger talks.",
+      "High valuation dependency on emerging trillion-dollar markets like robotics and autonomous driving where Tesla is not yet the definitive market leader."
+    ],
+    "discarded_noise_count": 4,
+    "news_items_reviewed": 10,
+    "evidence_quality_score": 91.5,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 7,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 15,
+      "position_pct": -80,
+      "reasoning": "Are you kidding me? A massive $168 billion market value wipeout and the SpaceX merger talks completely collapsed! The entire hype train just derailed, and when retail panic sets in like this, you have to get out immediately before it drops even further."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 14.08% drop is primarily a reversal of short-term speculative froth driven by the collapse of merger talks with SpaceX rather than a permanent impairment of Tesla's core fundamental earning power. While high valuation dependencies on robotics and autonomous driving remain long-term risks, this headline-driven noise does not materially alter our 3-5 year cash flow expectations, warranting a disciplined HOLD."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "The massive 14.08% drop and $168 billion market value wipeout proves that the stock's lofty valuation was propped entirely on speculative SpaceX merger hype that has now totally collapsed. With valuation completely dependent on unproven robotics and autonomous driving markets where Tesla lacks definitive leadership, further downward pressure and multiple compression are imminent as reality sets in."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is panicking over the collapse of the SpaceX merger talks, triggering a massive overreaction and a brutal 14% drop that wiped out $168 billion in value. This is classic herd capitulation, ignoring the core business while over-punishing the stock for a speculative rumor that should never have driven the valuation up in the first place. I am stepping in to buy the panic because the market has swung too far into despair."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Tesla is undergoing a brutal reality check as the macro tailwind of speculative SpaceX merger euphoria evaporates, wiping out $168 billion in market cap. When valuations are fundamentally tied to speculative narratives in robotics and autonomous driving rather than near-term cash flows, the collapse of these corporate catalysts exposes the stock to severe multiple contraction across the broader sector ecosystem."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "A staggering $168 billion market value wipeout just shattered the entire hype narrative after those SpaceX merger talks completely collapsed. With the stock plunging over 14 percent in just a week and everyone running for the exits, we need to smash that sell button before the panic fully takes over."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Panic selling over the collapse of speculative SpaceX merger talks is pure short-term emotional noise that leaves Tesla's core automotive and energy earning power completely unchanged. A fourteen percent drop based on the unraveling of an unverified corporate structure fantasy is a distraction, not a fundamental impairment of intrinsic value."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist calls the SpaceX merger collapse mere 'noise,' but that fantasy structure was the entire pillar propping up Tesla's absurd valuation multiples in robotics and autonomy. With a staggering $168 billion already wiped out and bearish sentiment accelerating, this massive correction is only beginning."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking in lockstep, with the anonymous tally leaning heavily toward a sell-off just because a speculative merger rumor evaporated. This brutal 14% drop is a textbook overreaction that wipes out the froth and creates a brilliant asymmetric entry for anyone willing to fade the crowd's emotional hangover."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are dangerously ignoring macro reality by dismissing the collapse of the SpaceX merger talks as mere emotional noise. This wasn't a casual rumor; it was the speculative lifeline propping up an unsustainable valuation built on unproven robotics and autonomy markets. With $168 billion wiped out and bearish sentiment accelerating, this brutal correction reflects a fundamental re-pricing of Tesla's growth narrative, not a dip to be bought."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 15,
+      "position_pct": -80,
+      "reasoning": "I am holding my Stage 1 sell vote firmly because a massive $168 billion market value wipeout and a brutal 14.08% drop in just a week mean the hype train has officially derailed. When the crowd panics and runs for the exits after a major catalyst collapses, I am not sticking around to catch a falling knife."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 HOLD vote, firmly rejecting the panic selling and bearish hysteria driven by the collapse of speculative SpaceX merger talks. The fundamental earning power of Tesla's core business has not changed, and short-term price drops based on unraveled merger fantasies do not alter my long-term valuation view."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at 9 confidence. The Fundamentalist and Contrarian are completely blind to the fact that the collapsed SpaceX merger wasn't a minor rumor, but the primary speculative crutch supporting an overvalued growth narrative. With a $168 billion market value wipeout and severe bearish momentum accelerating, hidden landmines in unproven robotics and autonomy markets are finally being priced in."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote firm against the herd mentality and the Macro Analyst's bearish panic. A 14% drop driven by the evaporation of a speculative merger rumor is a textbook market overreaction that offers an exceptional asymmetric entry."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have maintained my Stage 1 SELL vote, holding my conviction steady at 8/10. The collapse of the SpaceX merger talks is not mere emotional noise, but a critical structural reality check that exposes Tesla's extreme valuation dependence on unproven robotics and autonomy markets. As broader sentiment shifts and macro capital expenditure expectations re-price speculative growth narratives, this 14 percent drop is the start of a fundamental de-rating rather than a buyable dip."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "final_verdict": "SELL",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 15,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 15,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 20,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 38.0,
+    "mean_prob_up_5d_stage3": 37.0,
+    "mean_position_pct_stage1": -26.0,
+    "mean_position_pct_stage3": -26.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "SHORT",
+    "horizon_days": 5,
+    "alloc_pct": 13.0,
+    "effective_prob_up_5d": 37.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=14.08%, verified_facts=4.",
+      "PASS Edge Gate: P(Up 5D)=37.0% (council_stage3) -> SHORT.",
+      "PASS Consensus Gate: Council verdict=SELL.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=92/100 (T1=0, T2=7, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

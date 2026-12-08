@@ -1,0 +1,375 @@
+{
+  "schema_version": "2.3",
+  "session_id": "349b2ddf",
+  "created_at_utc": "2026-12-08T21:56:27Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "How major US stock indexes fared Tuesday 12/8/2026",
+      "publisher": "Associated Press",
+      "published_at": "2026-12-08T21:49:25Z",
+      "summary": "Technology stocks rebounded from a two-day sell-off and powered Wall Street’s gains. The Dow Jones Industrial Average rose 0.",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214925198.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.999,
+      "allocated_chars": 175
+    },
+    {
+      "title": "Why Tesla Stock Could Drop to $300 Now That a SpaceX Deal Is Dead",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-08T21:10:00Z",
+      "summary": "Tesla shares face a difficult couple of weeks now that a potential merger with SpaceX won’t happen anytime soon. One analyst says it’s time to sell the stock.",
+      "url": "https://www.barrons.com/articles/tesla-stock-price-spacex-deal-0bdc1d6d?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.693,
+      "allocated_chars": 223
+    },
+    {
+      "title": "Oracle Stock Has a Massive $300 Price-Target Spread. Why It’s AI’s Biggest Battleground.",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-08T20:58:00Z",
+      "summary": "Oracle is planning to spend nearly $500 billion more to expand AI computing capacity. Citi cut its price target on the stock to $270 from $300.",
+      "url": "https://www.barrons.com/articles/oracle-stock-ai-spending-2633ddb1?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.691,
+      "allocated_chars": 231
+    },
+    {
+      "title": "A Historically Bad Month For Nvidia. It Was The Most Bought Stock.",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-08T20:54:24Z",
+      "summary": "Investors dumped the largest technology stocks in November, Schwab data showed. But they \"bought the dip\" in one big loser.",
+      "url": "https://www.investors.com/news/nvidia-stock-historically-bad-november-most-bought-stock/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.69,
+      "allocated_chars": 189
+    },
+    {
+      "title": "Why Meta stock is beating Apple, Amazon, and Google as investors rethink the AI trade",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-08T12:26:08Z",
+      "summary": "Meta shares continue to outperform.",
+      "url": "https://finance.yahoo.com/markets/article/why-meta-stock-is-beating-apple-amazon-and-google-as-investors-rethink-the-ai-trade-122608322.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.614,
+      "allocated_chars": 120
+    },
+    {
+      "title": "US stocks advance ahead of Fed decision",
+      "publisher": "AFP",
+      "published_at": "2026-12-08T21:33:53Z",
+      "summary": "Wall Street stocks rose following a mid-session swoon as most leading…",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mostly-rise-two-025642471.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 109
+    },
+    {
+      "title": "“Do You Really Need an iPhone Anymore?” Asks M.G. Siegler. Apple Is Weighing an App Store for AI Agents",
+      "publisher": "TIKR",
+      "published_at": "2026-12-08T21:05:37Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/do-you-really-need-an-iphone-anymore-asks-m-g-siegler-apple-is-weighing-an-app-store-for-ai-agents?ref=yahoofinance&tlnk=yf-261208-mqm64mvg",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 103
+    },
+    {
+      "title": "Market Chatter: Apple Pushing to Introduce Robotic HomeView Next Year",
+      "publisher": "MT Newswires",
+      "published_at": "2026-12-08T20:51:43Z",
+      "summary": "Apple (AAPL) is pushing to introduce a robotic…",
+      "url": "https://finance.yahoo.com/technology/articles/market-chatter-apple-pushing-introduce-205143637.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 116
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-08T21:55:00Z",
+    "price_start_7d": 351.19,
+    "price_start_date": "2026-12-01",
+    "price_end": 354.05,
+    "price_end_date": "2026-12-08",
+    "price_change_7d_pct": 0.81,
+    "executive_summary": "Over the past 7 days, Apple Inc. (AAPL) saw a modest price increase of 0.81%, rising from $351.19 to $354.05. Recent news flow highlights broader technology sector rebounds, alongside market discussions regarding Apple's potential introduction of a robotic HomeView product next year and explorations into an app store for AI agents.",
+    "verified_facts": [
+      "[T1] Technology stocks rebounded from a two-side sell-off to power Wall Street gains on December 8, 2026.",
+      "[T3] Market chatter indicates Apple is pushing to introduce a robotic HomeView device next year.",
+      "[T3] Reports note that Apple is weighing the introduction of an app store designed for AI agents."
+    ],
+    "key_catalysts": [
+      "Potential upcoming product releases, including a robotic HomeView device planned for next year.",
+      "Strategic exploration into new software ecosystems such as an app store for AI agents."
+    ],
+    "key_risks": [
+      "Broad investor reassessment of the artificial intelligence trade across major tech companies.",
+      "Increased competitive pressures from peer mega-cap tech stocks outperforming in investor preference."
+    ],
+    "discarded_noise_count": 5,
+    "news_items_reviewed": 8,
+    "evidence_quality_score": 87.5,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 4,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "Tech stocks are roaring back and the buzz around Apple's upcoming robotic HomeView device and AI agent app store is pure fuel for a momentum rally. I am not missing out on this fresh wave of product hype while everyone else overthinks the fundamentals."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "Recent market chatter regarding a robotic HomeView device and an AI agent app store represents speculative headline noise that does not materially alter Apple's multi-year cash flows or underlying unit economics. As a long-term fundamentalist, I require concrete financial substance rather than early-stage product rumors before recommending capital reallocations. Defaulting to HOLD until these initiatives translate into verifiable, durable revenue streams."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news regarding unproven concepts like robotic HomeView devices and AI agent app stores is already completely priced in by an over-exuberant market. Hidden landmines such as aggressive regulatory scrutiny and a broader reassessment of the overhyped artificial intelligence trade threaten severe downside pressure. Management is simply spinning speculative narratives to distract from mounting competitive erosion."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 62,
+      "position_pct": 30,
+      "reasoning": "The crowd is entirely focused on overextended mega-cap tech risks, ignoring Apple's quiet strategic build-out of next-gen AI agent app stores and home robotics. This persistent skepticism creates an asymmetric buying opportunity as the broader tech sector rebounds from unwarranted recent sell-offs."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Apple is well-positioned as broader technology sector rebounds lift mega-cap equities. The company's strategic push into upcoming hardware categories like the robotic HomeView and new software paradigms such as an AI agent app store signals strong forward-looking capital allocation that will capture future structural growth waves."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously blind to the momentum here while tech stocks are actively ripping? A robotic HomeView device next year and an AI agent app store are absolute viral catalysts that will send retail FOMOing straight into this stock! Get on board now or watch from the sidelines while we break higher."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail hype over tentative exploratory concepts like AI agent app stores and robotic home devices ignores the fundamental reality that near-term intrinsic earnings power remains anchored to core hardware upgrade cycles. I maintain my HOLD stance because speculative product chatter does not materially alter current cash flows or justify chasing short-term sector momentum."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO completely ignores the glaring risk of a broad investor reassessment of the overhyped artificial intelligence trade that threatens to pull down the entire sector. Chasing speculative chatter about a robotic HomeView or an unproven AI agent app store is a trap when management is leaning on vaporware to mask underlying competitive erosion from outperforming mega-cap peers."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is once again getting caught up in the binary noise of either blind retail FOMO or over-paranoid bear panic over AI vaporware. While the Paranoid Bear and Fundamentalist dismiss these exploratory products as distractions, the market is mispricing Apple's quiet positioning for next-generation ecosystems like robotic HomeView and AI app stores. This asymmetric pessimism creates a clear buying opportunity as the broader tech sector recovery naturally pulls neglected quality names higher."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Paranoid Bear are myopically hyper-focused on near-term cash flows while completely missing the broader macro pivot toward next-generation agentic AI and home robotics ecosystems. Apple is quietly building the foundational infrastructure for the next major hardware and software capex wave, perfectly positioning the company to ride the tech sector's broader recovery rather than fight it."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 60,
+      "reasoning": "I am holding my Stage 1 BUY vote and raising both my confidence and position size because the broader tech sector rebound combined with massive hype around the robotic HomeView and AI agent app store creates unstoppable momentum. The skeptics whining about vaporware are completely missing how fast retail crowd flow and viral tech narratives drive stocks higher in the short term."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD conviction. Speculative chatter regarding robotic HomeView devices and AI agent app stores does not fundamentally alter near-term intrinsic earning power or cash flows enough to warrant chasing short-term sector momentum. I remain disciplined against both retail FOMO and macro-driven noise."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at 9/10 confidence, as the retail FOMO and macro bulls continue to lean entirely on speculative vaporware like AI agent app stores and robotic home devices to mask severe underlying risks. Good news and exploratory narratives are already fully priced in, leaving the stock completely vulnerable to a brutal reassessment of the artificial intelligence trade and outperforming mega-cap competition."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 62,
+      "position_pct": 30,
+      "reasoning": "I am holding my Stage 1 BUY vote because the crowd is split between blind retail FOMO and paranoid overreactions regarding AI vaporware. While others dismiss upcoming exploratory concepts, this asymmetric pessimism overlooks Apple's quiet strategic positioning for next-gen ecosystems as the broader tech sector rebounds."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I held my Stage 1 BUY prior unchanged, as the macro recovery in technology stocks combined with Apple's strategic expansion into agentic AI and home robotics provides a powerful top-down tailwind. While myopic bears fret over near-term noise and ignore structural capex shifts, Apple is positioning itself correctly for the next major ecosystem cycle."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 62,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 62,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 57.8,
+    "mean_prob_up_5d_stage3": 58.8,
+    "mean_position_pct_stage1": 16.0,
+    "mean_position_pct_stage3": 18.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "LONG",
+    "horizon_days": 5,
+    "alloc_pct": 8.8,
+    "effective_prob_up_5d": 58.8,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=0.81%, verified_facts=3.",
+      "PASS Edge Gate: P(Up 5D)=58.8% (council_stage3) -> LONG.",
+      "PASS Consensus Gate: Council verdict=BUY.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=88/100 (T1=1, T2=4, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
