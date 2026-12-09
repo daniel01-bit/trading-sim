@@ -1,0 +1,338 @@
+{
+  "schema_version": "2.3",
+  "session_id": "9c60a757",
+  "created_at_utc": "2026-12-09T21:56:36Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Meta Faces U.K. Antitrust Scrutiny Over AI Agents",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-09T17:39:00Z",
+      "summary": "U.K. antitrust officials launched an investigation into Meta Platforms, saying the company behind the Muse artificial-intelligence agent might be stifling competition.",
+      "url": "https://www.wsj.com/tech/meta-faces-u-k-antitrust-investigation-over-ai-agents-52d854a1?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.942,
+      "allocated_chars": 216
+    },
+    {
+      "title": "Bitcoin developers unveil 'Plan B' amid AI, Quantum fears",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-09T19:00:00Z",
+      "summary": "Ten developers propose a backup signature system for Bitcoin, but coins in existing wallets would still need to be moved.",
+      "url": "https://www.thestreet.com/crypto/markets/bitcoin-developers-unveil-plan-b-amid-ai-quantum-fears",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.672,
+      "allocated_chars": 178
+    },
+    {
+      "title": "HSBC Sees Major Stock Market Shift Heading Into 2027",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-09T20:42:04Z",
+      "summary": "A familiar stock market trend could finally be changing.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/hsbc-sees-major-stock-market-204204028.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 108
+    },
+    {
+      "title": "A $2 Billion Reason Why Apple Stock In Focus Today",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-09T20:41:55Z",
+      "summary": "Apple says EU found no credible harm as it appeals App Store…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/2-billion-reason-why-apple-204155747.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 111
+    },
+    {
+      "title": "Tech Insiders Are Dumping Billions: Inside the 5 Biggest Executive Stock Sales of December 2026",
+      "publisher": "Insider Monkey",
+      "published_at": "2026-12-09T20:36:38Z",
+      "summary": "A cloud networking…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tech-insiders-dumping-billions-inside-203638224.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 114
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-09T21:55:04Z",
+    "price_start_7d": 350.95,
+    "price_start_date": "2026-12-02",
+    "price_end": 352.27,
+    "price_end_date": "2026-12-09",
+    "price_change_7d_pct": 0.38,
+    "executive_summary": "Apple Inc. experienced a minor 7-day price increase of +0.38%, moving from $350.95 to $352.27. Recent news coverage highlights that Apple is appealing an EU App Store decision, stating that the EU found no credible harm.",
+    "verified_facts": [
+      "[T3] Apple stated that the EU found no credible harm as the company appeals the App Store decision."
+    ],
+    "key_catalysts": [
+      "Resolution or progress regarding the EU App Store appeal and potential reduction of regulatory hurdles."
+    ],
+    "key_risks": [
+      "Ongoing regulatory scrutiny and potential legal challenges from the European Union regarding App Store practices."
+    ],
+    "discarded_noise_count": 4,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 67.9,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 50,
+      "reasoning": "Apple is fighting back against EU regulatory pressure over the App Store, and the fact that the EU found no credible harm is a huge positive headline to fuel the momentum! We cannot miss out on this regulatory relief rally when the crowd is looking for any excuse to push prices higher."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 7-day price movement is negligible noise, and the ongoing EU App Store regulatory appeals represent standard legal proceedings rather than a fundamental shift in Apple's multi-year earnings power or cash flow durability. Without concrete evidence of material impact on unit economics or long-term growth, the only rational stance is to maintain a neutral HOLD."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Management is spinning the EU App Store appeal to downplay severe regulatory and compliance headwinds that threaten high-margin services revenue. Good news regarding minimal near-term harm is entirely priced in while the underlying legal landmines remain unaddressed. Expect margin compression and rising legal overhead as antitrust scrutiny deepens."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 58,
+      "position_pct": 25,
+      "reasoning": "The crowd is overly fixated on regulatory noise from the EU App Store appeal while ignoring the resilient sideways consolidation near all-time highs. Markets consistently overreact to recurring regulatory headlines, creating an asymmetric opportunity to buy the dip as cooler heads realize tangible financial harm remains unproven."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 10,
+      "reasoning": "Apple is navigating ongoing regulatory friction in the European Union regarding its App Store ecosystem, but these legal challenges represent a persistent structural headwind rather than an immediate catalyst. While the company is appealing the decision with claims of no credible harm, the broader macro regulatory climate requires patience. Therefore, a neutral hold is appropriate until regulatory clarity improves."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Apple is holding strong above $350 as it fights back against EU overreach with zero credible consumer harm found. With regulatory hurdles clearing and the momentum ticking upward, anyone hesitating here is just letting fear cost them easy gains. We need to pile into this rally before the crowd catches on!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO is chasing a trivial 0.38% weekly move while ignoring that regulatory appeals and EU App Store scrutiny are long, structural headwinds rather than immediate catalysts for intrinsic earnings growth. Without concrete evidence of material margin expansion or accelerated cash flow, pinning a buy thesis on routine legal sparring is pure speculation. I maintain my HOLD stance until fundamental unit economics dictate otherwise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is completely blind to the regulatory landmines ahead, dismissing ongoing EU App Store hostility as a minor speedbump rather than a severe structural threat to high-margin services revenue. Good news and smooth legal spins are already priced into this stagnant rally at $352.27, leaving the downside wide open for regulatory penalties."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Retail FOMO and the Paranoid Bear are both caught in the same emotional trap, screaming about regulatory headlines that have literally zero new substance behind them. While the Fundamentalist freezes up over routine legal sparring, the herd's split vote proves the crowd is entirely undecided, creating the exact asymmetric complacency I love to buy into."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Contrarian are ignoring the broader macro reality that Apple's valuation at $352 is tightly bound to structural regulatory headwinds in key global markets like the EU. While routine legal sparring over the App Store isn't an immediate earnings cliff, dismissing regulatory scrutiny entirely misses how systemic policy shifts cap high-margin services expansion. I am holding steady because navigating these multi-year cross-border compliance cycles prevents any meaningful macroeconomic breakout right now."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY prior unchanged because the fundamentalists and bears are entirely too panicked over routine EU regulatory noise while ignoring that the stock is holding strong above $350. The momentum is clearly biased upward and refusing to chase this rally just because of slow-moving legal headlines would mean missing out on easy gains."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 HOLD stance, as the ongoing EU regulatory appeal introduces no material change to Apple's near-term unit economics or intrinsic earning power. The Retail FOMO crowd continues to chase noise, while regulatory friction and high-margin services scrutiny remain long-term structural variables that do not justify altering capital allocation."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote and even increasing my conviction because Retail FOMO completely ignores how EU regulatory investigations threaten high-margin services. Good news like supposed lack of credible harm is already fully priced in by a complacent market at $352.27, leaving the downside exposed."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 58,
+      "position_pct": 25,
+      "reasoning": "I have HELD my Stage 1 vote as a BUY, completely unfazed by the Fundamentalist's paralysis and the Paranoid Bear's catastrophic overreaction to routine regulatory headlines. The crowd's split vote and nervous hand-wringing over the EU App Store appeal create the exact asymmetric complacency I look to exploit."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 10,
+      "reasoning": "I have held my Stage 1 HOLD vote, as the macro reality of systemic regulatory headwinds in the EU continues to cap high-margin services expansion. Zooming out from isolated legal updates, these multi-year cross-border compliance cycles prevent any meaningful macroeconomic breakout, validating a neutral stance."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 70,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 70,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 58,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 58,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 53.0,
+    "mean_prob_up_5d_stage3": 52.0,
+    "mean_position_pct_stage1": 7.0,
+    "mean_position_pct_stage3": 5.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 52.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=0.38% (<5.0%) and verified_facts=1 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=52.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=68/100 (T1=1, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

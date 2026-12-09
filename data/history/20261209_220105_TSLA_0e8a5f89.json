@@ -1,0 +1,331 @@
+{
+  "schema_version": "2.3",
+  "session_id": "0e8a5f89",
+  "created_at_utc": "2026-12-09T22:01:05Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Rivian takes aim at Tesla FSD with new 'Point-to-Point' self-driving",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-09T15:39:19Z",
+      "summary": "Rivian's bid to take on Tesla self-driving took a step forward on Wednesday.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/rivian-takes-aim-at-tesla-fsd-with-new-point-to-point-self-driving-153919339.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.641,
+      "allocated_chars": 144
+    },
+    {
+      "title": "Tesla Stock (TSLA) May Have Become Too Expensive Even for Elon Musk",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-09T21:41:00Z",
+      "summary": "Tesla (TSLA) may have become too expensive even for…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-tsla-may-become-214100762.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 119
+    },
+    {
+      "title": "Rivian’s D2 Robotaxi Tackles Forgotten Phones — A Pain Point Uber CEO Dara Khosrowshahi Raised On Tesla Robotaxi Plans",
+      "publisher": "Stocktwits",
+      "published_at": "2026-12-09T21:08:35Z",
+      "summary": "",
+      "url": "https://stocktwits.com/news-articles/markets/equity/rivian-s-d2-robotaxi-tackles-forgotten-phones-a-pain-point-uber-ceo-dara-khosrowshahi-raised-on-tesla-robotaxi-plans/cN5k748R9D3",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Cathie Wood makes a surprising shift from Nvidia to AMD",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-09T20:42:39Z",
+      "summary": "ARK Invest increases its exposure to AMD, Rocket Lab and Tesla…",
+      "url": "https://finance.yahoo.com/technology/articles/cathie-wood-makes-surprising-shift-204239804.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-09T21:59:38Z",
+    "price_start_7d": 424.59,
+    "price_start_date": "2026-12-02",
+    "price_end": 349.02,
+    "price_end_date": "2026-12-09",
+    "price_change_7d_pct": -17.8,
+    "executive_summary": "Tesla experienced a significant 7-day price drop of 17.80%, moving from $424.59 to $349.02 amid rising competition in automated driving technologies and commentary regarding valuation. News flow highlights developments from competitors like Rivian aiming at Tesla's Full Self-Driving capabilities, alongside institutional portfolio shifts involving ARK Invest.",
+    "verified_facts": [
+      "[T2] Rivian advanced its competing automated driving initiatives with the introduction of a new 'Point-to-Point' self-driving feature targeting Tesla FSD.",
+      "[T3] Commentary from TipRanks discussed valuation metrics suggesting Tesla stock may be perceived as expensive.",
+      "[T3] ARK Invest, led by Cathie Wood, adjusted holdings by increasing exposure to AMD, Rocket Lab, and Tesla.",
+      "[T3] Discussions surfaced regarding robotaxi features addressing common passenger pain points such as forgotten items, touching on broader industry plans."
+    ],
+    "key_catalysts": [
+      "Continued development and public rollout updates regarding Tesla's Full Self-Driving (FSD) and Robotaxi ecosystems."
+    ],
+    "key_risks": [
+      "Increasing competitive pressure from alternative self-driving and robotaxi platforms such as Rivian's new offerings.",
+      "Concerns regarding valuation multiples and market pricing pressuring investor sentiment."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 50.1,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 75,
+      "reasoning": "Tesla just took a brutal 17.80% hit down to $349.02, which is an absolute screaming buy-the-dip opportunity for retail momentum! Cathie Wood's ARK Invest is actively buying up more shares, and the massive hype around FSD and robotaxi catalysts means this crowd-favorite stock is primed for a massive viral rebound. Don't listen to the boring valuation nerds; the internet loves a comeback story and we are totally chasing this rally!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "A 17.80% weekly pullback driven by noise around competitor feature rollouts and subjective valuation commentary does not alter Tesla's multi-year fundamental earning power, unit economics, or durable competitive moat. As a disciplined long-term analyst, I ignore short-term price volatility and news hype when core fundamentals remain unchanged. Therefore, maintaining a neutral stance is the only rational decision until concrete financial evidence materially shifts the intrinsic thesis."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -80,
+      "reasoning": "Tesla is facing severe execution and margin landmines as competitors like Rivian aggressively target its Full Self-Driving moat with new Point-to-Point autonomous features. With a brutal 17.80% weekly drop already underway, high valuation multiples leave zero room for error, and retail delusion like ARK's bag-holding narrative cannot mask mounting regulatory and competitive threats."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The crowd is panicking over a steep 17.80% drop driven by routine competitive noise from Rivian and valuation chatter, creating a textbook overreaction. Asymmetric opportunity emerges as long-term believers like ARK Invest buy the dip while herd sentiment pushes the stock into oversold territory based on ephemeral headlines."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Tesla is facing intensifying structural headwinds as competitors like Rivian aggressively challenge its proprietary moat in autonomous driving with new 'Point-to-Point' features. Coupled with macro valuation compression, rising competitive capital expenditure waves, and a severe 17.80% weekly drop, the equity is currently fighting sector-wide margin pressure rather than riding a structural tailwind."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously sleeping on a massive dip after Cathie Wood's ARK Invest just loaded up more Tesla shares? Rivian's little self-driving update is total noise, and we are buying this 17 percent discount right now before the FSD and robotaxi hype rockets us straight back up!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A seventeen percent price drop driven by short-term competitive headlines and valuation debates does nothing to fundamentally impair Tesla's multi-year earnings power. Blindly chasing a dip or panicking over Rivian's driver-assist updates ignores the reality that durable competitive moats are built on execution, not media noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO calling a seventeen percent collapse a mere discount is reckless self-delusion when valuation multiples are completely detached from reality and competitors like Rivian are directly hunting Tesla's FSD moat. Good news and ARK's accumulation are already priced in, leaving the stock completely exposed to margin pressure and accelerating execution risks."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is completely split down the middle with an even two-two split between buying and selling, proving the market is panicking over a standard sentiment washout. A steep 17.80 percent sell-off driven by minor competitor headlines and valuation chatter creates an ideal asymmetric dip-buying opportunity, especially while long-term backers like ARK Invest quietly increase their exposure."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out past retail FOMO and micro-headlines, Tesla is facing severe macro headwinds as intensifying automated driving competition from Rivian threatens to compress its premium hardware and software margins. ARK's accumulation does not override the harsh reality of a broader valuation contraction across overextended tech multiples amid a steep 17.80 percent sell-off."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 75,
+      "reasoning": "I am holding my Stage 1 vote firmly as a strong BUY because a massive 17.80 percent drop is just an incredible momentum discount, not a reason to panic. ARK Invest is doubling down while the bears overreact to minor rival headlines, setting us up for a huge relief rally driven by FSD and robotaxi hype."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. The 17.80 percent sell-off driven by competitive headlines from Rivian and valuation chatter does not materially alter Tesla's multi-year earnings power or justify knee-jerk panic selling. We remain disciplined and ignore short-term noise while awaiting concrete fundamental catalysts."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 15,
+      "position_pct": -80,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly at high conviction because Retail FOMO and the Contrarian are completely ignoring the severe landmines of accelerating competitive erosion from Rivian's new FSD challenger and extreme valuation compression. Good news like ARK's accumulation is already fully priced in, leaving this 17.80 percent drop exposed to further margin degradation and downside risk."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY vote and conviction steady, as the council debate merely highlights the classic emotional split between over-panicking bears and opportunistic buyers. A sharp 17.80 percent sell-off driven by minor competitor noise and recycled valuation chatter is a classic overreaction that offers an asymmetric long entry for contrarians."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have maintained my Stage 1 prior of SELL, holding firm against the retail dip-buyers and fundamentalists. Zooming out, the 17.80 percent sell-off reflects a much broader macro valuation contraction and intensifying structural competition from players like Rivian that threaten Tesla's premium margins."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 80,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 20,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 15,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 50.0,
+    "mean_prob_up_5d_stage3": 49.0,
+    "mean_position_pct_stage1": -2.0,
+    "mean_position_pct_stage3": -2.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 49.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=17.80%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=49.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=50/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

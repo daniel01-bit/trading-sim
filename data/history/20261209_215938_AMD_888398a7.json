@@ -1,0 +1,318 @@
+{
+  "schema_version": "2.3",
+  "session_id": "888398a7",
+  "created_at_utc": "2026-12-09T21:59:38Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "AMD, Broadcom, or Nvidia: Which AI Chip Stock Is the Best Buy for 2027?",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-09T20:50:01Z",
+      "summary": "The AI infrastructure build-out will keep…",
+      "url": "https://www.fool.com/investing/2026/12/09/amd-broadcom-or-nvidia-which-ai-chip-stock-is-the-best-buy-for-2027/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 113
+    },
+    {
+      "title": "Cathie Wood makes a surprising shift from Nvidia to AMD",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-09T20:42:39Z",
+      "summary": "ARK Invest increases its exposure to AMD, Rocket Lab and Tesla…",
+      "url": "https://finance.yahoo.com/technology/articles/cathie-wood-makes-surprising-shift-204239804.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Lisa Su Makes Bold Move in AMD's Battle With Nvidia",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-09T20:42:21Z",
+      "summary": "AMD's ambitious growth strategy is taking an interesting turn.",
+      "url": "https://finance.yahoo.com/technology/articles/lisa-su-makes-bold-move-204221706.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 113
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-09T21:58:03Z",
+    "price_start_7d": 457.75,
+    "price_start_date": "2026-12-02",
+    "price_end": 437.85,
+    "price_end_date": "2026-12-09",
+    "price_change_7d_pct": -4.35,
+    "executive_summary": "Advanced Micro Devices (AMD) experienced a 7-day price decline of 4.35%, moving from $457.75 down to $437.85. Recent retail commentary highlights continued market focus on the ongoing AI infrastructure build-out and strategic positioning relative to competitors like Nvidia.",
+    "verified_facts": [
+      "[T3] ARK Invest increased its exposure to AMD as part of a shift alongside other holdings like Rocket Lab and Tesla.",
+      "[T3] Retail and financial commentary has focused on Lisa Su's strategic moves in AMD's competitive positioning against Nvidia for the 2027 AI chip market."
+    ],
+    "key_catalysts": [
+      "Potential upside from continued AI infrastructure build-outs and institutional accumulation, such as recent exposure adjustments by ARK Invest."
+    ],
+    "key_risks": [
+      "Intense competition in the AI chip market against dominant players like Nvidia and Broadcom.",
+      "Recent downward 7-day price momentum reflecting short-term market pullbacks."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 3,
+    "evidence_quality_score": 33.1,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 0,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "ARK Invest just piled into AMD, and the hype train for Lisa Su dominating the 2027 AI chip market is picking up major steam! Ignore the tiny 4.35% pullback—that's just weak hands shaking out right before the next massive wave of momentum buying hits."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 4.35 percent pullback is typical short-term noise that does not alter AMD's structural earning power, competitive moat, or the multi-year AI infrastructure thesis. Without fundamental shifts in unit economics or concrete financial evidence impacting long-term cash flows, knee-jerk reactions to retail commentary and minor price fluctuations warrant maintaining a disciplined hold."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news and hype around the 2027 AI chip market are already priced in, while the 4.35% downward price momentum signals a breakdown. Intensifying competition against dominant rivals like Nvidia and Broadcom exposes heavy execution risks, and relying on retail commentary or institutional accumulation shifts like ARK Invest's provides zero operational safety against hidden margin landmines."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is excessively punishing AMD with a 4.35% drawdown over a 7-day period driven by minor short-term pullbacks and routine retail angst over Nvidia competition. As smart money like ARK Invest steps in to accumulate exposure ahead of the 2027 AI chip landscape, this panic is a classic overreaction. I am buying the unwarranted dip against the herd."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 25,
+      "reasoning": "AMD is well-positioned to capitalize on the structural tailwind of the multi-year AI infrastructure build-out, despite intense competition from Nvidia. ARK Invest's recent institutional accumulation combined with Lisa Su's strategic positioning for the 2027 chip cycle creates a solid macroeconomic entry point following the recent 4.35 percent pullback."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "ARK Invest just piled into AMD while everyone else is panicking over a tiny four percent dip, completely ignoring the massive AI infrastructure momentum heading into 2027. If you are sitting out while Lisa Su positions us right against Nvidia for the next wave, you are letting pure fear rob you of generational gains."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A temporary four percent pullback driven by retail chatter and routine institutional reallocation does not alter AMD's multi-year fundamental earning power or its competitive positioning against Nvidia. Knee-jerk excitement over short-term portfolio tweaks ignores the hard, multi-year capital expenditure realities required to sustain long-term durable cash flows, making a HOLD rating the only disciplined stance."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "ARK's retail-driven accumulation and Lisa Su's narrative-spinning do nothing to mitigate the existential risk of competing against Nvidia and Broadcom in a crowded 2027 AI market. The 4.35% drop is not a routine dip; it is the early cracking of a priced-to-perfection valuation, and the three of you backing a BUY are walking straight into a landmine."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Paranoid Bear and The Fundamentalist are letting a minor 4.35 percent pullback cloud their judgment and falling straight into crowd pessimism over standard market noise. With institutional accumulation from ARK Invest backing Lisa Su's long-term 2027 AI positioning, this knee-jerk fear is creating a classic asymmetric buying opportunity."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Paranoid Bear and The Fundamentalist are suffering from short-term myopia by treating a minor 4.35% pullback as a structural crisis rather than recognizing the massive secular tailwind of the multi-year AI infrastructure build-out. With institutional accumulation like ARK's backing Lisa Su's strategic positioning for the 2027 market, zooming out reveals that AMD is riding a powerful wave, not walking into a landmine."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 60,
+      "reasoning": "I am holding my Stage 1 BUY vote and increasing conviction because ARK Invest is aggressively backing Lisa Su's masterstroke against Nvidia, proving that this 4.35 percent dip is just a temporary shakeout before the massive 2027 AI boom. The fundamentalists and bears are paralyzed by fear, but momentum and institutional accumulation are screaming upside."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD rating, steadfastly rejecting both the knee-jerk panic of the bears and the speculative excitement of the buyers over a minor four percent noise pullback. Short-term portfolio adjustments by institutional funds and retail hype do not fundamentally alter long-term unit economics, cash flows, or competitive risks against dominant players."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly at 9/10 confidence, as the other members continue to dismiss the glaring execution landmines and intense competitive threats from Nvidia and Broadcom in the 2027 AI market. Retail-driven accumulation narratives and superficial dips like the recent 4.35% drop completely ignore the severe downside risks of a priced-to-perfection valuation facing a brutal competitive landscape."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote unchanged, firmly rejecting the herd pessimism of the Paranoid Bear and Fundamentalist who are overreacting to a minor 4.35% pullback. Institutional accumulation from ARK Invest and Lisa Su's strategic positioning for the 2027 AI market create an asymmetric buying opportunity that the crowd is missing."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 25,
+      "reasoning": "I am holding my Stage 1 BUY vote unchanged because the macro picture remains firmly intact: a minor 4.35% pullback is just noise within the massive secular tailwind of the global AI infrastructure build-out. Institutional accumulation like ARK's validates Lisa Su's strategic positioning for the 2027 market, neutralizing the short-term fears of myopic bears."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 56.0,
+    "mean_prob_up_5d_stage3": 57.0,
+    "mean_position_pct_stage1": 15.0,
+    "mean_position_pct_stage3": 17.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 57.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": false,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=4.35% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=57.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "FAIL Evidence Gate: quality=33/100 (<35) and 0 Tier-1 institutional sources."
+    ]
+  },
+  "forward_eval": null
+}

@@ -1,0 +1,351 @@
+{
+  "schema_version": "2.3",
+  "session_id": "56d09436",
+  "created_at_utc": "2026-12-09T21:58:03Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Bitcoin developers unveil 'Plan B' amid AI, Quantum fears",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-09T19:00:00Z",
+      "summary": "Ten developers propose a backup signature system for Bitcoin, but coins in existing wallets would still need to be moved.",
+      "url": "https://www.thestreet.com/crypto/markets/bitcoin-developers-unveil-plan-b-amid-ai-quantum-fears",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.672,
+      "allocated_chars": 178
+    },
+    {
+      "title": "Microsoft's new workplace reality: Give 1,000% or take a buyout",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-09T12:49:44Z",
+      "summary": "MSFT is requiring a new level of employee commitment.",
+      "url": "https://finance.yahoo.com/markets/article/microsofts-new-workplace-reality-give-1000-or-take-a-buyout-124944770.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.617,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Big Tech AI spending on track to top $1 trillion, rivaling dot-com telecom boom: Chart of the Day",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-09T11:00:00Z",
+      "summary": "Telecom stocks peaked more than a year before telecom spending did, a lesson for anyone holding Big Tech now.",
+      "url": "https://finance.yahoo.com/markets/article/big-tech-ai-spending-on-track-to-top-1-trillion-rivaling-dot-com-telecom-boom-chart-of-the-day-110000293.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.601,
+      "allocated_chars": 206
+    },
+    {
+      "title": "AI Productivity Gains Won’t Prevent More Rate Hikes, Fed Chair Says",
+      "publisher": "decrypt",
+      "published_at": "2026-12-09T21:36:02Z",
+      "summary": "Federal Reserve Chair Kevin Warsh is bullish on…",
+      "url": "https://decrypt.co/384925/ai-productivity-gains-rate-hikes-fed",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 115
+    },
+    {
+      "title": "Deirdre Bosa on what the Fed's 25 bps hike means for AI stocks",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-09T21:24:03Z",
+      "summary": "Deirdre Bosa opens her show, Deirdre Bosa Live, by…",
+      "url": "https://finance.yahoo.com/video/deirdre-bosa-on-what-the-feds-25-bps-hike-means-for-ai-stocks-212403622.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 113
+    },
+    {
+      "title": "HSBC Sees Major Stock Market Shift Heading Into 2027",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-09T20:42:04Z",
+      "summary": "A familiar stock market trend could finally be changing.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/hsbc-sees-major-stock-market-204204028.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 108
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-09T21:56:36Z",
+    "price_start_7d": 476.54,
+    "price_start_date": "2026-12-02",
+    "price_end": 457.89,
+    "price_end_date": "2026-12-09",
+    "price_change_7d_pct": -3.91,
+    "executive_summary": "Microsoft Corporation shares declined by 3.91% over the past seven days, moving from $476.54 to $457.89 amid broader Big Tech spending scrutiny and workforce adjustments. Recent news highlights intensive workplace expectations and industry-wide discussions regarding massive AI capital expenditures.",
+    "verified_facts": [
+      "[T2] Microsoft is reportedly requiring increased employee commitment, offering buyout options for workers navigating the new workplace expectations.",
+      "[T2] Big Tech AI spending is on track to surpass $1 trillion, drawing comparisons by analysts to the historical dot-com telecom boom."
+    ],
+    "key_catalysts": [
+      "Continued aggressive enterprise spending on artificial intelligence infrastructure and integration across workplace tools."
+    ],
+    "key_risks": [
+      "Growing scrutiny over heavy Big Tech AI capital expenditures and potential parallels to historical overspending cycles.",
+      "Internal workforce friction or restructuring risks associated with elevated employee commitment expectations and buyout offers."
+    ],
+    "discarded_noise_count": 4,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 71.8,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "The momentum is flashing clear warning signs with a nearly 4% drop over the last seven days and scary headlines about massive AI capital expenditure bubbles and workforce restructuring. I am not sticking around to watch the crowd panic-sell—cut the losses now before the hype train completely derails!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "A minor 3.9% price pullback driven by macro headlines on AI capital expenditure scrutiny and workplace adjustments does not fundamentally alter Microsoft's multi-year enterprise earning power or competitive moat. Short-term sentiment noise surrounding tech spending cycles is irrelevant to intrinsic cash flow durability, warranting a neutral hold until concrete balance sheet or unit economic impacts emerge."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Big Tech AI capital expenditures are hurtling past $1 trillion, flashing identical overspending warning signs to the dot-com telecom bubble while good news is already aggressively priced into the equity. Management's sudden push for harsher employee commitment alongside buyout offers signals internal restructuring pain and severe margin pressure ahead. I am heavily shorting this unfolding disaster before the broader market wakes up to the hidden landmines."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 30,
+      "reasoning": "The crowd is excessively panicking over a minor 3.91% pullback and overblown comparisons between Big Tech AI spending and the dot-com telecom boom. This negative sentiment and scrutiny present a classic overreaction setup, ignoring the solid underlying enterprise AI catalysts."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Microsoft is caught in a macro-level capex cycle debate as Big Tech AI spending faces heightened scrutiny over potential overbuilding. While structural tailwinds in enterprise AI remain intact, near-term sentiment is weighed down by these broader capital expenditure concerns and internal workplace adjustments."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys blind to the panic? Microsoft is down nearly four percent in a week, offering buyouts, and getting slammed over crazy AI spending that looks just like the dot-com bubble crash! I'm already shorting this absolute mess because the momentum is toxic and everyone is heading for the exits."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Panic over a four percent weekly pullback and buyout headlines completely ignores Microsoft's durable enterprise earning power and multi-decade cash generation. Fretting over AI infrastructure spending cycles misses the foundational moat driving long-term returns, making this a clear HOLD."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously naive to dismiss the multi-trillion dollar AI capital expenditure trap, which mirrors the telecom overbuild of the dot-com era. With Microsoft offering internal buyouts amid crushing workplace demands, execution risks and internal friction are about to detonate."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over a minor four percent drop and breathless dot-com comparisons, completely overlooking a classic market overreaction to standard enterprise restructuring. While the bears scramble to short routine workplace buyouts and AI spending scrutiny, I am aggressively buying this asymmetric dip."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Paranoid Bear are myopically obsessing over short-term workplace friction while ignoring the macro reality of a structural multi-trillion-dollar AI capital expenditure cycle. We are watching an entire industry transition its infrastructure, making this a classic structural holding pattern rather than a systemic dot-com collapse."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "I am holding firm on my Stage 1 SELL vote, increasing my conviction after watching the fundamentalists completely brush off the toxic momentum and terrifying dot-com bubble spending parallels. When a massive tech giant starts offering internal buyouts while shares slide nearly four percent in a week, the crowd flees and I am right there riding the downside momentum."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, resisting the emotional knee-jerk panic of both the bearish dot-com comparisons and the retail shorting pressure. A minor 4% weekly pullback driven by noise over AI capital expenditure scrutiny and routine workplace buyouts does not materially damage Microsoft's durable enterprise moat or multi-year earning power."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly intact, as the Fundamentalist and Contrarian are completely blind to the existential landmines hiding beneath Microsoft's overbuilt AI capital expenditures and internal workforce buyouts. Good news and infinite AI monetization are already aggressively priced in, while mounting internal friction and dot-com parallels signal that a painful downside correction is just beginning."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 30,
+      "reasoning": "I am holding my Stage 1 BUY vote unchanged. The crowd is completely overreacting to a minor four percent pullback and breathless dot-com comparisons, letting herd panic over routine enterprise restructuring and AI spending scrutiny create an attractive asymmetric entry point."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 HOLD vote, as the myopic panic over short-term workplace buyouts and AI capital expenditure scrutiny misses the broader structural reality of a multi-trillion-dollar infrastructure transition. While the macro environment involves heavy capex cycles that spark historical comparisons, it represents an industry-wide transformation rather than a systemic collapse, justifying a steady holding pattern."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 5,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.6,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 45.0,
+    "mean_prob_up_5d_stage3": 44.0,
+    "mean_position_pct_stage1": -14.0,
+    "mean_position_pct_stage3": -16.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 44.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=3.91% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=44.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.60 (limit < +1.5).",
+      "PASS Evidence Gate: quality=72/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

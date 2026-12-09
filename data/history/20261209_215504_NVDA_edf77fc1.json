@@ -1,0 +1,342 @@
+{
+  "schema_version": "2.3",
+  "session_id": "edf77fc1",
+  "created_at_utc": "2026-12-09T21:55:04Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "How Nvidia's chips move across the world",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-09T20:37:46Z",
+      "summary": "Nvidia chips travel the world before they end up in data centers.",
+      "url": "https://finance.yahoo.com/technology/article/how-nvidias-chips-move-across-the-world-203746274.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.688,
+      "allocated_chars": 105
+    },
+    {
+      "title": "After Nvidia hearing, Sen. Warren says AI executives could face jail time if their models hurt people",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-09T18:00:00Z",
+      "summary": "Sen. Elizabeth Warren (D-Mass.) plans to call for possible jail time for executives who release dangerous AI models that end up hurting people.",
+      "url": "https://finance.yahoo.com/technology/article/after-nvidia-hearing-sen-warren-says-ai-executives-could-face-jail-time-if-their-models-hurt-people-180000638.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.663,
+      "allocated_chars": 244
+    },
+    {
+      "title": "Deirdre Bosa on what the Fed's 25 bps hike means for AI stocks",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-09T21:24:03Z",
+      "summary": "Deirdre Bosa opens her show, Deirdre Bosa Live, by…",
+      "url": "https://finance.yahoo.com/video/deirdre-bosa-on-what-the-feds-25-bps-hike-means-for-ai-stocks-212403622.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 113
+    },
+    {
+      "title": "Trump weighs in on interest rate decision, AI concerns piling up, Nvidia faces test with auditor",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-09T18:40:53Z",
+      "summary": "",
+      "url": "https://finance.yahoo.com/video/trump-weighs-in-on-interest-rate-decision-ai-concerns-piling-up-nvidia-faces-test-with-auditor-184053741.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 96
+    },
+    {
+      "title": "Nvidia and PwC are Wall Street's 'will they, won't they' story right now",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-09T18:33:39Z",
+      "summary": "Host Turney Duff and his panel of experts…",
+      "url": "https://finance.yahoo.com/video/nvidia-and-pwc-are-wall-streets-will-they-wont-they-story-right-now-183339563.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.286,
+      "allocated_chars": 114
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-09T21:53:35Z",
+    "price_start_7d": 151.72,
+    "price_start_date": "2026-12-02",
+    "price_end": 132.82,
+    "price_end_date": "2026-12-09",
+    "price_change_7d_pct": -12.46,
+    "executive_summary": "NVIDIA Corporation experienced a 12.46% price decrease over the past 7 days, falling from $151.72 to $132.82. Recent news flow highlights logistics regarding how Nvidia chips move to data centers, potential regulatory and legal scrutiny involving AI executive liability mentioned by Senator Elizabeth Warren, and discussions regarding the company's relationship with its auditor PwC.",
+    "verified_facts": [
+      "[T2] Nvidia chips travel globally before being deployed into data centers.",
+      "[T2] Senator Elizabeth Warren stated after a hearing that AI executives could face potential jail time if models they release cause harm to people.",
+      "[T3] Media commentary noted that Nvidia is facing a test with its auditor, described in reports involving PwC."
+    ],
+    "key_catalysts": [
+      "Continued international demand and deployment of Nvidia chips into data centers globally."
+    ],
+    "key_risks": [
+      "Potential regulatory and legal liabilities for AI executives regarding safety concerns raised by lawmakers.",
+      "Uncertainty surrounding reporting or auditing processes involving the company and its auditor PwC."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 63.6,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 15,
+      "position_pct": -80,
+      "reasoning": "A 12.46% drop in just 7 days is a five-alarm fire and massive panic momentum! Add in scary headlines about jail time for AI execs and auditor scrutiny, and retail crowd flow is going to dump this instantly out of pure fear. I'm fleeing this wreck right now before it crashes harder!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The 12.46% drop in NVDA over the past seven days is driven by short-term noise regarding logistics, auditor discussions, and grandstanding political commentary about executive liability. None of these headlines materially impair the long-term unit economics, durable competitive moat, or fundamental cash generation of the business, warranting a disciplined HOLD."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -80,
+      "reasoning": "A 12.46% drop in seven days is not a dip to buy; it is the market finally waking up to severe hidden landmines. Management is spinning global logistics and demand narratives while regulatory threats, potential executive legal liabilities from lawmakers like Senator Warren, and looming uncertainties regarding their auditor PwC are completely glossed over. Good news is already priced in, and these mounting legal and compliance risks spell disaster for the downside."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is panicking over minor regulatory noise, headline-grabbing political statements, and standard supply chain logistics, driving a steep 12.46% drop over just seven days. This sharp pessimism represents a clear overreaction and creates an asymmetric buying opportunity for contrarians willing to look past the fear. The underlying global demand for Nvidia chips remains intact, making this selloff a classic market overcorrection."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 58,
+      "position_pct": 35,
+      "reasoning": "The recent 12.46% pullback represents an overreaction to transient macro noise, including regulatory soundbites and auditor headlines that do not alter the fundamental capex wave driving global data center deployment. As a top-down strategist, I see the core structural tailwinds for high-performance AI hardware remaining firmly intact despite short-term legislative grandstanding."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at that brutal 12.46% plunge over the last seven days—the momentum is totally dead and panic is setting in! With Elizabeth Warren threatening jail time for AI execs and sketchy auditor worries swirling around PwC, I am running for the exits before this thing drops any harder."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Stop panicking over transient political posturing and routine logistical headlines that have zero bearing on Nvidia's multi-year structural earnings power. A twelve percent weekly price drop driven by regulatory noise is not a thesis violation; it is merely short-term volatility to be ignored by any disciplined long-term investor."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously dismissing regulatory and auditing threats as mere noise, completely ignoring that potential executive liability from lawmakers and auditor uncertainty with PwC are glaring red flags. A 12.46% drop isn't a dip to buy—it's the market waking up to hidden landmines and margin-crushing execution risks that are still entirely unpriced."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is split right down the middle with a chaotic two-two-one vote tally, proving the crowd is completely blinded by panic over standard political noise and routine supply chain headlines. A twelve percent weekly drop on vague regulatory posturing from Senator Warren and auditor chatter is a textbook overreaction that creates an incredible asymmetric buying opportunity."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and the Paranoid Bear are myopically hyperventilating over headline noise, ignoring the macro reality that global data center deployment cycles remain completely intact. Zooming out, a temporary twelve percent drawdown driven by political posturing and auditor chatter is standard friction for an infrastructure titan riding a massive structural capex wave."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 20,
+      "position_pct": -70,
+      "reasoning": "I am holding my Stage 1 SELL vote because the severe 12.46% downward momentum and scary headlines regarding executive jail threats and auditor questions are too toxic to ignore. While the skeptics tell me to ignore the panic, retail traders run when the momentum breaks this hard, and I am not sticking around to catch a falling knife."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have maintained my Stage 1 HOLD vote without shifting. The 12.46% weekly price drop is driven by short-term political grandstanding regarding executive liability and auditor chatter that do not structurally impair Nvidia's multi-year cash flows or data center dominance."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -80,
+      "reasoning": "I held my Stage 1 vote firmly at SELL, unmoved by the naive dismissals of the Fundamentalist and Macro Analyst. The market's 12.46% drop is not a buying opportunity, but the initial unwinding of extreme optimism as serious regulatory threats and auditor uncertainty with PwC come to light."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote as the market's 12.46% panic over vague political posturing by Senator Warren and minor auditor chatter is a classic overreaction. The herd is letting headline noise cloud an obvious asymmetric dip buying opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 60,
+      "position_pct": 40,
+      "reasoning": "I am holding my Stage 1 BUY vote and slightly increasing my conviction after seeing the panic in the debate from my peers. Zooming out past the short-term noise of political posturing and routine supply chain logistics, the structural macro capex wave driving global data center deployments remains entirely intact."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 15,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 20,
+      "changed_vote": false,
+      "confidence_delta": -1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 58,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 2
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 42.6,
+    "mean_prob_up_5d_stage3": 44.0,
+    "mean_position_pct_stage1": -15.0,
+    "mean_position_pct_stage3": -12.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 44.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": true,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=12.46%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=44.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=64/100 (T1=0, T2=2, T3=3).",
+      "FLAG Anti-FOMO Divergence: Retail FOMO opposes both Contrarian & Macro Analyst."
+    ]
+  },
+  "forward_eval": null
+}
