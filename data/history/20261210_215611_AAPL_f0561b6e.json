@@ -1,0 +1,351 @@
+{
+  "schema_version": "2.3",
+  "session_id": "f0561b6e",
+  "created_at_utc": "2026-12-10T21:56:11Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "A Look at Stock Concentration",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-10T20:54:25Z",
+      "summary": "That is the share of U.S. adults who hold 10% or more of their investments in one company, according to Boldin, a retirement planning platform.",
+      "url": "https://www.wsj.com/livecoverage/stock-market-cpi-report-inflation-12-10-2026/card/a-look-at-stock-concentration-Wucj3Jk1Kr1kgDmk3RmU?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.986,
+      "allocated_chars": 172
+    },
+    {
+      "title": "How the Fed just crushed the stock market",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-10T20:29:30Z",
+      "summary": "If you're looking for the core reason stocks are getting clobbered today, start with the Fed.",
+      "url": "https://finance.yahoo.com/markets/article/how-the-fed-just-crushed-the-stock-market-202930309.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.686,
+      "allocated_chars": 134
+    },
+    {
+      "title": "Nvidia leads stock market sell-off, wiping $1.9 trillion off Wall Street",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-10T17:52:29Z",
+      "summary": "Nearly every S&P 500 stock is falling as inflation and turmoil at Nvidia weigh on Wall Street.",
+      "url": "https://finance.yahoo.com/markets/article/stock-market-sell-off-wipes-15-trillion-off-wall-street-as-nvidia-sinks-to-november-low-185226768.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.661,
+      "allocated_chars": 166
+    },
+    {
+      "title": "The Walton Family’s Walton Investment Team Reported a $6.5 Billion 13F Portfolio Across Just 23 Positions, Up 4.6% From the Prior Quarter",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-10T20:33:07Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/10/the-walton-familys-walton-investment-team-reported-a-6-5-billion-13f-portfolio-across-just-23-positions-up-4-6-from-the-prior-quarter/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 137
+    },
+    {
+      "title": "Amazon Takes Aim at Apple's Turf With Major AI Push",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-10T20:23:24Z",
+      "summary": "A familiar technology battle is entering a new phase.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/amazon-takes-aim-apples-turf-202324971.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 104
+    },
+    {
+      "title": "Billionaire Cliff Asness’ AQR Capital Management Reported a $337 Billion 13F Portfolio, Up Nearly 18% From the Prior Quarter",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-10T19:38:28Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/10/billionaire-cliff-asness-aqr-capital-management-reported-a-337-billion-13f-portfolio-up-nearly-18-from-the-prior-quarter/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.291,
+      "allocated_chars": 124
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-10T21:54:43Z",
+    "price_start_7d": 346.85,
+    "price_start_date": "2026-12-03",
+    "price_end": 341.43,
+    "price_end_date": "2026-12-10",
+    "price_change_7d_pct": -1.56,
+    "executive_summary": "Over the past 7 days, Apple Inc. (AAPL) experienced a price decline of 1.56%, moving from $346.85 to $341.43 amidst a broader market sell-off driven by Federal Reserve policies and pressure across major technology stocks. Recent reports also highlight broader industry competition, including Amazon launching a major AI push targeting Apple's turf.",
+    "verified_facts": [
+      "[T2] Broad stock market declines have been weighed down by the Federal Reserve and turmoil at Nvidia, affecting nearly every S&P 500 stock.",
+      "[T3] Amazon has announced a major artificial intelligence push aimed at competing directly with Apple's market turf."
+    ],
+    "key_catalysts": [
+      "Potential expansion and commercial adoption of artificial intelligence features and hardware offerings."
+    ],
+    "key_risks": [
+      "Macroeconomic pressures and Federal Reserve actions causing wider stock market sell-offs.",
+      "Increasing competitive pressure from major technology peers like Amazon in the artificial intelligence space."
+    ],
+    "discarded_noise_count": 4,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 76.8,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Apple is down 1.56% over the last 7 days and getting crushed in a broader tech sell-off while Amazon encroaches on its AI turf. You cannot fight this kind of negative momentum and panic headline pressure—we need to bail out before it gets worse."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The minor 1.56% pullback is driven by broad macroeconomic noise, Federal Reserve policies, and headline-driven tech sector sentiment rather than any fundamental deterioration in Apple's durable competitive moat, cash flows, or unit economics. Competitor AI announcements and near-term market turbulence do not materially alter the long-term 3-5 year intrinsic earning power of the business. Therefore, I maintain a neutral stance and default to a HOLD until concrete operational data justifies action."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news is entirely priced in while hidden landmines like macroeconomic headwinds from the Federal Reserve and fierce new artificial intelligence competition from Amazon threaten margins. Management is spinning a resilient narrative, but execution risks and competitive erosion are mounting rapidly against a stalling stock."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "The herd is panicking over a minor 1.56% pullback driven by broad macro noise and overblown fears of Amazon's AI push. This is a classic market overreaction to temporary Federal Reserve pressures, presenting an attractive asymmetric entry point for contrarians."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Apple is currently navigating a sector-wide headwind driven by Federal Reserve monetary policy and broader technology market volatility, compounded by emerging competitive threats from peers like Amazon in artificial intelligence. While these macroeconomic and ecosystem pressures weigh on short-term sentiment, the company's underlying structural position remains resilient enough to avoid a sell rating. Therefore, a neutral hold stance is warranted until macro visibility improves."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the numbers, tech is bleeding from Fed panic and Amazon is crashing our AI turf while our stock is down 1.56% over the last seven days. Anyone holding this falling knife is ignoring the massive red flags, so get out now before the crowd stampedes further!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A minor 1.56 percent pullback driven by macroeconomic Fed pressures and competitor headlines does not alter Apple's multi-year earnings power or durable moat. Panicking over routine market noise or Amazon's early-stage AI announcements ignores the fundamental cash generation that underpins intrinsic value. This is a classic HOLD situation requiring patience, not knee-jerk liquidation."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously naive to dismiss Amazon's AI push and Fed-driven macro turmoil as routine noise while valuation sits completely vulnerable to execution failures. Good news and lofty growth assumptions are already fully priced in, leaving massive downside risk exposed as the stock tests a downward trend over the past week."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Retail FOMO and Paranoid Bear are completely suffering from herd panic, selling a negligible 1.56 percent drop just because Amazon made a routine AI announcement. This asymmetric overreaction to macro noise and competitor headlines creates a classic contrarian buying opportunity, so ignore the timid consensus and load up."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist is right to dismiss routine noise, but the Retail FOMO and Paranoid Bear are missing the broader macro architecture of this sell-off driven by Federal Reserve policies and surging tech competition. Apple is currently caught in a top-down liquidity squeeze and a widening ecosystem war rather than an isolated valuation crisis, making a neutral stance the only prudent macro strategy."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote because the stock is down 1.56% over the last week amid mounting macro panic and aggressive AI competition from Amazon. The crowd is getting spooked, and ignoring this short-term momentum breakdown is a recipe to get trapped while everyone else heads for the exits."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 prior of HOLD because a minor 1.56% macro-driven pullback does not fundamentally impair Apple's multi-year earnings power or durable moat. Knee-jerk selling driven by competitor headlines and Fed policy noise ignores the underlying cash generation that dictates true intrinsic value."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote steady at 9 confidence and a -50% position because the Fundamentalist and Contrarian are ignoring mounting execution hazards from Amazon's aggressive AI push and severe top-down macro pressures. Good news is fully priced in, and these hidden landmines leave the stock completely exposed to further downside as broader tech turbulence continues."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "I am holding my Stage 1 vote firmly at BUY because the herd is panicking over a minor 1.56% macro-driven dip and routine Amazon AI headlines. This classic overreaction creates an asymmetric entry point, making it foolish to join the panicked consensus."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD prior because Apple remains pinned between top-down macroeconomic liquidity pressures driven by the Federal Reserve and broadening competitive threats in the AI space from peers like Amazon. While the broader tech sell-off and ecosystem wars dictate caution, the structural thesis does not warrant a distressed liquidation or aggressive shorting."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 46.0,
+    "mean_prob_up_5d_stage3": 46.0,
+    "mean_position_pct_stage1": -12.0,
+    "mean_position_pct_stage3": -12.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 46.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=1.56% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=46.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=77/100 (T1=1, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

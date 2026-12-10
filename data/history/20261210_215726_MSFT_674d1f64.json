@@ -1,0 +1,353 @@
+{
+  "schema_version": "2.3",
+  "session_id": "674d1f64",
+  "created_at_utc": "2026-12-10T21:57:26Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "A Look at Stock Concentration",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-10T20:54:25Z",
+      "summary": "That is the share of U.S. adults who hold 10% or more of their investments in one company, according to Boldin, a retirement planning platform.",
+      "url": "https://www.wsj.com/livecoverage/stock-market-cpi-report-inflation-12-10-2026/card/a-look-at-stock-concentration-Wucj3Jk1Kr1kgDmk3RmU?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.986,
+      "allocated_chars": 172
+    },
+    {
+      "title": "Fund Favorite Aramark Joins Nvidia, Amazon On Fortune AIQ 75",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-10T19:41:16Z",
+      "summary": "While Nvidia, Amazon and other tech giants joined Aramark on Fortune's AIQ 75, top funds feasted on the food services giant.",
+      "url": "https://www.investors.com/research/ibd-stock-analysis/aramark-armk-stock-joins-nvidia-amazon-fortune-aiq-75/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.678,
+      "allocated_chars": 184
+    },
+    {
+      "title": "Nvidia leads stock market sell-off, wiping $1.9 trillion off Wall Street",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-10T17:52:29Z",
+      "summary": "Nearly every S&P 500 stock is falling as inflation and turmoil at Nvidia weigh on Wall Street.",
+      "url": "https://finance.yahoo.com/markets/article/stock-market-sell-off-wipes-15-trillion-off-wall-street-as-nvidia-sinks-to-november-low-185226768.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.661,
+      "allocated_chars": 166
+    },
+    {
+      "title": "Palantir CEO Alex Karp's latest AI offering fuels the open vs. closed model debate",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-10T21:27:38Z",
+      "summary": "Palantir (PLTR) CEO Alex Karp joins…",
+      "url": "https://finance.yahoo.com/video/palantir-ceo-alex-karps-latest-ai-offering-fuels-the-open-vs-closed-model-debate-213220474.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Nvidia Shares Fall as Jensen Huang Faces Fresh Scrutiny Over AI Chip Smuggling to China",
+      "publisher": "decrypt",
+      "published_at": "2026-12-10T21:07:22Z",
+      "summary": "Nvidia's CEO returned to…",
+      "url": "https://decrypt.co/384983/nvidia-shares-fall-jensen-huang-scrutiny-ai-chip-china",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 112
+    },
+    {
+      "title": "The Walton Family’s Walton Investment Team Reported a $6.5 Billion 13F Portfolio Across Just 23 Positions, Up 4.6% From the Prior Quarter",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-10T20:33:07Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/10/the-walton-familys-walton-investment-team-reported-a-6-5-billion-13f-portfolio-across-just-23-positions-up-4-6-from-the-prior-quarter/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 137
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-10T21:56:12Z",
+    "price_start_7d": 467.11,
+    "price_start_date": "2026-12-03",
+    "price_end": 441.6,
+    "price_end_date": "2026-12-10",
+    "price_change_7d_pct": -5.46,
+    "executive_summary": "Microsoft Corporation shares declined 5.46% over the past week, falling from $467.11 to $441.60 amid a broader market sell-off led by tech sector weakness and macroeconomic inflation pressures. General market coverage highlighted stock concentration trends and artificial intelligence industry developments.",
+    "verified_facts": [
+      "[T1] U.S. adult retirement planning platforms like Boldin report data concerning single-company investment concentration.",
+      "[T2] The broader U.S. stock market experienced a sell-off impacting nearly every S&P 500 stock, with inflation concerns and turmoil at Nvidia weighing on Wall Street.",
+      "[T3] Public discussions continue regarding open versus closed artificial intelligence models, involving industry participants like Palantir."
+    ],
+    "key_catalysts": [
+      "Continued integration and industry focus on artificial intelligence capabilities across major technology platforms."
+    ],
+    "key_risks": [
+      "Broader equity market downturns and sector-wide sell-offs affecting mega-cap technology stocks.",
+      "Macroeconomic pressures including inflation concerns weighing on overall investor sentiment."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 76.8,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "Are you kidding me? The stock just plunged over 5 percent in a week amid a nasty sector-wide sell-off and scary inflation headlines. I am not sticking around to watch my money burn while the momentum is completely dead and everyone is panicking—get me out before it drops even more!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 5.46% price drop is driven by macroeconomic inflation concerns and a broad sector-wide sell-off rather than any fundamental deterioration in Microsoft's underlying cash flows, unit economics, or competitive moat. Short-term market volatility does not alter the long-term earning power of the business, making a knee-jerk reaction unwarranted. We maintain a neutral stance until concrete evidence impacts intrinsic value."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "A 5.46 percent weekly drop proves that tech sector concentration and inflation pressures are aggressively unwinding hidden landmines in mega-cap valuations. Management spin on artificial intelligence cannot insulate Microsoft from a broader market sell-off and macroeconomic headwinds. Good news is already entirely priced in, leaving massive downside risk."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The crowd is panicking over a macro-driven 5.46% drop in line with a broader market sell-off and sector weakness, creating an overreaction in a fundamentally solid mega-cap name. As a contrarian, I see this unwarranted pessimism as an asymmetric buying opportunity before the herd realizes the fundamentals remain intact."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 30,
+      "reasoning": "The recent 5.46% pullback is driven by macro inflation concerns and a broader equity market sell-off rather than any structural deterioration in Microsoft's enterprise cloud or AI monetization cycle. As a top-down strategist, I view this sector-wide de-risking as a temporary supply-demand dislocation, allowing long-term investors to accumulate shares ahead of continued enterprise capex deployment in AI infrastructure."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the tally, half the council is still asleep while MSFT just dumped over five percent in a brutal week driven by macro inflation and tech turmoil. I am running for the exits right now because momentum is flashing red and the crowd is panicking out of mega-caps. You buyers are ignoring the bleeding price action and chasing a falling knife!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO is panicking over a routine 5.46% macro-driven pullback that completely ignores Microsoft's underlying cash flows and enterprise earnings power. Unless inflation or tech turmoil alters the durable competitive moat or multi-year AI monetization, this short-term noise is entirely irrelevant to fundamental intrinsic value. I maintain my HOLD stance and refuse to let transient price fluctuations dictate long-term capital allocation."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is suffering from dangerous anchoring bias, dismissing a sharp 5.46% drop as mere noise while ignoring glaring macro inflation pressures and market concentration risks. Good news and high expectations are already priced into these mega-caps, meaning any further tech turmoil will easily trigger a deeper landmine-style collapse."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Retail FOMO and Paranoid Bear are blindly chasing the crowd down the exit stairs, letting macro noise blind them to an obvious overselling opportunity. This even split in our anonymous tally proves the herd is panicking over transient inflation fears, which makes this a classic asymmetric entry point to buy the overreaction."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Paranoid Bear are myopically hyperventilating over a macro-driven tech sector rotation and inflation fears that affect every S&P 500 stock equally. Zooming out beyond isolated price action, Microsoft's structural positioning in enterprise AI monetization remains fundamentally intact, making this broad market sell-off a classic top-down accumulation window rather than a structural breakdown."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -70,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction after watching the fundamentalists and contrarians completely ignore the brutal 5.46% drop and bleeding price action. When the crowd is panicking and momentum is flashing red from macro inflation and tech turmoil, running for the exits is the only rational play."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 vote without change, as the recent 5.46% pullback is driven entirely by short-term macro inflation fears and broader tech sector noise rather than any material impairment to Microsoft's underlying cash flows or competitive moat. Transient market sentiment fluctuations do not alter intrinsic earning power, making a knee-jerk reaction unjustified."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote with high conviction because the Fundamentalist and Macro Analyst are dangerously ignoring macro inflation pressures and severe market concentration risks. Good news is fully priced in, leaving mega-cap tech highly vulnerable to further cascading liquidations amidst ongoing sector turmoil."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I am holding my original Stage 1 BUY conviction because the herd is panicking over a standard macro-driven tech pullback. While the Retail FOMO and Paranoid Bear run for the exits, this overreaction to inflation fears creates a prime asymmetric buying opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 30,
+      "reasoning": "I am holding my Stage 1 BUY vote and maintaining a +30% conviction position. The recent 5.46% pullback is driven by macro inflation and sector-wide tech turmoil rather than any structural deterioration in Microsoft's enterprise AI ecosystem. Zooming out, this broader equity rotation represents an attractive top-down accumulation window rather than a fundamental trend reversal."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 20,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 46.0,
+    "mean_prob_up_5d_stage3": 45.0,
+    "mean_position_pct_stage1": -9.0,
+    "mean_position_pct_stage3": -11.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 45.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": true,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=5.46%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=45.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=77/100 (T1=1, T2=2, T3=3).",
+      "FLAG Anti-FOMO Divergence: Retail FOMO opposes both Contrarian & Macro Analyst."
+    ]
+  },
+  "forward_eval": null
+}

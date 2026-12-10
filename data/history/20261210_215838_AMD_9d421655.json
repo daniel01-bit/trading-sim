@@ -1,0 +1,331 @@
+{
+  "schema_version": "2.3",
+  "session_id": "9d421655",
+  "created_at_utc": "2026-12-10T21:58:38Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Nvidia stock sinks 5% as chips, neoclouds take a hit amid hawkish Fed, financing worries",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-10T13:31:38Z",
+      "summary": "Chip stocks and neocloud equities declined on Thursday, with the overall market on pace to decline as it priced in a hawkish Fed.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-leads-chip-stocks-lower-as-market-digests-ai-financing-concerns-hawkish-fed-signals-211135027.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.623,
+      "allocated_chars": 217
+    },
+    {
+      "title": "Wall Street may be overlooking a critical AI bottleneck",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-10T20:13:08Z",
+      "summary": "Canaccord identifies two infrastructure stocks benefiting from…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/wall-street-may-overlooking-critical-201308446.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 118
+    },
+    {
+      "title": "AMD Stocks Rise 0.5% as Broadcom's 270% Custom Chip Growth Tests Merchant GPU Case",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-10T20:09:19Z",
+      "summary": "No company announcement moved AMD on…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/amd-stocks-rise-0-5-200919112.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 119
+    },
+    {
+      "title": "AI Server Forecast Cut “by 21%” per Bloomberg. Cue the AI Cliff.",
+      "publisher": "TIKR",
+      "published_at": "2026-12-10T19:06:26Z",
+      "summary": "Key TakeawaysBloomberg Intelligence cut its 2030 sales…",
+      "url": "https://www.tikr.com/blog/ai-server-forecast-cut-by-21-per-bloomberg-cue-the-ai-cliff?ref=yahoofinance&tlnk=yf-261210-6f7863cg",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.288,
+      "allocated_chars": 119
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-10T21:57:27Z",
+    "price_start_7d": 490.43,
+    "price_start_date": "2026-12-03",
+    "price_end": 407.45,
+    "price_end_date": "2026-12-10",
+    "price_change_7d_pct": -16.92,
+    "executive_summary": "AMD experienced a 16.92% price decline over the past 7 days, dropping from $490.43 to $407.45. Recent market activity reflects broader headwinds in chip stocks and neocloud equities amid a hawkish Federal Reserve, financing worries, and industry discussions surrounding custom chip growth and AI server forecast revisions.",
+    "verified_facts": [
+      "[T2] Chip stocks and neocloud equities declined as the broader market priced in a hawkish Fed and financing worries.",
+      "[T3] Broadcom reported 270% custom chip growth, testing the merchant GPU case.",
+      "[T3] Bloomberg Intelligence cut its 2030 AI server sales forecast by 21%."
+    ],
+    "key_catalysts": [
+      "Potential long-term demand for custom chips and AI infrastructure as highlighted by industry growth metrics."
+    ],
+    "key_risks": [
+      "Macroeconomic pressure from a hawkish Federal Reserve and financing concerns impacting semiconductor and neocloud stocks.",
+      "Downward revisions in long-term AI server forecasts by Bloomberg Intelligence.",
+      "Competition and growth in custom chips testing the traditional merchant GPU business model."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 49.3,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -75,
+      "reasoning": "Are you kidding me? A nearly 17% drop in just 7 days is an absolute bloodbath, and Bloomberg just slashed the AI server forecast by 21%! When the hype train derails and macro headwinds hit, you get out fast before everyone else panics."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 48,
+      "position_pct": 0,
+      "reasoning": "A 16.92% weekly drop driven by macro headwinds, hawkish Fed chatter, and adjusted AI server forecasts represents short-term noise rather than a permanent destruction of long-term earning power or competitive moat. While custom chip competition and financing worries warrant close monitoring of unit economics, current market panic does not alter the fundamental multi-year thesis enough to justify panic selling or aggressive buying."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -80,
+      "reasoning": "Good news and aggressive growth narratives are already completely priced in, leaving the stock vulnerable to massive downside. With Bloomberg Intelligence slashing its 2030 AI server sales forecast by 21% and Broadcom proving custom chip growth threatens the merchant GPU model, hidden landmines are exploding. Macro pressures from a hawkish Fed and financing worries will continue to crush high-flying chip stocks; do not catch this falling knife."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The herd is panicking over macro headwinds and a 16.92% weekly drop, completely overreacting to bearish AI server forecast cuts and Fed anxiety. This sharp sell-off represents an asymmetric buying opportunity against an oversold move, as long-term custom chip and AI demand fundamentals remain intact."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "AMD is caught in a severe macroeconomic squeeze driven by a hawkish Federal Reserve and tightening financing conditions across neocloud equities. When combined with downward revisions to long-term AI server forecasts and competitive pressure from surging custom chip growth challenging the merchant GPU model, the stock faces formidable structural headwinds that outweigh short-term bounce arguments."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the 16.92% collapse over the last seven days and Bloomberg cutting AI server forecasts by 21%—the momentum is a total bloodbath right now! With a hawkish Fed and custom chip growth threatening merchant GPUs, I am jumping ship immediately to cut losses before everyone else panics."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A seventeen percent drop driven by short-term macroeconomic noise and sentiment shifts does not fundamentally impair AMD's three to five-year earnings power. Panicking over headline-driven forecast revisions or custom chip chatter ignores the durable, long-term cash generation of the business. I maintain my HOLD stance because nothing in this drawdown alters the core investment thesis."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously naive to dismiss a 21 percent cut to long-term AI server forecasts and a brutal 17 percent weekly collapse as mere noise. Broadcom's explosive custom chip growth directly threatens merchant GPUs, proving that severe structural landmines are actively eroding AMD's margins."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking right on cue, with three votes to sell and a brutal seventeen percent weekly drop priced entirely on headline fear. This severe capitulation creates a classic overreaction setup, completely ignoring that long-term AI and custom chip demand remains fundamentally intact."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Contrarian and Fundamentalist are dangerously ignoring the macro reality: a hawkish Federal Reserve, financing worries, and a 21 percent slash to long-term AI server forecasts are systemic headwinds, not short-term noise. When Broadcom posts 270 percent custom chip growth while neocloud equities buckle under financing pressure, AMD is facing a violent structural re-rating that a merchant GPU strategy cannot outrun."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -80,
+      "reasoning": "I held my Stage 1 vote to SELL because the brutal 16.92% weekly collapse combined with Bloomberg cutting AI server forecasts by 21% proves the momentum is completely broken. When the crowd and macro headwinds turn this toxic, you run for the exits immediately rather than listening to fundamentalists try to catch a falling knife."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 HOLD vote, as the 17% weekly drop and macroeconomic noise do not structurally impair AMD's multi-year earnings power. While the paranoid bear and macro analyst emphasize custom chip threats and forecast cuts, these short-term sentiment shifts fail to change the durable intrinsic cash flow generation of the business."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 10,
+      "prob_up_5d": 15,
+      "position_pct": -90,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction after listening to the delusional optimism of the Fundamentalist and Contrarian. A 17 percent weekly collapse combined with a 21 percent cut to long-term AI server forecasts and Broadcom's 270 percent custom chip surge exposes severe, unpriced structural threats to merchant GPUs. Good news is already priced in, and AMD is barreling headfirst into a brutal multi-front margin squeeze."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY conviction because the crowd is panicking too aggressively over a 16.92 percent weekly drop and macro headline fear. The Paranoid Bear and Macro Analyst are leaning too hard into herd pessimism by treating long-term AI server forecast adjustments as catastrophic structural failures rather than cyclical noise, creating an asymmetric buying opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I HELD my Stage 1 SELL vote and increased my conviction to 9/10 because the debate confirmed that systemic macro headwinds like a hawkish Federal Reserve, financing pressures, and a 21% cut to long-term AI server forecasts are actively crushing the semiconductor sector. Furthermore, Broadcom's explosive 270 percent custom chip growth validates that the merchant GPU model is facing structural competitive threats that short-term contrarians are completely failing to price in."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "final_verdict": "SELL",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 20,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 48,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 2
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 20,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 10,
+      "stage3_prob_up_5d": 15,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.8,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 38.6,
+    "mean_prob_up_5d_stage3": 36.0,
+    "mean_position_pct_stage1": -32.0,
+    "mean_position_pct_stage3": -37.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "SHORT",
+    "horizon_days": 5,
+    "alloc_pct": 14.0,
+    "effective_prob_up_5d": 36.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=16.92%, verified_facts=3.",
+      "PASS Edge Gate: P(Up 5D)=36.0% (council_stage3) -> SHORT.",
+      "PASS Consensus Gate: Council verdict=SELL.",
+      "PASS Polarization Gate: conf_polarization=+0.80 (limit < +1.5).",
+      "PASS Evidence Gate: quality=49/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

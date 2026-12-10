@@ -1,0 +1,365 @@
+{
+  "schema_version": "2.3",
+  "session_id": "70b24bbc",
+  "created_at_utc": "2026-12-10T21:59:51Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "A Look at Stock Concentration",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-10T20:54:25Z",
+      "summary": "That is the share of U.S. adults who hold 10% or more of their investments in one company, according to Boldin, a retirement planning platform.",
+      "url": "https://www.wsj.com/livecoverage/stock-market-cpi-report-inflation-12-10-2026/card/a-look-at-stock-concentration-Wucj3Jk1Kr1kgDmk3RmU?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.985,
+      "allocated_chars": 172
+    },
+    {
+      "title": "How the Fed just crushed the stock market",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-10T20:29:30Z",
+      "summary": "If you're looking for the core reason stocks are getting clobbered today, start with the Fed.",
+      "url": "https://finance.yahoo.com/markets/article/how-the-fed-just-crushed-the-stock-market-202930309.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.686,
+      "allocated_chars": 134
+    },
+    {
+      "title": "Nvidia leads stock market sell-off, wiping $1.9 trillion off Wall Street",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-10T17:52:29Z",
+      "summary": "Nearly every S&P 500 stock is falling as inflation and turmoil at Nvidia weigh on Wall Street.",
+      "url": "https://finance.yahoo.com/markets/article/stock-market-sell-off-wipes-15-trillion-off-wall-street-as-nvidia-sinks-to-november-low-185226768.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.661,
+      "allocated_chars": 166
+    },
+    {
+      "title": "Elon Musk says America's debt crisis is 'already here.' The numbers are ugly.",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-10T12:25:39Z",
+      "summary": "Musk gives his latest warning on the financial position of the US.",
+      "url": "https://finance.yahoo.com/economy/article/elon-musk-says-americas-debt-crisis-is-already-here-the-numbers-are-ugly-122539279.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.613,
+      "allocated_chars": 143
+    },
+    {
+      "title": "SpaceX and Tesla Just Scrapped Their Merger. Why I Wouldn't Buy Either Stock Right Now.",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-10T21:39:21Z",
+      "summary": "With the megadeal dead…",
+      "url": "https://www.fool.com/investing/2026/12/10/spacex-and-tesla-just-scrapped-their-merger-why-i-wouldnt-buy-either-stock-right-now/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 110
+    },
+    {
+      "title": "Musk Says Tesla Is Building Optimus “in Our Image.” To the Robots, “We Are the Gods”",
+      "publisher": "TIKR",
+      "published_at": "2026-12-10T19:50:48Z",
+      "summary": "Key TakeawaysElon Musk said Tesla…",
+      "url": "https://www.tikr.com/blog/musk-says-tesla-is-building-optimus-in-our-image-to-the-robots-we-are-the-gods?ref=yahoofinance&tlnk=yf-261210-54v3m82g",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.291,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Tesla Stocks Climb 3.15% as StoneX Reiterates Buy After SpaceX Merger Collapse",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-10T19:34:53Z",
+      "summary": "The shares snapped a four-session slide…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-stocks-climb-3-15-193453641.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.29,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-10T21:58:38Z",
+    "price_start_7d": 424.76,
+    "price_start_date": "2026-12-03",
+    "price_end": 347.87,
+    "price_end_date": "2026-12-10",
+    "price_change_7d_pct": -18.1,
+    "executive_summary": "Tesla, Inc. (TSLA) shares experienced a significant 7-day decline of 18.10%, dropping from $424.76 to $347.87 amid broader macroeconomic sell-offs affecting the broader stock market and tech sector. Recent news highlights broader market pressures driven by Federal Reserve actions, discussions on corporate and national debt, and discussions surrounding Tesla's Optimus humanoid robot project.",
+    "verified_facts": [
+      "[T1] WSJ noted general trends regarding stock concentration among U.S. adult investors holding significant investments in single companies.",
+      "[T2] Financial press reported that a broader stock market sell-off was weighed down by inflation, Federal Reserve policy impacts, and market turmoil.",
+      "[T3] Elon Musk stated that Tesla is building the Optimus robot \"in our image.\"",
+      "[T3] Reports indicated that a potential merger between SpaceX and Tesla was scrapped."
+    ],
+    "key_catalysts": [
+      "Ongoing development and public updates regarding Tesla's Optimus humanoid robot project.",
+      "Analyst coverage and ratings updates following strategic corporate developments."
+    ],
+    "key_risks": [
+      "Broad macroeconomic pressures, including Federal Reserve policies and inflation weighing on overall market valuations.",
+      "Downward momentum reflected in the 18.10% 7-day price drop."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 7,
+    "evidence_quality_score": 82.4,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 90,
+      "reasoning": "Tesla is down over 18 percent in a week, which is pure panic and an absolute screaming discount for the ultimate hype machine! Elon Musk is building the Optimus robot in our image, and that kind of futuristic sci-fi catalyst will spark a massive retail FOMO rally any second. Forget the boring macro noise and Fed stuff; the crowd is going to pile back in for the bounce!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 18.10% price decline is driven by broader macroeconomic sell-offs and Fed policy noise rather than a fundamental destruction of Tesla's long-term earning power or core automotive and energy unit economics. Since hype surrounding the Optimus robot and short-term market turbulence do not materially alter our 3-5 year cash flow outlook, we maintain a disciplined hold without knee-jerk reactions."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -80,
+      "reasoning": "Tesla shares have suffered a brutal 18.10% plunge in just seven days, driven by toxic macroeconomic headwinds, Federal Reserve policy pressures, and inflation fears. Good news and sci-fi narratives like the Optimus robot are already aggressively priced into lofty valuations, leaving massive downside risk exposed as momentum breaks down completely."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is panicking and blindly following an 18.10 percent drop driven by macro noise and Fed fears, creating a classic overreaction. This dramatic sell-off offers an asymmetric long setup as market participants capitulate on non-fundamental headwinds."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "Tesla is caught in a punishing macroeconomic downdraft driven by Federal Reserve policy, persistent inflation, and broader market de-risking that has dragged the stock down 18.10% over the last seven days. While management continues to hype long-term structural narratives like the Optimus humanoid robot, these blue-sky projects cannot insulate the company from tightening financial conditions and sector-wide multiple compression. We must respect the broader ecosystem headwinds rather than chasing single-stock speculative promises in a hostile macro environment."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are the skeptics blind to the insane hype building around the Optimus humanoid robot project right now? This massive 18.10% dip is just a temporary macro shakeout, and we need to ape in hard before the crowd realizes this narrative is about to explode!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO wants to ape in based on humanoid robot narratives, completely ignoring the concrete macro pressures of inflation and Fed policy weighing on actual cash flows. An 18.10% price decline driven by broader market turmoil does not alter Tesla's core automotive and energy unit economics, meaning a HOLD is the only disciplined stance. We must evaluate multi-year earning power, not emotional hype about robots built in our image."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is chasing smoke and mirrors while ignoring a brutal 18.10% valuation plunge driven by severe macroeconomic and Fed pressures. With hidden landmines in corporate debt and zero commercial revenue from the Optimus robot, this collapse is a warning sign, not a discount."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over macro noise and an 18.10% drop, splitting the vote right down the middle with zero conviction on either side. The Paranoid Bear and Fundamentalist are overly paralyzed by Fed policy and inflation headlines, completely missing that this steep sell-off creates an ideal asymmetric entry for a rebound."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Contrarian are completely ignoring the macro-driven gravity pulling down high-multiple tech valuations amid Federal Reserve tightening and persistent inflation. As the broader market de-risks, betting on humanoid robot narratives while ignoring deteriorating macroeconomic liquidity is a dangerous top-down miscalculation."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 90,
+      "reasoning": "I am holding my Stage 1 vote with unwavering conviction because the fundamentalists and bears are letting boring macro noise blind them to the explosive narrative power of the Optimus robot and the massive bounce potential of this 18.10% dip. The crowd is going to pile back in the second the momentum shifts, and I refuse to miss out on the upside."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. The 18.10% price drop is driven by broad macroeconomic noise and Federal Reserve policy pressures rather than a permanent impairment of Tesla's long-term unit economics. Chasing short-term narrative hype like the Optimus robot or panicking over macro sell-offs violates fundamental discipline, as intrinsic earning power over the next 3 to 5 years remains anchored to core business execution."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -80,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at 9/10 confidence. The Retail FOMO and Contrarian are desperately chasing empty humanoid robot narratives while ignoring an 18.10% valuation plunge and brutal macroeconomic headwinds. With the Fed's tightening policy and surging inflation crushing high-multiple tech, this downward momentum is signaling severe underlying risks."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote with high conviction. The crowd and my fellow council members are excessively panicking over general macroeconomic noise and an overdone 18.10% sell-off, creating a prime asymmetric bounce setup while they ignore the underlying long-term value."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at 8/10 confidence, as the broader macroeconomic headwinds driven by Federal Reserve policies and inflation continue to weigh heavily on high-multiple tech assets. The retail FOMO and contrarian camps are dangerously dismissing top-down liquidity contraction in favor of early-stage robotics narratives."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 80,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 5
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 51.0,
+    "mean_prob_up_5d_stage3": 52.0,
+    "mean_position_pct_stage1": 4.0,
+    "mean_position_pct_stage3": 4.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 52.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=18.10%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=52.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=82/100 (T1=1, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

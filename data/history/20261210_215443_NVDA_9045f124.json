@@ -1,0 +1,378 @@
+{
+  "schema_version": "2.3",
+  "session_id": "9045f124",
+  "created_at_utc": "2026-12-10T21:54:43Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Stock Market Today: Dow Tanks 1,500 Points On Inflation, AI Woes; Nvidia, Caterpillar Drop",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-10T21:45:41Z",
+      "summary": "The Dow Jones index sells off Thursday on the CPI inflation report. Broadcom and Nvidia are key movers.",
+      "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-cpi-inflation-report-nvidia-broadcom/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.699,
+      "allocated_chars": 193
+    },
+    {
+      "title": "Nvidia CEO Huang lays out sweeping export controls in statement to House Intelligence Committee",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-10T18:55:06Z",
+      "summary": "Jensen Huang has laid out new business model for Nvidia to prevent chip smuggling.",
+      "url": "https://finance.yahoo.com/technology/article/nvidia-ceo-huang-lays-out-sweeping-export-controls-in-statement-to-house-intelligence-committee-191504873.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.672,
+      "allocated_chars": 177
+    },
+    {
+      "title": "Nvidia leads stock market sell-off, wiping $1.9 trillion off Wall Street",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-10T17:52:29Z",
+      "summary": "Nearly every S&P 500 stock is falling as inflation and turmoil at Nvidia weigh on Wall Street.",
+      "url": "https://finance.yahoo.com/markets/article/stock-market-sell-off-wipes-15-trillion-off-wall-street-as-nvidia-sinks-to-november-low-185226768.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.662,
+      "allocated_chars": 166
+    },
+    {
+      "title": "Nscale begins 'managed ramp-down' at data center Anthropic promised $45B toward",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-10T16:03:10Z",
+      "summary": "Nscale's data center pause shows how thin AI build-out finances have become.",
+      "url": "https://finance.yahoo.com/technology/article/nscale-begins-managed-ramp-down-at-data-center-anthropic-promised-45b-toward-160310846.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.645,
+      "allocated_chars": 155
+    },
+    {
+      "title": "Nvidia, AMD, and now Broadcom show how much demand there is just to run AI",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-10T14:45:21Z",
+      "summary": "Broadcom's (AVGO) earnings report is the latest from a chipmaker to show why a slowdown at the frontier may matter less than investors feared. There's already plenty of demand for inference, the computing that happens when an already-trained…",
+      "url": "https://finance.yahoo.com/technology/article/nvidia-amd-and-now-broadcom-show-how-much-demand-there-is-just-to-run-ai-144521547.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.634,
+      "allocated_chars": 316
+    },
+    {
+      "title": "Update: Nvidia Sell-Off Drag Dow in Worst Index Day Since Early November",
+      "publisher": "MT Newswires",
+      "published_at": "2026-12-10T21:45:53Z",
+      "summary": "(Updates with market moves at the end of the…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-sell-off-drag-dow-214553048.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Jabil poised to beat first-quarter estimates and raise 2027 outlook, UBS says",
+      "publisher": "Proactive",
+      "published_at": "2026-12-10T21:45:00Z",
+      "summary": "Jabil Inc (NYSE:JBL) looks set to beat…",
+      "url": "https://www.proactiveinvestors.com/companies/news/1103362/jabil-poised-to-beat-first-quarter-estimates-and-raise-2027-outlook-ubs-says-1103362.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Amodei named Time's Person of the Year & sorting out new economic data and rate hikes",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-10T18:44:18Z",
+      "summary": "Market Hang Host Turney Duff and…",
+      "url": "https://finance.yahoo.com/video/amodei-named-times-person-of-the-year--sorting-out-new-economic-data-and-rate-hikes-184418067.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-10T21:53:25Z",
+    "price_start_7d": 150.57,
+    "price_start_date": "2026-12-03",
+    "price_end": 125.57,
+    "price_end_date": "2026-12-10",
+    "price_change_7d_pct": -16.6,
+    "executive_summary": "NVIDIA experienced a significant 7-day price decline of -16.60%, dropping from $150.57 to $125.57 amid a broader market sell-off driven by inflation reports and AI sector headwinds. News flow highlighted CEO Jensen Huang addressing House Intelligence Committee export controls, alongside concerns regarding data center financing and sector-wide demand shifts.",
+    "verified_facts": [
+      "[T2] Nvidia CEO Jensen Huang addressed the House Intelligence Committee, laying out sweeping export controls and a new business model designed to prevent chip smuggling.",
+      "[T2] Nvidia led a broader stock market sell-off that contributed to a significant drop in major indexes following a CPI inflation report.",
+      "[T2] Nscale announced a managed ramp-down at a data center site that Anthropic had previously committed $45 billion toward, highlighting pressures on AI build-out financing.",
+      "[T2] Chipmakers including Nvidia, AMD, and Broadcom continue to display ongoing high demand for AI inference computing.",
+      "[T3] Broadcom reported earnings highlighting robust demand for running AI workloads despite frontier market slowdown fears."
+    ],
+    "key_catalysts": [
+      "Sustained high market demand for AI inference computing as reported across major semiconductor earnings.",
+      "Ongoing strategic measures and business model adjustments by leadership to navigate export controls and secure global market access."
+    ],
+    "key_risks": [
+      "Macroeconomic pressures, including inflation data and broader stock market sell-offs dragging down technology equities.",
+      "Uncertainties surrounding AI infrastructure financing, evidenced by data center project ramp-downs.",
+      "Regulatory headwinds related to sweeping export controls."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 8,
+    "evidence_quality_score": 85.2,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 5,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "A massive 16.60% drop in just seven days is an absolute screaming discount and a classic overreaction to macro CPI headlines! Jensen Huang is actively working with the House Intelligence Committee to lock down export controls, and massive demand for AI inference computing is still going strong. I am jumping into this massive dip right now before the crowd realizes the hype is far from over!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "A 16.60% drop driven by macro inflation reports, broader sector sell-offs, and export control headlines does not alter the fundamental long-term earnings power or robust structural demand for AI inference computing. While data center financing headwinds warrant monitoring, short-term market noise and regulatory friction do not justify panic selling or aggressive buying right now."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -75,
+      "reasoning": "Management is spinning export control workarounds, but a -16.60% weekly drop is no mere correction—it reflects severe macro inflation headwinds and actual landmines in AI financing, such as the $45 billion data center ramp-down. Good news on inference demand is entirely priced in, while regulatory threats and capital expenditure bottlenecks are slamming into high valuations. I am aggressively shorting this knife-catch."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 45,
+      "reasoning": "The herd is panicking over a 16.60% drop driven by macro inflation fears and isolated data center financing headlines, completely ignoring that foundational demand for AI inference computing remains robust. This massive sell-off is a classic overreaction, creating an asymmetric buying opportunity as the market excessively prices in regulatory and macro headwinds."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Zooming out beyond the recent macro-driven sell-off and regulatory noise, the fundamental structural tailwind for AI inference computing remains intact as confirmed by robust sector-wide demand. The recent 16.60% drop offers an attractive entry point into a primary secular growth driver, overshadowing near-term financing headlines and export control adjustments."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you all blind to the massive dip right now? A sixteen percent drop on a world-changing AI leader like Nvidia is the ultimate holiday discount, and we are missing out if we do not smash the buy button immediately while demand for inference computing stays completely off the charts."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A sixteen percent price drop driven by macro inflation noise and short-term data center financing headlines does not invalidate Nvidia's durable competitive moat or underlying inference demand. Knee-jerk buying based on a weekly dip ignores regulatory headwinds and export controls that require rigorous, multi-year fundamental evaluation rather than emotional speculation."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO calling a sixteen percent drop a 'discount' is pure self-delusion when Nscale is actively ramping down a data center site tied to a forty-five billion dollar Anthropic commitment. Good news like inference demand is already priced in, while sweeping export controls and fragile infrastructure financing are the real hidden landmines."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over macro inflation noise and a single data center ramp-down, completely missing that robust AI inference demand remains entirely intact. A sixteen percent sell-off driven by regulatory headlines and broad market liquidations creates the exact asymmetric buying opportunity the consensus is too frightened to take."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Paranoid Bear and the broader market are myopically hyperventilating over single data center financing headlines while ignoring the broader structural capex cycle that still underpins multi-year inference demand. As Jensen Huang's engagement with the House Intelligence Committee proves, Nvidia is actively adapting its business model to navigate regulatory export controls rather than retreating from global markets. This sixteen percent macro-driven pullback is merely a symptom of wider inflation liquidations, not a structural decay of the AI ecosystem tailwind."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "I am holding my Stage 1 BUY vote with high conviction because a 16.6 percent drop on an absolute tech juggernaut like Nvidia is a massive bargain. The bears are panicking over temporary macro inflation noise and a single data center headline, while ignoring the undeniable reality that AI inference demand remains entirely off the charts."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. While the sixteen percent price drop is driven largely by macro inflation noise and short-term data center financing headlines, knee-jerk buying or selling both ignore the complex multi-year regulatory and export control headwinds facing the business. The intrinsic earning power remains robust due to strong AI inference demand, but near-term price volatility does not yet justify altering our long-term fundamental positioning."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -75,
+      "reasoning": "I have held my Stage 1 SELL vote unchanged, completely dismissing the delusion that a sixteen percent drop is a simple discount. The Nscale managed ramp-down of a forty-five billion dollar Anthropic-backed site proves that AI infrastructure financing is actively cracking under its own weight, while sweeping export controls threaten core revenue streams. Good news is fully priced in, and the underlying landmines of macro selling and financing friction will drag this valuation down further."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 45,
+      "reasoning": "I am holding my Stage 1 BUY conviction firm because the crowd is blatantly overreacting to macro inflation data and a single data center financing headline while ignoring the resilient underlying demand for AI inference. The sixteen-percent shellacking represents a classic market mispricing driven by herd panic over export controls and regulatory news, offering a compelling asymmetric entry."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have held my Stage 1 BUY conviction, dismissing the market panic over headline-driven data center financing noise and macro inflation liquidations. Zooming out, the broader structural capex cycle and robust AI inference demand remain entirely intact, while Jensen Huang's proactive navigation of regulatory export controls proves Nvidia's enduring adaptability."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 80,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 57.0,
+    "mean_prob_up_5d_stage3": 57.0,
+    "mean_position_pct_stage1": 21.0,
+    "mean_position_pct_stage3": 21.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 57.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=16.60%, verified_facts=5.",
+      "FAIL Edge Gate: P(Up 5D)=57.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=85/100 (T1=0, T2=5, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
