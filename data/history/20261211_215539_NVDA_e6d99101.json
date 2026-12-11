@@ -1,0 +1,353 @@
+{
+  "schema_version": "2.3",
+  "session_id": "e6d99101",
+  "created_at_utc": "2026-12-11T21:55:39Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Chicago Fed's Goolsbee warns central bank may need to hike more aggressively if inflation worsens",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-11T16:52:04Z",
+      "summary": "Goolsbee said progress in bringing down inflation has stalled, and that inflation is \"borderline disturbing\" in services.",
+      "url": "https://finance.yahoo.com/economy/policy/article/chicago-feds-goolsbee-warns-central-bank-may-need-to-hike-more-aggressively-if-inflation-worsens-165204921.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.652,
+      "allocated_chars": 218
+    },
+    {
+      "title": "Nvidia stock tests a 13-year floor at a valuation not seen since 2008",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-11T15:15:22Z",
+      "summary": "History offers both hope and a warning for Nvidia investors with the stock down nearly half from its record.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-stock-tests-a-13-year-floor-at-a-valuation-not-seen-since-2008-151522826.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.638,
+      "allocated_chars": 177
+    },
+    {
+      "title": "Nvidia stock pops as chip sector attempts to rebound",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-11T14:15:57Z",
+      "summary": "Chip stocks attempted to rebound on Friday as Nvidia shares showed signs of stabilization.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-stock-slips-as-chip-sector-attempts-to-stabalize-144106651.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.629,
+      "allocated_chars": 142
+    },
+    {
+      "title": "AI leaders are failing, and the build-out is slow, Nvidia's role in the AI game",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-11T18:46:30Z",
+      "summary": "Market Hang Host Turney Duff and his…",
+      "url": "https://finance.yahoo.com/video/ai-leaders-are-failing-and-the-build-out-is-slow-nvidias-role-in-the-ai-game-184630606.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 116
+    },
+    {
+      "title": "AI leaders are running the 'worst PR campaign I have ever seen,' analyst says",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-11T18:36:56Z",
+      "summary": "Host Turney Duff and his panel of experts…",
+      "url": "https://finance.yahoo.com/video/ai-leaders-are-running-the-worst-pr-campaign-i-have-ever-seen-analyst-says-183656227.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.286,
+      "allocated_chars": 119
+    },
+    {
+      "title": "Who has more influence: The 'Bank of Nvidia' or the Fed?",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-11T18:18:27Z",
+      "summary": "Host Turney Duff and his panel of experts weigh in on the…",
+      "url": "https://finance.yahoo.com/video/who-has-more-influence-the-bank-of-nvidia-or-the-fed-181827150.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.285,
+      "allocated_chars": 114
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-11T21:54:30Z",
+    "price_start_7d": 138.81,
+    "price_start_date": "2026-12-04",
+    "price_end": 127.53,
+    "price_end_date": "2026-12-11",
+    "price_change_7d_pct": -8.13,
+    "executive_summary": "Nvidia Corporation shares fell 8.13% over the 7-day period from $138.81 to $127.53 amid broader market concerns regarding inflation and sector volatility. News flow highlighted Nvidia's stock testing multi-year valuation levels down from record highs while broader economic updates pointed to potential Federal Reserve rate pressures.",
+    "verified_facts": [
+      "[T2] Nvidia stock is down nearly half from its record high, testing a valuation not seen since 2008.",
+      "[T2] Nvidia shares showed signs of stabilization and a temporary pop as the broader chip sector attempted to rebound.",
+      "[T2] Chicago Fed President Austan Goolsbee warned that the central bank may need to hike interest rates more aggressively if inflation worsens, noting progress has stalled in services."
+    ],
+    "key_catalysts": [
+      "Potential for stabilization and rebound following sharp pullbacks in the semiconductor sector.",
+      "Valuation levels drawing comparisons to historical historical trading ranges."
+    ],
+    "key_risks": [
+      "Macroeconomic pressures stemming from persistent inflation and potential Federal Reserve rate hikes.",
+      "Sharp downward price volatility, with the stock trading down significantly from record highs."
+    ],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 71.7,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "The stock has crashed over 8% in the past week and is testing multi-year valuation lows, which creates an explosive bounce opportunity for retail momentum! Everyone is panicking over macro noise, but those temporary pops in the chip sector mean the hype train is ready to reverse and surge right back up. FOMO is real at these discounted levels, so I am buying aggressively before the crowd piles back in!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 8.13% pullback is primarily driven by macro noise regarding inflation and potential Federal Reserve rate pressures rather than any structural deterioration in Nvidia's long-term earning power or competitive moat. While historical valuation comparisons and temporary stabilization suggest the downside may be cushioned, near-term macroeconomic uncertainty provides no clear fundamental catalyst to alter our durable long-term thesis. Therefore, we maintain a disciplined HOLD position."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news and past growth are already completely priced in, while hidden landmines like aggressive Fed rate hike threats and severe valuation compression loom over the stock. The recent 8.13% drop is not a bottom; it is the beginning of a deeper reckoning as macro headwinds and margin pressures crush speculative longs."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is panicking over macro noise and a sharp 8 percent pullback, ignoring that the stock is testing multi-year valuation levels not seen in nearly two decades. This is a classic overreaction where herd pessimism creates an asymmetric long setup for a rebound."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "Nvidia is experiencing a cyclical pullback driven by macro interest rate fears rather than a structural breakdown in AI capital expenditure demand. With the stock testing depressed valuation levels down from record highs alongside broader chip sector stabilization efforts, the risk-reward favors a tactical bounce as long-term structural tailwinds remain firmly intact."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys blind? The stock is testing multi-year valuation levels not seen since 2008 and just flashed signs of a temporary pop as the sector tries to rebound! Stop whining about inflation and FOMO into this massive discount before the crowd realizes how oversold it is."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Buying purely because a stock is down or 'oversold' without assessing terminal cash flows is undisciplined gambling, not investing. Macro inflation risks and Fed rate pressures do not alter Nvidia's durable competitive moat, so I maintain my HOLD until fundamental unit economics demand otherwise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is blindly buying a falling knife while ignoring Chicago Fed President Austan Goolsbee's explicit warning that aggressive rate hikes may loom due to sticky inflation. With the stock down nearly half from its record high and testing levels not seen since 2008, assuming this temporary pop signals a bottom is sheer delusion."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Paranoid Bear and the crowd are panicking right into the market's trap, mistaking routine macro noise for a structural breakdown while ignoring that Nvidia is sitting at rare historical valuation lows. With the stock down nearly half from its record high and early signs of a sector rebound already emerging, this excessive pessimism is a textbook overreaction that offers an asymmetric buying opportunity."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Paranoid Bear and the Fundamentalist are getting bogged down in short-term Fed noise, ignoring the broader capex supercycle that sustains Nvidia's structural dominance. With the stock testing historic valuation lows while broader semiconductor stabilization takes shape, this pullback represents a classic macroeconomic overreaction rather than a fundamental demand destruction."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 75,
+      "position_pct": 85,
+      "reasoning": "I am holding my Stage 1 BUY vote and slightly increasing my conviction after seeing the cowardly hesitation from the bears. The stock is sitting at multi-year valuation lows not seen since 2008, and the early signs of a sector rebound combined with massive discount pricing make this an undeniable FOMO rally waiting to explode upward."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, firmly rejecting both the frantic panic of the bears and the speculative FOMO of the bulls. Short-term macro rate pressures and temporary valuation dips do not alter Nvidia's multi-year earnings power or competitive moat, keeping a neutral allocation appropriate until fundamental earning visibility demands a shift."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly at conviction 9, rejecting the wishful thinking of the Retail FOMO and Contrarian who mistake a collapsing knife for a discount. With the stock down nearly half from its record high and Chicago Fed President Austan Goolsbee explicitly warning of aggressive rate hikes due to persistent inflation, riding a temporary sector pop straight into a macro buzzsaw is pure folly."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY conviction flat because the market is panicking over macro noise while Nvidia sits at compressed valuation lows. The herd is mistaking cyclical Fed worries for permanent terminal damage, creating a textbook overreaction and an asymmetric buying opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY conviction because the short-term panic over Fed rate pressures and inflation obscures the durable, multi-year semiconductor capex supercycle. The macro pullback is an overreaction rather than structural demand destruction, and stabilization signs across the sector reinforce my long-term allocation."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 57.0,
+    "mean_prob_up_5d_stage3": 57.0,
+    "mean_position_pct_stage1": 23.0,
+    "mean_position_pct_stage3": 24.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 57.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=8.13%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=57.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=72/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

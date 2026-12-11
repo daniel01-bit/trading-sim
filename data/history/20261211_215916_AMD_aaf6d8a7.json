@@ -1,0 +1,343 @@
+{
+  "schema_version": "2.3",
+  "session_id": "aaf6d8a7",
+  "created_at_utc": "2026-12-11T21:59:16Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "AI Networking Stock Arista Eyes Double-Digit Earnings Growth Amid Capital Spending Fears",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-11T17:46:05Z",
+      "summary": "AI networking stock Arista is in a consolidation base with a 217.41 buy point. The company makes hardware and software for data centers.",
+      "url": "https://www.investors.com/stock-lists/sector-leaders/arista-network-stock-base-earnings-growth-ai/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.66,
+      "allocated_chars": 224
+    },
+    {
+      "title": "Nvidia stock pops as chip sector attempts to rebound",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-11T14:15:57Z",
+      "summary": "Chip stocks attempted to rebound on Friday as Nvidia shares showed signs of stabilization.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-stock-slips-as-chip-sector-attempts-to-stabalize-144106651.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.629,
+      "allocated_chars": 142
+    },
+    {
+      "title": "Advanced Micro Devices (AMD) Lands $8.2 Billion AI Deal With Fei Fei Li Startup",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-11T20:20:19Z",
+      "summary": "Advanced Micro Devices (NasdaqGS:AMD)…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/advanced-micro-devices-amd-lands-202019537.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 117
+    },
+    {
+      "title": "AMD Is Down 19% in a Month as NVIDIA’s Turmoil Hits AI Chip Stocks. What Will It Take to Get AMD Stock Back to $500?",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-11T20:09:04Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/11/amd-is-down-19-in-a-month-as-nvidias-turmoil-hits-ai-chip-stocks-what-will-it-take-to-get-amd-stock-back-to-500/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Chip Earnings Estimates Are “Just Too High for 2027,” per a Closing Bell Guest. Nvidia and AMD Have More Downside",
+      "publisher": "TIKR",
+      "published_at": "2026-12-11T19:20:32Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/chip-earnings-estimates-are-just-too-high-for-2027-per-a-closing-bell-guest-nvidia-and-amd-have-more-downside?ref=yahoofinance&tlnk=yf-261211-43qg7f24",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.289,
+      "allocated_chars": 113
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-11T21:58:04Z",
+    "price_start_7d": 451.14,
+    "price_start_date": "2026-12-04",
+    "price_end": 420.28,
+    "price_end_date": "2026-12-11",
+    "price_change_7d_pct": -6.84,
+    "executive_summary": "AMD shares declined 6.84% over the past seven days, moving from $451.14 to $420.28 amid broader chip sector turbulence and concerns over high 2027 earnings estimates. Meanwhile, retail reports noted a potential $8.2 billion AI deal with a startup, while broader semiconductor market volatility continued to impact AI-related chip equities.",
+    "verified_facts": [
+      "[T2] Chip stocks attempted to rebound on Friday alongside stabilization in Nvidia shares.",
+      "[T3] Simply Wall St reported that Advanced Micro Devices (AMD) landed an $8.2 billion AI deal with Fei Fei Li's startup.",
+      "[T3] 24/7 Wall St reported that AMD stock is down 19% in a month as NVIDIA's turmoil affects AI chip stocks.",
+      "[T3] A Closing Bell guest on TIKR stated that chip earnings estimates for 2027 are considered too high, suggesting potential further downside for Nvidia and AMD."
+    ],
+    "key_catalysts": [
+      "Potential realization of the reported $8.2 billion AI deal with Fei Fei Li's startup.",
+      "Broad semiconductor sector rebounds and stabilization in major peers like Nvidia."
+    ],
+    "key_risks": [
+      "Downward pressure from sector-wide volatility and recent 7-day price drop of 6.84%.",
+      "Market concerns that chip earnings estimates for 2027 are too high, creating risk of further downside."
+    ],
+    "discarded_noise_count": 1,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 62.6,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Everyone is panicking over a minor 6.84% drop and old macro worries, but they are completely ignoring the massive $8.2 billion AI deal with Fei Fei Li's startup! Nvidia is stabilizing and chip stocks are already bouncing back, meaning this massive catalyst is primed to send the stock flying right now."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 6.84% pullback is driven largely by short-term sector noise, broader semiconductor volatility, and speculative concerns over 2027 earnings estimates rather than a fundamental degradation of the long-term competitive moat. While retail reports of an $8.2 billion AI deal offer potential, we require concrete multi-year cash flow verification before altering intrinsic earning power calculations. Consequently, a disciplined HOLD is warranted while the hype and fear cycle settles."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news like the rumored $8.2 billion AI startup deal is already priced in, while brutal sector-wide volatility and a 19% monthly collapse expose heavy vulnerability. Consensus 2027 earnings estimates are dangerously inflated, creating a massive hidden landmine of downward pressure. I am aggressively shorting this overvalued trap."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is panicking over a 6.84% weekly drop and overblown fears of 2027 earnings estimates, completely ignoring the massive $8.2 billion AI deal with Fei Fei Li's startup. This is a classic overreaction to broader sector turbulence, presenting an asymmetric buying opportunity as Nvidia peers stabilize."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "AMD is currently caught in a powerful macro headwind facing the entire semiconductor ecosystem, driven by contagion from Nvidia's turmoil and severe skepticism regarding overinflated 2027 chip earnings estimates. While micro-level catalysts like the reported startup AI deal exist, the broader sector-wide downward cycle and multiple contraction risks override single-company narrative building at this juncture."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously sleeping on the massive $8.2 billion AI deal with Fei Fei Li's startup while Nvidia shares are already stabilizing? Stop obsessing over boring long-term valuation worries and chase this massive momentum before the crowd drives the price right back up!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing headline-driven momentum on an unverified startup deal while ignoring legitimate concerns over inflated 2027 earnings expectations is reckless speculation. A 6.8% weekly pullback amid sector turbulence does not alter long-term earning power, justifying our disciplined HOLD position until fundamental cash flow substance catches up with the noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO completely ignores the reality that 2027 chip earnings estimates are dangerously inflated, leaving the stock wide open to a severe valuation trap. With a 19% monthly drop and persistent sector turbulence, riding a headline-driven startup deal while good news is already priced in is a recipe for heavy losses."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is split right down the middle with an even number of bulls and bears, completely overreacting to a minor 6.8 percent weekly pullback amid temporary chip sector turbulence. The Paranoid Bear and Fundamentalist are falling straight into the classic trap of pricing in peak pessimism for 2027 while ignoring the real upside catalyst of an 8.2 billion dollar AI deal."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out from isolated retail hype and short-term earnings bickering, the macro reality is that 2027 semiconductor consensus estimates are simply overextended and highly vulnerable to capex normalization. The Retail FOMO and Contrarian are ignoring broader supply chain digestion and sector-wide valuation compression that will drag AMD lower regardless of unverified startup headlines."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "I am holding my Stage 1 vote firmly at BUY because the massive $8.2 billion AI deal catalyst combined with stabilizing Nvidia shares completely overrides the boring fundamentalist worries. The crowd is getting ready to pile back in, and I refuse to miss out on this rebound."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. Short-term sentiment swings and unverified startup headlines do not alter long-term intrinsic earning power, nor do they justify panic over 2027 estimates."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at 9/10 confidence. The Retail FOMO and Contrarian are desperately clinging to unverified startup headlines while completely ignoring the glaring reality that 2027 chip earnings estimates are dangerously inflated and vulnerable to severe downside revisions."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote unchanged because the herd is excessively panicking over temporary sector turbulence and overextended 2027 estimates. The market is completely discounting the tangible upside of the massive 8.2 billion dollar AI deal, presenting a classic asymmetric buying opportunity against excessive crowd pessimism."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have held my Stage 1 SELL vote, remaining unconvinced by the retail noise surrounding unverified startup deals. From a macro perspective, semiconductor equities face severe headwinds from overextended 2027 consensus estimates and macro capex normalization, rendering any temporary sector rebounds nothing more than a bull trap."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 51.0,
+    "mean_prob_up_5d_stage3": 51.0,
+    "mean_position_pct_stage1": 8.0,
+    "mean_position_pct_stage3": 8.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 51.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=6.84%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=51.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=63/100 (T1=0, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

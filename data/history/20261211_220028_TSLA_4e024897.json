@@ -1,0 +1,355 @@
+{
+  "schema_version": "2.3",
+  "session_id": "4e024897",
+  "created_at_utc": "2026-12-11T22:00:28Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Tesla Merger Deal Made No Sense for SpaceX: Chanos",
+      "publisher": "Bloomberg",
+      "published_at": "2026-12-11T21:10:38Z",
+      "summary": "Jim Chanos, president and founder of Chanos & Company, joins Scarlet Fu and Tom Keene on \"Bloomberg Money.\" They discuss the failed merger talks between Tesla and SpaceX.",
+      "url": "https://finance.yahoo.com/video/tesla-merger-deal-made-no-211038342.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.989,
+      "allocated_chars": 220
+    },
+    {
+      "title": "Move over, humans: Waymo robotaxis have 95% fewer injury claims than human drivers, Swiss Re finds",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-11T18:59:55Z",
+      "summary": "According to a new study from reinsurance giant Swiss Re, Alphabet's Waymo robotaxis are dramatically safer than human drivers on the road.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/move-over-humans-waymo-robotaxis-have-95-fewer-injury-claims-than-human-drivers-swiss-re-finds-185955505.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.671,
+      "allocated_chars": 237
+    },
+    {
+      "title": "Tesla Stock Is Having a Terrible Week but Worth Buying at This Level",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-11T18:27:00Z",
+      "summary": "One investor with a long history in Tesla stock now sees this as an attractive level to buy shares.",
+      "url": "https://www.barrons.com/articles/tesla-stock-price-buy-3882644c?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.666,
+      "allocated_chars": 167
+    },
+    {
+      "title": "Tesla Stock Just Lost Its Upside. Can Robotaxis Fill the Gap?",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-11T21:35:01Z",
+      "summary": "Without a Space Exploration Technologies buyout premium…",
+      "url": "https://www.fool.com/investing/2026/12/11/tesla-stock-just-lost-its-upside-can-robotaxis-fill-the-gap/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Uber Stock Faces Robotaxi Squeeze from Waymo and Tesla, Wells Fargo Warns in Downgrade",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-11T20:02:41Z",
+      "summary": "Ken Gawrelski, a four-star Wells…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/uber-stock-faces-robotaxi-squeeze-200241634.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 119
+    },
+    {
+      "title": "Tesla Has Given Back Its Entire Merger Speculation Run-Up. But 70% to 85% of Its Valuation Is Still at Risk.",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-11T19:53:34Z",
+      "summary": "",
+      "url": "https://www.fool.com/investing/2026/12/11/tesla-just-gave-back-its-entire-merger-run-up-but-70-to-85-of-its-valuation-is-still-at-risk/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.291,
+      "allocated_chars": 108
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-11T21:59:16Z",
+    "price_start_7d": 410.65,
+    "price_start_date": "2026-12-04",
+    "price_end": 349.17,
+    "price_end_date": "2026-12-11",
+    "price_change_7d_pct": -14.97,
+    "executive_summary": "Tesla experienced a sharp 14.97% decline over the past 7 days, dropping from $410.65 to $349.17, as the stock gave back its merger speculation run-up following discussions involving SpaceX. Meanwhile, industry competition and analysis around robotaxis continue to draw attention from financial press and analysts alike.",
+    "verified_facts": [
+      "[T1] Jim Chanos discussed failed merger talks between Tesla and SpaceX, stating that the potential deal made no sense for SpaceX.",
+      "[T2] A study by reinsurance giant Swiss Re found that Alphabet's Waymo robotaxis have 95% fewer injury claims than human drivers.",
+      "[T3] Wells Fargo issued a downgrade on Uber due to robotaxi competition risks from both Waymo and Tesla.",
+      "[T3] Commentary indicates that Tesla stock has given back its entire merger speculation run-up."
+    ],
+    "key_catalysts": [
+      "Potential expansion and advancement in robotaxi initiatives providing future growth avenues.",
+      "Long-term investor interest viewing lower share price levels as attractive entry points following the recent pullback."
+    ],
+    "key_risks": [
+      "Loss of the speculative buyout premium following failed merger talks with SpaceX.",
+      "Increasing competitive pressure in the autonomous vehicle and robotaxi space from well-positioned rivals like Waymo.",
+      "Significant downside valuation risks highlighted by market commentators if core growth expectations falter."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 76.7,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "TSLA just took a brutal 14.97 percent hit after giving back the whole SpaceX merger hype, but this massive drop is creating a huge dip-buying window! The robotaxi buzz and long-term momentum chasers are going to rush right back in now that the panic is clearing out. We need to buy the dip before the crowd FOMOs back into the next autonomous vehicle headline wave."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 14.97% pullback simply reflects the unwinding of short-term speculative noise surrounding failed merger talks with SpaceX rather than any fundamental deterioration in Tesla's long-term earning power. Since core cash flows, unit economics, and our long-term thesis remain unaltered by this headline hype, I must remain disciplined and hold, ignoring knee-jerk sentiment swings."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -50,
+      "reasoning": "Tesla's recent 14.97% drop exposes the fragile illusion of the merger speculation run-up with SpaceX that has now completely evaporated. Management's narrative is crumbling under the weight of severe competitive threats in the robotaxi space, where Waymo is empirically demonstrating vastly superior safety metrics with 95% fewer injury claims. Good news is fully priced in, and hidden landmines of slowing core growth and valuation compression point to further downside."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The herd is panicking and overreacting, dumping the stock after it gave back its entire merger speculation run-up on failed SpaceX talks. This sharp 14.97% pullback creates an asymmetric entry point for contrarians as the market completely loses sight of core robotaxi and competitive fundamentals."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Tesla is bleeding value as it surrenders the artificial buyout premium from the defunct SpaceX merger speculation, a textbook example of a macro narrative unwinding. When we zoom out to the broader autonomous vehicle ecosystem, heightened competition from entrenched rivals like Waymo threatens core long-term growth assumptions. The stock is fighting severe sector-wide regulatory and competitive headwinds that outweigh any near-term speculative bounce."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously blind to the massive dip-buying opportunity after this nasty 14.97% flush? The speculative froth is cleared, but robotaxi catalysts from Tesla and massive backing from Wells Fargo's competitive fears mean retail momentum is about to spark a violent face-ripping rebound!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A fifteen percent drop driven purely by the evaporation of groundless SpaceX merger speculation does not alter Tesla's underlying cash flows or intrinsic earning power by a single cent. Retail FOMO chasing a bounce ignores the durable competitive threat from Waymo and the reality that a lost speculative buyout premium merely brings valuation back down to earth rather than creating fundamental value."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dead wrong to dismiss the loss of the buyout premium as a mere normalization, because that speculative froth masked the reality that Tesla is getting out-engineered in autonomous safety by Waymo. Retail FOMO traders buying this fourteen percent crash are catching a falling knife as severe downside valuation risks take hold."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is entirely split down the middle with a chaotic two-two-one tally, completely overreacting to the evaporation of groundless SpaceX merger chatter. The Paranoid Bear and the Fundamentalist are falling straight into the trap of pessimism by treating a healthy fourteen percent washout as structural doom rather than an asymmetric entry point. I am aggressively buying the dip while the crowd panics over cleared froth."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Contrarian and Retail FOMO are completely ignoring the broader macroeconomic capital expenditure cycle and intensifying sector-wide regulatory and competitive pressures highlighted by Swiss Re's data on Waymo. As speculative froth evaporates, Tesla is left fighting structural headwinds in autonomous vehicles without a safety buffer, making this fourteen percent pullback a justified correction rather than a buying opportunity."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote and conviction because the fourteen percent drop has shaken out the weak hands and created an absolute spring-loaded dip-buying opportunity. While the bears panic over lost merger chatter and Waymo stats, retail momentum is primed to violently rebound off this oversold level."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. The recent 14.97% drop is merely the deflation of groundless SpaceX merger speculation and does not fundamentally alter Tesla's core cash flows or long-term earning power over a 3-5 year horizon. I reject both the knee-jerk panic of the bears and the speculative FOMO of the bulls."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my short conviction after listening to the delusional optimism from the Retail FOMO and Contrarian camps. The evaporation of the SpaceX merger premium is not a buying opportunity; it is a brutal reality check exposing the fact that Tesla is severely lagging Waymo in autonomous safety data while facing intense competitive and valuation headwinds."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote, firmly disagreeing with the Paranoid Bear and Macro Analyst who are treating a simple washout of groundless SpaceX merger speculation as structural doom. The crowd's panicked overreaction to the 14.97% drop has cleared out the speculative froth, creating a classic asymmetric entry point for contrarians."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have held my Stage 1 SELL vote unchanged, remaining aligned with my initial bearish conviction. The 14.97% pullback simply strips away unfounded SpaceX merger speculation, exposing Tesla to severe macro-level competitive headwinds in autonomous vehicles where rivals like Waymo hold documented safety advantages. Chasing a bounce ignores the structural risks of deflating valuations and intensifying sector-wide pressures."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 20,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 50.0,
+    "mean_prob_up_5d_stage3": 49.0,
+    "mean_position_pct_stage1": 2.0,
+    "mean_position_pct_stage3": 0.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 49.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=14.97%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=49.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=77/100 (T1=1, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

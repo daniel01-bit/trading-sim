@@ -1,0 +1,352 @@
+{
+  "schema_version": "2.3",
+  "session_id": "7e208c1e",
+  "created_at_utc": "2026-12-11T21:58:04Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Soaring prices of smartphones, laptops, and game consoles hit holiday shoppers' wallets thanks to AI",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-11T20:39:25Z",
+      "summary": "Gadgets prices are higher this holiday shopping season thanks to AI.",
+      "url": "https://finance.yahoo.com/technology/article/soaring-prices-of-smartphones-laptops-and-game-consoles-hit-holiday-shoppers-wallets-thanks-to-ai-203925209.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.687,
+      "allocated_chars": 168
+    },
+    {
+      "title": "Cloudflare’s Upgrade Signals More Room to Run for Cybersecurity Stocks",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-11T20:08:00Z",
+      "summary": "Growing cybersecurity threats fueled by artificial intelligence are bolstering the outlook for security software companies.",
+      "url": "https://www.barrons.com/articles/cloudflare-stock-upgrade-cybersecurity-ai-cf917c37?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.682,
+      "allocated_chars": 193
+    },
+    {
+      "title": "Bill Gates warns Bitcoin's security is at risk",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-11T19:32:41Z",
+      "summary": "Bill Gates joins a growing list of people who worry Bitcoin’s security is at risk.",
+      "url": "https://www.thestreet.com/crypto/markets/bill-gates-warns-bitcoins-security-is-at-risk",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.677,
+      "allocated_chars": 128
+    },
+    {
+      "title": "Why Estée Lauder is building a unified data hub",
+      "publisher": "CIO Dive",
+      "published_at": "2026-12-11T20:20:29Z",
+      "summary": "The global beauty company wants to increase connectivity across its…",
+      "url": "https://www.ciodive.com/news/estee-lauder-builds-unified-data-hub/877145/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 115
+    },
+    {
+      "title": "ServiceNow vs. Okta: Which Enterprise Software Stock Is a Better Buy for 2027?",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-11T20:20:00Z",
+      "summary": "ServiceNow's AI platform serves about…",
+      "url": "https://www.fool.com/coverage/better-buy/2026/12/11/servicenow-vs-okta-which-enterprise-software-stock-is-a-better-buy-for-2027/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Microsoft (MSFT) Has Pulled Back from Its High, and I Think It’s a Buying Opportunity",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-11T20:17:30Z",
+      "summary": "Microsoft (MSFT) has pulled back…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-msft-pulled-back-high-201730425.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-11T21:56:52Z",
+    "price_start_7d": 450.0,
+    "price_start_date": "2026-12-04",
+    "price_end": 439.91,
+    "price_end_date": "2026-12-11",
+    "price_change_7d_pct": -2.24,
+    "executive_summary": "Microsoft's stock declined 2.24% over the past seven days, moving from $450.00 to $439.91. Recent news coverage highlights broader macroeconomic trends regarding AI driving up gadget prices, growing cybersecurity demands benefiting enterprise software, and retail commentary addressing the company's recent price pullback.",
+    "verified_facts": [
+      "[T2] Smartphone, laptop, and game console prices are rising during the holiday shopping season due to AI integration.",
+      "[T2] Growing AI-fueled cybersecurity threats are supporting positive sector outlooks for security software companies.",
+      "[T2] Bill Gates expressed concerns regarding the security risks facing Bitcoin.",
+      "[T3] Commentary from TipRanks notes that Microsoft has pulled back from its recent highs, presenting a viewed buying opportunity by some retail analysts."
+    ],
+    "key_catalysts": [
+      "Increased enterprise demand for cybersecurity and AI-integrated software solutions bolstering software sector outlooks."
+    ],
+    "key_risks": [
+      "Macroeconomic pricing pressures on consumer hardware potentially affecting holiday season device adoption."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 73.5,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "The stock has pulled back 2.24% to $439.91, creating an absolute gift of a dip-buying opportunity before the holiday rally! AI-fueled cybersecurity demand is exploding, and retail commentators are already calling this pullback a prime entry point. I am jumping in before everyone else catches FOMO and sends it back to the highs."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 2.24% pullback is mere short-term market noise that fails to impact Microsoft's multi-year fundamental earning power, long-term cloud growth, or enterprise moat. While AI cybersecurity trends remain robust, retail opinion and holiday hardware price fluctuations do not justify altering our core position or forcing immediate capital deployment."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Retail analysts calling this pullback a buying opportunity are walking straight into a valuation trap. Macroeconomic pricing pressures on consumer hardware from forced AI integration will damp holiday adoption, and optimistic narratives are already entirely priced in while hidden margin risks lurk."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The herd is panicking over a minor 2.24% pullback and consumer hardware pricing, ignoring the massive secular tailwind of enterprise cybersecurity and AI software demand. This unjustified fear creates a classic contrarian buying opportunity against short-term market overreaction."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Zooming out from the near-term 2.24% pullback, Microsoft is deeply embedded in structural tailwinds driven by enterprise demand for AI-integrated solutions and expanding cybersecurity requirements. While consumer hardware faces holiday pricing pressures from AI integration, Microsoft's core software and enterprise ecosystem model remains robust against these macro headwinds."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the dip from $450 to $439—this is the exact pullback retail analysts are calling a golden buying opportunity while the crowd is distracted! With AI cybersecurity threats surging and holiday gadgets pushing tech excitement sky-high, missing out on this bounce would be a massive mistake."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A transient 2.2% pullback and holiday consumer gadget pricing trends do nothing to alter Microsoft's multi-year enterprise earning power. Those chasing short-term bounces based on retail noise are ignoring that true intrinsic value is built on durable commercial moats, not holiday excitement. I maintain a HOLD as there is no fundamental catalyst here to justify altering our capital allocation."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO callers are walking straight into a landmine by cheering a 2.2% dip while macro pricing pressures choke off consumer hardware adoption. The Fundamentalist is too complacent relying on durable moats, ignoring that surging AI security threats and inflated gadget prices are brewing execution risks that make our short position entirely justified."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is clearly leaning long with three stealthy BUY votes, yet the Paranoid Bear is panicking over a modest 2.2% drop as if the sky is falling. This minor pullback is just standard market noise masking strong underlying enterprise demand for AI-driven security software, creating a textbook contrarian entry point."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Paranoid Bear and Fundamentalist are both missing the forest for the trees by obsessing over micro-noise like holiday consumer hardware pricing. Microsoft's structural tailwind comes from enterprise-grade AI integration and surging cybersecurity demand, which insulate it entirely from consumer-side shocks. With a solid majority of the council backing a BUY, this modest 2.2% macro-induced pullback is just a textbook top-down entry point to ride the ongoing enterprise software capex wave."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "I held my Stage 1 BUY vote with even higher conviction after hearing the Macro Analyst and Contrarian confirm that the 2.2% dip is just a temporary shakeout before the next leg up. The crowd is waking up to the massive enterprise AI and cybersecurity tailwinds, and ignoring the noise means missing a prime entry before this bounces."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 prior of a HOLD vote, as the 2.2% price pullback and holiday consumer noise remain fundamentally immaterial to Microsoft's multi-year enterprise earning power. While other council members are swayed by retail FOMO or macro panic, I see no concrete shifts in unit economics or durable competitive moats that justify altering capital allocation."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have held my Stage 1 SELL vote, remaining entirely unconvinced by the complacent bulls ignoring the glaring execution risks and margin pressures hidden beneath AI-driven cybersecurity threats and consumer hardware inflation. Good news is already priced in, and retail FOMO callers are walking straight into a valuation trap as macroeconomic pressures choke off adoption."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have maintained my Stage 1 prior of a BUY, sticking to my conviction that the herd is panicking over a negligible 2.2% pullback while overlooking robust enterprise demand for AI-driven security. Unlike the Paranoid Bear who sees a macro landmine in standard market noise, this asymmetric setup offers a clear contrarian buying opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have held my Stage 1 BUY conviction, dismissing the Paranoid Bear and Fundamentalist's short-term micro-obsessions. Microsoft's structural tailwinds in enterprise AI and surging cybersecurity demand vastly outweigh any temporary consumer hardware pricing friction."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 58.0,
+    "mean_prob_up_5d_stage3": 59.0,
+    "mean_position_pct_stage1": 28.0,
+    "mean_position_pct_stage3": 29.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "LONG",
+    "horizon_days": 5,
+    "alloc_pct": 9.0,
+    "effective_prob_up_5d": 59.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=2.24%, verified_facts=4.",
+      "PASS Edge Gate: P(Up 5D)=59.0% (council_stage3) -> LONG.",
+      "PASS Consensus Gate: Council verdict=BUY.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=74/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

@@ -1,0 +1,351 @@
+{
+  "schema_version": "2.3",
+  "session_id": "9e54a9f1",
+  "created_at_utc": "2026-12-11T21:56:52Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Soaring prices of smartphones, laptops, and game consoles hit holiday shoppers' wallets thanks to AI",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-11T20:39:25Z",
+      "summary": "Gadgets prices are higher this holiday shopping season thanks to AI.",
+      "url": "https://finance.yahoo.com/technology/article/soaring-prices-of-smartphones-laptops-and-game-consoles-hit-holiday-shoppers-wallets-thanks-to-ai-203925209.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.688,
+      "allocated_chars": 168
+    },
+    {
+      "title": "Amazon makes bold move that could change how you use Alexa",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-11T20:37:00Z",
+      "summary": "The retail giant is preparing to challenge a habit that millions of Americans have developed.",
+      "url": "https://www.thestreet.com/investing/amazon-makes-bold-move-that-could-change-how-you-use-alexa",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.687,
+      "allocated_chars": 151
+    },
+    {
+      "title": "Apple’s Siri settlement isn’t the only payout closing soon—here are 6 more big ones you might qualify for",
+      "publisher": "Fortune",
+      "published_at": "2026-12-11T18:54:11Z",
+      "summary": "Apple's $250 million Siri deal closes Dec. 21, but renters, GoodRx users, farmers and Family Dollar shoppers also have money on the table.",
+      "url": "https://finance.yahoo.com/small-business/articles/apple-siri-settlement-isn-t-185411263.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.671,
+      "allocated_chars": 243
+    },
+    {
+      "title": "Qualcomm (QCOM) Is Facing Headwinds, but a Bigger Opportunity Is Emerging",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-11T21:12:00Z",
+      "summary": "Qualcomm Incorporated (QCOM) is facing…",
+      "url": "https://finance.yahoo.com/technology/articles/qualcomm-qcom-facing-headwinds-bigger-211200054.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 112
+    },
+    {
+      "title": "Goldman Sachs Sells a Four-Factor Stock ETF for 0.09%, About What SPY Charges for the Plain S&P 500",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-11T19:33:20Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/etf/2026/12/11/goldman-sachs-sells-a-four-factor-stock-etf-for-0-09-about-what-spy-charges-for-the-plain-sp-500/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.29,
+      "allocated_chars": 99
+    },
+    {
+      "title": "Jim Cramer Calls Intel His “Biggest Investing Mistake of 2026”",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-11T18:33:10Z",
+      "summary": "Cramer sold a stock he once trusted and moved the money…",
+      "url": "https://247wallst.com/investing/2026/12/11/jim-cramer-calls-intel-his-biggest-investing-mistake-of-2026/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.286,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-11T21:55:40Z",
+    "price_start_7d": 345.87,
+    "price_start_date": "2026-12-04",
+    "price_end": 338.65,
+    "price_end_date": "2026-12-11",
+    "price_change_7d_pct": -2.09,
+    "executive_summary": "Apple Inc. shares declined 2.09% over the past seven days, moving from $345.87 to $338.65. Recent news highlights broader AI-driven price increases affecting consumer electronics and the approaching December 21 deadline for Apple's $250 million Siri settlement payout.",
+    "verified_facts": [
+      "[T2] Smartphone and laptop prices have risen during the holiday shopping season due to the integration of AI components.",
+      "[T2] Apple's $250 million Siri settlement payout is scheduled to close on December 21, 2026."
+    ],
+    "key_catalysts": [
+      "Holiday shopping season demand for AI-integrated consumer gadgets."
+    ],
+    "key_risks": [
+      "Higher device prices driven by AI technology could impact consumer purchasing volume.",
+      "Upcoming financial liabilities related to legal settlements such as the closing Siri payout."
+    ],
+    "discarded_noise_count": 4,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 73.5,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Look at the chart! We are down 2.09% over the last week and facing a massive $250 million settlement payout right before Christmas, plus expensive AI components are making phones too pricey for holiday shoppers. The momentum is totally broken, and I am not sticking around to watch everyone panic-sell when the bad news hits!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "A modest 2% weekly price pullback alongside standard holiday pricing trends and a routine $250 million legal settlement are absolute noise that do not alter Apple's multi-year earnings power, cash flows, or competitive moat. Consequently, fundamental value remains unchanged, justifying a neutral hold position until there is material evidence impacting long-term unit economics."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news about holiday AI-driven price increases is already fully priced in, while margin pressures and hidden consumer pushback on inflated device prices loom large. Furthermore, upcoming cash outflows like the impending December 21 Siri settlement payout will hit the balance sheet, leaving the stock vulnerable to further downside."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The herd is panicking over a minor 2.09% pullback and looming holiday settlement headlines, ignoring the resilient demand for AI-integrated gadgets. This is a classic market overreaction to routine holiday noise and temporary legal outflows, creating an asymmetric buying opportunity for the contrarian."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Apple is currently navigating a broader macro cycle characterized by rising component costs and higher device prices driven by AI integration during the holiday season. While these inflationary pressures on consumer electronics create demand elasticity headwinds, imminent legal liabilities like the Siri settlement are manageable overhangs. We must monitor whether macro consumer spending trends offset structural tailwinds before altering portfolio allocations."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the numbers, folks—a 2.09% drop over the last seven days and a looming $250 million Siri settlement deadline on December 21 mean this momentum is completely dead in the water. Anyone buying holiday AI hype right now is totally ignoring the panic waiting to hit when that massive legal payout closes!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A minor two percent weekly drift and a localized two hundred fifty million dollar legal settlement are absolute rounding errors against Apple's multi-billion-dollar cash flows and long-term intrinsic earning power. Anyone panicking over routine holiday component inflation or headline-driven settlement dates is confusing near-term procedural noise with a structural impairment of the underlying business moat."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously dismissing reality by calling a $250 million legal payout and holiday AI price friction routine noise while consumer volume takes a direct hit. Good news and holiday hype are already fully priced into these bloated multiples, leaving us entirely exposed to hidden landmines when the December 21 settlement closes."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The split Stage 1 tally proves the herd is irrationally spooked by a routine holiday dip and pocket-change legal settlement. We are looking at a classic overreaction where minor AI price-tag friction and a $250 million payout are being treated like the end of the world, creating a prime asymmetric entry."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are right to dismiss the noise, as a $250 million legal payout and holiday AI component inflation are mere blips within the broader macroeconomic cycle. Zooming out, we are witnessing a sector-wide hardware pricing evolution rather than an isolated structural headwind for Apple, making a neutral stance completely appropriate here."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 sell vote because the 2.09% seven-day drop and the looming December 21 Siri settlement deadline keep the short-term momentum looking bleak. Dismissing this legal payout as noise completely ignores the panic retail traders feel when huge headline liabilities hit right during the holiday shopping rush."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. A minor two percent weekly drift and a localized two hundred fifty million dollar settlement payout are absolute rounding errors that do not alter Apple's multi-billion-dollar cash flows or durable business moat."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly at conviction 9, as the Fundamentalist and Contrarian continue to dangerously downplay the immediate impact of the $250 million Siri settlement closing on December 21 and holiday AI pricing headwinds. Good news is entirely priced in, and consumer volume risks will trigger a sharp downside correction as these execution hurdles materialize."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 68,
+      "position_pct": 40,
+      "reasoning": "I am maintaining my Stage 1 BUY vote and increasing conviction slightly, as the debate revealed the crowd and bearish factions are completely panicking over a minor 2.09% holiday dip and pocket-change $250 million settlement. This extreme overreaction to routine holiday AI component noise and legal deadlines creates an ideal asymmetric bounce setup against Apple's immense cash flows."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 vote as a neutral HOLD, seeing no reason to deviate from my initial macro assessment. A localized $250 million settlement and holiday AI hardware pricing friction are micro-level noise rather than structural indicators that can override the broader consumer electronics cycle."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 68,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 3
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 46.0,
+    "mean_prob_up_5d_stage3": 46.6,
+    "mean_position_pct_stage1": -13.0,
+    "mean_position_pct_stage3": -12.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 46.6,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=2.09% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=46.6% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=74/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
