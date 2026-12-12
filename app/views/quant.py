@@ -92,7 +92,9 @@ with st.container(key="sheet_quant"):
     theme.sheet_head(t("My stocks", "หุ้นที่สนใจ") if watch else tr("all_tickers"),
                      fmt_date(latest["as_of"].max(), year=True))
     items = []
-    for _, x in latest.iterrows():
+    TOP = 12
+    show_all = len(latest) <= TOP or st.toggle(f"{tr('show_all')} ({len(latest)})", key="quant_all")
+    for _, x in (latest if show_all else latest.head(TOP)).iterrows():
         mm = meta_of(x)
         parts = [v for v in [mm.get("strategy"), mm.get("regime")] if v]
         if x.get("live") is True:

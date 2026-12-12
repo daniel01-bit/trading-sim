@@ -103,3 +103,104 @@ def build_sample(seed: int = 7, days: int = 60, signal_days: int = 30) -> tuple[
                     s = float(spy.iloc[d_i + HORIZON] / spy.iloc[d_i] - 1)
                     ledger.record_outcome(sid, score(sig, r, s))
     return ledger, prices
+
+
+# ---- new version (roadmap 2026-12): a labelled sample of quant_5d trade plans and closed trades ------------------
+# The real quant_5d source lives in src/trading_sim/v2 (Core). Until its data exists this lets the dashboard show
+# what the plan cards and the trade journal look like. Same synthetic prices, no edge by construction.
+
+PLAN_HOLD = 10
+
+
+def _plan(o: pd.DataFrame, i: int, prob: float) -> dict:
+    hi, lo, cl = o["High"], o["Low"], o["Close"]
+    atr = float((hi - lo).iloc[max(0, i - 13): i + 1].mean())
+    entry = float(cl.iloc[i])
+    buy = prob >= 0.58
+    return {
+        "action": "buy" if buy else "no_buy",
+        "entry": round(entry, 2),
+        "target_lo": round(entry + 1.5 * atr, 2),
+        "target_hi": round(entry + 2.5 * atr, 2),
+        "stop": round(entry - 1.2 * atr, 2),
+        "trail_atr": 2.0,
+        "max_hold_days": PLAN_HOLD,
+        "exit_rules": ["target", "trailing_stop", "time", "signal_flip"],
+        "risk_flags": ["earnings_soon"] if i % 9 == 0 else [],
+        "size_pct": 0.1 if buy else None,
+        "atr": round(atr, 2),
+        "reasons": ["RSI2 oversold", "above SMA50"] if buy else ["trend down"],
+    }
+
+
+def _simulate(o: pd.DataFrame, i: int, plan: dict) -> dict | None:
+    """Enter at the next open; exit at the stop, the low target, or the close after max_hold_days."""
+    if i + 1 >= len(o):
+        return None
+    entry_px = float(o["Open"].iloc[i + 1])
+    risk = entry_px - plan["stop"]
+    if risk <= 0:
+        return None  # opened below the stop: no trade
+    mfe = mae = 0.0
+    for k in range(i + 1, min(len(o), i + 1 + plan["max_hold_days"])):
+        h, low = float(o["High"].iloc[k]), float(o["Low"].iloc[k])
+        mfe, mae = max(mfe, h / entry_px - 1), min(mae, low / entry_px - 1)
+        if low <= plan["stop"]:
+            px = min(plan["stop"], float(o["Open"].iloc[k]))  # a gap fills worse
+            return {"exit_i": k, "exit_px": px, "reason": "stop", "mfe": mfe, "mae": mae, "risk": risk,
+                    "entry_px": entry_px}
+        if h >= plan["target_lo"]:
+            px = max(plan["target_lo"], float(o["Open"].iloc[k]))
+            return {"exit_i": k, "exit_px": px, "reason": "target", "mfe": mfe, "mae": mae,
+                    "risk": risk, "entry_px": entry_px}
+    if i + plan["max_hold_days"] >= len(o):
+        return None  # still open
+    k = i + plan["max_hold_days"]
+    return {"exit_i": k, "exit_px": float(o["Close"].iloc[k]), "reason": "time", "mfe": mfe, "mae": mae, "risk": risk,
+            "entry_px": entry_px}
+
+
+def build_sample_v2(prices: dict[str, pd.DataFrame], signal_days: int = 30, seed: int = 11,
+                    first_id: int = 1_000_000) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """(signals, outcomes, trades) for source quant_5d, shaped like Ledger.list_signals / list_outcomes /
+    list_trade_results."""
+    from trading_sim.signals.schema import Source as _S
+    rng = np.random.default_rng(seed)
+    spy = prices["SPY"]
+    dates = spy.index
+    sigs, outs, trades = [], [], []
+    sid = first_id
+    for d_i in range(len(dates) - signal_days, len(dates)):
+        as_of = dates[d_i].date()
+        for t in TICKERS:
+            o = prices[t]
+            p = float(np.clip(rng.beta(4, 4), 0.05, 0.95))
+            plan = _plan(o, d_i, p)
+            sig = Signal(ticker=t, as_of=as_of, source=_S.QUANT, prob_up=p, confidence=float(rng.uniform(0.4, 0.8)))
+            sid += 1
+            sigs.append({"id": sid, "ticker": t, "as_of": as_of, "source": "quant_5d", "horizon_days": HORIZON,
+                         "prob_up": p, "confidence": sig.confidence, "direction": sig.direction.value,
+                         "meta": {"plan": plan, "sample": True}})
+            if d_i + HORIZON < len(dates):
+                r = float(o["Close"].iloc[d_i + HORIZON] / o["Open"].iloc[d_i + 1] - 1)
+                s = float(spy["Close"].iloc[d_i + HORIZON] / spy["Open"].iloc[d_i + 1] - 1)
+                oc = score(sig, r, s)
+                outs.append({"signal_id": sid, "ticker": t, "as_of": as_of, "source": "quant_5d",
+                             "horizon_days": HORIZON, "direction": sig.direction.value, "prob_up": p,
+                             "realized_return": r, "spy_return": s, "excess_return": oc.excess_return, "up": oc.up,
+                             "hit": oc.hit, "brier": oc.brier, "beat_spy": oc.beat_spy,
+                             "brier_vs_spy": oc.brier_vs_spy, "hit_vs_spy": oc.hit_vs_spy, "cc_return": None,
+                             "spy_cc_return": None, "scored_at": None})
+            if plan["action"] == "buy" and (x := _simulate(o, d_i, plan)) is not None:
+                k = x["exit_i"]
+                spy_ret = float(spy["Close"].iloc[k] / spy["Open"].iloc[d_i + 1] - 1)
+                trades.append({"signal_id": sid, "ticker": t, "as_of": as_of, "source": "quant_5d",
+                               "entry_date": dates[d_i + 1].date(), "entry_px": x["entry_px"],
+                               "exit_date": dates[k].date(), "exit_px": x["exit_px"], "exit_reason": x["reason"],
+                               "r_multiple": (x["exit_px"] - x["entry_px"]) / x["risk"] if x["risk"] > 0 else 0.0,
+                               "ret": x["exit_px"] / x["entry_px"] - 1, "spy_ret": spy_ret,
+                               "hold_days": k - d_i, "mfe": x["mfe"], "mae": x["mae"]})
+    out = pd.DataFrame(outs)
+    if not out.empty:  # same dtypes as Ledger.list_outcomes
+        out = out.astype({"up": int, "beat_spy": int, "hit": float, "hit_vs_spy": float})
+    return pd.DataFrame(sigs), out, pd.DataFrame(trades)
