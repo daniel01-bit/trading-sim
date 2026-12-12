@@ -83,6 +83,28 @@ STRINGS: dict[str, tuple[str, str]] = {
     "combined": ("Combined", "รวม"),
     "reversal": ("Reversal", "กลับตัว (Reversal)"),
     "news_split": ("News split", "แยกตามข่าว (News split)"),
+    "quant_5d": ("Quant 5D", "Quant 5 วัน"),
+    "combined_v2": ("Combined v2", "รวม v2"),
+    "follow_spy": ("Follow SPY", "ทายตาม SPY"),
+    "earnings_drift": ("Post-earnings drift", "หลังประกาศงบ"),
+    "news_event": ("News events", "คะแนนข่าว"),
+    # new version: navigation groups, results page, trade plans
+    "nav_results": ("Results", "ผลงาน"),
+    "sec_signals": ("Signals", "สัญญาณ"),
+    "sec_results": ("Results", "ผลงาน"),
+    "sec_more": ("More", "เพิ่มเติม"),
+    "plans_title": ("Trade plans (new version)", "แผนเทรด (เวอร์ชันใหม่)"),
+    "plans_aside": ("Quant 5D · buy, target, stop, how long", "Quant 5 วัน · ซื้อไหม ขึ้นถึงไหน ขายเมื่อไหร่"),
+    "plans_hint": ("Bar: red = down to the stop, light green = up to the first target, green = target range. "
+                   "The black tick is the entry.",
+                   "แถบ: แดง = ระยะถึง stop · เขียวอ่อน = ถึงเป้าแรก · เขียวเข้ม = ช่วงเป้า · ขีดดำ = จุดเข้า"),
+    "plans_no_buy": ("No buys", "ไม่ซื้อ"),
+    "sample_badge": ("Sample data", "ข้อมูลตัวอย่าง"),
+    "tab_scores": ("Scores", "คะแนนความแม่น"),
+    "tab_equity": ("Equity curve", "กราฟเงินทุน"),
+    "tab_calib": ("Calibration", "ความแม่นของความน่าจะเป็น"),
+    "tab_trades": ("Trade journal", "บันทึกเทรด"),
+
     "candidates_title": ("Candidate strategies (research)", "กลยุทธ์ที่กำลังทดลอง"),
     "candidates_aside": ("scored the same way; not used for BUY / SELL", "นับคะแนนแบบเดียวกัน แต่ไม่ใช้ให้คำแนะนำซื้อ/ขาย"),
     "ci_rule": ("✓ only when the whole 95% range clears the bar. Numbers in [ ] are that range (block bootstrap over "

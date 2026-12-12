@@ -70,7 +70,7 @@ def test_scores_tab_shows_candidates_apart(monkeypatch):
     at = AppTest.from_file(str(ROOT / "app" / "main.py"), default_timeout=90)
     at.session_state["lang"] = "en"
     at.run()
-    at.switch_page("views/history.py").run()
+    at.switch_page("views/results.py").run()
     assert not at.exception, at.exception
     html = " ".join(str(m.value) for m in at.markdown)
     assert "Candidate strategies (research)" in html and "Reversal" in html

@@ -21,7 +21,13 @@ URL_ENV = "TRADING_SIM_LEDGER_URL"  # set to "" to disable the download
 DEFAULT_URL = "https://raw.githubusercontent.com/daniel01-bit/trading-sim/collected-data/data/ledger.db"
 SOURCES = ["council", "quant", "combined"]
 BASELINES = ["random", "always_up"]  # reference sources every signal source must beat
-CANDIDATES = ["reversal", "news_split"]  # research candidates: scored, but no BUY / SELL on Today
+CANDIDATES = ["reversal", "news_split", "earnings_drift", "news_event"]  # research: scored, no BUY / SELL on Today
+# New version (roadmap 2026-12): sources that run beside the original ones and are judged on the same criteria.
+# quant_5d writes a trade plan in meta["plan"] (docs/signal-meta.md); combined_v2 mixes calibrated sources.
+V2_SOURCES = ["quant_5d", "combined_v2"]
+EXTRA_BASELINES = ["follow_spy"]  # shown next to the baselines; the pre-registered verdict still uses BASELINES
+TRADE_COLUMNS = ["signal_id", "ticker", "as_of", "source", "entry_date", "entry_px", "exit_date", "exit_px",
+                 "exit_reason", "r_multiple", "ret", "spy_ret", "hold_days", "mfe", "mae"]
 
 
 @dataclass
@@ -31,6 +37,11 @@ class Frames:
     prices: dict[str, pd.DataFrame]
     mode: str  # "sample" or "ledger"
     path: str | None = None
+    trades: pd.DataFrame | None = None  # closed paper trades (trade_results), when the ledger has them
+
+
+def empty_trades() -> pd.DataFrame:
+    return pd.DataFrame(columns=TRADE_COLUMNS)
 
 
 def ledger_path() -> Path | None:
@@ -65,20 +76,28 @@ def _download(url: str, hour: int) -> str | None:
 
 
 @st.cache_data(show_spinner=False)
-def _load_ledger(path: str, mtime: float) -> tuple[pd.DataFrame, pd.DataFrame]:
+def _load_ledger(path: str, mtime: float) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     ledger = Ledger(path)
     try:
-        return ledger.list_signals(), ledger.list_outcomes()
+        trades = empty_trades()
+        if hasattr(ledger, "list_trade_results"):  # added by the new version; older ledgers have no such table
+            try:
+                trades = ledger.list_trade_results()
+            except Exception:
+                trades = empty_trades()
+        return ledger.list_signals(), ledger.list_outcomes(), trades
     finally:
         ledger.close()
 
 
 @st.cache_data(show_spinner=False)
-def _load_sample() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, pd.DataFrame]]:
-    from app.sample import build_sample
+def _load_sample() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, pd.DataFrame], pd.DataFrame]:
+    from app.sample import build_sample, build_sample_v2
     ledger, prices = build_sample()
     try:
-        return ledger.list_signals(), ledger.list_outcomes(), prices
+        sig, out = ledger.list_signals(), ledger.list_outcomes()
+        s2, o2, trades = build_sample_v2(prices)
+        return (pd.concat([sig, s2], ignore_index=True), pd.concat([out, o2], ignore_index=True), prices, trades)
     finally:
         ledger.close()
 
@@ -120,10 +139,10 @@ def fetch_intraday(ticker: str, interval: str) -> pd.DataFrame | None:
 def load() -> Frames:
     path = ledger_path()
     if path is not None:
-        sig, out = _load_ledger(str(path), path.stat().st_mtime)
-        return Frames(sig, out, {}, "ledger", str(path))
-    sig, out, prices = _load_sample()
-    return Frames(sig, out, prices, "sample")
+        sig, out, trades = _load_ledger(str(path), path.stat().st_mtime)
+        return Frames(sig, out, {}, "ledger", str(path), trades)
+    sig, out, prices, trades = _load_sample()
+    return Frames(sig, out, prices, "sample", None, trades)
 
 
 def prices_for(frames: Frames, ticker: str) -> pd.DataFrame | None:
