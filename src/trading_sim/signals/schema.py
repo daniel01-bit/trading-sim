@@ -23,6 +23,12 @@ class Source(str, Enum):
     # candidates from docs/strategies-tried.md (added 2026-12-01)
     REVERSAL = "reversal"
     NEWS_SPLIT = "news_split"
+    # v2 sources, added 2026-12-13 beside the ones above (docs/v2-design.md)
+    QUANT_5D = "quant_5d"
+    FOLLOW_SPY = "follow_spy"          # baseline: the same SPY-timing prob for every ticker
+    EARNINGS_DRIFT = "earnings_drift"
+    NEWS_EVENT = "news_event"
+    COMBINED_V2 = "combined_v2"
 
 
 class Direction(str, Enum):

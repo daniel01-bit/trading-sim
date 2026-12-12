@@ -17,6 +17,11 @@ Add a row **before** a new source starts recording, and never delete a row.
 | `always_up` | 2026-11-27 | Baseline: fixed 0.55. | collecting |
 | `reversal` | 2026-12-01 | Candidate 3, price only. Fade the as_of move vs SPY: `z` = that day's return minus SPY's, over its 60-session stdev; prob = `0.5 - 0.125 * clip(z, -2, 2)`. 30 tickers. | collecting |
 | `news_split` | 2026-12-01 | Candidate 1. Same as `reversal` unless a headline was published since ~the previous close (20:00 UTC prior session); then follow the move: `0.5 + 0.125 * clip(z, -2, 2)`. Recorded only on live runs (news is not historical). 30 tickers. | collecting |
+| `quant_5d` | 2026-12-13 | v2. Pooled L2 logistic on ~25 price features (groups A-D), 5-day target, refit with a 5-session purge. Also drives trade plans (triple barrier). 70 tickers (30 large + 40 mid). Rules: docs/v2-design.md. | collecting; backtested 2017- |
+| `follow_spy` | 2026-12-13 | v2 baseline: the same SPY-timing prob for every ticker (0.55 +/- 0.10 by SPY's 5-day z). | collecting; backtested |
+| `earnings_drift` | 2026-12-13 | v2, post-earnings focus: follow the earnings-reaction move vs SPY, one signal per report. | collecting; backtested where dates exist |
+| `news_event` | 2026-12-13 | v2 News Event Scorer: 1 LLM call extracts events per headline, fixed formula scores them; post-earnings names first; abstains without material news. Max 30 calls/day. | collecting (forward only) |
+| `combined_v2` | 2026-12-13 | v2 log-odds combiner of quant_5d, news_event, council, earnings_drift; Platt calibration after 300 scored; monthly skill weights; each <= 70%. | collecting (forward only) |
 
 ## Backtested only (legacy projects, before this repo)
 

@@ -1,0 +1,50 @@
+# v2 walk-forward backtest (docs/v2-design.md s.7). Needs internet for yfinance, so it runs here.
+# Results go to the `backtest-results` branch under runs/<UTC timestamp>/ (report.md + CSVs).
+name: backtest
+on:
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: "Comma-separated tickers (empty = the full 70-name v2 universe)"
+        type: string
+        default: ""
+  push:
+    branches: [claude/project-thread-nso4go]
+    paths:
+      - "src/trading_sim/v2/**"
+      - "scripts/backtest_v2.py"
+      - ".github/workflows/backtest.yml"
+permissions:
+  contents: write
+concurrency:
+  group: backtest
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: repo
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e ./repo
+      - name: Backtest
+        run: python repo/scripts/backtest_v2.py --out out --tickers "${{ inputs.tickers }}"
+      - name: Save to backtest-results
+        working-directory: repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          stamp=$(date -u +%Y%m%dT%H%MZ)
+          if git fetch --depth 1 origin backtest-results; then
+            git worktree add ../res FETCH_HEAD && git -C ../res checkout -B backtest-results
+          else
+            git worktree add --orphan -b backtest-results ../res
+          fi
+          mkdir -p ../res/runs/$stamp
+          cp -r ../out/. ../res/runs/$stamp/
+          echo "${{ github.sha }}" > ../res/runs/$stamp/commit.txt
+          cd ../res && git add -A && git commit -m "backtest $stamp (${GITHUB_SHA::7})" && git push origin backtest-results
