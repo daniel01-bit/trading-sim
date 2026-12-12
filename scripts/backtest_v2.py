@@ -75,11 +75,11 @@ def main() -> int:
     scored.to_csv(out / "predictions.csv.gz", index=False, compression="gzip")
 
     lines = ["# v2 walk-forward backtest", "",
-             f"Run {pd.Timestamp.utcnow():%Y-%m-%d %H:%M} UTC. Rules: docs/v2-design.md (fixed before this run).",
+             f"Run {pd.Timestamp.now('UTC'):%Y-%m-%d %H:%M} UTC. Rules: docs/v2-design.md (fixed before this run).",
              f"Tickers with data: {len(hist)} ({sum(U.cap_bucket(t) == 'large' for t in hist)} large, "
              f"{sum(U.cap_bucket(t) == 'mid' for t in hist)} mid). Missing: {', '.join(missing) or 'none'}.",
              f"Earnings dates found for {len(data.earnings)} tickers (earliest "
-             f"{min((min(e.when for e in v).date() for v in data.earnings.values()), default='-')}).",
+             f"{min((min(e.when.date() for e in v) for v in data.earnings.values()), default='-')}).",
              f"Test period {scored['as_of'].min():%Y-%m-%d} to {scored['as_of'].max():%Y-%m-%d}. "
              "Intervals are 95% block bootstrap (10-session blocks).", ""]
     summary = {}
