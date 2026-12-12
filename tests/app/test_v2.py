@@ -106,4 +106,4 @@ def test_today_shows_plans_and_results_tabs(monkeypatch):
     html = " ".join(str(m.value) for m in at.markdown)
     assert "New version" in html and "Quant 5D" in html
     assert "Closed paper trades" in html and "Average R" in html
-    assert "Worst drawdown" in html
+    assert "Worst drop from a peak" in html

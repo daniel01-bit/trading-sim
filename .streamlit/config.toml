@@ -1,19 +1,22 @@
-# Light and dark themes; the app follows the viewer's system setting by default,
-# and the viewer can switch in the ⋮ menu → Settings. Colors follow AI Stock Council Sim.
+# Light and dark themes; the app follows the viewer's system setting until the Dark toggle is used.
+# Palette "jade and lacquer" (app/theme.py).
 [theme]
 font = "sans serif"
 
 [theme.light]
-primaryColor = "#1E3252"
-backgroundColor = "#ECE9E2"
-secondaryBackgroundColor = "#E4E0D7"
-textColor = "#1C222D"
+primaryColor = "#2E5A88"
+backgroundColor = "#E9EDEB"
+secondaryBackgroundColor = "#DFE5E2"
+textColor = "#13212B"
 
 [theme.dark]
-primaryColor = "#8FB0E0"
-backgroundColor = "#14161B"
-secondaryBackgroundColor = "#1E2128"
-textColor = "#E7E4DC"
+primaryColor = "#8DB4E2"
+backgroundColor = "#0E1418"
+secondaryBackgroundColor = "#131B20"
+textColor = "#E4EBE8"
+
+[client]
+toolbarMode = "minimal"
 
 [server]
 headless = true

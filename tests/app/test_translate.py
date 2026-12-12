@@ -131,6 +131,7 @@ def test_ollama_hidden_on_the_public_site(monkeypatch):
     at.session_state["run_provider"] = "ollama"          # e.g. a stale session from before the fix
     at.session_state["key_ollama_url"] = "http://evil.example"
     at.run()
+    at.switch_page("views/council.py").run()             # the key panel lives on the Council page
     assert not at.exception, at.exception
     assert "ollama" not in at.selectbox(key="run_provider").options
     assert at.session_state["run_provider"] == "gemini"

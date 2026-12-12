@@ -42,7 +42,6 @@ def _drop_stale_src_modules() -> None:
 _drop_stale_src_modules()
 
 from app import data, runs, theme  # noqa: E402
-from app.views.keys_panel import api_key_panel  # noqa: E402
 from app.i18n import tr  # noqa: E402
 
 st.set_page_config(page_title="trading-sim", page_icon="📈", layout="wide", initial_sidebar_state="auto")
@@ -96,7 +95,6 @@ with st.container(key="topbar", horizontal=True):
              format_func=lambda v: "ไทย" if v == "th" else "EN")
 
 with st.sidebar:
-    api_key_panel()
     _job = runs.get(st.session_state.get("job_id"))
     if _job is not None and _job.state == "running":
         st.caption(f"⏳ Council: {_job.current or '…'} ({_job.done}/{len(_job.tickers)})")

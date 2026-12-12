@@ -7,7 +7,7 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
-from app import charts, theme
+from app import actions, charts, theme
 from app.i18n import lang, tr
 from app.live_quant import live_quant
 from app.views.common import bar_color, ctx, fmt_date, source_names
@@ -74,9 +74,10 @@ with st.container(key="hero_quant"):
     r = latest[latest["ticker"] == ticker].iloc[0]
     m = meta_of(r)
     label, _ = holding(float(r["prob_up"]))
+    act, _w = actions.decide("quant", float(r["prob_up"]))
     with big:
-        theme.hero_number(tr("quant_prob"), f"{label} · {r['prob_up']:.2f}",
-                          f"{m.get('strategy', '–')} · {m.get('regime', '–')} · {fmt_date(r['as_of'], year=True)}"
+        theme.hero_number(tr("quant_prob"), actions.chip(act, float(r["prob_up"])),
+                          f"{label}, {m.get('strategy', '–')}, {m.get('regime', '–')}, {fmt_date(r['as_of'], year=True)}"
                           + (" · " + t("computed now", "คำนวณสด") if r.get("live") is True else ""))
     probs = m.get("strategy_probs") or {}
     if probs:
@@ -99,10 +100,11 @@ with st.container(key="sheet_quant"):
         parts = [v for v in [mm.get("strategy"), mm.get("regime")] if v]
         if x.get("live") is True:
             parts.append(t("computed now, not scored", "คำนวณสด ไม่นับคะแนน"))
-        sub = theme.esc(" · ".join(parts) or tr("no_detail"))
-        label, kind = holding(float(x["prob_up"]))
+        label, _kind = holding(float(x["prob_up"]))
+        sub = f"<b>{theme.esc(label)}</b>, " + theme.esc(", ".join(parts) or tr("no_detail"))
+        act, _w = actions.decide("quant", float(x["prob_up"]))
         items.append(theme.row_html(
-            x["ticker"], sub, f"{label} · {x['prob_up']:.2f}", kind, x["prob_up"], bar_color(x["direction"]),
+            x["ticker"], sub, actions.chip(act, float(x["prob_up"])), act, x["prob_up"], bar_color(x["direction"]),
             f"{x['prob_up']:.0%}",
         ))
     theme.rows(items)
@@ -112,4 +114,4 @@ if not out.empty:
     with st.container(key="sheet_equity"):
         with st.expander(tr("equity_title"), icon=":material/show_chart:"):
             st.caption(tr("equity"))
-            st.plotly_chart(charts.fig_cumulative_excess(out, source_names(), ""), use_container_width=True)
+            st.plotly_chart(charts.fig_cumulative_excess(out, source_names(), ""), width="stretch")

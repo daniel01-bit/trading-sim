@@ -12,7 +12,7 @@ from app import charts, data, perf, theme
 from app.i18n import lang, tr
 from app.scores import cached_scores, scoreboard_ci_fast
 from app.verdict import BRIER_MAX, EXCESS_MIN, HIT_MIN, MIN_N, beats_baselines, checks, fmt_ci, overall, verdict
-from app.views.common import axis_labels, ctx, fmt_date, source_names
+from app.views.common import ctx, fmt_date, source_names
 
 
 def t(en: str, th: str) -> str:
@@ -48,12 +48,16 @@ headline = {"edge": f"{tr('verdict_edge')}: " + ", ".join(names.get(w, w) for w 
             "none": tr("verdict_none"), "early": tr("verdict_early")}[state]
 
 with st.container(key="hero_score"):
-    theme.hero_number(tr("sb_title"), headline, f"{tr('lowest_n')} {min_n}/{MIN_N}", align="left")
-    days = sorted(out["as_of"].unique())
-    counts = data.per_day(out, days)
-    theme.hero_bars(counts, axis_labels(days), highlight=len(days) - 1, tag=str(counts[-1]),
-                    title=tr("scored_per_day"))
-    theme.hero_meta(theme.esc(tr("sb_criteria")), theme.esc(tr("returns_from_open")))
+    theme.hero_top(tr("sb_title"), theme.esc(t("rules set before seeing results", "เกณฑ์ตั้งไว้ก่อนเห็นผล")))
+    theme.hero_number("", headline, "", align="left")
+    n_by = out.groupby("source").size()
+    st.markdown(theme.progress_rows([(names.get(s_, s_), int(n_by.get(s_, 0)), MIN_N) for s_ in main_src
+                                     if s_ in n_by.index]), unsafe_allow_html=True)
+    st.markdown('<div class="hero-note">' + theme.esc(t(
+        f"Scored signals per source. A verdict needs {MIN_N}. Returns run from the next open to the close 5 "
+        "trading days later.",
+        f"จำนวนสัญญาณที่ปิดผลแล้วของแต่ละแหล่ง ต้องครบ {MIN_N} ถึงจะตัดสินได้ ผลตอบแทนวัดจากราคาเปิดวันถัดไป "
+        "ถึงราคาปิดอีก 5 วันทำการ")) + "</div>", unsafe_allow_html=True)
 
 tab_scores, tab_eq, tab_cal, tab_tr = st.tabs([tr("tab_scores"), tr("tab_equity"), tr("tab_calib"), tr("tab_trades")])
 
@@ -109,8 +113,23 @@ with tab_scores:
                     names.get(r["source"], r["source"]), theme.esc(f"{tr('baseline_sub')} · Hit {hit} · n {int(r['n'])}"),
                     f"Brier {r['brier']:.3f}", "", None, "", ""))
             theme.rows(items)
+    with st.expander(t("What the words mean", "ศัพท์ในหน้านี้หมายถึงอะไร"), icon=":material/help:"):
+        st.markdown(t(
+            "- **Brier**: how far the probabilities were from what happened. 0 = perfect, 0.25 = a coin flip. "
+            "Lower is better.\n- **Hit**: share of up/down calls that went the right way.\n"
+            "- **Excess**: average return of following the signal, minus SPY over the same days, after costs.\n"
+            "- **vs SPY**: the same scores, but asking 'did it beat SPY' instead of 'did it go up'.\n"
+            "- **Range [a–b]**: 95% range. A rule counts as met only when the whole range clears the bar.\n"
+            "- **n**: how many signals have been scored.\n- **R**: profit or loss of a trade measured in "
+            "units of its planned risk (entry to stop). +2 R = won twice what it risked.",
+            "- **Brier**: ความน่าจะเป็นที่ทายห่างจากผลจริงแค่ไหน 0 = เป๊ะ 0.25 = เท่าโยนเหรียญ ยิ่งต่ำยิ่งดี\n"
+            "- **Hit**: สัดส่วนที่ทายทิศขึ้น/ลงถูก\n- **Excess**: ผลตอบแทนเฉลี่ยถ้าทำตามสัญญาณ ลบด้วย SPY "
+            "ช่วงเดียวกัน หลังหักค่าธรรมเนียม\n- **vs SPY**: คะแนนเดียวกัน แต่ถามว่า 'ชนะ SPY ไหม' แทน 'ขึ้นไหม'\n"
+            "- **ช่วง [a–b]**: ช่วงความเชื่อมั่น 95% จะนับว่าผ่านเมื่อทั้งช่วงผ่านเกณฑ์\n"
+            "- **n**: จำนวนสัญญาณที่ปิดผลแล้ว\n- **R**: กำไรขาดทุนของเทรด วัดเป็นเท่าของความเสี่ยงที่วางไว้ "
+            "(จากจุดเข้าถึง stop) +2 R = ได้กำไรสองเท่าของที่ยอมเสี่ยง"))
     with st.expander(tr("brier_over_time"), icon=":material/timeline:"):
-        st.plotly_chart(charts.fig_cumulative_brier(out, names, "", baselines=base_out), use_container_width=True)
+        st.plotly_chart(charts.fig_cumulative_brier(out, names, "", baselines=base_out), width="stretch")
 
 
 def pick_source(key: str, frame: pd.DataFrame, prefer: list[str]) -> str | None:
@@ -137,16 +156,18 @@ with tab_eq:
         else:
             s = perf.summary(curve)
             theme.stats([
-                theme.stat(t("Total", "ผลรวม"), pct(s["total"]), "SPY " + pct(s["spy_total"]),
-                           "up" if s["total"] > s["spy_total"] else "down"),
-                theme.stat(t("Worst drawdown", "ร่วงหนักสุด"), f"{s['max_dd']:.1%}", "SPY " + f"{s['spy_max_dd']:.1%}",
-                           "up" if s["max_dd"] >= s["spy_max_dd"] else "down"),
+                theme.stat(t("Total", "ผลรวม"), pct(s["total"]),
+                           t("SPY ", "ถือ SPY ") + pct(s["spy_total"]) + (t(", ahead", " ชนะ") if s["total"] > s["spy_total"]
+                                                                       else t(", behind", " แพ้")),
+                           "up" if s["total"] > 0 else ("down" if s["total"] < 0 else "")),
+                theme.stat(t("Worst drop from a peak", "ร่วงจากจุดสูงสุดหนักสุด"), f"{s['max_dd']:.1%}",
+                           t("SPY ", "ถือ SPY ") + f"{s['spy_max_dd']:.1%}"),
                 theme.stat(t("Days beating SPY", "วันที่ชนะ SPY"),
                            "–" if math.isnan(s["beat_spy_days"]) else f"{s['beat_spy_days']:.0%}",
                            f"{s['trade_days']}/{s['days']} " + t("days with a buy", "วันที่มีซื้อ")),
             ])
             st.plotly_chart(charts.fig_equity(curve, names.get(src, src), "SPY", t("Return", "ผลตอบแทน"),
-                                              t("Drawdown from peak", "ร่วงจากจุดสูงสุด")), use_container_width=True)
+                                              t("Drawdown from peak", "ร่วงจากจุดสูงสุด")), width="stretch")
             st.caption(t("Rule: each day buy that source's 'up' signals with the highest probability (at most 5), equal "
                          "weight, at the next open; sell at the close 5 sessions later. Each day gets 1/5 of the money, "
                          "days without a buy stay in cash, 0.1% cost per trade. SPY gets the same days.",
@@ -163,7 +184,7 @@ with tab_cal:
             table = perf.calibration_table(all_out, src)
             color = theme.pal().SOURCE_COLORS.get(src, theme.pal().ACCENT)
             st.plotly_chart(charts.fig_calibration_one(table, names.get(src, src), color, "", tr("predicted"),
-                                                       tr("actual"), tr("perfect")), use_container_width=True)
+                                                       tr("actual"), tr("perfect")), width="stretch")
             st.caption(t("Dots on the dotted line = the probabilities can be taken at face value. Above the line = it "
                          "was too cautious; below = too sure. Bigger dot = more signals; under ~30 per dot it is noise.",
                          "จุดอยู่บนเส้นประ = เชื่อตัวเลขความน่าจะเป็นได้ตรงๆ · เหนือเส้น = ระวังเกินไป · ใต้เส้น = มั่นใจเกินไป "
@@ -185,11 +206,12 @@ with tab_tr:
                 theme.stat(t("Win rate", "อัตราชนะ"), "–" if math.isnan(win) else f"{win:.0%}"),
                 theme.stat(t("Average R", "กำไรเฉลี่ย (R)"), "–" if math.isnan(avg_r) else f"{avg_r:+.2f} R",
                            t("1 R = distance to the stop", "1 R = ระยะถึง stop"), "up" if avg_r > 0 else "down"),
-                theme.stat(t("vs SPY per trade", "เทียบ SPY ต่อเทรด"), pct(vs_spy), "", "up" if vs_spy > 0 else "down"),
+                theme.stat(t("vs SPY per trade", "เทียบ SPY ต่อเทรด"), pct(vs_spy), t("same days", "ช่วงเดียวกัน"),
+                           "up" if vs_spy > 0 else "down"),
                 theme.stat(t("Average hold", "ถือเฉลี่ย"), f"{tr_['hold_days'].mean():.1f} " + t("days", "วัน")),
             ])
             st.plotly_chart(charts.fig_r_multiples(tr_, t("Result per trade (R)", "ผลต่อเทรด (R)")),
-                            use_container_width=True)
+                            width="stretch")
             reason = {"target": t("target", "แตะเป้า"), "stop": "stop", "time": t("time", "ครบเวลา"),
                       "flip": t("signal flip", "สัญญาณกลับ"), "trail": "trailing stop"}
             show = tr_.sort_values("exit_date", ascending=False).head(50)
@@ -202,4 +224,4 @@ with tab_tr:
                 t("Return", "ผลตอบแทน"): (show["ret"] * 100).round(2),
                 "SPY": (show["spy_ret"] * 100).round(2),
                 t("Days", "วัน"): show["hold_days"],
-            }), hide_index=True, use_container_width=True)
+            }), hide_index=True, width="stretch")

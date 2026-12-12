@@ -178,7 +178,9 @@ def test_today_watchlist_filters_and_runs(monkeypatch, tmp_path):
     rows = [m.value for m in at.markdown if "row-title" in str(m.value)]
     assert rows and all("AAPL" not in r for r in rows) and any("ZZZZ" in r for r in rows)
     assert at.button(key="watch_run").disabled          # no key yet
+    at.switch_page("views/council.py").run()             # the key lives on the Council page
     at.text_input(key="key_gemini").input("sk-1").run()
+    at.switch_page("views/today.py").run()
     at.button(key="watch_run").click().run()
     assert not at.exception, at.exception
     job = _wait(at.session_state["job_id"])
@@ -223,10 +225,12 @@ def test_every_page_follows_my_stocks(monkeypatch, tmp_path):
     at.switch_page("views/council.py").run()
     assert not at.exception, at.exception
     assert at.multiselect(key="run_sel").value == ["NVDA", "ZZZZ"]   # run picker starts from My stocks
-    assert len(at.selectbox) == 1                                    # daily council is hidden by default (only sidebar provider selectbox)
+    picks = [s_ for s_ in at.selectbox if s_.key != "run_provider"]
+    assert not picks                                                 # daily council detail is hidden by default
     at.button(key="daily_council_toggle").click().run()
     assert not at.exception, at.exception
-    assert set(at.selectbox[0].options) <= {"NVDA", "ZZZZ"}
+    picks = [s_ for s_ in at.selectbox if s_.key != "run_provider"]
+    assert set(picks[0].options) <= {"NVDA", "ZZZZ"}
 
 
 def test_dark_mode_and_language_survive_a_run(monkeypatch, tmp_path):
@@ -242,7 +246,9 @@ def test_dark_mode_and_language_survive_a_run(monkeypatch, tmp_path):
     at.run()
     at.toggle(key="dark_toggle").set_value(True).run()
     at.radio(key="lang_radio").set_value("en").run()
+    at.switch_page("views/council.py").run()
     at.text_input(key="key_gemini").input("sk-1").run()
+    at.switch_page("views/today.py").run()
     at.button(key="watch_run").click().run()
     assert not at.exception, at.exception
     _wait(at.session_state["job_id"])

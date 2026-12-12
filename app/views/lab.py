@@ -27,9 +27,9 @@ def meta_of(r) -> dict:
 
 def leaning(prob: float) -> tuple[str, str]:
     if prob >= 0.55:
-        return t("leans up", "เอียงขึ้น"), "up"
+        return t("points up", "ชี้ขึ้น"), "up"
     if prob <= 0.45:
-        return t("leans down", "เอียงลง"), "down"
+        return t("points down", "ชี้ลง"), "down"
     return t("no view", "ไม่มีความเห็น"), ""
 
 

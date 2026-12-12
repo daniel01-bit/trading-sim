@@ -42,29 +42,34 @@ class Palette:
 
     @property
     def SOURCE_COLORS(self) -> dict[str, str]:
-        return {"council": self.NAVY, "quant": self.OCHRE, "combined": self.FOREST}
+        return {"council": self.NAVY, "quant": self.OCHRE, "combined": self.FOREST, "quant_5d": self.OXBLOOD,
+                "combined_v2": self.INK}
 
     @property
     def DIRECTION_COLORS(self) -> dict[str, str]:
         return {"up": self.FOREST, "down": self.OXBLOOD, "flat": self.SLATE}
 
 
+# "Jade and lacquer": a cool mineral page, deep slate ink, and the four action colours doing all the talking
+# (jade = buy/up, steel blue = hold, brass = wait, lacquer red = sell/down). No decoration beyond those.
 LIGHT = Palette(
-    name="light", PAPER="#E9E4DA", PAPER_ALT="#E2DCD0", SURFACE="#FBF9F4", INK="#1C222D",
-    INK_MUTED="#6B7078", RULE="#E4DFD5", NAVY="#1E3252", FOREST="#146C43", OCHRE="#A86416",
-    OXBLOOD="#9B1C1C", SLATE="#7A8494", FOREST_BG="#E2F0E8", OCHRE_BG="#F6EBDC", OXBLOOD_BG="#F6E4E4",
-    SLATE_BG="#EEECE7", GRID="rgba(213,207,196,0.55)", HEADER_BG="rgba(233,228,218,0.94)",
-    HERO_BG="#20252D", HERO_INK="#F5F3EE", HERO_MUTED="#A3A8B0", HERO_BAR="#5C6370",
-    HERO_CHIP="rgba(255,255,255,0.08)", ACCENT="#B4532A", TRACK="#ECE8E0",
+    name="light", PAPER="#E9EDEB", PAPER_ALT="#DFE5E2", SURFACE="#FAFBFA", INK="#13212B",
+    INK_MUTED="#5B6871", RULE="#DCE2DF", NAVY="#2E5A88", FOREST="#0F7B5F", OCHRE="#93700F",
+    OXBLOOD="#B3342B", SLATE="#6F7C85", FOREST_BG="#DDEFE7", OCHRE_BG="#F2EAD2", OXBLOOD_BG="#F6E1DE",
+    SLATE_BG="#E4EAEE", GRID="rgba(19,33,43,0.08)", HEADER_BG="rgba(233,237,235,0.94)",
+    HERO_BG="#13212B", HERO_INK="#EEF3F1", HERO_MUTED="#93A3AD", HERO_BAR="#3B4E5B",
+    HERO_CHIP="rgba(255,255,255,0.08)", ACCENT="#0F7B5F", TRACK="#E3E8E5",
 )
 DARK = Palette(
-    name="dark", PAPER="#121418", PAPER_ALT="#181B20", SURFACE="#1D2026", INK="#E7E4DC",
-    INK_MUTED="#9A9FA8", RULE="#2A2E37", NAVY="#8FB0E0", FOREST="#4CC38A", OCHRE="#D4A055",
-    OXBLOOD="#EF6B6B", SLATE="#94A3B8", FOREST_BG="#173326", OCHRE_BG="#3A2D18", OXBLOOD_BG="#3B1C1C",
-    SLATE_BG="#262B35", GRID="rgba(44,48,58,0.72)", HEADER_BG="rgba(18,20,24,0.94)",
-    HERO_BG="#262A32", HERO_INK="#F2EFE8", HERO_MUTED="#9A9FA8", HERO_BAR="#4A505C",
-    HERO_CHIP="rgba(255,255,255,0.07)", ACCENT="#D27A4A", TRACK="#2A2E37",
+    name="dark", PAPER="#0E1418", PAPER_ALT="#131B20", SURFACE="#172127", INK="#E4EBE8",
+    INK_MUTED="#8D9CA5", RULE="#24323A", NAVY="#8DB4E2", FOREST="#3FC69A", OCHRE="#D8B456",
+    OXBLOOD="#F0695D", SLATE="#93A3AD", FOREST_BG="#123329", OCHRE_BG="#332B14", OXBLOOD_BG="#3A1C1A",
+    SLATE_BG="#1F2B33", GRID="rgba(228,235,232,0.07)", HEADER_BG="rgba(14,20,24,0.94)",
+    HERO_BG="#1C2930", HERO_INK="#EEF3F1", HERO_MUTED="#8D9CA5", HERO_BAR="#33454F",
+    HERO_CHIP="rgba(255,255,255,0.07)", ACCENT="#3FC69A", TRACK="#24323A",
 )
+
+ACTION_KIND = {"BUY": "up", "HOLD": "hold", "WAIT": "warn", "SELL": "down"}
 
 
 def base_is_dark() -> bool:
@@ -85,25 +90,28 @@ def pal() -> Palette:
     return DARK if is_dark() else LIGHT
 
 
-FONT = "'Outfit', 'IBM Plex Sans Thai', -apple-system, sans-serif"
+FONT = "'Anuphan', 'IBM Plex Sans Thai', -apple-system, sans-serif"
 
 
 def _css(p: Palette) -> str:
     return f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap');
 
 html, body, [class*="css"], .stApp, .stMarkdown, button, input, textarea {{ font-family: {FONT}; }}
 .stApp {{ background-color: {p.PAPER}; color: {p.INK}; }}
 header[data-testid="stHeader"] {{ background-color: {p.HEADER_BG}; }}
-.block-container {{ padding-top: 4rem; padding-bottom: 3rem; max-width: 1120px; }}
+.block-container {{ padding-top: 3.6rem; padding-bottom: 3rem; max-width: 1080px; }}
+[data-testid="stToolbar"] [data-testid="stAppDeployButton"], [data-testid="stMainMenu"] {{ display: none; }}
+:focus-visible {{ outline: 2px solid {p.NAVY} !important; outline-offset: 2px; }}
+.stApp {{ font-feature-settings: "tnum" 1; }}
 h1, h2, h3, h4 {{ font-family: {FONT} !important; font-weight: 500 !important; color: {p.INK}; letter-spacing: -0.01em; }}
 section[data-testid="stSidebar"] {{ background-color: {p.PAPER_ALT}; border-right: none; }}
 div[data-testid="stExpander"] details {{ border: none; background: transparent; }}
 div[data-testid="stExpander"] summary {{ color: {p.INK_MUTED}; }}
 
 /* hero panel: any container with key starting "hero" */
-div[class*="st-key-hero"] {{ background: {p.HERO_BG}; color: {p.HERO_INK}; border-radius: 28px;
+div[class*="st-key-hero"] {{ background: {p.HERO_BG}; color: {p.HERO_INK}; border-radius: 20px;
     padding: 1.4rem 1.6rem 1.1rem 1.6rem; margin-bottom: -0.4rem; }}
 div[class*="st-key-hero"] p, div[class*="st-key-hero"] label, div[class*="st-key-hero"] span {{ color: {p.HERO_INK}; }}
 div[class*="st-key-hero"] [data-testid="stSelectbox"] [role="group"],
@@ -137,21 +145,22 @@ div[class*="st-key-hero"] [data-testid="stSelectbox"] {{ max-width: 15rem; }}
 .bar-axis {{ display: flex; justify-content: space-between; font-size: 0.85rem; color: {p.HERO_MUTED}; margin-top: 0.5rem; }}
 
 /* sheets: containers with key starting "sheet" */
-div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 28px; padding: 1.4rem 1.6rem 0.8rem 1.6rem;
-    margin-top: 0.9rem; box-shadow: 0 1px 0 {p.RULE}; }}
-.sheet-head {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }}
-.sheet-title {{ font-size: 1.15rem; font-weight: 500; color: {p.INK}; }}
-.sheet-aside {{ font-size: 0.92rem; color: {p.INK_MUTED}; }}
+div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 16px; padding: 1.25rem 1.5rem 0.8rem 1.5rem;
+    margin-top: 0.9rem; border: 1px solid {p.RULE}; }}
+.sheet-head {{ display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.15rem 1rem;
+    margin-bottom: 0.4rem; }}
+.sheet-title {{ font-size: 1.2rem; font-weight: 600; color: {p.INK}; letter-spacing: -0.005em; }}
+.sheet-aside {{ font-size: 0.88rem; color: {p.INK_MUTED}; }}
 .row {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, 220px) auto; align-items: center;
     gap: 0.25rem 1.4rem; padding: 0.62rem 0; border-bottom: 1px solid {p.RULE}; }}
 .row:last-child {{ border-bottom: none; }}
 .row > .row-extra {{ grid-column: 1 / -1; }}
 .row-main {{ min-width: 0; }}
-.row-title {{ font-size: 1.18rem; font-weight: 500; color: {p.INK}; line-height: 1.2; }}
+.row-title {{ font-size: 1.12rem; font-weight: 600; color: {p.INK}; line-height: 1.2; }}
 .row-sub {{ font-size: 0.86rem; color: {p.INK_MUTED}; margin-top: 0.1rem; overflow-wrap: anywhere; }}
 .row-sub .up {{ color: {p.FOREST}; }} .row-sub .down {{ color: {p.OXBLOOD}; }} .row-sub .flat {{ color: {p.SLATE}; }}
 .row-sub .warn {{ color: {p.OCHRE}; }}
-.chip {{ display: inline-block; background: {p.SLATE_BG}; color: {p.INK}; border-radius: 10px;
+.chip {{ display: inline-block; background: {p.SLATE_BG}; color: {p.INK}; border-radius: 8px; font-weight: 500;
     padding: 0.28rem 0.7rem; font-size: 0.92rem; font-variant-numeric: tabular-nums; white-space: nowrap; }}
 .chip.up {{ background: {p.FOREST_BG}; color: {p.FOREST}; }}
 .chip.down {{ background: {p.OXBLOOD_BG}; color: {p.OXBLOOD}; }}
@@ -173,7 +182,7 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 28px; padd
 .pill-warn {{ background: {p.OCHRE_BG}; color: {p.OCHRE}; }}
 .pill-navy {{ background: {p.NAVY}; color: {p.PAPER}; }}
 .acards {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.8rem; margin: 0.4rem 0 0.8rem 0; }}
-.acard {{ background: {p.SURFACE}; border: 1px solid {p.RULE}; border-radius: 22px; padding: 1rem 1.15rem; }}
+.acard {{ background: {p.SURFACE}; border: 1px solid {p.RULE}; border-radius: 14px; padding: 1rem 1.15rem; }}
 .acard .tk {{ font-size: 1.05rem; color: {p.INK_MUTED}; }}
 .acard .act {{ font-size: 2.3rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.1; margin: 0.15rem 0; }}
 .acard .act small {{ font-size: 1.0rem; font-weight: 400; color: {p.INK_MUTED}; margin-left: 0.4rem; }}
@@ -185,9 +194,9 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 28px; padd
 .acard.WAIT {{ border-left: 6px solid {p.OCHRE}; }} .acard.WAIT .act {{ color: {p.OCHRE}; }}
 .acard.ERR {{ border-left: 6px solid {p.SLATE}; }} .acard.ERR .act {{ color: {p.SLATE}; font-size: 1.4rem; }}
 .chip.BUY {{ background: {p.FOREST_BG}; color: {p.FOREST}; }} .chip.SELL {{ background: {p.OXBLOOD_BG}; color: {p.OXBLOOD}; }}
-.chip.HOLD {{ background: {p.SLATE_BG}; color: {p.NAVY}; }} .chip.WAIT {{ background: {p.OCHRE_BG}; color: {p.OCHRE}; }}
+.chip.HOLD, .chip.hold {{ background: {p.SLATE_BG}; color: {p.NAVY}; }} .chip.WAIT {{ background: {p.OCHRE_BG}; color: {p.OCHRE}; }}
 .pcards {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.8rem; margin: 0.4rem 0 0.8rem 0; }}
-.pcard {{ border: 1px solid {p.RULE}; border-radius: 20px; padding: 0.95rem 1.1rem; background: {p.SURFACE}; }}
+.pcard {{ border: 1px solid {p.RULE}; border-radius: 14px; padding: 0.95rem 1.1rem; background: {p.SURFACE}; }}
 .pcard.BUY {{ border-top: 5px solid {p.FOREST}; }} .pcard.WAIT {{ border-top: 5px solid {p.RULE}; opacity: 0.85; }}
 .pcard .ph {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.55rem; }}
 .pcard .tk {{ font-size: 1.3rem; font-weight: 600; color: {p.INK}; }}
@@ -204,7 +213,7 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 28px; padd
 .pcard .flags {{ margin-top: 0.55rem; }}
 .pcard .pfoot {{ font-size: 0.82rem; color: {p.INK_MUTED}; margin-top: 0.5rem; }}
 .stats {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.6rem; margin: 0.3rem 0 0.6rem 0; }}
-.stat {{ border: 1px solid {p.RULE}; border-radius: 16px; padding: 0.7rem 0.9rem; }}
+.stat {{ border: 1px solid {p.RULE}; border-radius: 12px; padding: 0.7rem 0.9rem; }}
 .stat .k {{ font-size: 0.82rem; color: {p.INK_MUTED}; }}
 .stat .v {{ font-size: 1.45rem; color: {p.INK}; font-variant-numeric: tabular-nums; line-height: 1.25; }}
 .stat .n {{ font-size: 0.8rem; color: {p.INK_MUTED}; }}
@@ -222,11 +231,50 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 28px; padd
 .dlabels span {{ flex: 1 1 0; min-width: 14px; text-align: center; font-size: 0.78rem; color: {p.HERO_INK};
     overflow: hidden; text-overflow: clip; white-space: nowrap; }}
 .dhint {{ font-size: 0.82rem; color: {p.HERO_MUTED}; margin-top: 0.4rem; }}
+/* decision board: the one bold element. Four action columns, a count and the stocks in each */
+.board {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; margin: 0.9rem 0 0.3rem 0; }}
+.bcol {{ border-top: 3px solid {p.HERO_BAR}; padding: 0.55rem 0.1rem 0.2rem 0; min-width: 0; }}
+.bcol .bh {{ display: flex; align-items: baseline; gap: 0.5rem; }}
+.bcol .bn {{ font-size: 2.6rem; font-weight: 600; line-height: 1; color: {p.HERO_INK}; letter-spacing: -0.02em; }}
+.bcol .bl {{ font-size: 1.05rem; color: {p.HERO_INK}; font-weight: 500; }}
+.bcol .bd {{ font-size: 0.8rem; color: {p.HERO_MUTED}; margin-top: 0.2rem; min-height: 1.1rem; }}
+.bcol .bt {{ display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.55rem; }}
+.bcol .bt span {{ font-size: 0.82rem; padding: 0.1rem 0.45rem; border-radius: 6px; background: {p.HERO_CHIP};
+    color: {p.HERO_INK}; letter-spacing: 0.02em; }}
+.bcol.BUY {{ border-top-color: {LIGHT.FOREST if p.name == "light" else p.FOREST}; }}
+.bcol.HOLD {{ border-top-color: {p.NAVY if p.name == "dark" else "#7FA6D3"}; }}
+.bcol.WAIT {{ border-top-color: {p.OCHRE if p.name == "dark" else "#C9A34A"}; }}
+.bcol.SELL {{ border-top-color: {p.OXBLOOD if p.name == "dark" else "#E0675C"}; }}
+.bcol.BUY .bn {{ color: {"#4FD3A6" if p.name == "light" else p.FOREST}; }}
+.bcol.SELL .bn {{ color: {"#FF8A7E" if p.name == "light" else p.OXBLOOD}; }}
+.bcol.zero .bn {{ color: {p.HERO_MUTED}; }}
+.hero-top {{ display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 1rem; }}
+.hero-title {{ font-size: 1.35rem; font-weight: 600; color: {p.HERO_INK}; }}
+.hero-note {{ font-size: 0.86rem; color: {p.HERO_MUTED}; }}
+.prog {{ display: grid; grid-template-columns: minmax(6rem, 10rem) 1fr 3.6rem; gap: 0.35rem 0.9rem; align-items: center;
+    margin: 0.9rem 0 0.4rem 0; }}
+.prog .pn {{ font-size: 0.92rem; color: {p.HERO_INK}; }}
+.prog .pt {{ height: 6px; border-radius: 999px; background: {p.HERO_CHIP}; overflow: hidden; }}
+.prog .pf {{ height: 100%; background: {p.HERO_MUTED}; border-radius: 999px; }}
+.prog .pf.done {{ background: {"#4FD3A6" if p.name == "light" else p.FOREST}; }}
+.prog .pv {{ font-size: 0.88rem; color: {p.HERO_MUTED}; text-align: right; }}
+.group-head {{ display: flex; align-items: baseline; gap: 0.6rem; margin: 0.9rem 0 0.1rem 0; padding-bottom: 0.3rem;
+    border-bottom: 2px solid {p.RULE}; }}
+.group-head .gl {{ font-size: 1.0rem; font-weight: 600; }}
+.group-head .gn {{ font-size: 0.88rem; color: {p.INK_MUTED}; }}
+.group-head .gd {{ font-size: 0.84rem; color: {p.INK_MUTED}; margin-left: auto; }}
+.group-head.BUY .gl {{ color: {p.FOREST}; }} .group-head.HOLD .gl {{ color: {p.NAVY}; }}
+.group-head.WAIT .gl {{ color: {p.OCHRE}; }} .group-head.SELL .gl {{ color: {p.OXBLOOD}; }}
+.group-head.BUY {{ border-color: {p.FOREST}; }} .group-head.HOLD {{ border-color: {p.NAVY}; }}
+.group-head.WAIT {{ border-color: {p.OCHRE}; }} .group-head.SELL {{ border-color: {p.OXBLOOD}; }}
+abbr.term {{ text-decoration: underline dotted {p.INK_MUTED}; text-underline-offset: 3px; cursor: help; }}
 @media (max-width: 640px) {{
   .hero-big {{ font-size: 2.3rem !important; }} .row-title {{ font-size: 1.1rem; }}
   .row {{ grid-template-columns: minmax(0, 1fr) auto; }}
   .row > .row-bar {{ grid-column: 1 / -1; order: 3; }}
-  div[class*="st-key-hero"], div[class*="st-key-sheet"] {{ padding: 1.1rem 1.1rem 0.8rem 1.1rem; border-radius: 22px; }}
+  div[class*="st-key-hero"], div[class*="st-key-sheet"] {{ padding: 1.0rem 1.0rem 0.7rem 1.0rem; border-radius: 14px; }}
+  .board {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  .block-container {{ padding-top: 3rem; padding-left: 0.8rem; padding-right: 0.8rem; }}
 }}
 </style>
 """
@@ -399,15 +447,55 @@ def row_html(title: str, sub_html: str, chip: str, chip_kind: str, frac: float |
 
 
 def action_card(ticker: str, action: str, local: str, why: str, meta: str = "") -> str:
-    """Big BUY / HOLD / SELL / WAIT card. `local` is the action in the viewer's language."""
+    """Big Buy / Hold / Wait / Sell card. `action` is the code (colour), `local` the word shown."""
     kind = action if action in ("BUY", "HOLD", "SELL", "WAIT") else "ERR"
-    small = f"<small>{esc(local)}</small>" if local and local != action else ""
-    return (f'<div class="acard {kind}"><div class="tk">{esc(ticker)}</div><div class="act">{esc(action)}{small}</div>'
+    return (f'<div class="acard {kind}"><div class="tk">{esc(ticker)}</div><div class="act">{esc(local or action)}</div>'
             f'<div class="why">{esc(why)}</div>' + (f'<div class="meta">{esc(meta)}</div>' if meta else "") + "</div>")
 
 
 def action_cards(cards: list[str]) -> None:
     st.markdown(f'<div class="acards">{"".join(cards)}</div>', unsafe_allow_html=True)
+
+
+def board(columns: list[tuple[str, str, str, list[str]]], max_tickers: int = 14) -> str:
+    """Decision board: (action code, label, one-line meaning, tickers) per column."""
+    cols = []
+    for code, label, desc, tickers in columns:
+        shown = tickers[:max_tickers]
+        more = len(tickers) - len(shown)
+        chips = "".join(f"<span>{esc(x)}</span>" for x in shown) + (f"<span>+{more}</span>" if more > 0 else "")
+        zero = " zero" if not tickers else ""
+        cols.append(f'<div class="bcol {code}{zero}"><div class="bh"><span class="bn">{len(tickers)}</span>'
+                    f'<span class="bl">{esc(label)}</span></div><div class="bd">{esc(desc)}</div>'
+                    f'<div class="bt">{chips}</div></div>')
+    return f'<div class="board">{"".join(cols)}</div>'
+
+
+def hero_top(title: str, note_html: str = "") -> None:
+    """Title on the left of a dark panel, a small note (caller-escaped HTML) on the right."""
+    st.markdown(f'<div class="hero-top"><span class="hero-title">{esc(title)}</span>'
+                f'<span class="hero-note">{note_html}</span></div>', unsafe_allow_html=True)
+
+
+def progress_rows(items: list[tuple[str, int, int]]) -> str:
+    """(name, n, target) per row: a slim bar toward the target."""
+    out = []
+    for name, n, target in items:
+        frac = min(1.0, n / target) if target else 0.0
+        done = " done" if frac >= 1 else ""
+        out.append(f'<span class="pn">{esc(name)}</span><div class="pt"><div class="pf{done}" '
+                   f'style="width:{frac * 100:.0f}%"></div></div><span class="pv">{n}/{target}</span>')
+    return f'<div class="prog">{"".join(out)}</div>'
+
+
+def group_head(code: str, label: str, n: int, desc: str = "") -> str:
+    return (f'<div class="group-head {code}"><span class="gl">{esc(label)}</span><span class="gn">{n}</span>'
+            + (f'<span class="gd">{esc(desc)}</span>' if desc else "") + "</div>")
+
+
+def term(word: str, explain: str) -> str:
+    """A word with a hover explanation."""
+    return f'<abbr class="term" title="{esc(explain)}">{esc(word)}</abbr>'
 
 
 def stat(label: str, value: str, note: str = "", kind: str = "") -> str:
