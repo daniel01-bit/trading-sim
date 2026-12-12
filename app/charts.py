@@ -232,3 +232,66 @@ def fig_cumulative_excess(outcomes: pd.DataFrame, names: dict[str, str], title: 
     fig.update_layout(**theme.plotly_layout(title=title))
     fig.update_yaxes(tickformat="+.1%")
     return fig
+
+
+def fig_equity(curve: pd.DataFrame, name: str, spy_name: str, eq_title: str, dd_title: str) -> go.Figure:
+    """Top: the rule's paper equity vs SPY (both start at 1). Bottom: drawdown from the running peak."""
+    from plotly.subplots import make_subplots
+    p = theme.pal()
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.68, 0.32], vertical_spacing=0.06,
+                        subplot_titles=(eq_title, dd_title))
+    x = pd.to_datetime(curve["as_of"])
+    fig.add_trace(go.Scatter(x=x, y=curve["equity"] - 1, name=name, mode="lines",
+                             line=dict(color=p.ACCENT, width=2.2), hovertemplate="%{y:+.2%}<extra></extra>"), 1, 1)
+    fig.add_trace(go.Scatter(x=x, y=curve["spy_equity"] - 1, name=spy_name, mode="lines",
+                             line=dict(color=p.SLATE, width=1.6, dash="dot"), hovertemplate="%{y:+.2%}<extra></extra>"),
+                  1, 1)
+    fig.add_trace(go.Scatter(x=x, y=curve["drawdown"], name=name, mode="lines", showlegend=False, fill="tozeroy",
+                             line=dict(color=p.OXBLOOD, width=1.4), hovertemplate="%{y:.2%}<extra></extra>"), 2, 1)
+    fig.add_trace(go.Scatter(x=x, y=curve["spy_drawdown"], name=spy_name, mode="lines", showlegend=False,
+                             line=dict(color=p.SLATE, width=1.2, dash="dot"), hovertemplate="%{y:.2%}<extra></extra>"),
+                  2, 1)
+    fig.update_layout(**theme.plotly_layout(height=480, margin=dict(l=56, r=16, t=80, b=36),
+                                            legend=dict(orientation="h", y=1.16, x=1, xanchor="right",
+                                                        bgcolor="rgba(0,0,0,0)")))
+    fig.update_yaxes(tickformat="+.1%", gridcolor=p.RULE, zeroline=False, row=1, col=1)
+    fig.update_yaxes(tickformat=".1%", gridcolor=p.RULE, zeroline=False, row=2, col=1)
+    span = max(1, (x.max() - x.min()).days) if len(x) else 1
+    fig.update_xaxes(gridcolor=p.RULE, tickformat="%-d %b", hoverformat="%-d %b %Y", dtick=86400000 * max(1, span // 8))
+    for a in fig.layout.annotations:
+        a.update(font=dict(size=13, color=p.INK_MUTED), x=0, xanchor="left")
+    return fig
+
+
+def fig_calibration_one(table: pd.DataFrame, name: str, color: str, title: str, x_label: str, y_label: str,
+                        perfect: str) -> go.Figure:
+    """One source: dots at (mean predicted, share that went up) per bin, dot size = count, bars = count."""
+    p = theme.pal()
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", name=perfect, line=dict(color=p.INK_MUTED, dash="dot")))
+    if not table.empty:
+        fig.add_trace(go.Scatter(
+            x=table["predicted"], y=table["actual"], mode="markers+lines+text", name=name,
+            text=[f"n={n}" for n in table["n"]], textposition="top center", textfont=dict(size=11, color=p.INK_MUTED),
+            marker=dict(size=8 + 3 * np.sqrt(table["n"]), color=color, line=dict(color=p.SURFACE, width=1)),
+            line=dict(color=color, width=1.4),
+            hovertemplate="pred %{x:.2f} · actual %{y:.2f}<extra></extra>"))
+    fig.update_layout(**theme.plotly_layout(title=title, height=380))
+    fig.update_xaxes(title=x_label, range=[0, 1])
+    fig.update_yaxes(title=y_label, range=[-0.02, 1.08])
+    return fig
+
+
+def fig_r_multiples(trades: pd.DataFrame, title: str) -> go.Figure:
+    """Histogram of closed trades' R, coloured by exit reason."""
+    p = theme.pal()
+    colors = {"target": p.FOREST, "trail": p.NAVY, "trailing_stop": p.NAVY, "time": p.SLATE, "flip": p.OCHRE,
+              "stop": p.OXBLOOD}
+    fig = go.Figure()
+    for reason, g in trades.groupby("exit_reason"):
+        fig.add_trace(go.Histogram(x=g["r_multiple"], name=str(reason), marker_color=colors.get(reason, p.SLATE),
+                                   xbins=dict(size=0.25), hovertemplate="R %{x}<br>n=%{y}<extra></extra>"))
+    fig.add_vline(x=0, line=dict(color=p.INK_MUTED, dash="dot"))
+    fig.update_layout(**theme.plotly_layout(title=title, barmode="stack", height=300))
+    fig.update_xaxes(title="R")
+    return fig

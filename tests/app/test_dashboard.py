@@ -25,7 +25,8 @@ from trading_sim.ledger import Ledger  # noqa: E402
 from trading_sim.signals.schema import Signal, Source  # noqa: E402
 
 MAIN = str(ROOT / "app" / "main.py")
-PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/lab.py", "views/history.py", "views/guide.py",
+PAGES = ["views/today.py", "views/council.py", "views/quant.py", "views/lab.py", "views/history.py", "views/results.py",
+         "views/guide.py",
          "views/setup.py"]
 
 
@@ -164,9 +165,8 @@ def test_baseline_brier_uses_matched_pairs_only():
 
 
 def test_scoreboard_requires_beating_baselines():
-    src = (ROOT / "app" / "views" / "history.py").read_text(encoding="utf-8").split("\n# ---- page")[0]
-    ns: dict = {}
-    exec(compile(src, "scoreboard_defs", "exec"), ns)
+    import app.verdict as ns_mod
+    ns = vars(ns_mod)
     row = {"n": 40, "brier": 0.20, "brier_lo": 0.18, "brier_hi": 0.23, "hit_rate": 0.60, "hit_rate_lo": 0.56,
            "hit_rate_hi": 0.64, "mean_excess": 0.01, "mean_excess_lo": 0.002, "mean_excess_hi": 0.02}
     assert ns["verdict"](row, True) == "pass"

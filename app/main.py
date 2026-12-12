@@ -60,15 +60,22 @@ watch = list(st.session_state["watch"])
 if watch:
     st.query_params["w"] = ",".join(watch)
 
-pages = [
-    st.Page("views/today.py", title=tr("nav_today"), icon=":material/today:", default=True),
-    st.Page("views/council.py", title=tr("nav_council"), icon=":material/forum:"),
-    st.Page("views/quant.py", title=tr("nav_quant"), icon=":material/monitoring:"),
-    st.Page("views/lab.py", title=tr("nav_lab"), icon=":material/science:", url_path="lab"),
-    st.Page("views/history.py", title=tr("nav_history"), icon=":material/history:", url_path="history"),
-    st.Page("views/guide.py", title=tr("nav_guide"), icon=":material/menu_book:", url_path="guide"),
-    st.Page("views/setup.py", title=tr("nav_setup"), icon=":material/key:", url_path="setup"),
-]
+pages = {
+    tr("sec_signals"): [
+        st.Page("views/today.py", title=tr("nav_today"), icon=":material/today:", default=True),
+        st.Page("views/council.py", title=tr("nav_council"), icon=":material/forum:"),
+        st.Page("views/quant.py", title=tr("nav_quant"), icon=":material/monitoring:"),
+    ],
+    tr("sec_results"): [
+        st.Page("views/results.py", title=tr("nav_results"), icon=":material/insights:", url_path="results"),
+        st.Page("views/history.py", title=tr("nav_history"), icon=":material/history:", url_path="history"),
+        st.Page("views/lab.py", title=tr("nav_lab"), icon=":material/science:", url_path="lab"),
+    ],
+    tr("sec_more"): [
+        st.Page("views/guide.py", title=tr("nav_guide"), icon=":material/menu_book:", url_path="guide"),
+        st.Page("views/setup.py", title=tr("nav_setup"), icon=":material/key:", url_path="setup"),
+    ],
+}
 nav = st.navigation(pages)
 uses_filters = nav.url_path not in ("setup", "history", "guide")
 
@@ -128,9 +135,19 @@ else:
                                "candidate_signals": frames.signals[frames.signals["source"].isin(data.CANDIDATES)]
                                if not frames.signals.empty else frames.signals,
                                "sources": sources}
+# every source (new version included), filtered by date and ticker only: Results and the trade plans pick from these
+_c = st.session_state["ctx"]
+_every = list(dict.fromkeys(data.SOURCES + data.V2_SOURCES + data.CANDIDATES + data.BASELINES + data.EXTRA_BASELINES))
+_trades = frames.trades if frames.trades is not None else data.empty_trades()
+if start is not None:
+    _c["all_signals"] = data.apply_filters(frames.signals, start, end, tickers, _every)
+    _c["all_outcomes"] = data.apply_filters(frames.outcomes, start, end, tickers, _every)
+    _c["trades"] = data.apply_filters(_trades, start, end, tickers, _every)
+else:
+    _c["all_signals"], _c["all_outcomes"], _c["trades"] = frames.signals, frames.outcomes, _trades
 if watch:  # every page follows My stocks
-    _c = st.session_state["ctx"]
-    for _k in ("signals", "outcomes", "baselines", "candidates", "candidate_signals"):
+    for _k in ("signals", "outcomes", "baselines", "candidates", "candidate_signals", "all_signals", "all_outcomes",
+               "trades"):
         if not _c[_k].empty:
             _c[_k] = _c[_k][_c[_k]["ticker"].isin(watch)]
 nav.run()

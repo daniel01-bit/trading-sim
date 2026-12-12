@@ -7,7 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from app import council_run as cr
-from app import data, picker, runs, theme
+from app import data, picker, plan, runs, theme
 from app.i18n import lang, tr
 from app.views.common import arrow, bar_color, ctx, fmt_date, freshness_line, price_chart
 from app.views.keys_panel import current as current_key
@@ -133,6 +133,26 @@ with st.container(key="hero_today"):
     freshness_line(signals)
 
 table = data.today_table(signals, as_of).set_index("ticker")
+
+# ---- new version: trade plans (quant_5d meta["plan"]); hidden until that source has data for the day --------------
+_all_sig = c.get("all_signals", signals)
+if watch and not _all_sig.empty:
+    _all_sig = _all_sig[_all_sig["ticker"].isin(watch)]
+plans = plan.plans_for_day(_all_sig, as_of)
+if not plans.empty:
+    with st.container(key="sheet_plans"):
+        buys = plans[plans["is_buy"]]
+        theme.sheet_head(tr("plans_title"), (tr("sample_badge") + " · " if c["frames"].mode == "sample" else "")
+                         + tr("plans_aside"))
+        cards = [plan.plan_card(r.ticker, float(r.prob_up), r.plan) for r in buys.itertuples()]
+        if cards:
+            st.markdown(plan.plan_cards(cards), unsafe_allow_html=True)
+        else:
+            st.caption(t("No buy today: nothing meets the entry rules.", "วันนี้ไม่มีตัวที่เข้าเงื่อนไขซื้อ"))
+        rest = plans[~plans["is_buy"]]
+        if not rest.empty:
+            st.caption(tr("plans_no_buy") + ": " + ", ".join(rest["ticker"]))
+        st.caption(tr("plans_hint") + " " + tr("not_advice"))
 
 TOP = 10
 with st.container(key="sheet_today"):

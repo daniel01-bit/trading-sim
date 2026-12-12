@@ -142,22 +142,24 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 28px; padd
 .sheet-head {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }}
 .sheet-title {{ font-size: 1.15rem; font-weight: 500; color: {p.INK}; }}
 .sheet-aside {{ font-size: 0.92rem; color: {p.INK_MUTED}; }}
-.row {{ padding: 0.95rem 0 1rem 0; border-bottom: 1px solid {p.RULE}; }}
+.row {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, 220px) auto; align-items: center;
+    gap: 0.25rem 1.4rem; padding: 0.62rem 0; border-bottom: 1px solid {p.RULE}; }}
 .row:last-child {{ border-bottom: none; }}
-.row-top {{ display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }}
-.row-title {{ font-size: 1.55rem; font-weight: 400; color: {p.INK}; line-height: 1.15; }}
-.row-sub {{ font-size: 0.95rem; color: {p.INK_MUTED}; margin-top: 0.15rem; }}
+.row > .row-extra {{ grid-column: 1 / -1; }}
+.row-main {{ min-width: 0; }}
+.row-title {{ font-size: 1.18rem; font-weight: 500; color: {p.INK}; line-height: 1.2; }}
+.row-sub {{ font-size: 0.86rem; color: {p.INK_MUTED}; margin-top: 0.1rem; overflow-wrap: anywhere; }}
 .row-sub .up {{ color: {p.FOREST}; }} .row-sub .down {{ color: {p.OXBLOOD}; }} .row-sub .flat {{ color: {p.SLATE}; }}
 .row-sub .warn {{ color: {p.OCHRE}; }}
 .chip {{ display: inline-block; background: {p.SLATE_BG}; color: {p.INK}; border-radius: 10px;
-    padding: 0.35rem 0.75rem; font-size: 1.0rem; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+    padding: 0.28rem 0.7rem; font-size: 0.92rem; font-variant-numeric: tabular-nums; white-space: nowrap; }}
 .chip.up {{ background: {p.FOREST_BG}; color: {p.FOREST}; }}
 .chip.down {{ background: {p.OXBLOOD_BG}; color: {p.OXBLOOD}; }}
 .chip.warn {{ background: {p.OCHRE_BG}; color: {p.OCHRE}; }}
-.row-bar {{ display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }}
+.row-bar {{ display: flex; align-items: center; gap: 0.7rem; }}
 .track {{ flex: 1; height: 5px; background: {p.TRACK}; border-radius: 999px; overflow: hidden; }}
 .fill {{ height: 100%; border-radius: 999px; }}
-.row-pct {{ width: 3.2rem; text-align: right; font-size: 1.0rem; color: {p.INK_MUTED}; font-variant-numeric: tabular-nums; }}
+.row-pct {{ width: 2.8rem; text-align: right; font-size: 0.9rem; color: {p.INK_MUTED}; font-variant-numeric: tabular-nums; }}
 .checks {{ display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }}
 .check {{ font-size: 0.85rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: {p.SLATE_BG}; color: {p.INK_MUTED}; }}
 .check.ok {{ background: {p.FOREST_BG}; color: {p.FOREST}; }}
@@ -184,6 +186,29 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 28px; padd
 .acard.ERR {{ border-left: 6px solid {p.SLATE}; }} .acard.ERR .act {{ color: {p.SLATE}; font-size: 1.4rem; }}
 .chip.BUY {{ background: {p.FOREST_BG}; color: {p.FOREST}; }} .chip.SELL {{ background: {p.OXBLOOD_BG}; color: {p.OXBLOOD}; }}
 .chip.HOLD {{ background: {p.SLATE_BG}; color: {p.NAVY}; }} .chip.WAIT {{ background: {p.OCHRE_BG}; color: {p.OCHRE}; }}
+.pcards {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.8rem; margin: 0.4rem 0 0.8rem 0; }}
+.pcard {{ border: 1px solid {p.RULE}; border-radius: 20px; padding: 0.95rem 1.1rem; background: {p.SURFACE}; }}
+.pcard.BUY {{ border-top: 5px solid {p.FOREST}; }} .pcard.WAIT {{ border-top: 5px solid {p.RULE}; opacity: 0.85; }}
+.pcard .ph {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.55rem; }}
+.pcard .tk {{ font-size: 1.3rem; font-weight: 600; color: {p.INK}; }}
+.pgrid {{ display: grid; grid-template-columns: auto 1fr auto; gap: 0.28rem 0.8rem; align-items: baseline; }}
+.pgrid .k {{ font-size: 0.84rem; color: {p.INK_MUTED}; }}
+.pgrid .v {{ font-size: 1.0rem; color: {p.INK}; white-space: nowrap; font-variant-numeric: tabular-nums; }}
+.pgrid .n {{ font-size: 0.82rem; color: {p.INK_MUTED}; text-align: right; font-variant-numeric: tabular-nums; }}
+.ladder {{ position: relative; height: 8px; border-radius: 999px; background: {p.TRACK}; margin: 0.2rem 0 0.75rem 0; }}
+.ladder .seg {{ position: absolute; top: 0; bottom: 0; }}
+.ladder .seg.loss {{ background: {p.OXBLOOD_BG}; border-radius: 999px 0 0 999px; }}
+.ladder .seg.gain {{ background: {p.FOREST_BG}; }}
+.ladder .seg.goal {{ background: {p.FOREST}; border-radius: 0 999px 999px 0; }}
+.ladder .tick {{ position: absolute; top: -4px; bottom: -4px; width: 2px; background: {p.INK}; }}
+.pcard .flags {{ margin-top: 0.55rem; }}
+.pcard .pfoot {{ font-size: 0.82rem; color: {p.INK_MUTED}; margin-top: 0.5rem; }}
+.stats {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.6rem; margin: 0.3rem 0 0.6rem 0; }}
+.stat {{ border: 1px solid {p.RULE}; border-radius: 16px; padding: 0.7rem 0.9rem; }}
+.stat .k {{ font-size: 0.82rem; color: {p.INK_MUTED}; }}
+.stat .v {{ font-size: 1.45rem; color: {p.INK}; font-variant-numeric: tabular-nums; line-height: 1.25; }}
+.stat .n {{ font-size: 0.8rem; color: {p.INK_MUTED}; }}
+.stat .v.up {{ color: {p.FOREST}; }} .stat .v.down {{ color: {p.OXBLOOD}; }}
 .dbars {{ display: flex; align-items: stretch; gap: 6px; height: 170px; position: relative; margin-top: 0.8rem; }}
 .dbars .col {{ flex: 1 1 0; min-width: 14px; display: flex; flex-direction: column; position: relative; }}
 .dbars .half {{ flex: 1 1 0; display: flex; }}
@@ -198,7 +223,9 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 28px; padd
     overflow: hidden; text-overflow: clip; white-space: nowrap; }}
 .dhint {{ font-size: 0.82rem; color: {p.HERO_MUTED}; margin-top: 0.4rem; }}
 @media (max-width: 640px) {{
-  .hero-big {{ font-size: 2.3rem !important; }} .row-title {{ font-size: 1.25rem; }}
+  .hero-big {{ font-size: 2.3rem !important; }} .row-title {{ font-size: 1.1rem; }}
+  .row {{ grid-template-columns: minmax(0, 1fr) auto; }}
+  .row > .row-bar {{ grid-column: 1 / -1; order: 3; }}
   div[class*="st-key-hero"], div[class*="st-key-sheet"] {{ padding: 1.1rem 1.1rem 0.8rem 1.1rem; border-radius: 22px; }}
 }}
 </style>
@@ -358,15 +385,17 @@ def sheet_head(title: str, aside: str = "") -> None:
 
 def row_html(title: str, sub_html: str, chip: str, chip_kind: str, frac: float | None,
              bar_color: str, right: str, extra_html: str = "") -> str:
-    """One row: big title, small subline (caller-escaped HTML), chip on the right, thin bar below."""
-    bar = ""
+    """One compact row: title + small subline (caller-escaped HTML) on the left, a thin bar in the middle, the chip on
+    the right. On a phone the bar drops below. `extra_html` spans the whole width under the row."""
+    bar = '<div class="row-bar"></div>'
     if frac is not None:
         w = max(0.0, min(1.0, frac)) * 100
         bar = (f'<div class="row-bar"><div class="track"><div class="fill" style="width:{w:.1f}%;'
                f'background:{bar_color}"></div></div><span class="row-pct">{esc(right)}</span></div>')
-    return (f'<div class="row"><div class="row-top"><div><div class="row-title">{esc(title)}</div>'
-            f'<div class="row-sub">{sub_html}</div></div><span class="chip {chip_kind}">{esc(chip)}</span></div>'
-            f'{bar}{extra_html}</div>')
+    chip_html = f'<span class="chip {chip_kind}">{esc(chip)}</span>' if chip else "<span></span>"
+    extra = f'<div class="row-extra">{extra_html}</div>' if extra_html else ""
+    return (f'<div class="row"><div class="row-main"><div class="row-title">{esc(title)}</div>'
+            f'<div class="row-sub">{sub_html}</div></div>{bar}{chip_html}{extra}</div>')
 
 
 def action_card(ticker: str, action: str, local: str, why: str, meta: str = "") -> str:
@@ -379,6 +408,15 @@ def action_card(ticker: str, action: str, local: str, why: str, meta: str = "") 
 
 def action_cards(cards: list[str]) -> None:
     st.markdown(f'<div class="acards">{"".join(cards)}</div>', unsafe_allow_html=True)
+
+
+def stat(label: str, value: str, note: str = "", kind: str = "") -> str:
+    return (f'<div class="stat"><div class="k">{esc(label)}</div><div class="v {kind}">{esc(value)}</div>'
+            + (f'<div class="n">{esc(note)}</div>' if note else "") + "</div>")
+
+
+def stats(items: list[str]) -> None:
+    st.markdown(f'<div class="stats">{"".join(items)}</div>', unsafe_allow_html=True)
 
 
 def rows(items: list[str]) -> None:
