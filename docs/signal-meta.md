@@ -19,7 +19,7 @@ All keys are optional; pages show "no detail" when one is missing.
 | news_split | `z`, `rel_return`, `n_news`, `has_news`, `window` | as reversal, plus headline count in `window` ([start, end] ISO UTC) |
 | quant_5d | `model`, `n_train`, `train_end`, `base_rate` | model info |
 | quant_5d | `drivers` | list of `[feature, contribution in log-odds]`, top 3 |
-| quant_5d | `plan` | `{action: "buy"\|"no_buy", entry, atr, target_lo, target_hi, stop, target_atr, stop_atr, trail_atr, max_hold_days, size_pct, exit_rules: [str], risk_flags: [str], reasons: [str]}`; `entry` is the as_of close (fill is next open) |
+| quant_5d | `plan` | `{action: "buy"\|"no_buy", entry, atr, target_lo, target_hi, stop, target_atr, stop_atr, trail_atr, max_hold_days, size_pct, exit_rules: [str], risk_flags: [str], reasons: [str], selected: bool}`; `entry` is the as_of close (fill is next open); `selected` = picked for the 10-position book (sector cap 30%) |
 | quant_5d | `cap`, `sector` | `"large"\|"mid"`, sector ETF |
 | follow_spy | `rule` | baseline; same prob for every ticker on a date |
 | earnings_drift | `z`, `rel_return`, `window`, `announced`, `surprise_pct` | reaction-window move vs SPY |

@@ -396,3 +396,15 @@ def test_trade_scoring_after_the_fact(tmp_path):
     led.record(Signal(ticker=t, as_of=d.date(), source=Source.QUANT_5D, prob_up=0.6, meta={"plan": plan}))
     assert score_trades_due(led, hist, spy) == 1
     assert score_trades_due(led, hist, spy) == 0
+
+
+def test_daily_picks_at_most_ten(tmp_path):
+    spy, hist, vix = _universe(n=1300, start="2020-01-01")
+    as_of = spy.index[-1].date()
+    allh = {**hist, "SPY": spy}
+    led, aux = Ledger(tmp_path / "l.db"), AuxStore(tmp_path / "a.db")
+    asyncio.run(run_daily_v2(ledger=led, aux=aux, fetch=Fetchers(history=lambda t: allh[t]), as_of=as_of, tickers=list(hist)))
+    plans = [m["plan"] for m in led.list_signals(source=Source.QUANT_5D)["meta"]]
+    assert all("selected" in p for p in plans)
+    assert sum(p["selected"] for p in plans) <= 10
+    assert all(p["action"] == "buy" for p in plans if p["selected"])

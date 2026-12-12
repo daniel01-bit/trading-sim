@@ -71,6 +71,9 @@ All v2 sources get the ledger's existing scoring (next open -> close t+5, Brier,
   VIX > 35. Portfolio: max 10 positions, 30% per sector, highest prob first.
 - Exits: target, stop, break-even after +1.5 ATR, 10 sessions, prob flip < 0.45, and a
   negative severity-3 headline (`news_exit` flag; live only).
+- Daily, buy plans are ranked by prob and `meta.plan.selected` marks the ones that fit the
+  10-position, 30%-per-sector book (counting earlier picks still open). Every buy plan, picked or
+  not, gets a simulated trade result.
 - The plan is stored in the quant_5d signal's `meta.plan`; finished trades in the ledger table
   `trade_results`.
 

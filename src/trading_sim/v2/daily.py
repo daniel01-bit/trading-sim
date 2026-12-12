@@ -26,7 +26,7 @@ from trading_sim.v2.combine import combine_v2, fit_state
 from trading_sim.v2.earnings import signal_for
 from trading_sim.v2.features import compute_features, norm_ohlcv, tradable_forward_return
 from trading_sim.v2.news_event import POST_EARNINGS_SESSIONS
-from trading_sim.v2.planner import EXIT_PROB, make_plan
+from trading_sim.v2.planner import EXIT_PROB, MAX_HOLD, make_plan, pick_portfolio
 from trading_sim.v2.quant5d import build_panel, fit_as_of, quant5d_signal
 from trading_sim.v2.trades import simulate_trade
 
@@ -58,7 +58,7 @@ class V2Report:
         for s in V2_SOURCES:
             ok, bad = self.recorded[s], self.failed[s]
             out.append(f"{s:14s} recorded {len(ok)}" + (f" | failed {bad}" if bad else ""))
-        out.append(f"buy plans {self.plans_buy}")
+        out.append(f"buy plans (* = picked for the 10-position book) {self.plans_buy}")
         out.append("aux " + ", ".join(f"{k}={v}" for k, v in self.aux.items()))
         out.append(f"scored {self.scored} signal(s), {self.trades_scored} trade plan(s)")
         return out
@@ -186,6 +186,7 @@ async def run_daily_v2(
     panel = build_panel(feats, labels)
     model = fit_as_of(panel, ts, calendar) if not panel.empty else None
     vix_now = float(vix.iloc[-1]) if vix is not None and len(vix) else None
+    pending: dict[str, Signal] = {}
     for t, f in feats.items():
         if (t, "quant_5d") in already or f.index[-1] != ts:
             continue
@@ -199,15 +200,21 @@ async def run_daily_v2(
             plan = make_plan(prob_up=sig.prob_up, ohlc=hist[t], feat=f, as_of=as_of,
                              next_earnings=_next_earnings(aux, t, as_of), vix=vix_now,
                              news=news_meta.get(t), liquid=liquid)
-            sig = sig.model_copy(update={"meta": {**sig.meta, "plan": plan.as_meta(), "cap": U.cap_bucket(t),
-                                                  "sector": U.SECTOR_ETF.get(t)}})
-            ledger.record(sig)
-            rep.recorded["quant_5d"].append(t)
-            if plan.action == "buy":
-                rep.plans_buy.append(t)
+            pending[t] = sig.model_copy(update={"meta": {**sig.meta, "plan": plan.as_meta(), "cap": U.cap_bucket(t),
+                                                         "sector": U.SECTOR_ETF.get(t)}})
         except Exception as exc:
             log.warning("quant_5d failed for %s: %s", t, exc)
             rep.failed["quant_5d"].append(t)
+    # portfolio pick: max positions and sector cap, counting earlier picks that are still open
+    buys = pd.DataFrame([{"ticker": t, "prob_up": s.prob_up, "size_pct": s.meta["plan"]["size_pct"]}
+                         for t, s in pending.items() if s.meta["plan"]["action"] == "buy"])
+    selected = set(pick_portfolio(buys, open_picks(ledger, calendar, as_of), U.SECTOR_ETF)) if not buys.empty else set()
+    for t, sig in pending.items():
+        plan = {**sig.meta["plan"], "selected": t in selected}
+        ledger.record(sig.model_copy(update={"meta": {**sig.meta, "plan": plan}}))
+        rep.recorded["quant_5d"].append(t)
+        if plan["action"] == "buy":
+            rep.plans_buy.append(t + ("*" if plan["selected"] else ""))
 
     # ---- follow_spy, earnings_drift ----
     try:
@@ -261,6 +268,22 @@ async def run_daily_v2(
     full = {**hist, U.BENCHMARK: spy}
     rep.scored = score_due(ledger, lambda t: full[t] if t in full else norm_ohlcv(fetch.history(t)))
     return rep
+
+
+def open_picks(ledger: Ledger, calendar: pd.DatetimeIndex, as_of: date) -> dict[str, float]:
+    """Selected buy plans from the last MAX_HOLD sessions (before as_of) whose trade has not
+    finished yet: ticker -> size_pct. A plan whose trade exited counts as closed."""
+    pos = int(calendar.searchsorted(pd.Timestamp(as_of), side="left"))
+    lo = calendar[max(0, pos - MAX_HOLD)].date()
+    sigs = ledger.list_signals(start=lo, end=as_of - timedelta(days=1), source=Source.QUANT_5D)
+    done = ledger.list_trade_results()
+    closed = set(done.loc[pd.to_datetime(done["exit_date"]).dt.date < as_of, "signal_id"]) if not done.empty else set()
+    out: dict[str, float] = {}
+    for r in sigs.itertuples():
+        plan = (r.meta or {}).get("plan") or {}
+        if plan.get("selected") and r.id not in closed:
+            out[r.ticker] = float(plan.get("size_pct") or 0.0)
+    return out
 
 
 def score_trades_due(ledger: Ledger, hist: dict[str, pd.DataFrame], spy: pd.DataFrame) -> int:
