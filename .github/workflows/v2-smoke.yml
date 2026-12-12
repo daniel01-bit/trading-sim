@@ -1,0 +1,46 @@
+# Dry run of the v2 daily step against live yfinance, on a throwaway copy of the ledger.
+# Writes nothing back: no push, no LLM calls.
+name: v2-smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-nso4go]
+    paths:
+      - "scripts/daily_v2.py"
+      - "src/trading_sim/v2/daily.py"
+      - "src/trading_sim/v2/collect.py"
+      - ".github/workflows/v2-smoke.yml"
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: repo
+      - name: Copy of the collected ledger (read only)
+        working-directory: repo
+        run: |
+          mkdir -p ../tmpdata
+          if git fetch --depth 1 origin collected-data; then git show FETCH_HEAD:data/ledger.db > ../tmpdata/ledger.db; fi
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e ./repo
+      - name: v2 daily run (dry)
+        env:
+          TRADING_SIM_DATA_DIR: ${{ github.workspace }}/tmpdata
+          TRADING_SIM_LEDGER: ${{ github.workspace }}/tmpdata/ledger.db
+        run: |
+          python repo/scripts/daily_v2.py --no-llm
+          python - <<'PY'
+          import sqlite3
+          c = sqlite3.connect("tmpdata/aux.db")
+          for t in ("earnings", "iv_snapshot", "news_items", "market_close"):
+              print(t, c.execute(f"select count(*) from {t}").fetchone()[0])
+          l = sqlite3.connect("tmpdata/ledger.db")
+          print(l.execute("select source, count(*) from signals where source in ('quant_5d','follow_spy','earnings_drift','combined_v2') group by source").fetchall())
+          print(l.execute("select ticker, prob_up, json_extract(meta_json,'$.plan.action'), json_extract(meta_json,'$.plan.risk_flags') from signals where source='quant_5d' order by prob_up desc limit 8").fetchall())
+          PY
