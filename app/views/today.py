@@ -300,8 +300,9 @@ with st.container(key="sheet_screener"):
             ch = None if pr is None else pr["change"]
             ch_txt = "" if ch is None or (isinstance(ch, float) and math.isnan(ch)) else (
                 f'<span class="{"up" if ch >= 0 else "down"}">{"↑" if ch >= 0 else "↓"} {ch * 100:+.2f}%</span>')
+            px_txt = "" if pr is None else f"{float(pr['price']):,.2f}"
             st.markdown(f'<div class="sheet-head"><span class="sheet-title">{theme.esc(chosen)}</span>'
-                        f'<span class="sheet-aside">{"" if pr is None else f"{float(pr["price"]):,.2f}"} {ch_txt}</span></div>'
+                        f'<span class="sheet-aside">{px_txt} {ch_txt}</span></div>'
                         f'<div class="row-sub">{theme.esc(sector_of(chosen))}, {theme.esc(cap_of(chosen))}</div>',
                         unsafe_allow_html=True)
             p_ = plan_by.get(chosen)
