@@ -18,15 +18,16 @@ import streamlit as st  # noqa: E402
 
 
 def _drop_stale_src_modules() -> None:
-    """Streamlit only reloads files under app/. After a redeploy the server process keeps the old
-    trading_sim modules from src/ in memory, so new names (e.g. scoreboard.CI_COLUMNS) fail to import.
-    When any src file is newer than our last load, forget those modules so they import fresh."""
+    """After a redeploy the server process can keep old trading_sim and app modules in memory, so
+    new names (e.g. scoreboard.CI_COLUMNS, common.fresh_html) fail to import. When any file under
+    src/trading_sim or app/ is newer than our last load, forget those modules so they import fresh."""
     if "streamlit.testing" in sys.modules:  # AppTest shares one process across tests: nothing is stale there
         return
     import time
-    src = ROOT / "src" / "trading_sim"
+    # app/ too: on Streamlit Cloud a redeploy can leave old app.* modules in memory as well
+    # (13 Dec: "cannot import name fresh_html" from a cached app.views.common after PR #32)
     try:
-        newest = max(p.stat().st_mtime for p in src.rglob("*.py"))
+        newest = max(p.stat().st_mtime for d in (ROOT / "src" / "trading_sim", ROOT / "app") for p in d.rglob("*.py"))
     except (OSError, ValueError):
         return
     loaded = getattr(sys, "_trading_sim_loaded_at", None)
