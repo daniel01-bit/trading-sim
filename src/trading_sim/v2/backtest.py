@@ -1,0 +1,319 @@
+"""Walk-forward backtest of the v2 price sources (pre-registered in docs/v2-design.md s.7).
+
+- Data: daily adjusted OHLCV from 2014 for LARGE_30 + MID_40, SPY, ^VIX, sector ETFs.
+- quant_5d refit at the first session of every month on the previous TRAIN_YEARS, with a
+  5-session purge; predicts every session of that month. Tests start 2017-01.
+- Compared with always_up, random, follow_spy, reversal (and earnings_drift where yfinance has
+  earnings dates). news_event, council and combined_v2 need live news and cannot be backtested.
+- Direction metrics use the ledger's rules (next open -> close t+5, FLAT band, 0.1% cost).
+- Trades use the planner + triple barrier (0.2% round trip), and are compared with a control
+  that picks random names from the same eligible set with the same exits.
+- Intervals: 95% circular block bootstrap over dates, blocks of 10 sessions.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import logging
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+
+from trading_sim.v2 import universe as U
+from trading_sim.v2.baselines import follow_spy_series
+from trading_sim.v2.features import compute_features, norm_ohlcv, tradable_forward_return
+from trading_sim.v2.planner import (BUY_PROB, EARNINGS_BLOCK_DAYS, EXIT_PROB, MAX_POSITIONS, excursions, make_plan,
+                                    pick_portfolio)
+from trading_sim.v2.quant5d import build_panel, fit_as_of
+from trading_sim.v2.trades import (block_bootstrap_mean, cagr, max_drawdown, quintile_spread_by_date,
+                                   rank_ic_by_date, simulate_trade, trade_summary)
+
+log = logging.getLogger(__name__)
+TEST_START = pd.Timestamp("2017-01-01")
+SPLIT = pd.Timestamp("2022-01-01")   # report 2017-2021 and 2022-on separately
+BLOCK = 10
+N_BOOT = 2000
+FLAT_BAND = 0.05
+COST = 0.001
+
+
+@dataclass
+class Data:
+    hist: dict[str, pd.DataFrame]
+    spy: pd.DataFrame
+    vix: pd.Series | None
+    sectors: dict[str, pd.Series]
+    earnings: dict[str, list]  # ticker -> list[EarningsEvent]
+
+
+def _reversal_probs(close: pd.Series, spy_close: pd.Series) -> pd.Series:
+    rel = (close.pct_change() - spy_close.reindex(close.index).pct_change())
+    sd = rel.shift(1).rolling(60, min_periods=30).std()
+    return (0.5 - 0.125 * (rel / sd).clip(-2, 2)).round(4)
+
+
+def _random_prob(ticker: str, d: pd.Timestamp) -> float:
+    digest = hashlib.sha256(f"{ticker.upper()}|{d.date().isoformat()}".encode()).digest()
+    return round(0.25 + 0.5 * int.from_bytes(digest[:8], "big") / 2**64, 4)
+
+
+def predictions(data: Data) -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
+    """Long frame: ticker, as_of, source, prob_up, realized_return, spy_return, cap, liquid."""
+    spy = data.spy
+    cal = spy.index
+    feats = {t: compute_features(h, spy, data.vix, data.sectors.get(U.SECTOR_ETF.get(t, "")))
+             for t, h in data.hist.items() if len(h) > 300}
+    labels = {t: tradable_forward_return(data.hist[t]) for t in feats}
+    spy_lab = tradable_forward_return(spy)
+    panel = build_panel(feats, labels)
+    test_days = cal[(cal >= TEST_START) & spy_lab.reindex(cal).notna().to_numpy()]
+    months = pd.Series(test_days, index=test_days).groupby([test_days.year, test_days.month]).first()
+    q = []
+    for first in months:
+        model = fit_as_of(panel, first, cal)
+        if model is None:
+            continue
+        end = first + pd.offsets.MonthBegin(1)
+        rows = panel[(panel["date"] >= first) & (panel["date"] < end)]
+        if rows.empty:
+            continue
+        p = model.predict(rows)
+        q.append(pd.DataFrame({"ticker": rows["ticker"].to_numpy(), "as_of": rows["date"].to_numpy(),
+                               "prob_up": np.round(p, 4)}))
+        log.info("fit %s: n_train=%d", first.date(), model.n_train)
+    qdf = pd.concat(q, ignore_index=True) if q else pd.DataFrame(columns=["ticker", "as_of", "prob_up"])
+    qdf["source"] = "quant_5d"
+
+    fs = follow_spy_series(spy["close"])
+    base = []
+    for t, f in feats.items():
+        idx = f.index[(f.index >= TEST_START) & f.index.isin(test_days)]
+        rev = _reversal_probs(data.hist[t]["close"], spy["close"]).reindex(idx)
+        base.append(pd.DataFrame({"ticker": t, "as_of": idx, "source": "always_up", "prob_up": 0.55}))
+        base.append(pd.DataFrame({"ticker": t, "as_of": idx, "source": "random",
+                                  "prob_up": [_random_prob(t, d) for d in idx]}))
+        base.append(pd.DataFrame({"ticker": t, "as_of": idx, "source": "follow_spy", "prob_up": fs.reindex(idx).to_numpy()}))
+        base.append(pd.DataFrame({"ticker": t, "as_of": idx, "source": "reversal", "prob_up": rev.to_numpy()}))
+    ed = earnings_drift_predictions(data, feats)
+    allp = pd.concat([qdf, *base, ed], ignore_index=True).dropna(subset=["prob_up"])
+    allp["as_of"] = pd.to_datetime(allp["as_of"])
+    lab = pd.concat([pd.DataFrame({"ticker": t, "as_of": l.index, "realized_return": l.to_numpy()})
+                     for t, l in labels.items()], ignore_index=True)
+    liq = pd.concat([pd.DataFrame({"ticker": t, "as_of": f.index,
+                                   "liquid": (f["dollar_vol20"] >= U.MIN_DOLLAR_VOLUME).to_numpy()})
+                     for t, f in feats.items()], ignore_index=True)
+    allp = allp.merge(lab, on=["ticker", "as_of"], how="left").merge(liq, on=["ticker", "as_of"], how="left")
+    allp["spy_return"] = spy_lab.reindex(allp["as_of"]).to_numpy()
+    allp["cap"] = allp["ticker"].map(U.cap_bucket)
+    allp = allp[allp["liquid"].fillna(False).astype(bool)].dropna(subset=["realized_return", "spy_return"])
+    return allp, feats
+
+
+def earnings_drift_predictions(data: Data, feats: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    from trading_sim.v2.earnings import earnings_drift_signal
+
+    rows = []
+    cal = data.spy.index
+    for t, evs in data.earnings.items():
+        if t not in data.hist:
+            continue
+        for ev in evs:
+            try:
+                s = earnings_drift_signal(ev, data.hist[t]["close"], data.spy["close"], cal)
+            except Exception:
+                continue
+            rows.append({"ticker": t, "as_of": pd.Timestamp(s.as_of), "source": "earnings_drift", "prob_up": s.prob_up})
+    df = pd.DataFrame(rows, columns=["ticker", "as_of", "source", "prob_up"])
+    return df[df["as_of"] >= TEST_START] if not df.empty else df
+
+
+# ---- direction metrics -------------------------------------------------------------------
+
+
+def add_scores(p: pd.DataFrame) -> pd.DataFrame:
+    """The ledger's score() fields, vectorized (same FLAT band and 0.1% cost)."""
+    p = p.copy()
+    up = (p["realized_return"] > 0).astype(float)
+    beat = (p["realized_return"] > p["spy_return"]).astype(float)
+    d = np.where(p["prob_up"] >= 0.5 + FLAT_BAND - 1e-12, 1, np.where(p["prob_up"] <= 0.5 - FLAT_BAND + 1e-12, -1, 0))
+    p["dir"] = d
+    p["brier"] = (p["prob_up"] - up) ** 2
+    p["brier_vs_spy"] = (p["prob_up"] - beat) ** 2
+    p["hit"] = np.where(d == 0, np.nan, np.where(d == 1, up, 1 - up))
+    p["hit_vs_spy"] = np.where(d == 0, np.nan, np.where(d == 1, beat, 1 - beat))
+    strat = np.where(d == 1, p["realized_return"] - COST, np.where(d == -1, -p["realized_return"] - COST, 0.0))
+    p["excess"] = np.where(d == 0, np.nan, strat - p["spy_return"])
+    return p
+
+
+def _ratio_boot(num: np.ndarray, den: np.ndarray, block: int = BLOCK, n_boot: int = N_BOOT, seed: int = 0):
+    """Point and 95% interval of sum(num)/sum(den) with dates resampled in circular blocks."""
+    k = len(num)
+    point = num.sum() / den.sum() if den.sum() > 0 else np.nan
+    if k < 2 or den.sum() <= 0:
+        return point, np.nan, np.nan
+    rng = np.random.default_rng(seed)
+    b = max(1, min(block, k))
+    nb = int(np.ceil(k / b))
+    starts = rng.integers(0, k, (n_boot, nb))
+    idx = (starts[:, :, None] + np.arange(b)[None, None, :]).reshape(n_boot, -1)[:, :k] % k
+    with np.errstate(invalid="ignore", divide="ignore"):
+        vals = num[idx].sum(axis=1) / den[idx].sum(axis=1)
+    vals = vals[np.isfinite(vals)]
+    return point, float(np.quantile(vals, 0.025)), float(np.quantile(vals, 0.975))
+
+
+def direction_table(scored: pd.DataFrame) -> pd.DataFrame:
+    """Per source: Brier, Brier skill vs always_up on the same rows, hit rates, mean excess; with
+    95% block-bootstrap intervals."""
+    out = []
+    ref = scored[scored["source"] == "always_up"].set_index(["ticker", "as_of"])["brier"]
+    for src, g in scored.groupby("source"):
+        by = g.groupby("as_of")
+        dates = by.size().index
+        n = by.size().to_numpy(float)
+        row = {"source": src, "n": int(len(g)), "n_dates": int(len(dates))}
+        for name, col, active in [("brier", "brier", False), ("brier_vs_spy", "brier_vs_spy", False),
+                                  ("hit_rate", "hit", True), ("hit_vs_spy", "hit_vs_spy", True), ("mean_excess", "excess", True)]:
+            num = by[col].sum(min_count=1).fillna(0).to_numpy(float) if not active else by[col].sum().to_numpy(float)
+            den = by[col].count().to_numpy(float) if active else n
+            row[name], row[f"{name}_lo"], row[f"{name}_hi"] = _ratio_boot(num, den)
+        r = ref.reindex(pd.MultiIndex.from_frame(g[["ticker", "as_of"]])).to_numpy(dtype=float)
+        ok = ~np.isnan(r)
+        if ok.any():
+            gg = g.loc[ok].assign(ref=r[ok]).groupby("as_of")
+            a, b = gg["brier"].sum().to_numpy(float), gg["ref"].sum().to_numpy(float)
+            pt, lo, hi = _ratio_boot(a, b)
+            row["bss_vs_always_up"], row["bss_vs_always_up_lo"], row["bss_vs_always_up_hi"] = 1 - pt, 1 - hi, 1 - lo
+        row["share_active"] = float((g["dir"] != 0).mean())
+        out.append(row)
+    return pd.DataFrame(out)
+
+
+def cross_section_table(scored: pd.DataFrame, sources=("quant_5d", "reversal", "random")) -> pd.DataFrame:
+    rows = []
+    for src in sources:
+        g = scored[scored["source"] == src].rename(columns={})
+        if g.empty:
+            continue
+        ic = rank_ic_by_date(g)
+        qs = quintile_spread_by_date(g)
+        m, lo, hi = block_bootstrap_mean(ic, block=BLOCK, n_boot=N_BOOT)
+        row = {"source": src, "ic_dates": int(len(ic)), "rank_ic": m, "rank_ic_lo": lo, "rank_ic_hi": hi}
+        if not qs.empty:
+            for name, s in [("top_minus_bottom", qs["top"] - qs["bottom"]), ("top_minus_all", qs["top"] - qs["all"])]:
+                row[name], row[f"{name}_lo"], row[f"{name}_hi"] = block_bootstrap_mean(s, block=BLOCK, n_boot=N_BOOT)
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+# ---- trades ------------------------------------------------------------------------------
+
+
+def _next_earn_lookup(data: Data) -> dict[str, np.ndarray]:
+    out = {}
+    for t, evs in data.earnings.items():
+        out[t] = np.array(sorted({pd.Timestamp(e.when.date()) for e in evs}), dtype="datetime64[ns]")
+    return out
+
+
+def simulate_portfolio(data: Data, scored: pd.DataFrame, feats: dict[str, pd.DataFrame], control_seed: int | None = None):
+    """Daily: buy plans from quant_5d (or, with control_seed, random names from the same eligible
+    set, same count, same exits), max 10 positions, sector cap. Returns (trades, daily returns)."""
+    q = scored[scored["source"] == "quant_5d"].copy()
+    earn = _next_earn_lookup(data)
+    flips = {t: set(g.loc[g["prob_up"] < EXIT_PROB, "as_of"]) for t, g in q.groupby("ticker")}
+    exs = {t: excursions(norm_ohlcv(data.hist[t]), feats[t]["atr14"]) for t in feats}
+    ohlc = {t: norm_ohlcv(data.hist[t]) for t in feats}
+    rng = np.random.default_rng(control_seed) if control_seed is not None else None
+    held: dict[str, tuple[float, pd.Timestamp]] = {}  # ticker -> (weight, exit_date)
+    trades = []
+    for d, g in q.groupby("as_of"):
+        held = {t: v for t, v in held.items() if v[1] > d}
+        f_ok = []
+        for r in g.itertuples():
+            f = feats[r.ticker]
+            if d not in f.index:
+                continue
+            row = f.loc[d]
+            if not (np.isfinite(row["sma200"]) and row["close"] > row["sma200"]):
+                continue
+            e = earn.get(r.ticker)
+            if e is not None and len(e):
+                i = np.searchsorted(e, np.datetime64(d), side="right")
+                if i < len(e) and (pd.Timestamp(e[i]) - d).days <= EARNINGS_BLOCK_DAYS:
+                    continue
+            f_ok.append(r)
+        if not f_ok:
+            continue
+        elig = pd.DataFrame([{"ticker": r.ticker, "prob_up": r.prob_up} for r in f_ok])
+        if rng is None:
+            cands = elig[elig["prob_up"] >= BUY_PROB]
+        else:
+            k = int((elig["prob_up"] >= BUY_PROB).sum())
+            cands = elig.sample(n=min(k, len(elig)), random_state=int(rng.integers(0, 2**31))) if k else elig.iloc[0:0]
+            cands = cands.assign(prob_up=rng.random(len(cands)))  # random order for the pick
+        if cands.empty or len(held) >= MAX_POSITIONS:
+            continue
+        plans = {}
+        for t in cands["ticker"]:
+            pl = make_plan(prob_up=max(BUY_PROB, float(elig.loc[elig["ticker"] == t, "prob_up"].iloc[0])),
+                           ohlc=ohlc[t], feat=feats[t], as_of=d.date(), ex=exs[t])
+            if pl.action == "buy" and pl.size_pct:
+                plans[t] = pl
+        if not plans:
+            continue
+        c2 = cands[cands["ticker"].isin(plans)].assign(size_pct=[plans[t].size_pct for t in cands["ticker"] if t in plans])
+        for t in pick_portfolio(c2, {k: v[0] for k, v in held.items()}, U.SECTOR_ETF):
+            pl = plans[t]
+            res = simulate_trade(ohlc[t], d, atr=pl.atr, target_atr=pl.target_atr, stop_atr=pl.stop_atr,
+                                 max_hold=pl.max_hold_days, trail_after_atr=pl.trail_atr,
+                                 flip_dates=None if rng is not None else flips.get(t))
+            if res is None:
+                continue
+            held[t] = (pl.size_pct, res.exit_date)
+            trades.append({"ticker": t, "as_of": d, "cap": U.cap_bucket(t), "weight": pl.size_pct, **res.as_dict()})
+    tr = pd.DataFrame(trades)
+    return tr, daily_returns(tr, ohlc, data.spy.index)
+
+
+def daily_returns(tr: pd.DataFrame, ohlc: dict[str, pd.DataFrame], cal: pd.DatetimeIndex) -> pd.Series:
+    """Mark-to-market portfolio return per session from the trade list (weights fixed at entry;
+    cash earns 0; cost booked on the exit day)."""
+    r = pd.Series(0.0, index=cal[cal >= TEST_START])
+    for x in tr.itertuples():
+        h = ohlc[x.ticker]
+        e, xd = pd.Timestamp(x.entry_date), pd.Timestamp(x.exit_date)
+        seg = h.loc[e:xd]
+        closes = seg["close"].to_numpy(float)
+        rets = np.empty(len(seg))
+        prev = x.entry_px
+        for i in range(len(seg)):
+            px = x.exit_px if i == len(seg) - 1 else closes[i]
+            rets[i] = px / prev - 1.0
+            prev = px
+        rets[-1] -= 0.002
+        r.loc[seg.index] = r.loc[seg.index].to_numpy() + x.weight * rets
+    return r
+
+
+def portfolio_stats(daily: pd.Series, spy: pd.DataFrame, tr: pd.DataFrame) -> dict:
+    spy_r = spy["close"].pct_change().reindex(daily.index).fillna(0)
+    exposure = 0.0
+    if not tr.empty:
+        days = pd.Series(0.0, index=daily.index)
+        for x in tr.itertuples():
+            days.loc[pd.Timestamp(x.entry_date):pd.Timestamp(x.exit_date)] += x.weight
+        exposure = float(days.mean())
+    sharpe = float(daily.mean() / daily.std() * np.sqrt(252)) if daily.std() > 0 else float("nan")
+    return {
+        "cagr": cagr(daily), "max_drawdown": max_drawdown(daily), "sharpe": sharpe, "avg_exposure": exposure,
+        "spy_cagr": cagr(spy_r), "spy_max_drawdown": max_drawdown(spy_r),
+        "spy_same_exposure_cagr": cagr(spy_r * exposure), "spy_same_exposure_max_dd": max_drawdown(spy_r * exposure),
+    }
+
+
+def period_mask(df: pd.DataFrame, col: str = "as_of") -> dict[str, pd.Series]:
+    d = pd.to_datetime(df[col])
+    return {"all": d >= TEST_START, "2017-2021": (d >= TEST_START) & (d < SPLIT), "2022-on": d >= SPLIT}

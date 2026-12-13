@@ -36,6 +36,22 @@ CREATE TABLE IF NOT EXISTS outcomes (
     excess_return   REAL    NOT NULL,
     scored_at       TEXT    NOT NULL DEFAULT (datetime('now'))
 );
+-- v2 (2026-12-13): the simulated result of each quant_5d trade plan with action "buy"
+CREATE TABLE IF NOT EXISTS trade_results (
+    signal_id   INTEGER PRIMARY KEY REFERENCES signals(id),
+    entry_date  TEXT NOT NULL,
+    entry_px    REAL NOT NULL,
+    exit_date   TEXT NOT NULL,
+    exit_px     REAL NOT NULL,
+    exit_reason TEXT NOT NULL,
+    ret         REAL NOT NULL,
+    r_multiple  REAL,
+    spy_ret     REAL,
+    hold_days   INTEGER NOT NULL,
+    mfe         REAL,
+    mae         REAL,
+    scored_at   TEXT NOT NULL DEFAULT (datetime('now'))
+);
 """
 
 # Columns added 2026-12-01 (next-open entry, SPY-relative scoring). Added with ALTER TABLE so
@@ -189,6 +205,31 @@ class Ledger:
             " o.realized_return, o.spy_return, o.excess_return, o.up, o.hit, o.brier, o.beat_spy,"
             " o.brier_vs_spy, o.hit_vs_spy, o.cc_return, o.spy_cc_return, o.scored_at"
             " FROM outcomes o JOIN signals s ON s.id = o.signal_id ORDER BY s.as_of, o.signal_id",
+            self.conn,
+        )
+        df["as_of"] = pd.to_datetime(df["as_of"]).dt.date
+        return df
+
+    # ---- v2 trade results ------------------------------------------------------------------
+
+    def record_trade_result(self, signal_id: int, res: dict) -> None:
+        """First write wins. `res` holds the trade_results columns (see v2.trades.TradeResult)."""
+        self.conn.execute(
+            "INSERT OR IGNORE INTO trade_results (signal_id, entry_date, entry_px, exit_date, exit_px,"
+            " exit_reason, ret, r_multiple, spy_ret, hold_days, mfe, mae) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (signal_id, res["entry_date"], res["entry_px"], res["exit_date"], res["exit_px"], res["exit_reason"],
+             res["ret"], res.get("r_multiple"), res.get("spy_ret"), res["hold_days"], res.get("mfe"), res.get("mae")),
+        )
+        self.conn.commit()
+
+    def list_trade_results(self) -> pd.DataFrame:
+        """Columns: signal_id, ticker, as_of, source, prob_up, entry_date, entry_px, exit_date,
+        exit_px, exit_reason (target|stop|trail|time|flip), ret (after cost), r_multiple, spy_ret,
+        hold_days, mfe, mae (both in ATR), scored_at."""
+        df = pd.read_sql_query(
+            "SELECT t.signal_id, s.ticker, s.as_of, s.source, s.prob_up, t.entry_date, t.entry_px, t.exit_date,"
+            " t.exit_px, t.exit_reason, t.ret, t.r_multiple, t.spy_ret, t.hold_days, t.mfe, t.mae, t.scored_at"
+            " FROM trade_results t JOIN signals s ON s.id = t.signal_id ORDER BY s.as_of, t.signal_id",
             self.conn,
         )
         df["as_of"] = pd.to_datetime(df["as_of"]).dt.date
