@@ -8,6 +8,10 @@ on:
         description: "Comma-separated tickers (empty = the full 70-name v2 universe)"
         type: string
         default: ""
+      snapshot_run:
+        description: "Rerun on the saved data of an earlier run (folder name under runs/ on backtest-results, e.g. 20261213T0800Z); empty = download fresh data"
+        type: string
+        default: ""
   push:
     branches: [claude/project-thread-nso4go]
     paths:
@@ -31,8 +35,19 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e ./repo
+      - name: Get saved data snapshot
+        if: ${{ inputs.snapshot_run != '' }}
+        env:
+          RUN: ${{ inputs.snapshot_run }}
+        run: |
+          git -C repo fetch --depth 1 origin backtest-results
+          mkdir -p snap
+          git -C repo archive FETCH_HEAD "runs/$RUN/data_snapshot" | tar -x -C snap
+          echo "SNAP=snap/runs/$RUN/data_snapshot" >> "$GITHUB_ENV"
       - name: Backtest
-        run: python repo/scripts/backtest_v2.py --out out --tickers "${{ inputs.tickers }}"
+        env:
+          TICKERS: ${{ inputs.tickers }}
+        run: python repo/scripts/backtest_v2.py --out out --tickers "$TICKERS" ${SNAP:+--data "$SNAP"}
       - name: Save to backtest-results
         working-directory: repo
         run: |

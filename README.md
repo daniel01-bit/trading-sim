@@ -19,7 +19,7 @@ trading-sim merges two earlier experiments into one project with one question:
 | Stage | Collecting forward data until the 3-month review (~8 Mar 2027). Source count frozen until then |
 | Forward data (to 11 Dec) | 11 trading days, 1,604 signals on `collected-data`: quant 330, random 330, always_up 330, reversal 300, news_split 240, council 37, combined 37. The v2 sources (below) start recording from the 14 Dec run |
 | Scored | 804 signals from 6 dates (27 Nov - 4 Dec). Far too few for any verdict: the intervals are wide and 30 stocks on one day are close to one bet |
-| v2 backtest verdict | **No edge** for `quant_5d`, `earnings_drift`, `follow_spy`. `reversal` has a real cross-sectional signal (rank IC +0.016, passes Holm over 32 tests) but is **not** profitable long-only after a realistic 0.3% per side cost (-0.51% per 5 days vs the universe). The 10-stock trade book made 4.3% a year vs 10.2% for SPY at the same exposure. Reports: [first run](docs/backtests/2026-12-13-v2-walk-forward.md), [review rerun](docs/backtests/2026-12-13b-v2-review.md) |
+| v2 backtest verdict | **No edge** for `quant_5d`, `earnings_drift`, `follow_spy`. `reversal` has a real cross-sectional signal (rank IC +0.016, passes Holm over 32 tests) but is **not** profitable long-only after a realistic 0.3% per side cost (-0.51% per 5 days vs the universe). The 10-stock trade book made 3.6% a year vs 10.2% for SPY at the same exposure, in the middle of 20 random-name controls (1.6% to 8.6%). Reports: [first run](docs/backtests/2026-12-13-v2-walk-forward.md), [review rerun](docs/backtests/2026-12-13b-v2-review.md), [20-seed control, hashed data](docs/backtests/2026-12-13c-v2-20-seed-control.md) |
 | Only rule that met its bar | `spy_vol_target` (hold SPY, scale to 15% vol): higher Sharpe than SPY in all three periods, but only just after 2022, and lower CAGR. A risk-control result, not a return edge. `spy_sma200` failed |
 | Bug fixed 13 Dec | Excess return for DOWN signals was measured against long SPY, double-counting a falling market (quant DOWN +5.8% -> +1.7%). Now vs short SPY; old values kept in `excess_return_v1`. See [docs/strategies-tried.md](docs/strategies-tried.md) |
 | Tests | ~107 `pytest` tests (CI: Ubuntu 3.11/3.12, Windows 3.12). LLM calls are mocked |
@@ -153,3 +153,9 @@ python scripts/daily_run.py --no-council                  # quant only
 ```
 
 The scheduled run needs the repository secret `GEMINI_API_KEY`. Without it, only quant signals are recorded.
+
+### Merging: wait for green CI
+
+Merge a pull request only after all three CI checks (`test (ubuntu-latest, 3.11)`, `test (ubuntu-latest, 3.12)`, `test (windows-latest, 3.12)`) are green. Two hotfixes on 2026-12-13 (a Python 3.11 f-string, a stale Streamlit module) came from merging within minutes of opening. To make GitHub enforce it: Settings -> Branches -> Add branch protection rule for `main` -> "Require status checks to pass before merging" -> pick the three checks above -> also tick "Do not allow bypassing the above settings".
+
+Backtests are reproducible: each run on the `backtest-results` branch has a `data_snapshot/` and a dataset sha256 in its report. Rerun with `python scripts/backtest_v2.py --data runs/<run>/data_snapshot`, or the backtest workflow's `snapshot_run` input.

@@ -27,7 +27,7 @@ signals, or (c) both, over 5 trading days to 3 months?
 | Idea | Result |
 | --- | --- |
 | `quant_5d`: logistic model on ~25 price features | Brier no better than always_up; rank IC -0.002 (Holm p = 1). Its most confident days did rise more often, but the whole market rose those days: market timing, not stock picking |
-| Trade plans (ATR targets and stops, 10-session hold) | 4.3% a year, max drawdown -26%, vs 10.2% for SPY at the same 71% exposure. Random names with the same exits did as well (4.4%) |
+| Trade plans (ATR targets and stops, 10-session hold) | 3.6% a year, max drawdown -26%, vs 10.2% for SPY at the same 71% exposure. 20 random-name controls with the same exits: median 4.2%, range 1.6% to 8.6%; 11 of 20 did at least as well |
 | Same plans with a 60-session hold | Average hold only rose from 6.0 to 7.4 sessions because stops and targets still end most trades first. 5.6% a year vs 7.1% for random names and 10.4% for SPY at the same exposure |
 | `earnings_drift` (follow the earnings reaction, mid caps included) | Mean excess +0.06% per 5 days, interval spans 0; probabilities too extreme |
 | `spy_sma200` (SPY above its 200-day average, else cash) | Lower Sharpe than buy-and-hold in every period tested; whipsaws |
@@ -56,7 +56,9 @@ signals, or (c) both, over 5 trading days to 3 months?
 
 - Survivorship bias: the backtest uses today's names, which flatters long-only results.
 - One random-control run moved from 2.8% to 4.4% a year between two data pulls, so a single
-  control run is noisy; neither run favoured the model.
+  control run is noisy. The control now runs with 20 seeds (range 1.6% to 8.6% a year) and each
+  run saves and hashes its data, so a rerun gives the same numbers
+  (docs/backtests/2026-12-13c-v2-20-seed-control.md).
 - A scoring bug was found and fixed on 13 Dec: short signals were compared with long SPY, so a
   falling market was credited twice. Old values are kept for audit.
 - The news sources (council, news_event) have only days of forward data. Their verdict waits for

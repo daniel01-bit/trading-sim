@@ -29,22 +29,7 @@ def ci(row, k, pct=False, d=3):
     return f"{fmt(row.get(k), pct, d)} [{fmt(row.get(k + '_lo'), pct, d)}, {fmt(row.get(k + '_hi'), pct, d)}]"
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="backtest_out")
-    ap.add_argument("--tickers", default="")
-    ap.add_argument("--start", default="2014-01-01")
-    args = ap.parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
-
-    from trading_sim.v2 import backtest as B
-    from trading_sim.v2 import collect
-    from trading_sim.v2 import universe as U
-    from trading_sim.v2.trades import trade_summary
-
-    t0 = time.time()
+def fetch_all(args, collect, U, B):
     tickers = [t.strip().upper() for t in args.tickers.split(",") if t.strip()] or U.all_tickers()
     hist, missing = {}, []
     for t in tickers:
@@ -60,15 +45,72 @@ def main() -> int:
             sectors[e] = collect.fetch_history(e, args.start)["close"]
         except Exception as exc:
             missing.append(f"{e} ({exc})")
-    earnings, no_earn = {}, []
+    earnings = {}
     for t in hist:
         try:
             earnings[t] = collect.to_events(t, collect.fetch_earnings(t, limit=100))
         except Exception as exc:
-            no_earn.append(t)
             logging.warning("earnings %s: %s", t, exc)
+    extra = {"SPY_LONG": collect.fetch_history("SPY", "1993-01-01")}
     data = B.Data(hist=hist, spy=spy, vix=vix, sectors=sectors, earnings={k: v for k, v in earnings.items() if v})
-    logging.info("data loaded in %.0fs", time.time() - t0)
+    return data, extra, missing
+
+
+def control_lines(cmp, label, seeds):
+    pct = {"cagr", "max_drawdown", "mean_ret"}
+    out = [f"**quant vs {label}** ({len(seeds)} seeds, {seeds[0]}-{seeds[-1]}):", "",
+           "| metric | quant | control median | control 10th-90th pct | control min-max | seeds >= quant |",
+           "| --- | --- | --- | --- | --- | --- |"]
+    for r in cmp.to_dict("records"):
+        p, d = r["metric"] in pct, (0 if r["metric"] == "n_trades" else 3)
+        f = (lambda x: f"{x:.0f}") if r["metric"] == "n_trades" else (lambda x: fmt(x, p, d))
+        out.append(f"| {r['metric']} | {f(r['quant'])} | {f(r['median'])} | {f(r['p10'])} to {f(r['p90'])} "
+                   f"| {f(r['min'])} to {f(r['max'])} | {r['seeds_at_least_quant']} of {r['seeds']} |")
+    out += ["", "For max_drawdown, '>= quant' means as shallow or shallower.", ""]
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="backtest_out")
+    ap.add_argument("--tickers", default="")
+    ap.add_argument("--start", default="2014-01-01")
+    ap.add_argument("--data", default="", help="rerun from a saved data_snapshot folder instead of downloading")
+    ap.add_argument("--end", default="", help="drop data after this date (YYYY-MM-DD)")
+    args = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    from trading_sim.v2 import backtest as B
+    from trading_sim.v2 import collect
+    from trading_sim.v2 import universe as U
+    from trading_sim.v2.trades import trade_summary
+
+    t0 = time.time()
+    if args.data:
+        data, extra = B.load_snapshot(args.data, extra_names=("SPY_LONG",))
+        missing, source = [], f"snapshot {args.data}"
+    else:
+        data, extra, missing = fetch_all(args, collect, U, B)
+        source = "yfinance (fresh download)"
+    if args.end:
+        end = pd.Timestamp(args.end)
+        cut = lambda x: x.loc[:end]  # noqa: E731
+        data = B.Data(hist={k: cut(v) for k, v in data.hist.items()}, spy=cut(data.spy), vix=cut(data.vix),
+                      sectors={k: cut(v) for k, v in data.sectors.items()},
+                      earnings={k: [e for e in v if pd.Timestamp(e.when.date()) <= end] for k, v in data.earnings.items()})
+        extra = {k: cut(v) for k, v in extra.items()}
+    # Always run from the saved snapshot, so a later `--data <this run>/data_snapshot` sees the
+    # very same numbers (prices rounded to 6 decimals in both cases).
+    B.save_snapshot(data, out / "data_snapshot", extra)
+    data, extra = B.load_snapshot(out / "data_snapshot", extra_names=("SPY_LONG",))
+    fp = B.dataset_fingerprint(data, extra)
+    import yfinance
+    fp.update({"source": source, "yfinance": getattr(yfinance, "__version__", "?"), "end": args.end or None})
+    (out / "data_manifest.json").write_text(json.dumps(fp, indent=1), encoding="utf-8")
+    hist, spy = data.hist, data.spy
+    logging.info("data loaded in %.0fs, sha256 %s", time.time() - t0, fp["sha256"])
 
     preds, feats = B.predictions(data)
     scored = B.add_scores(preds)
@@ -76,6 +118,8 @@ def main() -> int:
 
     lines = ["# v2 walk-forward backtest (with the 2026-12-13 review follow-ups)", "",
              f"Run {pd.Timestamp.now('UTC'):%Y-%m-%d %H:%M} UTC. Rules: docs/v2-design.md (fixed before this run).",
+             f"Data: {fp['source']}, last date {fp['last_date']}, **dataset sha256 `{fp['sha256']}`** "
+             f"(per-series hashes in data_manifest.json; rerun with `--data <run>/data_snapshot` for the same numbers).",
              f"Tickers with data: {len(hist)} ({sum(U.cap_bucket(t) == 'large' for t in hist)} large, "
              f"{sum(U.cap_bucket(t) == 'mid' for t in hist)} mid). Missing: {', '.join(missing) or 'none'}.",
              f"Earnings dates found for {len(data.earnings)} tickers (earliest "
@@ -111,9 +155,9 @@ def main() -> int:
             lines.append("")
 
     lines += ["## Trades (planner + triple barrier, 0.2% round trip, max 10 positions)", ""]
-    for label, seed in [("quant_5d", None), ("control: random names, same rules", 7)]:
+    for label, seed in [("quant_5d", None)]:
         tr, daily = B.simulate_portfolio(data, scored, feats, control_seed=seed)
-        name = "quant" if seed is None else "control"
+        name = "quant"
         tr.to_csv(out / f"trades_{name}.csv", index=False)
         daily.to_csv(out / f"daily_{name}.csv")
         ps = B.portfolio_stats(daily, spy, tr)
@@ -135,6 +179,16 @@ def main() -> int:
                   f"SPY buy-and-hold: CAGR {fmt(ps['spy_cagr'], True)}, max drawdown {fmt(ps['spy_max_drawdown'], True)}; "
                   f"SPY at the same average exposure: CAGR {fmt(ps['spy_same_exposure_cagr'], True)}, "
                   f"max drawdown {fmt(ps['spy_same_exposure_max_dd'], True)}.", ""]
+
+    ctl = B.control_distribution(data, scored, feats)
+    ctl.to_csv(out / "control_seeds.csv", index=False)
+    q_ts = trade_summary(tr)
+    q_all = {**ps, "expectancy_r": q_ts.get("expectancy_r"), "mean_ret": q_ts.get("mean_ret"), "n_trades": q_ts.get("n", 0)}
+    cmp = B.compare_to_controls(q_all, ctl)
+    cmp.to_csv(out / "control_compare.csv", index=False)
+    summary["trades/control_seeds"] = {"per_seed": ctl.to_dict("records"), "compare": cmp.to_dict("records")}
+    lines += ["### control: random names from the same eligible set, same count, same exits", ""]
+    lines += control_lines(cmp, "random-name control", B.CONTROL_SEEDS)
 
     # ---- review follow-ups (docs/v2-design.md s.9) ----
     all_all = scored[B.period_mask(scored)["all"]]
@@ -161,22 +215,26 @@ def main() -> int:
     lines.append("")
 
     lines += ["## quant_5d_hold60 (time stop 60 sessions instead of 10)", ""]
-    for label, seed in [("quant_5d_hold60", None), ("control: random names, 60 sessions", 7)]:
-        tr, daily = B.simulate_portfolio(data, scored, feats, control_seed=seed, max_hold=B.HOLD60)
-        name = "hold60" if seed is None else "hold60_control"
-        tr.to_csv(out / f"trades_{name}.csv", index=False)
-        ps = B.portfolio_stats(daily, spy, tr)
-        s_all = trade_summary(tr)
-        summary[f"trades/{name}"] = {"portfolio": ps, "trades": s_all}
-        lines.append(f"- **{label}:** {s_all.get('n', 0)} trades, expectancy {fmt(s_all.get('expectancy_r'))} R, "
-                     f"mean {fmt(s_all.get('mean_ret'), True)}, win {fmt(s_all.get('win_rate'), True, 2)}, "
-                     f"hold {s_all.get('avg_hold_days', float('nan')):.1f} sessions. Book: CAGR {fmt(ps['cagr'], True)}, "
-                     f"max DD {fmt(ps['max_drawdown'], True)}, Sharpe {fmt(ps['sharpe'], d=2)}, exposure "
-                     f"{fmt(ps['avg_exposure'], True)}; SPY at the same exposure: CAGR {fmt(ps['spy_same_exposure_cagr'], True)}, "
-                     f"max DD {fmt(ps['spy_same_exposure_max_dd'], True)}.")
+    tr, daily = B.simulate_portfolio(data, scored, feats, max_hold=B.HOLD60)
+    tr.to_csv(out / "trades_hold60.csv", index=False)
+    ps = B.portfolio_stats(daily, spy, tr)
+    s_all = trade_summary(tr)
+    summary["trades/hold60"] = {"portfolio": ps, "trades": s_all}
+    lines.append(f"- **quant_5d_hold60:** {s_all.get('n', 0)} trades, expectancy {fmt(s_all.get('expectancy_r'))} R, "
+                 f"mean {fmt(s_all.get('mean_ret'), True)}, win {fmt(s_all.get('win_rate'), True, 2)}, "
+                 f"hold {s_all.get('avg_hold_days', float('nan')):.1f} sessions. Book: CAGR {fmt(ps['cagr'], True)}, "
+                 f"max DD {fmt(ps['max_drawdown'], True)}, Sharpe {fmt(ps['sharpe'], d=2)}, exposure "
+                 f"{fmt(ps['avg_exposure'], True)}; SPY at the same exposure: CAGR {fmt(ps['spy_same_exposure_cagr'], True)}, "
+                 f"max DD {fmt(ps['spy_same_exposure_max_dd'], True)}.")
     lines.append("")
+    ctl60 = B.control_distribution(data, scored, feats, max_hold=B.HOLD60)
+    ctl60.to_csv(out / "control_seeds_hold60.csv", index=False)
+    q60 = {**ps, "expectancy_r": s_all.get("expectancy_r"), "mean_ret": s_all.get("mean_ret"), "n_trades": s_all.get("n", 0)}
+    cmp60 = B.compare_to_controls(q60, ctl60)
+    summary["trades/hold60_control_seeds"] = {"per_seed": ctl60.to_dict("records"), "compare": cmp60.to_dict("records")}
+    lines += control_lines(cmp60, "random-name control, 60 sessions", B.CONTROL_SEEDS)
 
-    spy_long = collect.fetch_history("SPY", "1993-01-01")
+    spy_long = extra["SPY_LONG"]
     lines += ["## SPY overlays (cash at 0%, 0.3% per side on every change)", "",
               "| rule | period | CAGR | max DD | vol | Sharpe | SPY CAGR | SPY max DD | SPY vol | SPY Sharpe |",
               "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]

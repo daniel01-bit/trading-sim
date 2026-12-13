@@ -19,7 +19,7 @@ trading-sim รวมสองโปรเจกต์ทดลองเดิ�
 | ขั้น | เก็บข้อมูลจริงต่อจนถึงรอบรีวิว 3 เดือน (~8 มี.ค. 2027) ไม่เพิ่ม source ใหม่จนถึงตอนนั้น |
 | ข้อมูลจริง (ถึง 11 ธ.ค.) | 11 วันทำการ 1,604 สัญญาณบน `collected-data`: quant 330, random 330, always_up 330, reversal 300, news_split 240, council 37, combined 37 ส่วน v2 เริ่มบันทึกตั้งแต่รอบ 14 ธ.ค. |
 | ให้คะแนนแล้ว | 804 สัญญาณจาก 6 วัน (27 พ.ย. - 4 ธ.ค.) น้อยเกินกว่าจะสรุปอะไรได้ |
-| ผล backtest v2 | **ไม่มี edge** สำหรับ `quant_5d`, `earnings_drift`, `follow_spy` ส่วน `reversal` มีสัญญาณจริงในการจัดอันดับหุ้น (rank IC +0.016 ผ่าน Holm 32 การทดสอบ) แต่ **ไม่ทำกำไร** ถ้าซื้ออย่างเดียวหลังหักต้นทุนจริง 0.3% ต่อข้าง (-0.51% ต่อ 5 วันเทียบทั้งกลุ่ม) พอร์ตเทรด 10 ตัวได้ปีละ 4.3% เทียบ SPY ที่สัดส่วนลงทุนเท่ากัน 10.2% รายงาน: [รอบแรก](docs/backtests/2026-12-13-v2-walk-forward.md), [รอบหลังรีวิว](docs/backtests/2026-12-13b-v2-review.md) |
+| ผล backtest v2 | **ไม่มี edge** สำหรับ `quant_5d`, `earnings_drift`, `follow_spy` ส่วน `reversal` มีสัญญาณจริงในการจัดอันดับหุ้น (rank IC +0.016 ผ่าน Holm 32 การทดสอบ) แต่ **ไม่ทำกำไร** ถ้าซื้ออย่างเดียวหลังหักต้นทุนจริง 0.3% ต่อข้าง (-0.51% ต่อ 5 วันเทียบทั้งกลุ่ม) พอร์ตเทรด 10 ตัวได้ปีละ 3.6% เทียบ SPY ที่สัดส่วนลงทุนเท่ากัน 10.2% อยู่กลางกลุ่มควบคุมสุ่ม 20 seed (1.6% ถึง 8.6%) รายงาน: [รอบแรก](docs/backtests/2026-12-13-v2-walk-forward.md), [รอบหลังรีวิว](docs/backtests/2026-12-13b-v2-review.md), [control 20 seed + hash ข้อมูล](docs/backtests/2026-12-13c-v2-20-seed-control.md) |
 | กติกาเดียวที่ผ่านเกณฑ์ | `spy_vol_target` (ถือ SPY ปรับสัดส่วนให้ความผันผวน 15%) Sharpe สูงกว่า SPY ทั้ง 3 ช่วง แต่หลังปี 2022 ชนะแค่นิดเดียว และ CAGR ต่ำกว่า เป็นการคุมความเสี่ยง ไม่ใช่ทำกำไรเพิ่ม ส่วน `spy_sma200` ไม่ผ่าน |
 | บั๊กที่แก้ 13 ธ.ค. | excess return ของสัญญาณขาลงเคยเทียบกับการถือ SPY ทำให้ตลาดลงถูกนับซ้ำสองครั้ง (quant ขาลง +5.8% -> +1.7%) ตอนนี้เทียบกับการ short SPY ค่าเก่าเก็บไว้ใน `excess_return_v1` |
 | เทสต์ | ~107 `pytest` (CI: Ubuntu 3.11/3.12, Windows 3.12) การเรียก LLM ใช้ของจำลอง |
@@ -153,3 +153,9 @@ python scripts/daily_run.py --no-council                  # quant อย่า�
 ```
 
 ตัวรันตามเวลาต้องใส่ repository secret ชื่อ `GEMINI_API_KEY` ถ้าไม่มีจะบันทึกแค่สัญญาณ quant
+
+### การ merge: รอ CI เขียวก่อน
+
+merge pull request ได้ก็ต่อเมื่อ CI ทั้ง 3 ตัว (`test (ubuntu-latest, 3.11)`, `test (ubuntu-latest, 3.12)`, `test (windows-latest, 3.12)`) ผ่านเป็นสีเขียวแล้วเท่านั้น วันที่ 2026-12-13 มี hotfix 2 ครั้ง (f-string ที่ Python 3.11 อ่านไม่ได้, module ค้างบน Streamlit) เพราะ merge ภายในไม่กี่นาทีหลังเปิด PR ถ้าจะให้ GitHub บังคับเอง: Settings -> Branches -> Add branch protection rule ให้ `main` -> ติ๊ก "Require status checks to pass before merging" -> เลือก check ทั้ง 3 ตัวข้างบน -> ติ๊ก "Do not allow bypassing the above settings" ด้วย
+
+backtest รันซ้ำได้ผลเดิม: แต่ละรอบใน branch `backtest-results` มีโฟลเดอร์ `data_snapshot/` และ sha256 ของชุดข้อมูลในรายงาน รันซ้ำด้วย `python scripts/backtest_v2.py --data runs/<run>/data_snapshot` หรือช่อง `snapshot_run` ของ backtest workflow

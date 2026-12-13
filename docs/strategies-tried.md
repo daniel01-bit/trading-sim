@@ -45,6 +45,8 @@ Ordered by expected value for this project. Each needs its own row above before 
 
 - **2026-12-13, short-side excess return.** `excess_return` compared DOWN signals with long SPY, so when SPY fell a short got SPY's fall credited twice. Now a DOWN signal is compared with short SPY. Old values are kept in `outcomes.excess_return_v1`; existing DOWN rows were re-scored once. On the collected ledger: quant DOWN mean excess +5.8% -> +1.7%, reversal +6.5% -> +1.7%. The same fix applies to the v2 backtest's mean excess column; the 2026-12-13 report keeps the old numbers and says so.
 
+- **2026-12-13, reproducibility (reporting, not a rule change).** The two 2026-12-13 backtest runs gave different numbers (quant book CAGR 3.7% then 4.3%; control 2.8% then 4.4%) because each run downloaded fresh yfinance data (adjusted prices and earnings dates get revised) and the random control used one seed. From now on each run saves and hashes its data, and the control is run with 20 seeds and reported as a range (docs/v2-design.md s.10). No source is added, so the source count stays 16.
+
 ## Multiple testing
 
 16 sources have been tried so far (baselines not counted; `quant` counts 3 because it picks 1 of 3 strategies daily; legacy `buy_hold` and council v1 count 1 each). With two tests per source (rank IC > 0, Brier better than always_up) that is 32 tests. The backtest report applies Holm's correction over 32 tests; a source "passes" only if its Holm-adjusted p is below 0.05. `news_event` also has ~13 hand-set constants (7 half-lives, the 1.5 / 1.25 / 0.5 / 0.3 multipliers, tier weights, scale) that cannot be backtested. They are frozen as researcher choices (docs/v2-design.md s.3) and are another reason to demand more of it than of a one-parameter rule.

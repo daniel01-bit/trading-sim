@@ -461,3 +461,57 @@ def test_long_only_net_subtracts_round_trip():
 def test_backtest_short_excess_uses_short_spy():
     p = pd.DataFrame({"prob_up": [0.3], "realized_return": [-0.04], "spy_return": [-0.04]})
     assert B.add_scores(p)["excess"].iloc[0] == pytest.approx(-B.COST)
+
+
+# ---- second review (docs/v2-design.md s.10): 20-seed control, dataset hash + snapshot ----
+
+def _small_data():
+    from datetime import datetime
+    from trading_sim.v2.earnings import EarningsEvent
+    spy, hist, vix = _universe()
+    t0 = next(iter(hist))
+    earn = {t0: [EarningsEvent(t0, datetime(2018, 1, 25, 0, 0), 1.0, 1.1, 10.0),
+                 EarningsEvent(t0, datetime.fromisoformat("2019-04-25T16:00:00-04:00"), None, None, None)]}
+    sectors = {U.SECTOR_ETFS[0]: spy["close"] * 0.5}
+    return B.Data(hist=hist, spy=spy, vix=vix, sectors=sectors, earnings=earn)
+
+
+def test_snapshot_round_trip_keeps_the_hash(tmp_path):
+    data = _small_data()
+    extra = {"SPY_LONG": data.spy}
+    B.save_snapshot(data, tmp_path / "snap", extra)
+    d1, x1 = B.load_snapshot(tmp_path / "snap", extra_names=("SPY_LONG",))
+    fp1 = B.dataset_fingerprint(d1, x1)
+    B.save_snapshot(d1, tmp_path / "snap2", x1)
+    d2, x2 = B.load_snapshot(tmp_path / "snap2", extra_names=("SPY_LONG",))
+    assert B.dataset_fingerprint(d2, x2) == fp1
+    assert set(d1.hist) == set(data.hist) and set(d1.sectors) == set(data.sectors) and set(x1) == {"SPY_LONG"}
+    assert [e.when for e in d1.earnings[next(iter(data.earnings))]] == [e.when for e in next(iter(data.earnings.values()))]
+    # the rounded snapshot equals the raw data to 6 decimals, so the hash of raw data matches too
+    assert B.dataset_fingerprint(data, extra)["sha256"] == fp1["sha256"]
+
+
+def test_hash_changes_when_one_price_changes():
+    data = _small_data()
+    fp = B.dataset_fingerprint(data)
+    t = next(iter(data.hist))
+    data.hist[t].iloc[500, data.hist[t].columns.get_loc("close")] += 0.01
+    fp2 = B.dataset_fingerprint(data)
+    assert fp2["sha256"] != fp["sha256"]
+    assert [k for k in fp["series"] if fp["series"][k] != fp2["series"][k]] == [t]
+
+
+def test_control_distribution_and_compare():
+    data = _small_data()
+    preds, feats = B.predictions(data)
+    sc = B.add_scores(preds)
+    ctl = B.control_distribution(data, sc, feats, seeds=(1, 2, 3))
+    assert list(ctl["seed"]) == [1, 2, 3]
+    again = B.control_distribution(data, sc, feats, seeds=(2,))
+    assert again.iloc[0]["cagr"] == pytest.approx(ctl.iloc[1]["cagr"])  # a seed always gives the same control
+    cmp = B.compare_to_controls({"cagr": 1.0, "sharpe": -99.0, "max_drawdown": 0.0, "expectancy_r": 0.0,
+                                 "mean_ret": 0.0, "n_trades": 0}, ctl)
+    row = cmp.set_index("metric")
+    assert row.loc["cagr", "seeds_at_least_quant"] == 0      # nobody reaches 100% a year
+    assert row.loc["sharpe", "seeds_at_least_quant"] == 3
+    assert row.loc["cagr", "p10"] <= row.loc["cagr", "median"] <= row.loc["cagr", "p90"]
