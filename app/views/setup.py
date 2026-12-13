@@ -43,7 +43,7 @@ for k in KEYS:
                                else "○ " + t("not set", "ยังไม่ตั้ง")),
         t("Get it", "ขอได้ที่"): k.get_url,
     })
-st.dataframe(rows, hide_index=True, use_container_width=True,
+st.dataframe(rows, hide_index=True, width="stretch",
              column_config={t("Get it", "ขอได้ที่"): st.column_config.LinkColumn()})
 
 # ---- where to put keys ------------------------------------------------------------------

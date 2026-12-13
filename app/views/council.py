@@ -6,11 +6,11 @@ from __future__ import annotations
 import streamlit as st
 
 from app import council_run as cr
-from app import picker, runs, theme
+from app import actions, picker, runs, theme
 from app.translate import council_texts, prefetch, th
 from app.i18n import lang, tr
 from app.views.common import bar_color, ctx, fmt_date, price_chart
-from app.views.keys_panel import current as current_key
+from app.views.keys_panel import api_key_panel, current as current_key
 
 ss = st.session_state
 
@@ -20,8 +20,8 @@ def t(en: str, th: str) -> str:
 
 
 def card_for(ticker: str, prob: float, conf: float, votes: list | None, meta_line: str) -> str:
-    action, why = cr.recommend(prob, conf, votes)
-    return theme.action_card(ticker, action, tr(action), tr(f"why_{why}"), meta_line)
+    action, why = actions.decide("council", prob, conf, votes)
+    return theme.action_card(ticker, action, actions.label(action), actions.why(why), meta_line)
 
 
 def run_card(doc: dict) -> str:
@@ -39,6 +39,22 @@ def add_ticker(sym: str) -> None:
     if sym not in sel and len(sel) < cr.MAX_TICKERS:
         ss["picked"] = sel + [sym]
 
+
+# ---- 0. latest scored daily council, always visible -----------------------------------------------------
+_c0 = ctx()
+_daily = _c0["signals"][_c0["signals"]["source"] == "council"] if not _c0["signals"].empty else _c0["signals"]
+if not _daily.empty:
+    _last = _daily["as_of"].max()
+    with st.container(key="sheet_latest_council"):
+        theme.sheet_head(t("Latest daily council", "Council รอบล่าสุด"), fmt_date(_last, year=True))
+        _cards = []
+        for r in _daily[_daily["as_of"] == _last].sort_values("prob_up", ascending=False).itertuples():
+            _m = r.meta if isinstance(r.meta, dict) else {}
+            _cards.append(card_for(r.ticker, float(r.prob_up), float(r.confidence), _m.get("votes"),
+                                   f"prob {r.prob_up:.2f}, conf {r.confidence:.2f}"))
+        theme.action_cards(_cards)
+        st.caption(t("Votes, headlines and the debate are under Daily council below.",
+                     "ดูโหวต ข่าว และสรุปการดีเบตได้ที่ส่วน Council รอบรายวัน ด้านล่าง"))
 
 # ---- 1. run the council ---------------------------------------------------------------------
 with st.container(key="sheet_run"):
@@ -86,10 +102,9 @@ with st.container(key="sheet_run"):
     tickers = cr.parse_tickers(",".join(ss.get("picked") or []))
     with a:
         go = st.button(t("Run council", "รัน Council") + (f" ({len(tickers)})" if tickers else ""), type="primary",
-                       icon=":material/play_arrow:", use_container_width=True, key="run_go",
+                       icon=":material/play_arrow:", width="stretch", key="run_go",
                        disabled=busy or not tickers or not key["ready"])
-    if not key["ready"]:
-        st.caption("🔑 " + t("Put an API key in the sidebar (API key) first.", "ใส่ API key ที่แถบด้านซ้าย (API key) ก่อน"))
+    api_key_panel()
     if go and tickers and key["ready"] and not busy:
         ss["job_id"] = runs.start(key["provider"], key["model"], key["key"], tickers, int(rounds),
                                   base_url=key["base_url"])
@@ -158,7 +173,7 @@ with h_title:
 with h_btn:
     lbl = t("Hide", "ซ่อน") if show_daily else t("Show", "แสดง")
     ico = ":material/expand_less:" if show_daily else ":material/expand_more:"
-    if st.button(lbl, icon=ico, key="daily_council_toggle", use_container_width=True):
+    if st.button(lbl, icon=ico, key="daily_council_toggle", width="stretch"):
         ss["show_daily_council"] = not show_daily
         st.rerun()
 if not show_daily:
@@ -186,8 +201,8 @@ with st.container(key="hero_council"):
     usage_txt = f" · {usage.get('calls', 0)} {tr('llm_calls')} · {tok:,} {tr('tokens')}" if usage else ""
     action, _why = cr.recommend(float(row["prob_up"]), float(row["confidence"]), votes)
     with big:
-        theme.hero_number(tr("council_prob"), f"{action} · {row['prob_up']:.2f}",
-                          f"{tr(action)} · {tr(row['direction'])} · conf {row['confidence']:.2f}{usage_txt}")
+        theme.hero_number(tr("council_prob"), actions.chip(action, float(row["prob_up"])),
+                          f"{tr(row['direction'])}, conf {row['confidence']:.2f}{usage_txt}")
     if votes:
         probs = [float(v.get("prob_up", 0.5)) for v in votes]
         strongest = max(range(len(probs)), key=lambda i: abs(probs[i] - 0.5))
