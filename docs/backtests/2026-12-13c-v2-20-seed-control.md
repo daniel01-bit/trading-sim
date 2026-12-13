@@ -45,3 +45,9 @@ SPY at the same average exposure: CAGR 10.2% (10-session), 10.4% (hold60).
 - The hold60 variant is also inside the control range, below its median.
 - Everything else in the report is consistent with run 2: quant_5d rank IC -0.002 (Holm p 1.0);
   reversal rank IC +0.016 still passes Holm (p 0.016) but is not profitable long-only after costs.
+
+## Reproducibility check
+
+Run `20261213T0829Z` reran on this run's saved data (`snapshot_run=20261213T0755Z`): same dataset
+sha256, and report.md, predictions.csv.gz and control_seeds.csv are byte-identical (apart from the
+run time line).
