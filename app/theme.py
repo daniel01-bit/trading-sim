@@ -54,11 +54,11 @@ class Palette:
 # (jade = buy/up, steel blue = hold, brass = wait, lacquer red = sell/down). No decoration beyond those.
 LIGHT = Palette(
     name="light", PAPER="#E9EDEB", PAPER_ALT="#DFE5E2", SURFACE="#FAFBFA", INK="#13212B",
-    INK_MUTED="#5B6871", RULE="#DCE2DF", NAVY="#2E5A88", FOREST="#0F7B5F", OCHRE="#93700F",
-    OXBLOOD="#B3342B", SLATE="#6F7C85", FOREST_BG="#DDEFE7", OCHRE_BG="#F2EAD2", OXBLOOD_BG="#F6E1DE",
+    INK_MUTED="#5B6871", RULE="#DCE2DF", NAVY="#2E5A88", FOREST="#0B6E55", OCHRE="#7A5D0A",
+    OXBLOOD="#B3342B", SLATE="#56636C", FOREST_BG="#DDEFE7", OCHRE_BG="#F2EAD2", OXBLOOD_BG="#F6E1DE",
     SLATE_BG="#E4EAEE", GRID="rgba(19,33,43,0.08)", HEADER_BG="rgba(233,237,235,0.94)",
     HERO_BG="#13212B", HERO_INK="#EEF3F1", HERO_MUTED="#93A3AD", HERO_BAR="#3B4E5B",
-    HERO_CHIP="rgba(255,255,255,0.08)", ACCENT="#0F7B5F", TRACK="#E3E8E5",
+    HERO_CHIP="rgba(255,255,255,0.08)", ACCENT="#0B6E55", TRACK="#E3E8E5",
 )
 DARK = Palette(
     name="dark", PAPER="#0E1418", PAPER_ALT="#131B20", SURFACE="#172127", INK="#E4EBE8",
@@ -233,7 +233,7 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 16px; padd
     overflow: hidden; text-overflow: clip; white-space: nowrap; }}
 .dhint {{ font-size: 0.82rem; color: {p.HERO_MUTED}; margin-top: 0.4rem; }}
 /* decision board: the one bold element. Four action columns, a count and the stocks in each */
-.board {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; margin: 0.9rem 0 0.3rem 0; }}
+.board {{ display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 0.7rem; margin: 0.9rem 0 0.3rem 0; }}
 .bcol {{ border-top: 3px solid {p.HERO_BAR}; padding: 0.55rem 0.1rem 0.2rem 0; min-width: 0; }}
 .bcol .bh {{ display: flex; align-items: baseline; gap: 0.5rem; }}
 .bcol .bn {{ font-size: 2.6rem; font-weight: 600; line-height: 1; color: {p.HERO_INK}; letter-spacing: -0.02em; }}
@@ -242,12 +242,11 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 16px; padd
 .bcol .bt {{ display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.55rem; }}
 .bcol .bt span {{ font-size: 0.82rem; padding: 0.1rem 0.45rem; border-radius: 6px; background: {p.HERO_CHIP};
     color: {p.HERO_INK}; letter-spacing: 0.02em; }}
-.bcol.BUY {{ border-top-color: {LIGHT.FOREST if p.name == "light" else p.FOREST}; }}
-.bcol.HOLD {{ border-top-color: {p.NAVY if p.name == "dark" else "#7FA6D3"}; }}
-.bcol.WAIT {{ border-top-color: {p.OCHRE if p.name == "dark" else "#C9A34A"}; }}
-.bcol.SELL {{ border-top-color: {p.OXBLOOD if p.name == "dark" else "#E0675C"}; }}
-.bcol.BUY .bn {{ color: {"#4FD3A6" if p.name == "light" else p.FOREST}; }}
-.bcol.SELL .bn {{ color: {"#FF8A7E" if p.name == "light" else p.OXBLOOD}; }}
+.bcol.k-up {{ border-top-color: #2FB386; }} .bcol.k-hold {{ border-top-color: #7FA6D3; }}
+.bcol.k-warn {{ border-top-color: #C9A34A; }} .bcol.k-down {{ border-top-color: #E0675C; }}
+.bcol.k-flat {{ border-top-color: {p.HERO_BAR}; }}
+.bcol.k-up .bn {{ color: #4FD3A6; }} .bcol.k-down .bn {{ color: #FF8A7E; }}
+.bcol .bl .ar {{ font-weight: 600; margin-right: 0.2rem; }}
 .bcol.zero .bn {{ color: {p.HERO_MUTED}; }}
 .hero-top {{ display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 1rem; }}
 .hero-title {{ font-size: 1.35rem; font-weight: 600; color: {p.HERO_INK}; }}
@@ -264,10 +263,44 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 16px; padd
 .group-head .gl {{ font-size: 1.0rem; font-weight: 600; }}
 .group-head .gn {{ font-size: 0.88rem; color: {p.INK_MUTED}; }}
 .group-head .gd {{ font-size: 0.84rem; color: {p.INK_MUTED}; margin-left: auto; }}
-.group-head.BUY .gl {{ color: {p.FOREST}; }} .group-head.HOLD .gl {{ color: {p.NAVY}; }}
-.group-head.WAIT .gl {{ color: {p.OCHRE}; }} .group-head.SELL .gl {{ color: {p.OXBLOOD}; }}
-.group-head.BUY {{ border-color: {p.FOREST}; }} .group-head.HOLD {{ border-color: {p.NAVY}; }}
-.group-head.WAIT {{ border-color: {p.OCHRE}; }} .group-head.SELL {{ border-color: {p.OXBLOOD}; }}
+.group-head.k-up .gl {{ color: {p.FOREST}; }} .group-head.k-hold .gl {{ color: {p.NAVY}; }}
+.group-head.k-warn .gl {{ color: {p.OCHRE}; }} .group-head.k-down .gl {{ color: {p.OXBLOOD}; }}
+.group-head.k-up {{ border-color: {p.FOREST}; }} .group-head.k-hold {{ border-color: {p.NAVY}; }}
+.group-head.k-warn {{ border-color: {p.OCHRE}; }} .group-head.k-down {{ border-color: {p.OXBLOOD}; }}
+.chip.flat {{ background: {p.SLATE_BG}; color: {p.INK_MUTED}; }}
+/* inside the dark hero: readable segmented control and trust pills */
+div[class*="st-key-hero"] [data-testid="stButtonGroup"] button {{ background: transparent !important;
+    border-color: {p.HERO_BAR} !important; }}
+div[class*="st-key-hero"] [data-testid="stButtonGroup"] button p {{ color: {p.HERO_MUTED} !important; }}
+div[class*="st-key-hero"] [data-testid="stButtonGroup"] button[aria-checked="true"] {{ background: {p.HERO_INK} !important; }}
+div[class*="st-key-hero"] [data-testid="stButtonGroup"] button[aria-checked="true"] p {{ color: {p.HERO_BG} !important; }}
+div[class*="st-key-hero"] .pill {{ background: transparent; border: 1px solid currentColor; }}
+div[class*="st-key-hero"] .pill-up {{ color: #6FD3AE !important; }}
+div[class*="st-key-hero"] .pill-down {{ color: #F0958C !important; }}
+div[class*="st-key-hero"] .pill-warn {{ color: #E6C35C !important; }}
+.srcviews {{ display: flex; flex-direction: column; gap: 0.5rem; }}
+.srcview {{ display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid {p.RULE}; }}
+.srcview .sn {{ font-weight: 600; white-space: nowrap; }}
+.srcview .sp {{ flex: 1; }}
+.srcline {{ display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0 0 0.2rem 0; }}
+.srcline .sn {{ font-size: 1.05rem; font-weight: 600; color: {p.HERO_INK}; }}
+.srcline .sx {{ font-size: 0.86rem; color: {p.HERO_MUTED}; }}
+.fresh {{ display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.86rem; color: {p.INK_MUTED}; }}
+.fresh .dot {{ width: 8px; height: 8px; border-radius: 50%; display: inline-block; }}
+.fresh .dot.ok {{ background: {p.FOREST}; }} .fresh .dot.late {{ background: {p.OCHRE}; }}
+.fresh .dot.old {{ background: {p.OXBLOOD}; }}
+.lede {{ font-size: 1.02rem; color: {p.INK}; margin: 0.1rem 0 0.3rem 0; }}
+.lede b {{ font-weight: 600; }}
+details.stats {{ margin-top: 0.25rem; }}
+details.stats summary {{ cursor: pointer; font-size: 0.86rem; color: {p.NAVY}; list-style: none; }}
+details.stats summary::before {{ content: "▸ "; }}
+details.stats[open] summary::before {{ content: "▾ "; }}
+details.stats .row-sub {{ margin: 0.3rem 0; }}
+.welcome {{ border: 1px solid {p.RULE}; border-left: 4px solid {p.NAVY}; border-radius: 12px; padding: 0.8rem 1rem;
+    background: {p.SURFACE}; margin: 0.4rem 0 0.8rem 0; }}
+.welcome p {{ margin: 0.2rem 0; font-size: 0.95rem; }}
+.alert {{ border-radius: 12px; padding: 0.6rem 0.9rem; margin: 0.4rem 0; font-size: 0.95rem; border: 1px solid {p.RULE}; }}
+.alert.up {{ background: {p.FOREST_BG}; color: {p.FOREST}; }} .alert.down {{ background: {p.OXBLOOD_BG}; color: {p.OXBLOOD}; }}
 abbr.term {{ text-decoration: underline dotted {p.INK_MUTED}; text-underline-offset: 3px; cursor: help; }}
 @media (max-width: 640px) {{
   .hero-big {{ font-size: 2.3rem !important; }} .row-title {{ font-size: 1.1rem; }}
@@ -324,11 +357,14 @@ input, textarea, [data-baseweb="select"] span, [data-testid="stDateInputField"] 
 TOPBAR_CSS = """
 <style>
 .st-key-theme_sync { display: none !important; }
-.st-key-topbar { position: fixed; top: 0.5rem; left: 50%; transform: translateX(-50%); z-index: 999991;
+.st-key-topbar { position: fixed; top: 0.5rem; right: 1.2rem; z-index: 999991;
     width: auto !important; gap: 0.9rem; align-items: center; padding: 0.15rem 0.9rem; border-radius: 999px; }
 .st-key-topbar [data-testid="stWidgetLabel"] p, .st-key-topbar label p { font-size: 0.92rem; }
+.st-key-topbar [data-testid="stMarkdownContainer"] p { margin: 0; }
+.st-key-topbar .fresh { white-space: nowrap; }
 @media (max-width: 640px) {
-  .st-key-topbar { left: auto; right: 0.8rem; transform: none; top: 3.4rem; gap: 0.5rem; }
+  .st-key-topbar { right: 0.8rem; top: 3.4rem; gap: 0.5rem; }
+  .st-key-topbar .fresh { display: none; }
 }
 </style>
 """
@@ -458,18 +494,19 @@ def action_cards(cards: list[str]) -> None:
     st.markdown(f'<div class="acards">{"".join(cards)}</div>', unsafe_allow_html=True)
 
 
-def board(columns: list[tuple[str, str, str, list[str]]], max_tickers: int = 14) -> str:
-    """Decision board: (action code, label, one-line meaning, tickers) per column."""
+def board(columns: list[tuple[str, str, str, list[str]]], max_tickers: int = 14, arrows: list[str] | None = None) -> str:
+    """Decision board: (colour kind, label, one-line meaning, tickers) per column; `arrows` one per column."""
     cols = []
-    for code, label, desc, tickers in columns:
+    for i, (code, label, desc, tickers) in enumerate(columns):
         shown = tickers[:max_tickers]
         more = len(tickers) - len(shown)
         chips = "".join(f"<span>{esc(x)}</span>" for x in shown) + (f"<span>+{more}</span>" if more > 0 else "")
         zero = " zero" if not tickers else ""
-        cols.append(f'<div class="bcol {code}{zero}"><div class="bh"><span class="bn">{len(tickers)}</span>'
-                    f'<span class="bl">{esc(label)}</span></div><div class="bd">{esc(desc)}</div>'
+        ar = f'<span class="ar">{esc(arrows[i])}</span>' if arrows and arrows[i] and arrows[i] != "·" else ""
+        cols.append(f'<div class="bcol k-{code}{zero}"><div class="bh"><span class="bn">{len(tickers)}</span>'
+                    f'<span class="bl">{ar}{esc(label)}</span></div><div class="bd">{esc(desc)}</div>'
                     f'<div class="bt">{chips}</div></div>')
-    return f'<div class="board">{"".join(cols)}</div>'
+    return f'<div class="board" style="--cols:{len(cols)}">{"".join(cols)}</div>'
 
 
 def hero_top(title: str, note_html: str = "") -> None:
@@ -490,7 +527,7 @@ def progress_rows(items: list[tuple[str, int, int]]) -> str:
 
 
 def group_head(code: str, label: str, n: int, desc: str = "") -> str:
-    return (f'<div class="group-head {code}"><span class="gl">{esc(label)}</span><span class="gn">{n}</span>'
+    return (f'<div class="group-head k-{code}"><span class="gl">{esc(label)}</span><span class="gn">{n}</span>'
             + (f'<span class="gd">{esc(desc)}</span>' if desc else "") + "</div>")
 
 
@@ -517,7 +554,7 @@ def plotly_layout(**overrides) -> dict:
     layout = dict(
         paper_bgcolor=p.SURFACE,
         plot_bgcolor=p.SURFACE,
-        font=dict(family="Outfit, IBM Plex Sans Thai, sans-serif", color=p.INK, size=13),
+        font=dict(family="Anuphan, IBM Plex Sans Thai, sans-serif", color=p.INK, size=13),
         margin=dict(l=48, r=16, t=40, b=40),
         xaxis=dict(gridcolor=p.RULE, linecolor=p.RULE, zeroline=False),
         yaxis=dict(gridcolor=p.RULE, linecolor=p.RULE, zeroline=False),

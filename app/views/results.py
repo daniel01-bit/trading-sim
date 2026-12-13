@@ -62,25 +62,54 @@ with st.container(key="hero_score"):
 tab_scores, tab_eq, tab_cal, tab_tr = st.tabs([tr("tab_scores"), tr("tab_equity"), tr("tab_calib"), tr("tab_trades")])
 
 
+def plain_line(r, beats_: bool | None) -> str:
+    """One sentence a non-statistician can read: how often it was right, and what that means so far."""
+    n = int(r["n"])
+    hit = r.get("hit_rate")
+    right = (t(f"Right {hit:.0%} of the time over {n} signals", f"ทายทิศถูก {hit:.0%} จาก {n} สัญญาณ")
+             if hit is not None and not math.isnan(hit) else t(f"{n} signals scored", f"ปิดผลแล้ว {n} สัญญาณ"))
+    v = verdict(r, beats_)
+    if v == "early":
+        why = t(f"too few to judge, needs {MIN_N}", f"ยังน้อยไป ต้องครบ {MIN_N} ถึงจะตัดสิน")
+    elif v == "pass":
+        why = t("passes every rule and beats guessing", "ผ่านทุกเกณฑ์ และดีกว่าการเดา")
+    else:
+        ck = checks(r, beats_)
+        if ck["baselines"] is False:
+            why = t("not better than guessing yet", "ยังไม่ดีกว่าการสุ่มเดา")
+        elif ck["excess"] is not True:
+            why = t("following it has not beaten SPY", "ทำตามแล้วยังไม่ชนะ SPY")
+        elif ck["hit"] is not True:
+            why = t(f"not clearly above {HIT_MIN:.0%} right", f"ยังทายถูกไม่เกิน {HIT_MIN:.0%} อย่างชัดเจน")
+        else:
+            why = t("its probabilities are not sharp enough", "ตัวเลขความน่าจะเป็นยังไม่แม่นพอ")
+    return f"{right} · {why}"
+
+
 def source_rows(frame) -> list[str]:
     items = []
     for _, r in frame.iterrows():
-        v = verdict(r, beats.get(r["source"]))
+        b_ = beats.get(r["source"])
+        v = verdict(r, b_)
         chip = {"early": tr("too_early"), "pass": tr("pass"), "fail": tr("fail")}[v]
         kind = {"early": "warn", "pass": "up", "fail": "down"}[v]
-        sub = theme.esc(f"Brier {fmt_ci(r, 'brier', 'brier')} · Hit {fmt_ci(r, 'hit_rate', 'rate')} · "
-                        f"Excess {fmt_ci(r, 'mean_excess', 'ret')}")
-        sub += "<br>" + theme.esc(f"vs SPY: Brier {fmt_ci(r, 'brier_vs_spy', 'brier')} · "
-                                  f"Hit {fmt_ci(r, 'hit_vs_spy', 'rate')} · {int(r['n_dates'])} " + t("days", "วัน"))
-        ck = checks(r, beats.get(r["source"]))
+        lede = f'<span class="lede">{theme.esc(plain_line(r, b_))}</span>'
+        stats_ = theme.esc(f"Brier {fmt_ci(r, 'brier', 'brier')} · Hit {fmt_ci(r, 'hit_rate', 'rate')} · "
+                           f"Excess {fmt_ci(r, 'mean_excess', 'ret')}")
+        stats_ += "<br>" + theme.esc(f"vs SPY: Brier {fmt_ci(r, 'brier_vs_spy', 'brier')} · "
+                                     f"Hit {fmt_ci(r, 'hit_vs_spy', 'rate')} · {int(r['n_dates'])} " + t("days", "วัน"))
+        ck = checks(r, b_)
         labels = {"n": f"n ≥ {MIN_N}", "brier": f"Brier ≤ {BRIER_MAX}", "hit": f"Hit > {HIT_MIN:.0%}",
                   "excess": f"Excess > {EXCESS_MIN:g}", "baselines": tr("beats_baselines")}
         chips = "".join(
             f'<span class="check {"ok" if ok else ("no" if ok is False else "")}">'
             f'{"✓" if ok else ("✗" if ok is False else "–")} {labels[k]}</span>' for k, ok in ck.items())
+        more = (f'<details class="stats"><summary>{theme.esc(t("Numbers and rules", "ตัวเลขและเกณฑ์"))}</summary>'
+                f'<div class="row-sub">{stats_}</div><div class="checks">{chips}</div></details>')
         frac = min(1.0, r["n"] / MIN_N)
-        items.append(theme.row_html(names.get(r["source"], r["source"]), sub, chip, kind, frac, theme.pal().ACCENT,
-                                    f"{int(r['n'])}/{MIN_N}", f'<div class="checks">{chips}</div>'))
+        title = names.get(r["source"], r["source"])
+        items.append(theme.row_html(title, lede, chip, kind, frac, theme.pal().ACCENT, f"{int(r['n'])}/{MIN_N}",
+                                    more))
     return items
 
 
@@ -102,6 +131,23 @@ with tab_scores:
         with st.container(key="sheet_candidates"):
             theme.sheet_head(tr("candidates_title"), tr("candidates_aside"))
             theme.rows(source_rows(cand_sb))
+    with st.container(key="sheet_hit_time"):
+        theme.sheet_head(t("Right-call rate over time", "อัตราทายถูกตามเวลา"),
+                         t("shaded = rough 95% range", "แถบจาง = ช่วงคร่าวๆ 95%"))
+        srcs = [x for x in order if x in set(allout["source"])]
+        if srcs:
+            pick = st.segmented_control(t("Source", "แหล่ง"), srcs, default=srcs[0], key="hit_src",
+                                        format_func=lambda x: names.get(x, x), label_visibility="collapsed") or srcs[0]
+            pal_ = theme.pal()
+            st.plotly_chart(charts.fig_hit_over_time(charts.hit_over_time(allout, pick), names.get(pick, pick),
+                                                     pal_.SOURCE_COLORS.get(pick, pal_.NAVY), HIT_MIN,
+                                                     t(f"{HIT_MIN:.0%} bar", f"เกณฑ์ {HIT_MIN:.0%}"),
+                                                     t("coin flip", "โยนเหรียญ")),
+                            width="stretch", key="hit_time_chart")
+            st.caption(t("The shaded band assumes signals are independent, so it is narrower than the range the "
+                         "verdict uses. Read it for the trend; the verdict above is the official one.",
+                         "แถบจางคิดแบบให้แต่ละสัญญาณเป็นอิสระกัน จึงแคบกว่าช่วงที่ใช้ตัดสินจริง ใช้ดูแนวโน้ม "
+                         "ส่วนคำตัดสินด้านบนคือผลทางการ"))
     if not base_out.empty:
         bsb = scoreboard_ci_fast(base_out, n_boot=0)
         with st.container(key="sheet_baselines"):
