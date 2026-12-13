@@ -22,12 +22,27 @@ class Outcome:
     up: bool                # realized_return > 0
     brier: float            # (prob_up - up)^2; 0.25 = coin flip
     hit: bool | None        # direction right? None for FLAT signals
-    excess_return: float    # long-if-UP / short-if-DOWN return minus SPY, after cost; 0 for FLAT
+    excess_return: float    # after cost, vs the same-direction SPY position: UP = long stock - long SPY,
+                            # DOWN = short stock - short SPY; 0 for FLAT (bug fix 2026-12-13, see below)
     beat_spy: bool | None = None          # realized_return > spy_return
     brier_vs_spy: float | None = None     # (prob_up - beat_spy)^2, prob_up read as P(beat SPY)
     hit_vs_spy: bool | None = None        # UP and beat SPY, or DOWN and lagged SPY; None for FLAT
     cc_return: float | None = None        # secondary: close(as_of) -> horizon close
     spy_cc_return: float | None = None
+    excess_return_v1: float | None = None  # the pre-2026-12-13 value (strategy - long SPY), kept for audit
+
+
+def _excess(direction: Direction | None, strat: float, spy_return: float) -> float:
+    """Strategy return minus a benchmark that takes the same side in SPY.
+
+    Bug fix 2026-12-13 (not a rule change): until then DOWN signals were also compared with
+    long SPY, so in a falling market a short got SPY's fall credited twice. The benchmark for
+    a short is short SPY: excess = (-r - cost) - (-spy_return)."""
+    if direction is Direction.UP:
+        return strat - spy_return
+    if direction is Direction.DOWN:
+        return strat + spy_return
+    return 0.0
 
 
 def score(
@@ -58,7 +73,8 @@ def score(
         up=up,
         brier=brier,
         hit=hit,
-        excess_return=strat - spy_return if hit is not None else 0.0,
+        excess_return=_excess(signal.direction, strat, spy_return),
+        excess_return_v1=strat - spy_return if hit is not None else 0.0,
         beat_spy=beat,
         brier_vs_spy=(signal.prob_up - (1.0 if beat else 0.0)) ** 2,
         hit_vs_spy=hit_rel,

@@ -64,6 +64,11 @@ OUTCOME_EXTRA_COLUMNS = {
     "spy_cc_return": "REAL",
 }
 
+# Bug fix 2026-12-13: DOWN-signal excess was measured against long SPY. On first open after the
+# fix, the old values move to excess_return_v1 and DOWN rows are re-scored against short SPY:
+# new = (-r - cost) + spy = old + 2 * spy_return. UP and FLAT rows are unchanged.
+EXCESS_V1_COLUMN = "excess_return_v1"
+
 
 @dataclass(frozen=True)
 class SourceStats:
@@ -84,6 +89,12 @@ class Ledger:
         for col, typ in OUTCOME_EXTRA_COLUMNS.items():
             if col not in have:
                 self.conn.execute(f"ALTER TABLE outcomes ADD COLUMN {col} {typ}")
+        if EXCESS_V1_COLUMN not in have:
+            self.conn.execute(f"ALTER TABLE outcomes ADD COLUMN {EXCESS_V1_COLUMN} REAL")
+            self.conn.execute(f"UPDATE outcomes SET {EXCESS_V1_COLUMN} = excess_return")
+            self.conn.execute(
+                "UPDATE outcomes SET excess_return = excess_return + 2 * spy_return"
+                " WHERE signal_id IN (SELECT id FROM signals WHERE direction = ?)", (Direction.DOWN.value,))
         self.conn.commit()
 
     def close(self) -> None:
@@ -126,8 +137,8 @@ class Ledger:
     def record_outcome(self, signal_id: int, outcome: Outcome) -> None:
         self.conn.execute(
             "INSERT OR IGNORE INTO outcomes (signal_id, realized_return, spy_return, up, brier, hit,"
-            " excess_return, beat_spy, brier_vs_spy, hit_vs_spy, cc_return, spy_cc_return)"
-            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            " excess_return, beat_spy, brier_vs_spy, hit_vs_spy, cc_return, spy_cc_return, excess_return_v1)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 signal_id,
                 outcome.realized_return,
@@ -141,6 +152,7 @@ class Ledger:
                 None if outcome.hit_vs_spy is None else int(outcome.hit_vs_spy),
                 outcome.cc_return,
                 outcome.spy_cc_return,
+                outcome.excess_return_v1,
             ),
         )
         self.conn.commit()
@@ -196,14 +208,17 @@ class Ledger:
     def list_outcomes(self) -> pd.DataFrame:
         """Columns: signal_id, ticker, as_of, source, horizon_days, direction, prob_up,
         realized_return, spy_return, excess_return, up, hit (nullable), brier, beat_spy,
-        brier_vs_spy, hit_vs_spy (nullable), cc_return, spy_cc_return, scored_at.
+        brier_vs_spy, hit_vs_spy (nullable), cc_return, spy_cc_return, scored_at, excess_return_v1.
+
+        excess_return compares a DOWN signal with short SPY (bug fix 2026-12-13);
+        excess_return_v1 keeps the old value (vs long SPY) for audit.
 
         realized_return / spy_return run from the next open to the horizon close (tradable);
         cc_return / spy_cc_return run close to close (secondary)."""
         df = pd.read_sql_query(
             "SELECT o.signal_id, s.ticker, s.as_of, s.source, s.horizon_days, s.direction, s.prob_up,"
             " o.realized_return, o.spy_return, o.excess_return, o.up, o.hit, o.brier, o.beat_spy,"
-            " o.brier_vs_spy, o.hit_vs_spy, o.cc_return, o.spy_cc_return, o.scored_at"
+            " o.brier_vs_spy, o.hit_vs_spy, o.cc_return, o.spy_cc_return, o.scored_at, o.excess_return_v1"
             " FROM outcomes o JOIN signals s ON s.id = o.signal_id ORDER BY s.as_of, o.signal_id",
             self.conn,
         )

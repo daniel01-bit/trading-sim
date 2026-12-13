@@ -143,7 +143,8 @@ def add_scores(p: pd.DataFrame) -> pd.DataFrame:
     p["hit"] = np.where(d == 0, np.nan, np.where(d == 1, up, 1 - up))
     p["hit_vs_spy"] = np.where(d == 0, np.nan, np.where(d == 1, beat, 1 - beat))
     strat = np.where(d == 1, p["realized_return"] - COST, np.where(d == -1, -p["realized_return"] - COST, 0.0))
-    p["excess"] = np.where(d == 0, np.nan, strat - p["spy_return"])
+    # benchmark takes the same side in SPY (short-side bug fix 2026-12-13, as in scoring.py)
+    p["excess"] = np.where(d == 0, np.nan, strat - d * p["spy_return"])
     return p
 
 
