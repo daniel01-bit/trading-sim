@@ -8,7 +8,7 @@ trading-sim merges two earlier experiments into one project with one question:
 
 > Do news signals (an LLM investor council), price signals (rule-based quant strategies), or the two combined, forecast 5-day returns better than holding SPY?
 
-**Short answer today: unknown.** The daily run started on 27 Nov 2026 and no signal has reached its 5-day horizon yet. This README will say "no edge found" if that is what the data shows.
+**Short answer today (13 Dec 2026): no edge found so far.** A 10-year walk-forward backtest of the v2 price sources (70 stocks, 2017-2026, rules fixed before the run) found no source that beats simple baselines after costs. The news sources cannot be backtested and have only 1-2 weeks of forward data. Full results: [docs/results-writeup.md](docs/results-writeup.md).
 
 ---
 
@@ -16,25 +16,26 @@ trading-sim merges two earlier experiments into one project with one question:
 
 | Area | Status |
 | :--- | :--- |
-| Stage | Step 3 of 4: the daily run is built and collecting data |
-| Data so far | 2 trading days (27 Nov & 30 Nov 2026 on `collected-data`). Quant: 60 (30/day). Baselines: 60 `random`, 60 `always_up`. Candidates: 30 `reversal`, 30 `news_split` (30 Nov). Council: 2 (AAPL, MSFT on 30 Nov — 3 of 5 tickers missed the first run due to Gemini free-tier 429 retries hitting the 45-min workflow timeout; pacing added in `daily.yml`). Combined: 2 |
-| Scored signals | **0.** The first 5-day horizons close around 4 Dec 2026. Results are reported only at n ≥ 30 scored signals per source, and again at n ≥ 60 |
-| Predictive evidence | **None yet.** Earlier projects also had none: the council had 6 sessions and 0 forward-evaluated |
-| Tests | 115 `pytest` tests, all pass (verified on Windows; CI runs Ubuntu 3.11/3.12 and Windows 3.12). LLM calls are mocked, so they check logic, not prediction quality |
-| Size | ~12,000 lines of source Python (no source file over 500 lines) + ~2,400 lines of tests |
+| Stage | Collecting forward data until the 3-month review (~8 Mar 2027). Source count frozen until then |
+| Forward data (to 11 Dec) | 11 trading days, 1,604 signals on `collected-data`: quant 330, random 330, always_up 330, reversal 300, news_split 240, council 37, combined 37. The v2 sources (below) start recording from the 14 Dec run |
+| Scored | 804 signals from 6 dates (27 Nov - 4 Dec). Far too few for any verdict: the intervals are wide and 30 stocks on one day are close to one bet |
+| v2 backtest verdict | **No edge** for `quant_5d`, `earnings_drift`, `follow_spy`. `reversal` has a real cross-sectional signal (rank IC +0.016, passes Holm over 32 tests) but is **not** profitable long-only after a realistic 0.3% per side cost (-0.51% per 5 days vs the universe). The 10-stock trade book made 4.3% a year vs 10.2% for SPY at the same exposure. Reports: [first run](docs/backtests/2026-12-13-v2-walk-forward.md), [review rerun](docs/backtests/2026-12-13b-v2-review.md) |
+| Only rule that met its bar | `spy_vol_target` (hold SPY, scale to 15% vol): higher Sharpe than SPY in all three periods, but only just after 2022, and lower CAGR. A risk-control result, not a return edge. `spy_sma200` failed |
+| Bug fixed 13 Dec | Excess return for DOWN signals was measured against long SPY, double-counting a falling market (quant DOWN +5.8% -> +1.7%). Now vs short SPY; old values kept in `excess_return_v1`. See [docs/strategies-tried.md](docs/strategies-tried.md) |
+| Tests | ~107 `pytest` tests (CI: Ubuntu 3.11/3.12, Windows 3.12). LLM calls are mocked |
 | Authorship | Code written primarily by AI coding assistants (Claude, with later bugfixes/audits by Antigravity). The author set the goals, the success criteria, the design direction, and reviewed the work |
-| Live demo | Streamlit Community Cloud (badge above). Viewing needs no API key. To run the council there, put your own key in the sidebar and press **Run council** on the Council page; those runs are saved in History as previews and are not added to the ledger |
+| Live demo | Streamlit Community Cloud (badge above). Viewing needs no API key |
 
-### What's new (1 Dec 2026)
+### v2 (13 Dec 2026)
 
-- **Scoring now counts only tradable returns (total-return adjusted).** A signal is made after the close, so its return runs from the next session's open, not from the close it was made at, using `auto_adjust=True` (splits + dividends) for both the ticker and SPY. This stops the council getting credit for after-hours jumps (for example earnings released after 16:00 ET) that nobody could buy at the close, and avoids miscounting ex-dividend drops as losses. Close-to-close is still stored as a secondary number.
-- **Scored against SPY as well.** Each outcome also records whether the stock beat SPY over the window (`hit_vs_spy`, `brier_vs_spy`), which measures stock-picking rather than riding the market.
-- **Honest error bars.** Every metric now comes with a 95% block-bootstrap interval; a criterion only passes when the whole interval clears the bar.
-- **Two new candidate strategies**, recorded daily on the 30-stock universe at no API cost: `reversal` and `news_split` (see How It Works below).
-- **Every strategy tried is logged** in [docs/strategies-tried.md](docs/strategies-tried.md), with the ideas ruled out and a cost check.
-- **Reliability & Windows fixes.** Fixed a POSIX-only date format (`%-d`) that crashed English-mode dashboard pages on Windows and added Windows to CI; split `run_daily` into price-sources-first + time-capped council (10 min/session, 40 min budget) so LLM rate limits never block price data; paced Gemini calls in `daily.yml` (2 concurrent, 4.5s interval, 60 min timeout + fallback crons at 22:15 & 23:45 UTC); hardened `run_daily` retries so missing baselines/candidates/`combined` backfill without re-running `quant`/`council`; deduplicated price indices in return scoring; made ledger downloads atomic.
+Added beside the original sources (which are unchanged), with every rule fixed in advance in [docs/v2-design.md](docs/v2-design.md):
 
-These rules were changed before any signal was scored, and are frozen from 4 Dec, when the first signals reach their horizon.
+- **`quant_5d`**: a pooled logistic model on ~25 price features, 5-day target, on 70 stocks (the 30 large caps + 40 mid caps), plus a **trade plan** per stock (buy or not, target range, stop, max 10-session hold, size, earnings and news vetoes) scored with a triple barrier.
+- **`news_event`**: one LLM call per ticker extracts events from headlines; a fixed formula (frozen, ~13 hand-set constants) scores them, with a post-earnings focus.
+- **`earnings_drift`**, **`follow_spy`** (a market-timing baseline), and **`combined_v2`** (calibrated log-odds combiner, each source capped at 70%).
+- Extra daily data that cannot be backfilled later: earnings dates, VIX and sector ETFs, an options IV snapshot, every headline with its publisher.
+- **Multiple testing:** 16 sources tried so far; the backtest applies Holm's correction over 32 tests.
+- **Known limit:** the goal is holding 5 days to 3 months, but the planner exits by session 10. Allowing 60 sessions (`quant_5d_hold60`) barely changed holding time and did not help.
 
 ---
 
@@ -112,7 +113,8 @@ The dashboard reads `TRADING_SIM_LEDGER`, else `data/ledger.db`, else downloads 
 
 ## Limitations
 
-- **Small and young sample.** Five council tickers, 30 quant tickers, a few days of data. Weeks of daily runs are needed before any number is meaningful.
+- **Small and young forward sample.** Five council tickers, 30 (v2: 70) price tickers, two weeks of data. Months of daily runs are needed before any forward number is meaningful.
+- **Survivorship bias in the backtest.** It uses today's names, which flatters long-only results, mid caps most.
 - **No historical news.** yfinance only gives recent headlines, so the council cannot be backtested; it can only be measured forward.
 - **LLM cost and quota.** With 1 debate round, the council makes **16 LLM calls per ticker per day** (1 researcher + 5 blind votes + 5 debate turns + 5 final votes; ~15k prompt / ~1.7k output tokens observed on 30 Nov) on the Gemini free tier, which limits how many tickers it can cover and caused 3 of 5 tickers to time out before pacing was added.
 - **Simplified cost & calibration model.** Scoring charges a flat 0.1% round-trip cost and does not model short-borrow fees or FX (~0.3% realistic for a Thai retail account; see [docs/strategies-tried.md](docs/strategies-tried.md)). Also, `brier_vs_spy` evaluates `prob_up` (defined as P(return > 0)) against beating SPY directly, which is slightly conservative because SPY has positive drift.
@@ -129,9 +131,10 @@ src/trading_sim/
   council/      news signal: news ranking, 4-stage LLM council, meta-judges
   quant/        price signal: indicators, 4 strategies, walk-forward, universe scan
   strategies/   candidate strategies (reversal, news_split)
+  v2/           v2 sources, trade planner, triple-barrier scoring, backtest (docs/v2-design.md)
   broker/       local paper broker + circuit breaker
   daily.py      the daily run (signals -> ledger -> scoring)
-scripts/daily_run.py
+scripts/daily_run.py, daily_v2.py, backtest_v2.py
 app/            Streamlit dashboard
 ```
 

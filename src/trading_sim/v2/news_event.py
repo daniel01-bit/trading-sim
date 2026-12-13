@@ -34,6 +34,8 @@ from pydantic import BaseModel, Field
 
 from trading_sim.signals.schema import Signal, Source
 
+# FROZEN 2026-12-13: every constant below is a researcher choice that cannot be backtested (no
+# historical news). Do not tune them on forward results; a change needs a new source name.
 HORIZON_DAYS = 5
 LOOKBACK_DAYS = 10            # headlines older than this are ignored
 MAX_HEADLINES = 20

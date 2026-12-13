@@ -185,3 +185,35 @@ def block_bootstrap_mean(x: pd.Series, block: int = 5, n_boot: int = 2000, seed:
     idx = (starts[:, :, None] + np.arange(b)[None, None, :]).reshape(n_boot, -1)[:, :k] % k
     means = v[idx].mean(axis=1)
     return float(v.mean()), float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))
+
+
+def bootstrap_p_positive(x: pd.Series, block: int = 10, n_boot: int = 2000, seed: int = 1) -> float:
+    """One-sided p-value for H0: mean <= 0, from a centered circular block bootstrap of a
+    date-ordered series (share of resampled means, shifted to mean 0, at or above the observed
+    mean)."""
+    v = x.dropna().to_numpy(dtype=float)
+    k = len(v)
+    if k < 2:
+        return float("nan")
+    rng = np.random.default_rng(seed)
+    b = max(1, min(block, k))
+    nb = int(np.ceil(k / b))
+    starts = rng.integers(0, k, (n_boot, nb))
+    idx = (starts[:, :, None] + np.arange(b)[None, None, :]).reshape(n_boot, -1)[:, :k] % k
+    m = v.mean()
+    centered = v[idx].mean(axis=1) - m
+    return float((1 + np.sum(centered >= m)) / (n_boot + 1))
+
+
+def holm(pvals: dict[str, float], m: int | None = None) -> dict[str, float]:
+    """Holm step-down adjusted p-values. `m` >= len(pvals) counts tests that were tried but not
+    re-run here (conservative: treats them as having p = 1)."""
+    items = sorted(((p, k) for k, p in pvals.items() if np.isfinite(p)))
+    m = max(m or 0, len(items))
+    out, run = {}, 0.0
+    for i, (p, k) in enumerate(items):
+        run = max(run, min(1.0, (m - i) * p))
+        out[k] = run
+    for k, p in pvals.items():
+        out.setdefault(k, float("nan"))
+    return out
