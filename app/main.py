@@ -67,6 +67,8 @@ pages = {
     ],
     tr("sec_results"): [
         st.Page("views/results.py", title=tr("nav_results"), icon=":material/insights:", url_path="results"),
+        st.Page("views/portfolio.py", title=tr("nav_portfolio"), icon=":material/account_balance_wallet:",
+                url_path="portfolio"),
         st.Page("views/history.py", title=tr("nav_history"), icon=":material/history:", url_path="history"),
         st.Page("views/lab.py", title=tr("nav_lab"), icon=":material/science:", url_path="lab"),
     ],
@@ -87,6 +89,8 @@ with st.container(key="topbar", horizontal=True):
     # The choices live in plain keys ("dark", "lang"); the widgets are refilled from them on every run. Widget keys
     # alone were lost when a council run switched pages, which flipped dark mode back to light.
     ss = st.session_state
+    from app.views.common import fresh_html
+    st.markdown(fresh_html(frames.signals, frames.mode), unsafe_allow_html=True)
     ss["dark_toggle"] = theme.is_dark()
     st.toggle(tr("dark_mode"), key="dark_toggle", on_change=lambda: ss.update(dark=ss["dark_toggle"]))
     ss["lang_radio"] = ss["lang"]

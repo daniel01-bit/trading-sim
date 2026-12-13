@@ -154,3 +154,7 @@ def test_pages_render_on_a_real_v2_ledger(tmp_path, monkeypatch):
     assert not at.exception, at.exception
     html = " ".join(str(m.value) for m in at.markdown)
     assert "Quant 5D" in html and "Follow SPY" in html and "Average R" in html
+    at.switch_page("views/portfolio.py").run()
+    assert not at.exception, at.exception
+    html = " ".join(str(m.value) for m in at.markdown)
+    assert "Paper portfolio (new version)" in html and "Closed trades" in html

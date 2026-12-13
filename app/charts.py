@@ -65,13 +65,20 @@ def snap_markers(markers: list[dict], ohlc: pd.DataFrame) -> list[dict]:
 
 
 def tradingview_html(ticker: str, ohlc: pd.DataFrame, markers: list[dict], height: int = 420,
-                     interval: str = "1D") -> str:
+                     interval: str = "1D", price_lines: list[dict] | None = None, legend_html: str | None = None) -> str:
     """Self-contained HTML for st.components.v1.html. ohlc: index = timestamps, columns Open/High/Low/Close[/Volume].
     interval "1D" uses date strings; anything else (15m, 1h) uses unix seconds and snaps markers to bars."""
     p = theme.pal()
     intraday = interval != "1D"
     if intraday:
         markers = snap_markers(markers, ohlc)
+    if "Open" not in ohlc.columns:  # close-only cache: draw each bar from the previous close
+        ohlc = ohlc.assign(Open=ohlc["Close"].shift(1).fillna(ohlc["Close"]))
+        if "High" not in ohlc.columns:
+            ohlc = ohlc.assign(High=ohlc[["Open", "Close"]].max(axis=1), Low=ohlc[["Open", "Close"]].min(axis=1))
+    lines = [{"price": round(float(x["price"]), 4), "color": x.get("color", p.INK), "title": x.get("title", ""),
+              "lineStyle": int(x.get("style", 2)), "lineWidth": int(x.get("width", 1)), "axisLabelVisible": True}
+             for x in (price_lines or []) if x.get("price") is not None]
     candles = [
         {"time": _bar_time(i, intraday), "open": round(float(r.Open), 4),
          "high": round(float(r.High), 4), "low": round(float(r.Low), 4), "close": round(float(r.Close), 4)}
@@ -81,11 +88,11 @@ def tradingview_html(ticker: str, ohlc: pd.DataFrame, markers: list[dict], heigh
     if "Volume" in ohlc.columns:
         vols = [
             {"time": c["time"], "value": float(v),
-             "color": "rgba(20,108,67,0.35)" if c["close"] >= c["open"] else "rgba(155,28,28,0.35)"}
+             "color": "rgba(15,123,95,0.30)" if c["close"] >= c["open"] else "rgba(179,52,43,0.30)"}
             for c, v in zip(candles, ohlc["Volume"].fillna(0))
         ]
     chart_h = max(260, height - 44)
-    legend = (
+    legend = legend_html if legend_html is not None else (
         f'<span style="color:{p.NAVY}">● Council</span> '
         f'<span style="color:{p.OCHRE}">■ Quant</span> '
         f'<span style="color:{p.FOREST}">▲ Combined</span>'
@@ -93,7 +100,7 @@ def tradingview_html(ticker: str, ohlc: pd.DataFrame, markers: list[dict], heigh
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"/>
 <style>
 html,body{{margin:0;padding:0;background:transparent;overflow:hidden;
-  font-family:Outfit,'IBM Plex Sans Thai',sans-serif;}}
+  font-family:Anuphan,'IBM Plex Sans Thai',sans-serif;}}
 .shell{{background:transparent;border:none;padding:0;box-sizing:border-box;}}
 .legend{{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:{p.INK};margin-bottom:6px;}}
 .title{{font-weight:700;letter-spacing:.03em;}}
@@ -112,7 +119,7 @@ html,body{{margin:0;padding:0;background:transparent;overflow:hidden;
   const chart = LightweightCharts.createChart(el, {{
     autoSize: true,
     layout: {{ background: {{ type: 'solid', color: '{p.SURFACE}' }}, textColor: '{p.INK}',
-              fontFamily: "Outfit, sans-serif" }},
+              fontFamily: "Anuphan, sans-serif" }},
     grid: {{ vertLines: {{ color: '{p.GRID}' }}, horzLines: {{ color: '{p.GRID}' }} }},
     rightPriceScale: {{ borderColor: '{p.RULE}' }},
     timeScale: {{ borderColor: '{p.RULE}', timeVisible: {str(intraday).lower()}, secondsVisible: false }},
@@ -131,6 +138,7 @@ html,body{{margin:0;padding:0;background:transparent;overflow:hidden;
     v.setData(vols);
   }}
   series.setMarkers({json.dumps(markers)});
+  {json.dumps(lines)}.forEach(l => series.createPriceLine(l));
   chart.timeScale().fitContent();
   const ohlc = document.getElementById('ohlc');
   chart.subscribeCrosshairMove(p => {{
@@ -295,3 +303,51 @@ def fig_r_multiples(trades: pd.DataFrame, title: str) -> go.Figure:
     fig.update_layout(**theme.plotly_layout(title=title, barmode="stack", height=300))
     fig.update_xaxes(title="R")
     return fig
+
+
+def hit_over_time(outcomes: pd.DataFrame, source: str) -> pd.DataFrame:
+    """Cumulative hit rate by date for one source, with a 95% Wilson band. The band treats signals as independent,
+    so it is narrower than the block-bootstrap range the verdict uses: a guide to the trend, not the verdict."""
+    o = outcomes[(outcomes["source"] == source) & outcomes["hit"].notna()]
+    if o.empty:
+        return pd.DataFrame(columns=["as_of", "n", "hit", "lo", "hi"])
+    g = o.groupby("as_of")["hit"].agg(["sum", "count"]).sort_index().cumsum()
+    n, k = g["count"].astype(float), g["sum"].astype(float)
+    z = 1.96
+    ph = k / n
+    centre = (ph + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * np.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return pd.DataFrame({"as_of": pd.to_datetime(g.index), "n": n.values, "hit": ph.values,
+                         "lo": (centre - half).values, "hi": (centre + half).values})
+
+
+def fig_hit_over_time(table: pd.DataFrame, name: str, color: str, bar: float, bar_label: str,
+                      coin_label: str) -> go.Figure:
+    p = theme.pal()
+    fig = go.Figure()
+    if not table.empty:
+        fig.add_trace(go.Scatter(x=table["as_of"], y=table["hi"], mode="lines", line=dict(width=0),
+                                 hoverinfo="skip", showlegend=False))
+        fig.add_trace(go.Scatter(x=table["as_of"], y=table["lo"], mode="lines", line=dict(width=0), fill="tonexty",
+                                 fillcolor=_alpha(color, 0.18), hoverinfo="skip", name="95%"))
+        fig.add_trace(go.Scatter(x=table["as_of"], y=table["hit"], mode="lines+markers", name=name,
+                                 line=dict(color=color, width=2.2), marker=dict(size=5), customdata=table["n"],
+                                 hovertemplate="%{x|%-d %b}<br>%{y:.0%} · n=%{customdata:.0f}<extra></extra>"))
+    fig.add_hline(y=0.5, line=dict(color=p.INK_MUTED, dash="dot"), annotation_text=coin_label,
+                  annotation_position="bottom right")
+    fig.add_hline(y=bar, line=dict(color=p.FOREST, dash="dash"), annotation_text=bar_label,
+                  annotation_position="top right")
+    fig.update_layout(**theme.plotly_layout(title=""))
+    fig.update_yaxes(tickformat=".0%", range=[0, 1])
+    fig.update_xaxes(tickformat="%-d %b")
+    if not table.empty and (table["as_of"].max() - table["as_of"].min()).days <= 20:
+        fig.update_xaxes(dtick=86400000.0)  # short history: one tick per day, not repeated hourly labels
+    fig.update_layout(showlegend=False, height=320, margin=dict(l=8, r=8, t=16, b=8))
+    return fig
+
+
+def _alpha(hex_color: str, a: float) -> str:
+    h = hex_color.lstrip("#")
+    if len(h) != 6:
+        return hex_color
+    return f"rgba({int(h[0:2], 16)},{int(h[2:4], 16)},{int(h[4:6], 16)},{a})"

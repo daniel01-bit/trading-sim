@@ -28,3 +28,9 @@ def _no_live_prices(monkeypatch, tmp_path):
         raise AssertionError("translate() called without a fake")
 
     monkeypatch.setattr(tl, "translate", _no_ai)
+    # prices: no download of the price cache and no yfinance in tests
+    import pandas as pd
+    from app import prices
+    monkeypatch.setenv("TRADING_SIM_PRICE_CACHE_URL", "")
+    monkeypatch.delenv("TRADING_SIM_PRICE_CACHE", raising=False)
+    monkeypatch.setattr(prices, "_from_yf", lambda tickers: pd.DataFrame(columns=["ticker", "dt", "close"]))
