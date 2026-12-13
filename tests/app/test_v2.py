@@ -107,3 +107,50 @@ def test_today_shows_plans_and_results_tabs(monkeypatch):
     assert "New version" in html and "Quant 5D" in html
     assert "Closed paper trades" in html and "Average R" in html
     assert "Worst drop from a peak" in html
+
+
+def test_plan_not_in_book_is_marked():
+    p = {**PLAN, "selected": False}
+    html = plan.plan_card("NVDA", 0.66, p)
+    assert "pcard HOLD" in html and "10" in html
+    assert "pcard BUY" in plan.plan_card("NVDA", 0.66, {**PLAN, "selected": True})
+
+
+def test_mid_caps_in_picker():
+    from app import picker
+    mid = [g for g in picker.STOCK_GROUPS if g.startswith("Mid-caps")]
+    assert mid and len(picker.STOCK_GROUPS[mid[0]]) == 40 and mid[0] in picker.GROUP_TH
+
+
+def test_pages_render_on_a_real_v2_ledger(tmp_path, monkeypatch):
+    """A ledger written by the real v2 code (new sources, plan, trade_results) renders on Today and Results."""
+    from streamlit.testing.v1 import AppTest
+    from trading_sim.evaluation import score
+    from trading_sim.ledger import Ledger
+    from trading_sim.signals.schema import Signal, Source
+    path = tmp_path / "ledger.db"
+    led = Ledger(path)
+    for i, tk in enumerate(["AAPL", "CROX", "MSFT"]):
+        for src_, p in [(Source.QUANT_5D, 0.62 - 0.1 * i), (Source.FOLLOW_SPY, 0.55), (Source.QUANT, 0.75)]:
+            meta = {"plan": {**PLAN, "action": "buy" if p >= 0.58 else "no_buy", "selected": i == 0}} \
+                if src_ is Source.QUANT_5D else {}
+            sid = led.record(Signal(ticker=tk, as_of=D1, source=src_, prob_up=p, confidence=0.6, meta=meta))
+            led.record_outcome(sid, score(Signal(ticker=tk, as_of=D1, source=src_, prob_up=p), 0.01 * (i - 1), 0.002))
+            if src_ is Source.QUANT_5D and p >= 0.58:
+                led.record_trade_result(sid, {"entry_date": D2.isoformat(), "entry_px": 100.0,
+                                              "exit_date": D3.isoformat(), "exit_px": 104.0, "exit_reason": "target",
+                                              "ret": 0.039, "r_multiple": 1.0, "spy_ret": 0.01, "hold_days": 2,
+                                              "mfe": 1.2, "mae": -0.3})
+    led.close()
+    monkeypatch.setenv(data.LEDGER_ENV, str(path))
+    monkeypatch.setenv(data.URL_ENV, "")
+    at = AppTest.from_file(str(ROOT / "app" / "main.py"), default_timeout=90)
+    at.session_state["lang"] = "en"
+    at.run()
+    assert not at.exception, at.exception
+    html = " ".join(str(m.value) for m in at.markdown)
+    assert "Trade plans (new version)" in html and "AAPL" in html
+    at.switch_page("views/results.py").run()
+    assert not at.exception, at.exception
+    html = " ".join(str(m.value) for m in at.markdown)
+    assert "Quant 5D" in html and "Follow SPY" in html and "Average R" in html

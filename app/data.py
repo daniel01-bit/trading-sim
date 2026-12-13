@@ -83,6 +83,9 @@ def _load_ledger(path: str, mtime: float) -> tuple[pd.DataFrame, pd.DataFrame, p
         if hasattr(ledger, "list_trade_results"):  # added by the new version; older ledgers have no such table
             try:
                 trades = ledger.list_trade_results()
+                for col in ("entry_date", "exit_date"):  # stored as ISO text
+                    if col in trades:
+                        trades[col] = pd.to_datetime(trades[col], errors="coerce").dt.date
             except Exception:
                 trades = empty_trades()
         return ledger.list_signals(), ledger.list_outcomes(), trades

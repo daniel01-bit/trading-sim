@@ -80,8 +80,9 @@ def plans_for_day(signals: pd.DataFrame, as_of) -> pd.DataFrame:
         return d
     d = d.assign(plan=d["meta"].map(plan_of))
     d = d[d["plan"].notna()]
-    d = d.assign(is_buy=d["plan"].map(lambda p: p.get("action") == "buy"))
-    return d.sort_values(["is_buy", "prob_up"], ascending=[False, False])
+    d = d.assign(is_buy=d["plan"].map(lambda p: p.get("action") == "buy"),
+                 in_book=d["plan"].map(lambda p: bool(p.get("selected", p.get("action") == "buy"))))
+    return d.sort_values(["is_buy", "in_book", "prob_up"], ascending=[False, False, False])
 
 
 def _ladder(p: dict) -> str:
@@ -126,8 +127,11 @@ def plan_card(ticker: str, prob: float, p: dict) -> str:
     if size is not None:
         foot.append(t("Size", "ขนาดไม้") + f" {size:.0%}")
     kind = "BUY" if buy else "WAIT"
+    if buy and p.get("selected") is False:  # a valid buy that did not fit the 10-position, 30%-per-sector book
+        kind = "HOLD"
+        foot.insert(0, t("Not in the 10-stock book (full or sector limit)", "ไม่อยู่ในพอร์ต 10 ตัว (พอร์ตเต็มหรือเกินเพดาน sector)"))
     return (f'<div class="pcard {kind}"><div class="ph"><span class="tk">{theme.esc(ticker)}</span>'
-            f'<span class="chip {kind}">{theme.esc(act)} · {prob:.2f}</span></div>'
+            f'<span class="chip {kind}">{theme.esc(act)} {prob:.2f}</span></div>'
             f'{_ladder(p) if buy else ""}<div class="pgrid">{grid}</div>'
             + (f'<div class="flags">{flags}</div>' if flags else "")
             + (f'<div class="pfoot">{theme.esc(" · ".join(foot))}</div>' if foot else "") + "</div>")

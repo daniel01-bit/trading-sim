@@ -13,7 +13,12 @@ STOCK_GROUPS: dict[str, tuple[str, ...]] = {
     "Value & Finance": ("BRK-B", "JPM", "UNH", "LLY", "COST", "XOM", "V", "WMT"),
     "ETFs & Safe-Haven": ("SPY", "QQQ", "SOXX", "GLD", "TLT", "IWM", "XLE", "XLF"),
 }
-GROUP_TH = {"AI & Semiconductors": "AI และชิป", "Mega-Cap Tech": "เทคยักษ์ใหญ่",
+try:  # mid-caps watched by the new version (Core: trading_sim.v2.universe)
+    from trading_sim.v2.universe import MID_40 as _MID
+    STOCK_GROUPS["Mid-caps (new version)"] = tuple(_MID)
+except Exception:  # older checkout without v2
+    pass
+GROUP_TH = {"Mid-caps (new version)": "หุ้นขนาดกลาง (เวอร์ชันใหม่)","AI & Semiconductors": "AI และชิป", "Mega-Cap Tech": "เทคยักษ์ใหญ่",
             "Value & Finance": "หุ้นคุณค่าและการเงิน", "ETFs & Safe-Haven": "ETF และสินทรัพย์ปลอดภัย"}
 
 
