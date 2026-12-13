@@ -130,6 +130,7 @@ def _plan(o: pd.DataFrame, i: int, prob: float) -> dict:
         "size_pct": 0.1 if buy else None,
         "atr": round(atr, 2),
         "reasons": ["RSI2 oversold", "above SMA50"] if buy else ["trend down"],
+        "selected": buy and i % 4 != 0,  # some buys do not fit the 10-position book
     }
 
 

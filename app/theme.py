@@ -198,6 +198,7 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 16px; padd
 .pcards {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.8rem; margin: 0.4rem 0 0.8rem 0; }}
 .pcard {{ border: 1px solid {p.RULE}; border-radius: 14px; padding: 0.95rem 1.1rem; background: {p.SURFACE}; }}
 .pcard.BUY {{ border-top: 5px solid {p.FOREST}; }} .pcard.WAIT {{ border-top: 5px solid {p.RULE}; opacity: 0.85; }}
+.pcard.HOLD {{ border-top: 5px solid {p.NAVY}; }}
 .pcard .ph {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.55rem; }}
 .pcard .tk {{ font-size: 1.3rem; font-weight: 600; color: {p.INK}; }}
 .pgrid {{ display: grid; grid-template-columns: auto 1fr auto; gap: 0.28rem 0.8rem; align-items: baseline; }}

@@ -138,8 +138,10 @@ plans = plan.plans_for_day(_all_sig, as_of) if as_of is not None else pd.DataFra
 if not plans.empty:
     with st.container(key="sheet_plans"):
         buys = plans[plans["is_buy"]]
+        n_book = int(buys["in_book"].sum())
         theme.sheet_head(tr("plans_title"), (tr("sample_badge") + ", " if c["frames"].mode == "sample" else "")
-                         + tr("plans_aside"))
+                         + t(f"{n_book} of {len(buys)} buys go in the 10-stock book",
+                             f"ซื้อ {len(buys)} ตัว เข้าพอร์ต 10 ตัว {n_book} ตัว"))
         cards = [plan.plan_card(r.ticker, float(r.prob_up), r.plan) for r in buys.itertuples()]
         if cards:
             st.markdown(plan.plan_cards(cards), unsafe_allow_html=True)
