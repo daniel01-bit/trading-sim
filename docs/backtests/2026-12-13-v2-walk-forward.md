@@ -1,5 +1,7 @@
 # v2 walk-forward backtest
 
+> **Note added 2026-12-13 (after review):** the "mean excess vs SPY" column below used the short-side bug (DOWN signals compared with long SPY). The numbers are kept as run; the corrected rerun is docs/backtests/2026-12-13b-v2-review.md. No other column is affected.
+
 Run 2026-12-12 19:03 UTC. Rules: docs/v2-design.md (fixed before this run).
 Tickers with data: 70 (30 large, 40 mid). Missing: none.
 Earnings dates found for 70 tickers (earliest 2000-03-15).

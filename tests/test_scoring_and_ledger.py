@@ -103,3 +103,51 @@ def test_scoreboard_ci_brackets_the_point_estimate():
     assert r["hit_rate_hi"] - r["hit_rate_lo"] > 0.05  # 200 correlated rows are not 200 coin flips
     again = scoreboard_ci(pd.DataFrame(rows), n_boot=300)
     assert again.equals(sb)  # deterministic
+
+
+# ---- bug fix 2026-12-13: a short is benchmarked against short SPY -----------------------------
+
+import sqlite3  # noqa: E402
+
+from trading_sim.evaluation.scoring import ROUND_TRIP_COST  # noqa: E402
+
+
+def _s(prob):
+    return Signal(ticker="AAPL", as_of=date(2026, 12, 1), source=Source.QUANT, prob_up=prob)
+
+
+@pytest.mark.parametrize("prob", [0.7, 0.3])
+@pytest.mark.parametrize("move", [-0.04, 0.04])
+def test_stock_equal_to_spy_gives_minus_cost_both_directions(prob, move):
+    o = score(_s(prob), move, move)
+    assert o.excess_return == pytest.approx(-ROUND_TRIP_COST)
+
+
+def test_short_in_falling_market_is_not_credited_twice():
+    o = score(_s(0.3), -0.02, -0.05)  # stock fell 2%, SPY fell 5%: the short lagged short SPY
+    assert o.excess_return == pytest.approx(0.02 - ROUND_TRIP_COST - 0.05)
+    assert o.excess_return_v1 == pytest.approx(0.02 - ROUND_TRIP_COST + 0.05)  # the old, buggy value
+
+
+def test_old_ledger_is_rescored_once(tmp_path):
+    path = tmp_path / "old.db"
+    led = Ledger(path)
+    up = led.record(_s(0.7))
+    down = led.record(Signal(ticker="MSFT", as_of=date(2026, 12, 1), source=Source.QUANT, prob_up=0.3))
+    led.record_outcome(up, score(_s(0.7), 0.01, -0.03))
+    led.record_outcome(down, score(Signal(ticker="MSFT", as_of=date(2026, 12, 1), source=Source.QUANT, prob_up=0.3), -0.02, -0.05))
+    led.close()
+    # simulate a ledger written before the fix: old formula, no excess_return_v1 column
+    c = sqlite3.connect(path)
+    c.execute("UPDATE outcomes SET excess_return = excess_return_v1")
+    c.execute("ALTER TABLE outcomes DROP COLUMN excess_return_v1")
+    c.commit()
+    c.close()
+    for _ in range(2):  # opening twice must not re-apply the fix
+        led = Ledger(path)
+        o = led.list_outcomes().set_index("ticker")
+        led.close()
+    assert o.loc["AAPL", "excess_return"] == pytest.approx(0.01 - ROUND_TRIP_COST + 0.03)
+    assert o.loc["AAPL", "excess_return_v1"] == pytest.approx(o.loc["AAPL", "excess_return"])
+    assert o.loc["MSFT", "excess_return"] == pytest.approx(0.02 - ROUND_TRIP_COST - 0.05)
+    assert o.loc["MSFT", "excess_return_v1"] == pytest.approx(0.02 - ROUND_TRIP_COST + 0.05)

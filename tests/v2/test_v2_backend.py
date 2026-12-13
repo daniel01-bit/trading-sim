@@ -408,3 +408,56 @@ def test_daily_picks_at_most_ten(tmp_path):
     assert all("selected" in p for p in plans)
     assert sum(p["selected"] for p in plans) <= 10
     assert all(p["action"] == "buy" for p in plans if p["selected"])
+
+
+# ---- review follow-ups (2026-12-13) ---------------------------------------------------------
+
+from trading_sim.v2.trades import bootstrap_p_positive, holm  # noqa: E402
+
+
+def test_holm_counts_untested_tries():
+    adj = holm({"a": 0.01, "b": 0.04}, m=10)
+    assert adj["a"] == pytest.approx(0.10) and adj["b"] == pytest.approx(0.36)
+    assert holm({"a": 0.01}, m=1)["a"] == pytest.approx(0.01)
+
+
+def test_bootstrap_p():
+    rng = np.random.default_rng(0)
+    assert bootstrap_p_positive(pd.Series(rng.normal(0.5, 1, 400))) < 0.01
+    assert bootstrap_p_positive(pd.Series(rng.normal(-0.5, 1, 400))) > 0.9
+
+
+def test_spy_overlay_uses_only_past_closes():
+    spy, _, _ = _universe(n=600)
+    a = B.spy_overlay(spy, "spy_sma200")
+    cut = spy.index[400]
+    b = B.spy_overlay(spy[spy.index <= cut], "spy_sma200")
+    common = b.index.intersection(a.index)
+    assert np.allclose(a.loc[common, "exposure"], b.loc[common, "exposure"])
+    assert np.allclose(a.loc[common, "ret"], b.loc[common, "ret"])
+    v = B.spy_overlay(spy, "spy_vol_target")
+    assert v["exposure"].between(0, 1).all()
+
+
+def test_spy_overlay_cash_when_below_sma():
+    idx = pd.bdate_range("2020-01-01", periods=400)
+    close = pd.Series(np.r_[np.linspace(100, 200, 300), np.linspace(200, 100, 100)], index=idx)
+    spy = pd.DataFrame({"open": close, "high": close, "low": close, "close": close, "volume": 1.0})
+    o = B.spy_overlay(spy, "spy_sma200", cost_per_side=0.0)
+    assert o["exposure"].iloc[-1] == 0 and o["ret"].iloc[-1] == 0
+    assert o["exposure"].iloc[50] == 1
+
+
+def test_long_only_net_subtracts_round_trip():
+    rows = []
+    for d in range(30):
+        for i in range(10):
+            rows.append({"source": "x", "as_of": d, "prob_up": i, "realized_return": 0.01 * (i == 9), "spy_return": 0.0})
+    r = B.long_only_net(pd.DataFrame(rows), "x", cost_per_side=0.003)
+    assert r["top_minus_universe_gross"] == pytest.approx(0.005 - 0.001)
+    assert r["top_minus_universe_net"] == pytest.approx(0.004 - 0.006)
+
+
+def test_backtest_short_excess_uses_short_spy():
+    p = pd.DataFrame({"prob_up": [0.3], "realized_return": [-0.04], "spy_return": [-0.04]})
+    assert B.add_scores(p)["excess"].iloc[0] == pytest.approx(-B.COST)
