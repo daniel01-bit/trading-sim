@@ -190,7 +190,7 @@ def build_sample_v2(prices: dict[str, pd.DataFrame], signal_days: int = 30, seed
                              "realized_return": r, "spy_return": s, "excess_return": oc.excess_return, "up": oc.up,
                              "hit": oc.hit, "brier": oc.brier, "beat_spy": oc.beat_spy,
                              "brier_vs_spy": oc.brier_vs_spy, "hit_vs_spy": oc.hit_vs_spy, "cc_return": None,
-                             "spy_cc_return": None, "scored_at": None})
+                             "spy_cc_return": None, "scored_at": None, "excess_return_v1": oc.excess_return_v1})
             if plan["action"] == "buy" and (x := _simulate(o, d_i, plan)) is not None:
                 k = x["exit_i"]
                 spy_ret = float(spy["Close"].iloc[k] / spy["Open"].iloc[d_i + 1] - 1)
