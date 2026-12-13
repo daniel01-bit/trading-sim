@@ -1,0 +1,7 @@
+source,test,estimate,p,p_holm,passes_0.05_holm
+quant_5d,rank IC > 0,-0.0023963749497985607,0.6061969015492253,1.0,False
+quant_5d,Brier better than always_up,-0.0011029859572932474,0.9445277361319341,1.0,False
+reversal,rank IC > 0,0.01579245762662503,0.0004997501249375312,0.015992003998001,True
+reversal,Brier better than always_up,-0.013159021908545843,1.0,1.0,False
+earnings_drift,Brier better than always_up,-0.03896998788088142,1.0,1.0,False
+follow_spy,Brier better than always_up,-0.0033740030436899067,1.0,1.0,False
