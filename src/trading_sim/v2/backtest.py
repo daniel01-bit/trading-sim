@@ -26,7 +26,7 @@ from trading_sim.v2.features import compute_features, norm_ohlcv, tradable_forwa
 from trading_sim.v2.planner import (BUY_PROB, EARNINGS_BLOCK_DAYS, EXIT_PROB, MAX_POSITIONS, excursions, make_plan,
                                     pick_portfolio)
 from trading_sim.v2.quant5d import build_panel, fit_as_of
-from trading_sim.v2.trades import (block_bootstrap_mean, cagr, max_drawdown, quintile_spread_by_date,
+from trading_sim.v2.trades import (block_bootstrap_mean, bootstrap_p_positive, cagr, holm, max_drawdown, quintile_spread_by_date,
                                    rank_ic_by_date, simulate_trade, trade_summary)
 
 log = logging.getLogger(__name__)
@@ -219,9 +219,11 @@ def _next_earn_lookup(data: Data) -> dict[str, np.ndarray]:
     return out
 
 
-def simulate_portfolio(data: Data, scored: pd.DataFrame, feats: dict[str, pd.DataFrame], control_seed: int | None = None):
+def simulate_portfolio(data: Data, scored: pd.DataFrame, feats: dict[str, pd.DataFrame], control_seed: int | None = None,
+                       max_hold: int | None = None):
     """Daily: buy plans from quant_5d (or, with control_seed, random names from the same eligible
-    set, same count, same exits), max 10 positions, sector cap. Returns (trades, daily returns)."""
+    set, same count, same exits), max 10 positions, sector cap. Returns (trades, daily returns).
+    `max_hold` overrides the plan's time stop (quant_5d_hold60 uses 60)."""
     q = scored[scored["source"] == "quant_5d"].copy()
     earn = _next_earn_lookup(data)
     flips = {t: set(g.loc[g["prob_up"] < EXIT_PROB, "as_of"]) for t, g in q.groupby("ticker")}
@@ -269,7 +271,7 @@ def simulate_portfolio(data: Data, scored: pd.DataFrame, feats: dict[str, pd.Dat
         for t in pick_portfolio(c2, {k: v[0] for k, v in held.items()}, U.SECTOR_ETF):
             pl = plans[t]
             res = simulate_trade(ohlc[t], d, atr=pl.atr, target_atr=pl.target_atr, stop_atr=pl.stop_atr,
-                                 max_hold=pl.max_hold_days, trail_after_atr=pl.trail_atr,
+                                 max_hold=max_hold or pl.max_hold_days, trail_after_atr=pl.trail_atr,
                                  flip_dates=None if rng is not None else flips.get(t))
             if res is None:
                 continue
@@ -318,3 +320,111 @@ def portfolio_stats(daily: pd.Series, spy: pd.DataFrame, tr: pd.DataFrame) -> di
 def period_mask(df: pd.DataFrame, col: str = "as_of") -> dict[str, pd.Series]:
     d = pd.to_datetime(df[col])
     return {"all": d >= TEST_START, "2017-2021": (d >= TEST_START) & (d < SPLIT), "2022-on": d >= SPLIT}
+
+
+# ---- added 2026-12-13 after review (docs/v2-design.md s.9): significance, net long-only,
+# ---- and the SPY overlays. None of this changes a v2 rule or a past result.
+
+# Sources tried so far, per docs/strategies-tried.md (baselines not counted): council, quant
+# (a 3-way pick, counts 3), combined, reversal, news_split, quant_5d, earnings_drift,
+# news_event, combined_v2, legacy buy_hold, legacy council v1, spy_vol_target, spy_sma200,
+# quant_5d_hold60.
+N_SOURCES_TRIED = 16
+TESTS_PER_SOURCE = 2              # rank IC > 0 and Brier skill vs always_up > 0
+THAI_COST_PER_SIDE = 0.003        # commission + FX for a Thai retail account
+HOLD60 = 60
+
+
+def significance_table(scored: pd.DataFrame, sources=("quant_5d", "reversal", "earnings_drift", "follow_spy")) -> pd.DataFrame:
+    """One-sided bootstrap p-values (blocks of BLOCK dates) for rank IC > 0 and for Brier skill
+    vs always_up > 0, then Holm-adjusted over N_SOURCES_TRIED * TESTS_PER_SOURCE tests."""
+    ref = scored[scored["source"] == "always_up"].set_index(["ticker", "as_of"])["brier"]
+    pv, rows = {}, []
+    for src in sources:
+        g = scored[scored["source"] == src]
+        if g.empty:
+            continue
+        ic = rank_ic_by_date(g) if src not in ("follow_spy", "earnings_drift") else pd.Series(dtype=float)
+        r = ref.reindex(pd.MultiIndex.from_frame(g[["ticker", "as_of"]])).to_numpy(dtype=float)
+        diff = (pd.Series(r - g["brier"].to_numpy(), index=g["as_of"].to_numpy()).dropna()
+                .groupby(level=0).mean().sort_index())
+        if len(ic) > 1:
+            pv[f"{src}|rank_ic"] = bootstrap_p_positive(ic, block=BLOCK, n_boot=N_BOOT)
+            rows.append({"source": src, "test": "rank IC > 0", "estimate": float(ic.mean()), "p": pv[f"{src}|rank_ic"]})
+        if len(diff) > 1:
+            pv[f"{src}|bss"] = bootstrap_p_positive(diff, block=BLOCK, n_boot=N_BOOT)
+            rows.append({"source": src, "test": "Brier better than always_up", "estimate": float(diff.mean()),
+                         "p": pv[f"{src}|bss"]})
+    adj = holm(pv, m=N_SOURCES_TRIED * TESTS_PER_SOURCE)
+    for row in rows:
+        key = f"{row['source']}|{'rank_ic' if row['test'].startswith('rank') else 'bss'}"
+        row["p_holm"] = adj[key]
+        row["passes_0.05_holm"] = bool(adj[key] < 0.05)
+    return pd.DataFrame(rows)
+
+
+def long_only_net(scored: pd.DataFrame, source: str, cost_per_side: float = THAI_COST_PER_SIDE) -> dict:
+    """Long the top fifth by prob each date for 5 days (equal weight), net of a round trip at
+    `cost_per_side`, against (a) the equal-weight universe held passively and (b) SPY.
+    Overlapping daily cohorts, so the interval uses date blocks."""
+    g = scored[scored["source"] == source]
+    qs = quintile_spread_by_date(g)
+    if qs.empty:
+        return {}
+    spy = g.groupby("as_of")["spy_return"].first().reindex(qs.index)
+    rt = 2 * cost_per_side
+    out = {"source": source, "dates": int(len(qs)), "round_trip_cost": rt}
+    for name, s in [("top_minus_universe_net", qs["top"] - qs["all"] - rt), ("top_minus_spy_net", qs["top"] - spy - rt),
+                    ("top_minus_universe_gross", qs["top"] - qs["all"])]:
+        m, lo, hi = block_bootstrap_mean(s, block=BLOCK, n_boot=N_BOOT)
+        out[name], out[f"{name}_lo"], out[f"{name}_hi"] = m, lo, hi
+    return out
+
+
+def spy_overlay(spy: pd.DataFrame, kind: str, cost_per_side: float = THAI_COST_PER_SIDE) -> pd.DataFrame:
+    """Daily returns of an SPY exposure rule, net of cost on every change in exposure.
+
+    Timing (strict): exposure for the return close(t) -> close(t+1) is decided from closes up
+    to t-1 and traded at the close of t, so the signal is known a full session before use.
+    - spy_sma200: exposure 1 if close(t-1) > SMA200(t-1), else 0 (cash at 0%).
+    - spy_vol_target: exposure = min(1, 15% / (20-day realized vol at t-1, annualized)),
+      changed only when it moves more than 0.10 from the current exposure.
+    Returns columns ret, exposure."""
+    c = spy["close"].astype(float)
+    r_next = c.pct_change().shift(-1)  # return from close t to close t+1, indexed t
+    if kind == "spy_sma200":
+        sma = c.rolling(200, min_periods=200).mean()
+        target = (c > sma).astype(float).where(sma.notna())
+    elif kind == "spy_vol_target":
+        vol = c.pct_change().rolling(20, min_periods=20).std() * np.sqrt(252)
+        target = (VOL_TARGET / vol).clip(upper=1.0)
+    else:
+        raise ValueError(kind)
+    target = target.shift(1)  # known at the close of t-1
+    exp = np.full(len(c), np.nan)
+    cur = np.nan
+    for i, t in enumerate(target.to_numpy()):
+        if np.isnan(t):
+            continue
+        if np.isnan(cur) or kind == "spy_sma200" or abs(t - cur) > VOL_BAND:
+            cur = t
+        exp[i] = cur
+    e = pd.Series(exp, index=c.index)
+    turnover = e.diff().abs().fillna(e.abs())
+    ret = (e * r_next - turnover * cost_per_side).shift(1)  # book the return on the day it lands
+    return pd.DataFrame({"ret": ret, "exposure": e.shift(1)}).dropna()
+
+
+VOL_TARGET = 0.15
+VOL_BAND = 0.10
+
+
+def overlay_stats(daily: pd.Series, spy_close: pd.Series, start: pd.Timestamp, end: pd.Timestamp | None = None) -> dict:
+    d = daily[(daily.index >= start) & ((daily.index < end) if end is not None else True)]
+    b = spy_close.pct_change().reindex(d.index).fillna(0)
+    b.iloc[0] -= THAI_COST_PER_SIDE  # buy-and-hold pays one entry
+    def st(x):
+        sd = x.std()
+        return {"cagr": cagr(x), "max_drawdown": max_drawdown(x), "vol": float(sd * np.sqrt(252)),
+                "sharpe": float(x.mean() / sd * np.sqrt(252)) if sd > 0 else float("nan")}
+    return {"rule": st(d), "spy_buy_hold": st(b), "start": str(d.index[0].date()), "end": str(d.index[-1].date())}

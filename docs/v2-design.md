@@ -5,7 +5,7 @@ committed **before** the first backtest run and before any v2 signal was recorde
 below is fixed; changing one after seeing a result makes that result in-sample. A change needs a
 new source name and a new row in `docs/strategies-tried.md`.
 
-Goal: profit from holding ~5 days to 3 months. The system answers three questions per stock:
+Goal: profit from holding ~5 days to 3 months. **Known limit:** the planner below exits every trade by session 10, so v2 as built only tests the short end of that range; `quant_5d_hold60` (s.9) is the first test of longer holds. The system answers three questions per stock:
 **buy or not, how high it may go, when to sell.** The original sources (quant, council, combined,
 reversal, news_split, random, always_up) keep recording untouched until the 3-month review
 (~8 Mar 2027). Everything here is added beside them, in `src/trading_sim/v2/` and in a separate
@@ -37,7 +37,7 @@ planner, not the model (history is too patchy).
 | `quant_5d` | Pooled L2 logistic regression (penalty 1.0 on standardized features), target = open(t+1) -> close(t+5) > 0. Trained on all tickers' rows whose label closed by as_of (5-session purge), rolling 8 years, min 2,000 rows. Live: refit every run. Backtest: refit at the first session of each month. Prob clipped to [0.05, 0.95]. |
 | `follow_spy` | Baseline. Same prob for every ticker: 0.55 + 0.10 * clip(z, -2, 2) / 2, z = SPY 5-day return / (60-day daily stdev * sqrt 5). A source that cannot beat it was only timing the market. |
 | `earnings_drift` | Post-earnings focus. Reaction window: before 09:30 NY = that session; at/after 16:00 = next session; unknown time = announcement day + next. z = window return vs SPY / (60-session stdev of the daily difference * sqrt(window)). One signal at the window's close: 0.5 + 0.125 * clip(z, -2, 2). |
-| `news_event` | One LLM call per ticker extracts per headline: type, direction, severity 0-3 (rubric in `v2/news_event.py`), new/repeat, surprise. Score = direction x severity x tier (1.0/0.7/0.3) x novelty (1/0.3) x surprise (1.5/1) x 0.5^(age/half-life) x post-earnings (1.5 for earnings/guidance items within 10 sessions after a report) x priced-in (0.5 if same-sign move with abs z >= 2 on the news session; 1.25 if severity >= 2 and abs z < 0.5). prob = 0.5 + 0.25 tanh(S/4). Half-lives (days): earnings/guidance 20, rating 3, M&A 1, legal 10, management/product/contract 5, other 3, macro 0. Abstains (prob 0.5, `meta.abstain`) without a severity >= 2 item. `veto`: >= 2 negative severity >= 2 tier-1 items not priced in. `exit`: any negative severity 3. Same news cutoff as the council (before the next 09:30 NY open). Tickers: post-earnings names first (any cap), then the large caps, max 30 calls a day (`NEWS_EVENT_MAX_CALLS`). |
+| `news_event` | **Constants frozen 2026-12-13 as researcher choices; none can be backtested (no historical news), so none may be tuned on forward data either.** One LLM call per ticker extracts per headline: type, direction, severity 0-3 (rubric in `v2/news_event.py`), new/repeat, surprise. Score = direction x severity x tier (1.0/0.7/0.3) x novelty (1/0.3) x surprise (1.5/1) x 0.5^(age/half-life) x post-earnings (1.5 for earnings/guidance items within 10 sessions after a report) x priced-in (0.5 if same-sign move with abs z >= 2 on the news session; 1.25 if severity >= 2 and abs z < 0.5). prob = 0.5 + 0.25 tanh(S/4). Half-lives (days): earnings/guidance 20, rating 3, M&A 1, legal 10, management/product/contract 5, other 3, macro 0. Abstains (prob 0.5, `meta.abstain`) without a severity >= 2 item. `veto`: >= 2 negative severity >= 2 tier-1 items not priced in. `exit`: any negative severity 3. Same news cutoff as the council (before the next 09:30 NY open). Tickers: post-earnings names first (any cap), then the large caps, max 30 calls a day (`NEWS_EVENT_MAX_CALLS`). |
 | `combined_v2` | Section 6. |
 
 ## 4. Scoring
@@ -105,3 +105,27 @@ earnings dates (with estimate / actual / surprise), VIX and sector ETF closes, o
 snapshot per ticker (expiry nearest 30 days: ATM call/put IV, put/call volume and open interest),
 and every headline seen with publisher and tier. These cannot be backfilled later; they feed the
 event study (real news half-lives) and the IV early-warning idea.
+
+## 9. Added after review, 2026-12-13 (before running them)
+
+Nothing in sections 1-8 changes. Added:
+
+- **Bug fix:** a DOWN signal's excess return is now measured against short SPY (`scoring._excess`);
+  see docs/strategies-tried.md "Bug fixes".
+- **Multiple testing:** the backtest report gives one-sided block-bootstrap p-values for rank IC > 0
+  and for Brier better than always_up, Holm-adjusted over 16 sources x 2 tests = 32.
+- **Net long-only check:** for quant_5d and reversal, long the top fifth by prob for 5 days each
+  date, minus a 0.6% round trip (0.3% per side, Thai retail incl. FX), against the equal-weight
+  universe and against SPY.
+- **New research rules, backtest only** (not recorded daily, so the forward source count stays
+  frozen until the ~8 Mar 2027 review):
+  - `spy_vol_target`: SPY exposure min(1, 0.15 / 20-day realized vol), vol from closes to t-1,
+    traded at the close of t, changed only when the target moves > 0.10. No leverage.
+  - `spy_sma200`: SPY when close(t-1) > SMA200(t-1), else cash.
+  - Both: cash earns 0%, 0.3% per side on every change in exposure; compared with SPY
+    buy-and-hold (one 0.3% entry) on CAGR, max drawdown, vol, Sharpe, for 2000-on (SPY history
+    from 1993), 2017-on and 2022-on. Verdict: "better" only if Sharpe is higher in all three
+    periods; CAGR and drawdown are reported, not judged (lower exposure trades one for the other).
+  - `quant_5d_hold60`: the section 5 book with max hold 60 sessions instead of 10; everything
+    else unchanged; compared with the random-name control at 60 sessions and with SPY at the
+    same exposure.

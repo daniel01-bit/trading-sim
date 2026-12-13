@@ -22,6 +22,9 @@ Add a row **before** a new source starts recording, and never delete a row.
 | `earnings_drift` | 2026-12-13 | v2, post-earnings focus: follow the earnings-reaction move vs SPY, one signal per report. | collecting. Backtest (2,563 reports): Brier skill -0.16 (probs too extreme; calibration should fix this), pooled rank corr +0.035, mean excess -0.24% [-0.53%, 0.04%]: no edge |
 | `news_event` | 2026-12-13 | v2 News Event Scorer: 1 LLM call extracts events per headline, fixed formula scores them; post-earnings names first; abstains without material news. Max 30 calls/day. | collecting (forward only) |
 | `combined_v2` | 2026-12-13 | v2 log-odds combiner of quant_5d, news_event, council, earnings_drift; Platt calibration after 300 scored; monthly skill weights; each <= 70%. | collecting (forward only) |
+| `spy_vol_target` | 2026-12-13 (review) | Research, backtest only (not recorded daily). Hold SPY at exposure min(1, 15% / 20-day realized vol), using closes to t-1, traded at the close of t, changed only when it moves > 0.10; cash at 0%; 0.3%/side on every change. Compared with SPY buy-and-hold on CAGR, max drawdown, Sharpe. Rules: docs/v2-design.md s.9. | pre-registered |
+| `spy_sma200` | 2026-12-13 (review) | Research, backtest only. Hold SPY when close(t-1) > SMA200(t-1), else cash at 0%; same timing and cost as `spy_vol_target`. | pre-registered |
+| `quant_5d_hold60` | 2026-12-13 (review) | Research, backtest only. The quant_5d book with the 10-session time stop replaced by 60 sessions; every other plan rule unchanged. Tests whether the 10-session exit is what loses to SPY. Compared with the same random-name control at 60 sessions. | pre-registered |
 
 ## Backtested only (legacy projects, before this repo)
 
@@ -38,11 +41,20 @@ Ordered by expected value for this project. Each needs its own row above before 
 2. **Cheap LLM news score, wider universe.** One LLM call per ticker's headlines instead of the 4-stage debate, run on more and smaller names with a liquidity filter. Evidence: Lopez-Lira & Tang find stronger predictability in small caps and after bad news, but the effect shrinks as LLM use spreads, and small caps cost more to trade. Also answers whether the 5-persona council adds anything over one call.
 3. **Short-term reversal (price only)** (recording as `reversal` since 2026-12-01). The control for idea 1: if splitting by news does not beat plain reversal, idea 1 adds nothing.
 
+## Bug fixes (not rule changes)
+
+- **2026-12-13, short-side excess return.** `excess_return` compared DOWN signals with long SPY, so when SPY fell a short got SPY's fall credited twice. Now a DOWN signal is compared with short SPY. Old values are kept in `outcomes.excess_return_v1`; existing DOWN rows were re-scored once. On the collected ledger: quant DOWN mean excess +5.8% -> +1.7%, reversal +6.5% -> +1.7%. The same fix applies to the v2 backtest's mean excess column; the 2026-12-13 report keeps the old numbers and says so.
+
+## Multiple testing
+
+16 sources have been tried so far (baselines not counted; `quant` counts 3 because it picks 1 of 3 strategies daily; legacy `buy_hold` and council v1 count 1 each). With two tests per source (rank IC > 0, Brier better than always_up) that is 32 tests. The backtest report applies Holm's correction over 32 tests; a source "passes" only if its Holm-adjusted p is below 0.05. `news_event` also has ~13 hand-set constants (7 half-lives, the 1.5 / 1.25 / 0.5 / 0.3 multipliers, tier weights, scale) that cannot be backtested. They are frozen as researcher choices (docs/v2-design.md s.3) and are another reason to demand more of it than of a one-parameter rule.
+
 ## Ruled out for now, and why
 
 - **New indicators or ML on the same 30 large caps:** high overfitting risk, little room left.
 - **More personas or debate rounds:** more cost; personas from one model tend to think alike, so votes do not become more diverse.
 - **PEAD (drift after earnings) on large caps:** Martineau finds it fading outside microcaps from 2001 and gone by 2006.
+  It was still tried in v2 as `earnings_drift` because v2 added 40 mid caps, where the literature finds the drift lasted longer, and the owner asked for a post-earnings focus. The backtest found no edge there either (large or mid).
 - **Leverage or options:** not before an edge is shown.
 
 ## Cost reality check
