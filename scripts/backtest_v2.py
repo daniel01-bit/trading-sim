@@ -74,7 +74,7 @@ def main() -> int:
     scored = B.add_scores(preds)
     scored.to_csv(out / "predictions.csv.gz", index=False, compression="gzip")
 
-    lines = ["# v2 walk-forward backtest", "",
+    lines = ["# v2 walk-forward backtest (with the 2026-12-13 review follow-ups)", "",
              f"Run {pd.Timestamp.now('UTC'):%Y-%m-%d %H:%M} UTC. Rules: docs/v2-design.md (fixed before this run).",
              f"Tickers with data: {len(hist)} ({sum(U.cap_bucket(t) == 'large' for t in hist)} large, "
              f"{sum(U.cap_bucket(t) == 'mid' for t in hist)} mid). Missing: {', '.join(missing) or 'none'}.",
@@ -135,6 +135,64 @@ def main() -> int:
                   f"SPY buy-and-hold: CAGR {fmt(ps['spy_cagr'], True)}, max drawdown {fmt(ps['spy_max_drawdown'], True)}; "
                   f"SPY at the same average exposure: CAGR {fmt(ps['spy_same_exposure_cagr'], True)}, "
                   f"max drawdown {fmt(ps['spy_same_exposure_max_dd'], True)}.", ""]
+
+    # ---- review follow-ups (docs/v2-design.md s.9) ----
+    all_all = scored[B.period_mask(scored)["all"]]
+    sig = B.significance_table(all_all)
+    sig.to_csv(out / "significance.csv", index=False)
+    summary["significance"] = sig.to_dict("records")
+    lines += ["## Multiple testing (all caps, whole period)", "",
+              f"{B.N_SOURCES_TRIED} sources tried so far x {B.TESTS_PER_SOURCE} tests = "
+              f"{B.N_SOURCES_TRIED * B.TESTS_PER_SOURCE} tests; Holm-adjusted p must be < 0.05. "
+              "p is one-sided (block bootstrap, 10-session blocks).", "",
+              "| source | test | estimate | p | p (Holm) | passes |", "| --- | --- | --- | --- | --- | --- |"]
+    for r in sig.to_dict("records"):
+        lines.append(f"| {r['source']} | {r['test']} | {r['estimate']:.5f} | {r['p']:.4f} | {r['p_holm']:.4f} | "
+                     f"{'yes' if r['passes_0.05_holm'] else 'no'} |")
+    lines += ["", "## Long-only, net of a 0.6% round trip (0.3% per side, Thai retail)", "",
+              "Top fifth by prob, held 5 days, every date. Mean per 5-day holding.", "",
+              "| source | top - universe, gross | top - universe, net | top - SPY, net |", "| --- | --- | --- | --- |"]
+    for src in ("quant_5d", "reversal"):
+        r = B.long_only_net(all_all, src)
+        summary[f"long_only_net/{src}"] = r
+        if r:
+            lines.append(f"| {src} | {ci(r, 'top_minus_universe_gross', True)} | {ci(r, 'top_minus_universe_net', True)} "
+                         f"| {ci(r, 'top_minus_spy_net', True)} |")
+    lines.append("")
+
+    lines += ["## quant_5d_hold60 (time stop 60 sessions instead of 10)", ""]
+    for label, seed in [("quant_5d_hold60", None), ("control: random names, 60 sessions", 7)]:
+        tr, daily = B.simulate_portfolio(data, scored, feats, control_seed=seed, max_hold=B.HOLD60)
+        name = "hold60" if seed is None else "hold60_control"
+        tr.to_csv(out / f"trades_{name}.csv", index=False)
+        ps = B.portfolio_stats(daily, spy, tr)
+        s_all = trade_summary(tr)
+        summary[f"trades/{name}"] = {"portfolio": ps, "trades": s_all}
+        lines.append(f"- **{label}:** {s_all.get('n', 0)} trades, expectancy {fmt(s_all.get('expectancy_r'))} R, "
+                     f"mean {fmt(s_all.get('mean_ret'), True)}, win {fmt(s_all.get('win_rate'), True, 2)}, "
+                     f"hold {s_all.get('avg_hold_days', float('nan')):.1f} sessions. Book: CAGR {fmt(ps['cagr'], True)}, "
+                     f"max DD {fmt(ps['max_drawdown'], True)}, Sharpe {fmt(ps['sharpe'], d=2)}, exposure "
+                     f"{fmt(ps['avg_exposure'], True)}; SPY at the same exposure: CAGR {fmt(ps['spy_same_exposure_cagr'], True)}, "
+                     f"max DD {fmt(ps['spy_same_exposure_max_dd'], True)}.")
+    lines.append("")
+
+    spy_long = collect.fetch_history("SPY", "1993-01-01")
+    lines += ["## SPY overlays (cash at 0%, 0.3% per side on every change)", "",
+              "| rule | period | CAGR | max DD | vol | Sharpe | SPY CAGR | SPY max DD | SPY vol | SPY Sharpe |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for kind in ("spy_vol_target", "spy_sma200"):
+        ov = B.spy_overlay(spy_long, kind)
+        ov.to_csv(out / f"overlay_{kind}.csv")
+        for per, (a, b) in {"2000-on": ("2000-01-01", None), "2017-on": ("2017-01-01", None),
+                            "2022-on": ("2022-01-01", None)}.items():
+            st = B.overlay_stats(ov["ret"], spy_long["close"], pd.Timestamp(a), None if b is None else pd.Timestamp(b))
+            summary[f"overlay/{kind}/{per}"] = st
+            r, m = st["rule"], st["spy_buy_hold"]
+            lines.append(f"| {kind} | {per} | {fmt(r['cagr'], True)} | {fmt(r['max_drawdown'], True)} | {fmt(r['vol'], True)} "
+                         f"| {fmt(r['sharpe'], d=2)} | {fmt(m['cagr'], True)} | {fmt(m['max_drawdown'], True)} "
+                         f"| {fmt(m['vol'], True)} | {fmt(m['sharpe'], d=2)} |")
+        lines.append(f"| {kind} | avg exposure 2000-on | {fmt(ov.loc['2000-01-01':, 'exposure'].mean(), True)} | | | | | | | |")
+    lines.append("")
 
     lines += ["## Caveats", "",
               "- Survivorship bias: tickers are today's names; failed or delisted names are missing. It flatters "
