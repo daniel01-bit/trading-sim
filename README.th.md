@@ -153,3 +153,9 @@ python scripts/daily_run.py --no-council                  # quant อย่า�
 ```
 
 ตัวรันตามเวลาต้องใส่ repository secret ชื่อ `GEMINI_API_KEY` ถ้าไม่มีจะบันทึกแค่สัญญาณ quant
+
+### การ merge: รอ CI เขียวก่อน
+
+merge pull request ได้ก็ต่อเมื่อ CI ทั้ง 3 ตัว (`test (ubuntu-latest, 3.11)`, `test (ubuntu-latest, 3.12)`, `test (windows-latest, 3.12)`) ผ่านเป็นสีเขียวแล้วเท่านั้น วันที่ 2026-12-13 มี hotfix 2 ครั้ง (f-string ที่ Python 3.11 อ่านไม่ได้, module ค้างบน Streamlit) เพราะ merge ภายในไม่กี่นาทีหลังเปิด PR ถ้าจะให้ GitHub บังคับเอง: Settings -> Branches -> Add branch protection rule ให้ `main` -> ติ๊ก "Require status checks to pass before merging" -> เลือก check ทั้ง 3 ตัวข้างบน -> ติ๊ก "Do not allow bypassing the above settings" ด้วย
+
+backtest รันซ้ำได้ผลเดิม: แต่ละรอบใน branch `backtest-results` มีโฟลเดอร์ `data_snapshot/` และ sha256 ของชุดข้อมูลในรายงาน รันซ้ำด้วย `python scripts/backtest_v2.py --data runs/<run>/data_snapshot` หรือช่อง `snapshot_run` ของ backtest workflow

@@ -428,3 +428,126 @@ def overlay_stats(daily: pd.Series, spy_close: pd.Series, start: pd.Timestamp, e
         return {"cagr": cagr(x), "max_drawdown": max_drawdown(x), "vol": float(sd * np.sqrt(252)),
                 "sharpe": float(x.mean() / sd * np.sqrt(252)) if sd > 0 else float("nan")}
     return {"rule": st(d), "spy_buy_hold": st(b), "start": str(d.index[0].date()), "end": str(d.index[-1].date())}
+
+
+# ---- added 2026-12-13, second review (docs/v2-design.md s.10): a 20-seed random control and a
+# ---- dataset fingerprint/snapshot. Reporting only; no rule of any source changes.
+
+CONTROL_SEEDS = tuple(range(1, 21))
+CONTROL_METRICS = ("cagr", "sharpe", "max_drawdown", "expectancy_r", "mean_ret", "n_trades")
+PRICE_DECIMALS = 6
+
+
+def control_distribution(data: Data, scored: pd.DataFrame, feats: dict[str, pd.DataFrame],
+                         seeds=CONTROL_SEEDS, max_hold: int | None = None) -> pd.DataFrame:
+    """One row per seed: the random-name control (same eligible set, same count, same exits)
+    run once per seed. Columns: seed + CONTROL_METRICS."""
+    rows = []
+    for s in seeds:
+        tr, daily = simulate_portfolio(data, scored, feats, control_seed=int(s), max_hold=max_hold)
+        ps = portfolio_stats(daily, data.spy, tr)
+        ts = trade_summary(tr)
+        rows.append({"seed": int(s), "cagr": ps["cagr"], "sharpe": ps["sharpe"], "max_drawdown": ps["max_drawdown"],
+                     "expectancy_r": ts.get("expectancy_r", float("nan")), "mean_ret": ts.get("mean_ret", float("nan")),
+                     "n_trades": ts.get("n", 0)})
+    return pd.DataFrame(rows)
+
+
+def compare_to_controls(quant: dict, controls: pd.DataFrame) -> pd.DataFrame:
+    """Per metric: quant's value, the controls' median / 10th / 90th percentile / min / max, and
+    how many seeds did at least as well as quant (for max_drawdown, 'well' = shallower)."""
+    rows = []
+    for m in CONTROL_METRICS:
+        if m not in controls:
+            continue
+        c = controls[m].astype(float).dropna()
+        q = float(quant.get(m, float("nan")))
+        better = int((c >= q).sum()) if np.isfinite(q) else 0  # max_drawdown is negative: higher = shallower
+        rows.append({"metric": m, "quant": q, "median": float(c.median()) if len(c) else float("nan"),
+                     "p10": float(c.quantile(0.10)) if len(c) else float("nan"),
+                     "p90": float(c.quantile(0.90)) if len(c) else float("nan"),
+                     "min": float(c.min()) if len(c) else float("nan"), "max": float(c.max()) if len(c) else float("nan"),
+                     "seeds": int(len(c)), "seeds_at_least_quant": better})
+    return pd.DataFrame(rows)
+
+
+def canonical_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
+    """Fixed columns, sorted dates, prices rounded to PRICE_DECIMALS, integer volume. The live run
+    and a snapshot rerun both go through this, so they see exactly the same numbers."""
+    if isinstance(df, pd.Series):
+        out = df.to_frame("close")
+    else:
+        out = df[[c for c in ("open", "high", "low", "close", "volume") if c in df.columns]].copy()
+    out.index = pd.to_datetime(out.index).normalize()
+    out = out[~out.index.duplicated(keep="last")].sort_index()
+    for c in out.columns:
+        out[c] = out[c].fillna(0).round(0).astype("int64") if c == "volume" else out[c].astype(float).round(PRICE_DECIMALS)
+    out.index.name = "date"
+    return out
+
+
+def _sha(df: pd.DataFrame) -> str:
+    return hashlib.sha256(df.to_csv(lineterminator="\n", float_format=f"%.{PRICE_DECIMALS}f").encode()).hexdigest()
+
+
+def _earn_frame(data: Data) -> pd.DataFrame:
+    rows = [{"ticker": t, "announced": e.when.isoformat(), "eps_estimate": e.eps_estimate, "eps_actual": e.eps_actual,
+             "surprise_pct": e.surprise_pct} for t in sorted(data.earnings) for e in data.earnings[t]]
+    df = pd.DataFrame(rows, columns=["ticker", "announced", "eps_estimate", "eps_actual", "surprise_pct"])
+    return df.sort_values(["ticker", "announced"]).reset_index(drop=True)
+
+
+def data_series(data: Data, extra: dict[str, pd.DataFrame] | None = None) -> dict[str, pd.DataFrame]:
+    """Every price series the backtest reads, by name: tickers, SPY, VIX, sector ETFs, extras."""
+    s = {t: canonical_ohlcv(df) for t, df in data.hist.items()}
+    s["SPY"] = canonical_ohlcv(data.spy)
+    s[U.VIX] = canonical_ohlcv(data.vix)
+    s.update({e: canonical_ohlcv(v) for e, v in data.sectors.items()})
+    s.update({k: canonical_ohlcv(v) for k, v in (extra or {}).items()})
+    return s
+
+
+def dataset_fingerprint(data: Data, extra: dict[str, pd.DataFrame] | None = None) -> dict:
+    """sha256 per series (canonical CSV) and for the earnings table, plus one overall hash over
+    the sorted 'name sha' lines. Same data -> same hash -> same backtest result."""
+    per = {k: _sha(v) for k, v in sorted(data_series(data, extra).items())}
+    per["_earnings"] = hashlib.sha256(_earn_frame(data).to_csv(index=False, lineterminator="\n").encode()).hexdigest()
+    overall = hashlib.sha256("".join(f"{k} {v}\n" for k, v in sorted(per.items())).encode()).hexdigest()
+    last = max((v.index.max() for v in data_series(data, extra).values() if len(v)), default=None)
+    return {"sha256": overall, "series": per, "last_date": None if last is None else f"{last:%Y-%m-%d}"}
+
+
+def save_snapshot(data: Data, path, extra: dict[str, pd.DataFrame] | None = None) -> None:
+    """Writes prices.csv.gz (long: symbol, date, OHLCV) and earnings.csv.gz to `path`."""
+    from pathlib import Path
+    p = Path(path)
+    p.mkdir(parents=True, exist_ok=True)
+    long = pd.concat([v.reset_index().assign(symbol=k) for k, v in sorted(data_series(data, extra).items())])
+    long = long[["symbol", "date", "open", "high", "low", "close", "volume"]]
+    long.to_csv(p / "prices.csv.gz", index=False, float_format=f"%.{PRICE_DECIMALS}f", compression="gzip")
+    _earn_frame(data).to_csv(p / "earnings.csv.gz", index=False, compression="gzip")
+
+
+def load_snapshot(path, extra_names=()) -> tuple[Data, dict[str, pd.DataFrame]]:
+    """Inverse of save_snapshot. Returns (Data, extras) where extras are the series named in
+    `extra_names` (e.g. 'SPY_LONG')."""
+    from pathlib import Path
+
+    from trading_sim.v2.collect import to_events
+    p = Path(path)
+    long = pd.read_csv(p / "prices.csv.gz", parse_dates=["date"])
+    series = {}
+    for sym, g in long.groupby("symbol", sort=True):
+        df = g.drop(columns="symbol").set_index("date").dropna(axis=1, how="all")
+        series[sym] = canonical_ohlcv(df)
+    earn = pd.read_csv(p / "earnings.csv.gz")
+    earnings = {}
+    for t, g in earn.groupby("ticker", sort=True):
+        g = g.astype(object).where(g.notna(), None)
+        earnings[t] = to_events(t, g)
+    names_extra = set(extra_names)
+    sectors = {e: series[e]["close"] for e in U.SECTOR_ETFS if e in series}
+    skip = {"SPY", U.VIX, *sectors, *names_extra}
+    data = Data(hist={k: v for k, v in series.items() if k not in skip}, spy=series["SPY"],
+                vix=series[U.VIX]["close"], sectors=sectors, earnings=earnings)
+    return data, {k: series[k] for k in names_extra if k in series}

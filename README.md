@@ -153,3 +153,9 @@ python scripts/daily_run.py --no-council                  # quant only
 ```
 
 The scheduled run needs the repository secret `GEMINI_API_KEY`. Without it, only quant signals are recorded.
+
+### Merging: wait for green CI
+
+Merge a pull request only after all three CI checks (`test (ubuntu-latest, 3.11)`, `test (ubuntu-latest, 3.12)`, `test (windows-latest, 3.12)`) are green. Two hotfixes on 2026-12-13 (a Python 3.11 f-string, a stale Streamlit module) came from merging within minutes of opening. To make GitHub enforce it: Settings -> Branches -> Add branch protection rule for `main` -> "Require status checks to pass before merging" -> pick the three checks above -> also tick "Do not allow bypassing the above settings".
+
+Backtests are reproducible: each run on the `backtest-results` branch has a `data_snapshot/` and a dataset sha256 in its report. Rerun with `python scripts/backtest_v2.py --data runs/<run>/data_snapshot`, or the backtest workflow's `snapshot_run` input.

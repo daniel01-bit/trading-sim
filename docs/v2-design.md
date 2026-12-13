@@ -129,3 +129,23 @@ Nothing in sections 1-8 changes. Added:
   - `quant_5d_hold60`: the section 5 book with max hold 60 sessions instead of 10; everything
     else unchanged; compared with the random-name control at 60 sessions and with SPY at the
     same exposure.
+
+## 10. Added after the second review, 2026-12-13 (before running them)
+
+Reporting changes only. No rule in sections 1-9 changes and no past result is edited.
+
+- **Random control, 20 seeds.** The random-name control (same eligible set and count each day,
+  random order, same exits, no flip exits) was run with one seed (7). It is now run with seeds
+  1-20, for the 10-session book and for `quant_5d_hold60`. The report gives, per metric (CAGR,
+  Sharpe, max drawdown, expectancy R, mean return, trades): quant's value, the controls' median,
+  10th-90th percentile, min-max, and how many of the 20 seeds did at least as well as quant.
+  Read: quant "beats random picking" on a metric only if at most 1 of 20 seeds reaches it
+  (about p < 0.1, one-sided); otherwise any gap is within what luck gives. Seed 7 is in the set,
+  so the old single control is one of the 20.
+- **Dataset hash and snapshot.** Each run saves its input data (`data_snapshot/prices.csv.gz`,
+  `earnings.csv.gz`; prices rounded to 6 decimals, volume integer) and always runs from that
+  saved copy. The report header prints the sha256 of the canonical data (per-series hashes in
+  `data_manifest.json`, with last date and yfinance version). `--data <run>/data_snapshot` (or
+  the `snapshot_run` input of the backtest workflow) reruns on the same data and gives the same
+  numbers; `--end YYYY-MM-DD` cuts the data at a date. A fresh download changes the hash when
+  Yahoo revises adjusted prices or earnings dates, which is why the two 2026-12-13 runs differ.
