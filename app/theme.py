@@ -311,7 +311,46 @@ details.welcome[open] summary {{ color: {p.INK}; margin-bottom: 0.3rem; }}
 .alert {{ border-radius: 12px; padding: 0.6rem 0.9rem; margin: 0.4rem 0; font-size: 0.95rem; border: 1px solid {p.RULE}; }}
 .alert.up {{ background: {p.FOREST_BG}; color: {p.FOREST}; }} .alert.down {{ background: {p.OXBLOOD_BG}; color: {p.OXBLOOD}; }}
 abbr.term {{ text-decoration: underline dotted {p.INK_MUTED}; text-underline-offset: 3px; cursor: help; }}
+/* screener rows: our own HTML rows (themed in light and dark), each covered by an invisible full-row button */
+.srow {{ display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1.35fr) minmax(0,1fr) minmax(0,0.95fr) 88px; align-items: center; gap: 0.75rem; box-sizing: border-box;
+    padding: 0.45rem 0.75rem; border-radius: 10px; min-height: 52px; font-variant-numeric: tabular-nums; }}
+.srow.plan {{ grid-template-columns: minmax(0,0.85fr) minmax(0,1.6fr) 3em minmax(0,1.15fr) minmax(0,0.85fr) 64px; }}
+.srow.plan .bar {{ display: none; }}
+.srow.plan .spark {{ width: 64px; }}
+.srow.head {{ min-height: 0; padding-top: 0; padding-bottom: 0.35rem; font-size: 0.82rem; color: {p.INK_MUTED};
+    border-bottom: 1px solid {p.RULE}; border-radius: 0; }}
+.srow .nm b {{ display: block; font-weight: 600; letter-spacing: 0.01em; }}
+.srow small {{ display: block; font-size: 0.78rem; color: {p.INK_MUTED}; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.srow .num {{ text-align: right; }}
+.srow .num b {{ display: block; font-weight: 500; }}
+.srow .chg {{ font-size: 0.8rem; color: {p.INK_MUTED}; }}
+.srow .chg.up {{ color: {p.FOREST}; }} .srow .chg.down {{ color: {p.OXBLOOD}; }}
+.srow .pb {{ display: flex; align-items: center; gap: 0.45rem; }}
+.srow .bar {{ flex: 1; height: 6px; border-radius: 3px; background: {p.TRACK}; overflow: hidden; max-width: 70px; }}
+.srow .bar i {{ display: block; height: 100%; background: {p.NAVY}; border-radius: 3px; }}
+.srow .pv {{ font-size: 0.88rem; min-width: 2.4em; text-align: right; }}
+.srow .tgt {{ font-size: 0.88rem; white-space: nowrap; }}
+.srow .head span, .srow.head span {{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.srow .chip {{ white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }}
+.spark polyline {{ stroke: {p.SLATE}; }} .spark.up polyline {{ stroke: {p.FOREST}; }}
+.spark.down polyline {{ stroke: {p.OXBLOOD}; }}
+div[class*="st-key-srow_"] {{ position: relative; gap: 0 !important; border-bottom: 1px solid {p.RULE}; }}
+div[class*="st-key-scr_rows"], div[class*="st-key-scr_rows"] > div {{ gap: 0 !important; }}
+div[class*="st-key-srow_"]:hover .srow {{ background: {p.PAPER_ALT}; }}
+div[class*="st-key-srow_"] .srow.sel {{ background: {p.SLATE_BG}; box-shadow: inset 3px 0 0 {p.NAVY}; }}
+div[class*="st-key-srow_"] [data-testid="stElementContainer"]:has([data-testid="stButton"]) {{
+    position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; z-index: 2; margin: 0; }}
+div[class*="st-key-srow_"] [data-testid="stButton"], div[class*="st-key-srow_"] [data-testid="stButton"] > div {{
+    width: 100% !important; height: 100% !important; }}
+div[class*="st-key-srow_"] [data-testid="stButton"] button {{ width: 100%; height: 100%; opacity: 0; cursor: pointer;
+    border: none; }}
+div[class*="st-key-srow_"] [data-testid="stMarkdown"], div[class*="st-key-srow_"] [data-testid="stMarkdownContainer"] {{
+    margin: 0 !important; }}
+div[class*="st-key-srow_"]:has(button:focus-visible) .srow {{ outline: 2px solid {p.NAVY}; outline-offset: -2px; }}
+div[class*="st-key-scr_rows"] {{ padding-right: 0.25rem; }}
 @media (max-width: 640px) {{
+  .srow, .srow.plan {{ grid-template-columns: minmax(0,1fr) minmax(0,1.45fr) 3em minmax(0,0.95fr); gap: 0.5rem; padding: 0.5rem 0.4rem; }}
+  .srow .hide-s {{ display: none; }} .srow .bar {{ display: none; }}
   .hero-big {{ font-size: 2.3rem !important; }} .row-title {{ font-size: 1.1rem; }}
   .row {{ grid-template-columns: minmax(0, 1fr) auto; }}
   .row > .row-bar {{ grid-column: 1 / -1; order: 3; }}

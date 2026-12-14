@@ -49,6 +49,44 @@ def cap_of(tk: str) -> str:
     return "–"
 
 
+def spark_svg(values, up: bool) -> str:
+    """A one-month line, 84 by 26, coloured by the month's direction."""
+    v = [float(x) for x in values if x is not None and not (isinstance(x, float) and math.isnan(x))]
+    if len(v) < 2:
+        return ""
+    lo, hi = min(v), max(v)
+    span = (hi - lo) or 1.0
+    pts = " ".join(f"{i * 84 / (len(v) - 1):.1f},{24 - (x - lo) / span * 22:.1f}" for i, x in enumerate(v))
+    return (f'<svg class="spark {"up" if up else "down"}" viewBox="0 0 84 26" width="84" height="26" aria-hidden="true">'
+            f'<polyline points="{pts}" fill="none" stroke-width="1.6" stroke-linejoin="round" '
+            f'stroke-linecap="round"/></svg>')
+
+
+def screener_row(r, selected: bool, plan_cols: bool) -> str:
+    """One stock as a row: name and sector, signal chip, chance bar, (target / stop), price and day change, line."""
+    kind = actions.kind(r.code)
+    chg = r.change
+    has_chg = chg is not None and not (isinstance(chg, float) and math.isnan(chg))
+    chg_html = (f'<span class="chg {"up" if chg >= 0 else "down"}">{"↑" if chg >= 0 else "↓"} {abs(chg):.2f}%</span>'
+                if has_chg else '<span class="chg">–</span>')
+    price = "–" if r.price is None or (isinstance(r.price, float) and math.isnan(r.price)) else f"{r.price:,.2f}"
+    spark = list(r.spark) if isinstance(r.spark, (list, tuple)) else []
+    month_up = len(spark) > 1 and spark[-1] >= spark[0]
+    plan_html = ""
+    if plan_cols:
+        plan_html = (f'<span class="tgt hide-s">{theme.esc(r.target)}<small>stop {r.stop:,.2f}</small></span>'
+                     if r.target else '<span class="tgt hide-s">–</span>')
+    return (f'<div class="srow{" sel" if selected else ""}{" plan" if plan_cols else ""}">'
+            f'<span class="nm"><b>{theme.esc(r.ticker)}</b><small>{theme.esc(r.sector)}</small></span>'
+            f'<span><span class="chip {kind}" title="{theme.esc(actions.label(r.code))}">'
+            f'{theme.esc(actions.short_chip(r.code))}</span></span>'
+            f'<span class="pb"><span class="bar"><i style="width:{max(0.0, min(100.0, r.prob)):.0f}%"></i></span>'
+            f'<span class="pv">{r.prob:.0f}%</span></span>'
+            f'{plan_html}'
+            f'<span class="num"><b>{price}</b>{chg_html}</span>'
+            f'<span class="hide-s">{spark_svg(spark, month_up)}</span></div>')
+
+
 def _watch_changed() -> None:
     ss["watch"] = list(ss["watch_sel"])
     if ss["watch"]:
@@ -235,68 +273,83 @@ for r in day.itertuples():
         "stop": None if not p_ else float(p_["stop"]),
         "sector": sector_of(r.ticker),
         "cap": cap_of(r.ticker),
-        "_code": code,
-        "_rank": vocab.index(code) if code in vocab else 99,
+        "code": code,
+        "rank": vocab.index(code) if code in vocab else 99,
     })
 table = pd.DataFrame(rows)
 if not table.empty:
-    table = table.sort_values(["_rank", "prob"], ascending=[True, False]).reset_index(drop=True)
+    table = table.sort_values(["rank", "prob"], ascending=[True, False]).reset_index(drop=True)
 
 with st.container(key="sheet_screener"):
     theme.sheet_head(t("All stocks", "หุ้นทั้งหมด"), t(f"{len(table)} stocks, prices as of ",
                                                        f"{len(table)} ตัว ราคา ณ ")
                      + (fmt_date(max(snap["price_date"]), year=True) if not snap.empty else "–"))
-    caps = sorted(set(table["cap"]) - {"–"}) if not table.empty else []
-    f1, f2, f3 = st.columns([1, 1, 1] if len(caps) > 1 else [1, 1, 0.01])
+    # filters: one row of signal pills (with counts) and a sort; sector and size live in a small popover
+    counts = table["code"].value_counts().to_dict() if not table.empty else {}
+    sig_opts = ["ALL"] + [cd for cd in vocab if counts.get(cd)]
+    f1, f2, f3 = st.columns([3, 1, 0.8], vertical_alignment="center")
     with f1:
-        secs = sorted(set(table["sector"]) - {"–"}) if not table.empty else []
-        pick_sec = st.multiselect(t("Sector", "กลุ่มธุรกิจ"), secs, key="scr_sec", placeholder=t("All sectors", "ทุกกลุ่ม"))
+        pick_sig = st.pills(t("Signal", "สัญญาณ"), sig_opts, default="ALL", key="scr_sig1", label_visibility="collapsed",
+                            format_func={cd: (t(f"All {len(table)}", f"ทั้งหมด {len(table)}") if cd == "ALL"
+                                              else f"{actions.chip(cd)} {counts.get(cd, 0)}") for cd in sig_opts}.get) \
+            or "ALL"
     with f2:
-        sigs = [actions.chip(cd) for cd in vocab]
-        pick_sig = st.multiselect(t("Signal", "สัญญาณ"), sigs, key="scr_sig", placeholder=t("All signals", "ทุกสัญญาณ"))
+        sorts = {"signal": t("Signal", "สัญญาณ"), "prob": t("Chance up", "โอกาสขึ้น"),
+                 "change": t("Day %", "วันนี้ %"), "ticker": t("Name", "ชื่อ")}
+        sort_by = st.selectbox(t("Sort by", "เรียงตาม"), list(sorts), key="scr_sort", label_visibility="collapsed",
+                               format_func={k: t("Sort: ", "เรียง: ") + v for k, v in sorts.items()}.get)
     with f3:
-        pick_cap = st.segmented_control(t("Size", "ขนาด"), caps, selection_mode="multi", key="scr_cap") \
-            if len(caps) > 1 else []
+        caps = sorted(set(table["cap"]) - {"–"}) if not table.empty else []
+        secs = sorted(set(table["sector"]) - {"–"}) if not table.empty else []
+        n_on = len(ss.get("scr_sec") or []) + len(ss.get("scr_cap") or [])
+        with st.popover(t("Filter", "กรอง") + (f" · {n_on}" if n_on else ""), icon=":material/tune:", width="stretch"):
+            pick_sec = st.multiselect(t("Sector", "กลุ่มธุรกิจ"), secs, key="scr_sec",
+                                      placeholder=t("All sectors", "ทุกกลุ่ม"))
+            pick_cap = st.segmented_control(t("Size", "ขนาด"), caps, selection_mode="multi", key="scr_cap") \
+                if len(caps) > 1 else []
     view = table
+    if pick_sig != "ALL":
+        view = view[view["code"] == pick_sig]
     if pick_cap:
         view = view[view["cap"].isin(pick_cap)]
     if pick_sec:
         view = view[view["sector"].isin(pick_sec)]
-    if pick_sig:
-        view = view[view["signal"].isin(pick_sig)]
+    if sort_by == "prob":
+        view = view.sort_values("prob", ascending=False)
+    elif sort_by == "change":
+        view = view.sort_values("change", ascending=False, na_position="last")
+    elif sort_by == "ticker":
+        view = view.sort_values("ticker")
     show_plan_cols = src == "quant_5d"
-    cfg = {
-        "ticker": st.column_config.TextColumn(t("Stock", "หุ้น"), width="small", pinned=True),
-        "price": st.column_config.NumberColumn(t("Price", "ราคา"), format="%.2f"),
-        "change": st.column_config.NumberColumn(t("Day %", "วันนี้ %"), format="%+.2f%%"),
-        "spark": st.column_config.LineChartColumn(t("1 month", "1 เดือน"), width="small"),
-        "signal": st.column_config.TextColumn(t("Signal", "สัญญาณ")),
-        "prob": st.column_config.ProgressColumn(t("Chance up", "โอกาสขึ้น"), format="%.0f%%", min_value=0,
-                                                max_value=100, width="small"),
-        "target": st.column_config.TextColumn(t("Target", "เป้า")),
-        "stop": st.column_config.NumberColumn("Stop", format="%.2f"),
-        "sector": st.column_config.TextColumn(t("Sector", "กลุ่มธุรกิจ")),
-        "cap": st.column_config.TextColumn(t("Size", "ขนาด"), width="small"),
-    }
-    # the signal sits next to the name, so a phone shows it without scrolling sideways
-    order = ["ticker", "signal", "prob"] + (["target", "stop"] if show_plan_cols else []) \
-        + ["price", "change", "spark", "sector", "cap"]
-    left, right = st.columns([1.55, 1], gap="medium")
+    tickers_in_view = list(view["ticker"]) if not view.empty else []
+    if ss.get("scr_pick") not in tickers_in_view:
+        ss["scr_pick"] = tickers_in_view[0] if tickers_in_view else None
+    chosen = ss.get("scr_pick")
+
+    def _pick(tk: str) -> None:
+        ss["scr_pick"] = tk
+        ss["scr_scroll"] = True
+
+    left, right = st.columns([1.35, 1], gap="medium")
     with left:
-        ev = st.dataframe(view[order] if not view.empty else pd.DataFrame(columns=order), column_config=cfg,
-                          hide_index=True, width="stretch", on_select="rerun", selection_mode="single-cell",
-                          key="scr_table", height=min(36 * (len(view) + 1) + 4, 620))
-        st.caption(t("Tap any cell of a stock for details. Tap a column title to sort.",
-                     "แตะช่องไหนก็ได้ของหุ้นเพื่อดูรายละเอียด แตะหัวคอลัมน์เพื่อเรียง") + " " + tr("not_advice"))
-    sel = getattr(ev, "selection", None) if ev is not None else None
-    cells = (sel.get("cells") if isinstance(sel, dict) else getattr(sel, "cells", None)) or []
-    sel_rows = [c[0] for c in cells]
-    chosen = view.iloc[sel_rows[0]]["ticker"] if sel_rows and sel_rows[0] < len(view) else (
-        view.iloc[0]["ticker"] if not view.empty else None)
-    picked_now = bool(sel_rows) and ss.get("scr_prev") != chosen
-    ss["scr_prev"] = chosen if sel_rows else None
-    if picked_now:
-        # on a phone the panel sits under the table: bring it into view so the tap visibly does something
+        head = (f'<div class="srow head{" plan" if show_plan_cols else ""}"><span>{t("Stock", "หุ้น")}</span>'
+                f'<span>{t("Signal", "สัญญาณ")}</span><span>{t("Chance", "โอกาส")}</span>'
+                + (f'<span class="hide-s">{t("Target / stop", "เป้า / stop")}</span>' if show_plan_cols else "")
+                + f'<span class="num">{t("Price", "ราคา")}</span><span class="hide-s">{t("1 month", "1 เดือน")}</span></div>')
+        st.markdown(head, unsafe_allow_html=True)
+        with st.container(key="scr_rows", height=600 if len(view) > 9 else "content", border=False):
+            if view.empty:
+                st.markdown('<div class="empty">' + theme.esc(t("No stock matches these filters.",
+                                                               "ไม่มีหุ้นตรงกับตัวกรองนี้")) + "</div>",
+                            unsafe_allow_html=True)
+            for r in view.itertuples():
+                with st.container(key=f"srow_{r.ticker}"):
+                    st.markdown(screener_row(r, r.ticker == chosen, show_plan_cols), unsafe_allow_html=True)
+                    st.button(r.ticker, key=f"srow_btn_{r.ticker}", on_click=_pick, args=(r.ticker,))
+        st.caption(t("Tap a stock for its chart, target and stop. ", "แตะหุ้นเพื่อดูกราฟ เป้า และ stop ")
+                   + tr("not_advice"))
+    if ss.pop("scr_scroll", False):
+        # on a phone the panel sits under the list: bring it into view so the tap visibly does something
         components.html("<script>/*" + theme.esc(str(chosen)) + "*/ const d = window.parent.document;"
                         " if (window.parent.innerWidth < 768) { const a = d.querySelector('.st-key-scr_detail');"
                         " if (a) a.scrollIntoView({behavior: 'smooth', block: 'start'}); }</script>", height=0)
