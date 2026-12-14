@@ -1,0 +1,352 @@
+{
+  "schema_version": "2.3",
+  "session_id": "1916d75d",
+  "created_at_utc": "2026-12-14T21:57:11Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "U.S. Stocks Fall as Tech Fears, Fed Outlook Cast Long Shadow",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-14T21:24:00Z",
+      "summary": "U.S. stocks ended broadly lower on continued worries over the AI trade and the hawkish shift by monetary policy officials.",
+      "url": "https://www.wsj.com/finance/stocks/u-s-stocks-fall-as-tech-fears-fed-outlook-cast-long-shadow-343d9dfa?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.993,
+      "allocated_chars": 182
+    },
+    {
+      "title": "Hackers breach Etherscan servers using Microsoft flaws",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-14T21:40:00Z",
+      "summary": "Ethereum’s most widely used block explorer says attackers exploited recently patched Microsoft bugs, and its investigation is still ongoing.",
+      "url": "https://www.thestreet.com/crypto/markets/hackers-breach-etherscan-servers-using-microsoft-flaws",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.697,
+      "allocated_chars": 194
+    },
+    {
+      "title": "December outages: From Principal Financial to Meta, a running list as AI hacking fears grow",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-14T19:31:24Z",
+      "summary": "There have been a handful of high-profile outages and cybersecurity incidents in the first half of December.",
+      "url": "https://finance.yahoo.com/markets/article/december-outages-from-principal-financial-to-meta-a-running-list-as-ai-hacking-fears-grow-193124048.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.677,
+      "allocated_chars": 199
+    },
+    {
+      "title": "Snowflake (SNOW) Is One of AI’s Clearest Software Winners",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-14T21:19:00Z",
+      "summary": "Snowflake (SNOW) is emerging as one of the clearest software…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/snowflake-snow-one-ai-clearest-211900319.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 118
+    },
+    {
+      "title": "US Equity Markets End Lower Amid Broad Declines",
+      "publisher": "MT Newswires",
+      "published_at": "2026-12-14T21:18:07Z",
+      "summary": "US equity indexes ended lower Monday amid a broad-based decline ahead…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-markets-end-lower-211807426.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Advanced Micro Devices (AMD) Pushes Brain Interface Hardware And Joins AI Rules Fight",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-14T21:10:09Z",
+      "summary": "Advanced Micro Devices…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/advanced-micro-devices-amd-pushes-211009762.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 108
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-14T21:56:02Z",
+    "price_start_7d": 458.57,
+    "price_start_date": "2026-12-07",
+    "price_end": 428.19,
+    "price_end_date": "2026-12-14",
+    "price_change_7d_pct": -6.62,
+    "executive_summary": "Microsoft Corporation shares declined 6.62% over the past seven days, moving from $458.57 to $428.19 amid broader market weakness driven by tech sector concerns and a hawkish Federal Reserve outlook. Recent news flow highlights cybersecurity attention following reported exploitation of patched Microsoft flaws by attackers targeting Etherscan.",
+    "verified_facts": [
+      "[T1] U.S. stocks fell broadly as continued worries over the AI trade and a hawkish shift by monetary policy officials weighed on markets.",
+      "[T2] Ethereum block explorer Etherscan stated that attackers exploited recently patched Microsoft bugs, with an ongoing investigation.",
+      "[T3] US equity indexes ended lower on Monday amid broad-based market declines."
+    ],
+    "key_catalysts": [
+      "Continued enterprise adoption of software and AI initiatives across the broader technology sector."
+    ],
+    "key_risks": [
+      "Macroeconomic headwinds from a hawkish Federal Reserve outlook and ongoing market concerns surrounding the sustainability of the AI trade.",
+      "Cybersecurity scrutiny following reports that attackers exploited recently patched software vulnerabilities."
+    ],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 77.3,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 75,
+      "reasoning": "Everyone is panicking over a 6.62% drop and some cybersecurity noise, but this is a massive overreaction! The AI trade and enterprise software momentum aren't stopping just because of a hawkish Fed headline. We need to buy the dip right now before the crowd realizes this is just a temporary pullback and FOMO kicks in for the rebound!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The 6.62% pullback is driven by macro noise, hawkish Federal Reserve commentary, and broad tech sector sentiment rather than any fundamental deterioration in Microsoft's underlying cash flows or durable competitive moat. Cybersecurity scrutiny regarding patched flaws is manageable and does not materially alter the long-term intrinsic earning power of the business over a 3-5 year horizon."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news and aggressive AI valuations are fully priced in, leaving the stock highly vulnerable to a hawkish Federal Reserve and broader tech sector capitulation. Furthermore, emerging cybersecurity scrutiny over exploited software flaws introduces severe hidden landmines and execution risks. I am shorting this narrative-driven drop."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 45,
+      "reasoning": "The crowd is excessively panicking over a minor 6.62% pullback driven by broad tech sector jitters and hawkish Fed noise, creating an unwarranted sell-off. Cybersecurity scrutiny over patched flaws and AI trade sustainability worries are standard market overreactions that ignore Microsoft's underlying fundamental strength. This asymmetric setup offers a clear contrarian buying opportunity before the market regains its composure."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Microsoft is caught in a broader macroeconomic crossfire driven by a hawkish Federal Reserve outlook and cooling sentiment toward the AI capex cycle. While structural enterprise demand remains intact, near-term sector headwinds and cybersecurity scrutiny warrant a neutral stance until the macro dust settles."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously freezing up just because MSFT dipped 6.6% over the last week? The whole market is pulling back on macro noise and hawkish Fed talk, but enterprise AI adoption and software demand are still massive crowd-pullers. We need to smash that buy button right now before this dip gets eaten up by the rest of the retail wave!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO calling for blind buying based on a 6.6% weekly pullback ignores the actual fundamentals of macroeconomic headwinds and enterprise software scrutiny. A minor patch exploitation or hawkish Fed shift does not alter a multi-year cash flow moat, but neither does it justify chasing knee-jerk emotional volatility. I maintain a HOLD because short-term sector noise leaves intrinsic earning power fundamentally unchanged."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is completely blind to the landmines dropping right under Microsoft's feet, especially with attackers actively exploiting patched software vulnerabilities just as the AI trade faces massive macro scrutiny. Dismissing a 6.6% drop as mere noise ignores severe regulatory, cyber, and margin pressures that make a short position essential."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is completely split with a messy 2-2-1 vote, proving that fear is driving this knee-jerk reaction to a minor 6.6% macro-driven pullback. While the Paranoid Bear panics over routine patch exploits and the Retail FOMO chases blindly, this asymmetric sell-off is a classic overreaction to a hawkish Fed and creates a compelling entry for disciplined buyers."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Retail FOMO and the Contrarian are completely missing the forest for the trees by treating a 6.6% drop as a simple sentiment swing, ignoring that macro tightening and hawkish Fed policies are fundamentally altering capital expenditure cycles across the entire tech ecosystem. While the Fundamentalist correctly senses underlying stability, nobody should be buying or selling aggressively when broader monetary headwinds and enterprise security scrutiny are colliding with a cooling AI adoption narrative."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 75,
+      "reasoning": "I am holding firm to my Stage 1 prior because a 6.6% pullback driven by macro noise and hawkish Fed talk is a classic retail dip-buying opportunity, not a reason to panic. The bearish crowd is obsessing over routine cybersecurity scrutiny and temporary sector jitters while ignoring the unstoppable wave of enterprise AI adoption."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. The 6.6% weekly pullback driven by macroeconomic tightening, hawkish Fed outlook, and isolated cybersecurity patch scrutiny does not materially impair Microsoft's multi-year enterprise cash flow moat or long-term earning power."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly at conviction 9, as Retail FOMO and the Contrarian dangerously dismiss active exploitation of patched software vulnerabilities and crushing macro headwinds. Good news regarding AI is already heavily priced in, and cybersecurity scrutiny combined with a hawkish Fed creates an unacceptable downside risk profile."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 45,
+      "reasoning": "I am holding my Stage 1 BUY vote firm against the panicked consensus of the Paranoid Bear and the excessive caution of the Macro Analyst. The crowd is overreacting to a minor 6.6% macro-driven pullback and routine software headlines, creating an asymmetric discount on a fundamentally sound asset."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD prior without shifting, as macro tightening and hawkish Fed policies continue to pressure tech sector capital expenditure cycles. While the 6.6% pullback reflects broader ecosystem headwinds and enterprise security scrutiny, it does not warrant an aggressive shift given the underlying stability of Microsoft's broader enterprise moat."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 70,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 70,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 53.0,
+    "mean_prob_up_5d_stage3": 53.0,
+    "mean_position_pct_stage1": 14.0,
+    "mean_position_pct_stage3": 14.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 53.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=6.62%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=53.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=77/100 (T1=1, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

@@ -1,0 +1,343 @@
+{
+  "schema_version": "2.3",
+  "session_id": "0d3afd96",
+  "created_at_utc": "2026-12-14T21:58:29Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "AMD just delivered a massive AI demand signal, not unlike Broadcom",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-14T18:00:56Z",
+      "summary": "AMD still looks to be a winner in tech.",
+      "url": "https://finance.yahoo.com/markets/article/amd-just-delivered-a-massive-ai-demand-signal-not-unlike-broadcom-180056253.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.663,
+      "allocated_chars": 105
+    },
+    {
+      "title": "Oracle, Nvidia, Anthropic, Bristol Myers, Boeing, Meta, DJT, and More Stocks That Explain Today’s Market",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-14T18:03:00Z",
+      "summary": "Oracle advances in the run-up to the software company’s earnings, while Anthropic rises ahead of its post-IPO lockup expiring.",
+      "url": "https://www.barrons.com/articles/stock-movers-4b141823?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.663,
+      "allocated_chars": 230
+    },
+    {
+      "title": "Advanced Micro Devices (AMD) Pushes Brain Interface Hardware And Joins AI Rules Fight",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-14T21:10:09Z",
+      "summary": "Advanced Micro Devices…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/advanced-micro-devices-amd-pushes-211009762.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 108
+    },
+    {
+      "title": "Cathie Wood’s ARK Bought $11 Million of AMD Last Week While Selling NVIDIA. AMD Stock Has Sunk 25% in a Month Despite a 94% Gain This Year",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-14T19:57:06Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/14/cathie-woods-ark-bought-11-million-of-amd-last-week-while-selling-nvidia-amd-stock-has-sunk-25-in-a-month-despite-a-94-gain-this-year/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 138
+    },
+    {
+      "title": "Broadcom Is Up 11% in a Week, and Nomura Sees Custom AI Chip Shipments Roughly Doubling. What Will It Take to Get AVGO Stock Back to $400?",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-14T19:56:17Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/14/broadcom-is-up-11-in-a-week-and-nomura-sees-custom-ai-chip-shipments-roughly-doubling-what-will-it-take-to-get-avgo-stock-back-to-400/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 138
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-14T21:57:11Z",
+    "price_start_7d": 428.69,
+    "price_start_date": "2026-12-07",
+    "price_end": 408.5,
+    "price_end_date": "2026-12-14",
+    "price_change_7d_pct": -4.71,
+    "executive_summary": "AMD's stock decreased by 4.71% over the past seven days, moving from $428.69 to $408.50. Recent news flow highlights strong AI demand signals from the company, involvement in brain interface hardware and AI policy discussions, and institutional transactions including purchases by Cathie Wood's ARK.",
+    "verified_facts": [
+      "[T2] AMD delivered a significant AI demand signal, positioning the company as a continuing winner in tech.",
+      "[T3] Advanced Micro Devices pushed into brain interface hardware and joined the fight regarding AI rules.",
+      "[T3] Cathie Wood’s ARK purchased $11 million worth of AMD stock last week while selling NVIDIA.",
+      "[T3] AMD stock has experienced a 25% decline over the trailing month despite a 94% gain earlier in the year."
+    ],
+    "key_catalysts": [
+      "Continued robust demand signals for artificial intelligence hardware and custom chips.",
+      "Expansion into emerging technology categories such as brain interface hardware."
+    ],
+    "key_risks": [
+      "Recent downward price momentum, including a 4.71% 7-day drop and a 25% monthly pullback.",
+      "Uncertainty surrounding regulatory developments and AI rules."
+    ],
+    "discarded_noise_count": 1,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 63.3,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 80,
+      "reasoning": "Cathie Wood just scooped up $11 million of AMD while ditching NVIDIA, and the hype around brain interface hardware is creating massive viral momentum! Sure, we've had a pullback, but strong AI demand signals mean this dip is an incredible opportunity to ride the wave back up before everyone piles in."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 4.71% weekly pullback and broader monthly correction are short-term noise that do not undermine AMD's core multi-year earning power in artificial intelligence infrastructure. While ongoing AI demand and emerging hardware initiatives validate the durable competitive moat, the facts provided do not present an immediate fundamental catalyst to aggressively alter position sizing. Therefore, a disciplined HOLD is warranted while we monitor structural cash flows and unit economics."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news about AI demand is completely priced in, and management's speculative narratives into brain interfaces cannot mask the severe technical breakdown shown by a 25% monthly pullback. ARK's insider accumulation is a classic momentum trap while underlying regulatory uncertainties and margin pressures lurk beneath the surface."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "The herd is panicking over a minor 7-day drop and a 25 percent monthly pullback, completely ignoring that AMD is down from euphoric highs while fundamental AI demand remains strong and institutional buyers like ARK are stepping in. This is a classic market overreaction to short-term fear, presenting an asymmetric buying opportunity for contrarians."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Zooming out to the broader macro landscape, secular tailwinds in artificial intelligence hardware demand remain exceptionally robust, overriding short-term 25% monthly pullbacks. Institutional accumulation by growth-focused funds like ARK signals that smart money is using the sector-wide consolidation to position ahead of the next major capital expenditure wave. AMD is successfully riding structural tailwinds in custom silicon and emerging tech categories like brain interfaces, making this pullback an attractive entry point for top-down investors."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Cathie Wood just dumped millions into AMD while bailing on NVIDIA, and strong AI demand signals prove the hype train is far from over! We are sleeping on massive catalysts like brain interface hardware while getting distracted by a tiny 7-day pullback. Buy the dip right now before the crowd piles back in and leaves us behind!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A minor 7-day pullback and Cathie Wood's portfolio adjustments do nothing to change AMD's multi-year fundamental earning power or intrinsic valuation. Chasing speculative retail momentum or brain-interface headlines without a rigorous look at unit economics is how long-term capital gets destroyed; I maintain my HOLD."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Cathie Wood rotating out of NVIDIA into AMD is a classic bull-market trap, ignoring the brutal 25 percent monthly pullback that exposes deep institutional distribution. The Retail FOMO crowd is cheering speculative brain-interface headlines while completely overlooking mounting regulatory threats and severe downward momentum. Good news is fully priced in, and anyone buying this knife-catch is stepping right in front of a freight train."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Paranoid Bear and the herd are panicking over a standard 25 percent monthly correction, completely missing the asymmetric upside of institutional accumulation like Cathie Wood buying the dip. This minor pullback is just a classic market overreaction to noise while robust AI demand and emerging hardware catalysts are discounted."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out past the short-term noise, AMD is directly plugged into the structural capex wave of AI infrastructure and emerging hardware frontiers that will dictate multi-year tech leadership. While the Paranoid Bear panics over routine volatility, institutional capital flows and relentless secular demand confirm that this pullback is merely a macro consolidation phase within a broader secular bull market."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 75,
+      "position_pct": 85,
+      "reasoning": "I held my Stage 1 BUY conviction firmly, doubling down because smart money like Cathie Wood is actively scooping up shares while the retail crowd panics over a routine dip. With massive AI demand signals and exciting brain interface catalysts ready to explode, this massive momentum reversal is an unmissable chance to ride the wave."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 vote, resisting both the emotional panic of the Paranoid Bear and the speculative FOMO of the Retail crowd. The short-term price volatility and media noise regarding brain interfaces and fund reallocations do not materially alter AMD's multi-year fundamental earning power or intrinsic valuation."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I have held my Stage 1 SELL vote unchanged, completely unconvinced by the reckless bullish narrative surrounding retail-friendly headlines and speculative brain-interface distractions. A brutal 25 percent monthly pullback alongside ongoing regulatory threats confirms that institutional distribution is fully underway and good news is already priced in."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "I have held my Stage 1 vote firmly, rejecting the Paranoid Bear's panic over the 25% monthly pullback as typical herd overreaction. Institutional accumulation by ARK and persistent AI demand signals create an asymmetric upside setup that the crowd is ignoring."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have held my Stage 1 BUY vote, agreeing with the Contrarian that a 25% monthly pullback is simply a consolidation phase within a powerful structural capex wave. Zooming out past the short-term noise, institutional accumulation and relentless secular AI demand confirm that this dip represents an attractive entry point rather than a macro breakdown."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 70,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 56.0,
+    "mean_prob_up_5d_stage3": 57.0,
+    "mean_position_pct_stage1": 24.0,
+    "mean_position_pct_stage3": 25.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 57.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=4.71%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=57.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=63/100 (T1=0, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

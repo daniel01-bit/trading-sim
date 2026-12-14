@@ -1,0 +1,398 @@
+{
+  "schema_version": "2.3",
+  "session_id": "699edb8c",
+  "created_at_utc": "2026-12-14T21:56:02Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Apple Delays Controversial Watch AI Listening Features Indefinitely",
+      "publisher": "Bloomberg",
+      "published_at": "2026-12-14T18:56:09Z",
+      "summary": "Apple Inc. is indefinitely delaying a set of artificial intelligence-based listening and conversation analysis features for its smartwatches after the technology sparked controversy over its privacy implications.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/apple-delays-controversial-watch-ai-185609251.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.959,
+      "allocated_chars": 279
+    },
+    {
+      "title": "Apple’s New Health App Determines How Well We’re Aging. I Gave It a Try.",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-14T18:18:00Z",
+      "summary": "In the iOS 27.3 update now available, the app compares your biological age to your “health age.”",
+      "url": "https://www.wsj.com/tech/personal-tech/apple-health-app-aging-update-cedb2484?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.951,
+      "allocated_chars": 168
+    },
+    {
+      "title": "Apple’s Health App Just Got ‘Longevity’ Update: What to Know",
+      "publisher": "WSJ",
+      "published_at": "2026-12-14T18:15:00Z",
+      "summary": "WSJ’s Julie Jargon visited a lab in Los Angeles where Apple did some of the testing behind the updated Health app.",
+      "url": "https://finance.yahoo.com/video/apple-health-app-just-got-181500712.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.95,
+      "allocated_chars": 174
+    },
+    {
+      "title": "Apple Inks First Offshore Wind Deal, Trailing Microsoft, Alphabet and Amazon",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-14T18:46:15Z",
+      "summary": "Better late than never? Apple (AAPL) inked its first offshore wind deal, a 100MW power purchase agreement with German energy giant EnBW, trailing similar moves by tech peers Microsoft (MSFT), Alphabet (GOOGL) and Amazon (AMZN) by several…",
+      "url": "https://www.investors.com/news/apple-stock-iphone-german-north-sea-offshore-wind-100mw/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.67,
+      "allocated_chars": 314
+    },
+    {
+      "title": "Nvidia Is Vulnerable. The Case for Another 25% Downside.",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-14T18:25:00Z",
+      "summary": "Nvidia shares face a potential drop to the $100 support level if the stock falls below its Nov. 20 weekly low of $124.50.",
+      "url": "https://www.barrons.com/articles/nvidia-stock-ai-technology-chips-593e536e?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.667,
+      "allocated_chars": 177
+    },
+    {
+      "title": "Apple CEO John Ternus calls AI 'profoundly important,' but won't ship 'technology for technology's sake'",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-14T17:17:43Z",
+      "summary": "Apple CEO John Ternus says the company won't build technology for technology's sake.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/apple-ceo-john-ternus-calls-ai-profoundly-important-but-wont-ship-technology-for-technologys-sake-171743414.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.657,
+      "allocated_chars": 188
+    },
+    {
+      "title": "Wall Street Lays Out Case For Late December Rebound. Don’t Buy it.",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-14T17:14:00Z",
+      "summary": "HSBC and Oppenheimer see more than 20% upside for the S&P 500 by the end of 2027. Investors have plenty of reasons to stay cautious in the meantime.",
+      "url": "https://www.barrons.com/articles/stock-market-sp500-december-rally-outlook-9ed80b30?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.656,
+      "allocated_chars": 214
+    },
+    {
+      "title": "Sector Update: Tech Stocks Fall Late Afternoon",
+      "publisher": "MT Newswires",
+      "published_at": "2026-12-14T20:54:56Z",
+      "summary": "Tech stocks were lower late Monday afternoon, with the State Street…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-fall-afternoon-205456517.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 114
+    },
+    {
+      "title": "Market Chatter: Apple watch import ban case turned down by US Supreme Court, Reuters Reports",
+      "publisher": "MT Newswires",
+      "published_at": "2026-12-14T17:37:34Z",
+      "summary": "Apple's (AAPL) challenge…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-apple-watch-import-173734486.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.283,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Billionaire Charles Schwab’s Schwab Investment Management Reported a $774 Billion 13F Portfolio, Up 3.1%, Led by Nvidia, Apple and Microsoft",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-14T17:32:25Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/14/billionaire-charles-schwabs-schwab-investment-management-reported-a-774-billion-13f-portfolio-up-3-1-led-by-nvidia-apple-and-microsoft/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.282,
+      "allocated_chars": 140
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-14T21:54:49Z",
+    "price_start_7d": 349.46,
+    "price_start_date": "2026-12-07",
+    "price_end": 332.67,
+    "price_end_date": "2026-12-14",
+    "price_change_7d_pct": -4.8,
+    "executive_summary": "Over the past seven days, Apple Inc. (AAPL) shares declined by 4.80% from $349.46 to $332.67 amid broader tech sector weakness. Recent news highlights Apple indefinitely delaying certain smartwatch AI listening features due to privacy concerns, releasing an iOS health update featuring a longevity metric, and securing its first offshore wind power purchase agreement.",
+    "verified_facts": [
+      "[T1] Apple indefinitely delayed artificial intelligence-based listening and conversation analysis features for its smartwatches following privacy controversies.",
+      "[T1] Apple launched the iOS 27.3 update featuring an updated Health app that compares a user's biological age to a health age.",
+      "[T2] Apple signed its first offshore wind deal via a 100MW power purchase agreement with German energy giant EnBW.",
+      "[T2] Apple CEO John Ternus stated that the company views artificial intelligence as profoundly important but will not ship technology without clear utility."
+    ],
+    "key_catalysts": [
+      "Introduction of new iOS health and longevity tracking features in update 27.3 to drive software engagement.",
+      "Expansion into renewable energy infrastructure through the company's first offshore wind power purchase agreement with EnBW."
+    ],
+    "key_risks": [
+      "Indefinite delay of smartwatch AI listening features due to privacy controversies, potentially slowing down near-term AI service monetization.",
+      "Headwinds from broader late-afternoon tech sector pullbacks and declining share prices over the trailing seven days."
+    ],
+    "discarded_noise_count": 4,
+    "news_items_reviewed": 10,
+    "evidence_quality_score": 94.5,
+    "tier_counts": {
+      "T1": 3,
+      "T2": 4,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Apple is getting hammered down 4.80% over the last week and just indefinitely delayed its major smartwatch AI listening features due to privacy controversies! The hype train has derailed and everyone is panicking about the tech sector pullback, so I am fleeing before this momentum gets even uglier."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 4.80% pullback is driven by short-term tech sector noise and the indefinite delay of smartwatch AI listening features due to privacy concerns. These events do not materially impair Apple's long-term earning power, cash flows, or durable competitive moat. Therefore, I maintain my position and rate this a HOLD while waiting for fundamental shifts in long-term unit economics."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Apple's indefinite delay of smartwatch AI listening features exposes severe regulatory and privacy landmines that management is trying to spin away as prudence. Good news like green energy deals and biological age metrics are completely priced in, while the structural failure to monetize near-term AI services points to hidden downside and multiple contraction."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The herd is panicking over a minor 4.8 percent pullback and the indefinite delay of a smartwatch feature, completely missing the broader strength of Apple's ecosystem and new software updates. This typical market overreaction creates an asymmetric buying opportunity as the crowd leans too far to the pessimistic side on temporary noise."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Apple is facing conflicting macro and structural currents, including broader tech sector pullbacks and an indefinite delay in smartwatch AI listening features due to privacy concerns. While long-term strategic initiatives like renewable energy procurement and new software longevity metrics provide a solid baseline, near-term monetization of AI features is hitting regulatory and privacy hurdles that warrant a neutral stance."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the numbers—we are down nearly 5 percent in just a week and Apple just hit the brakes on its smartwatch AI listening features due to privacy backlash! Anybody buying this dip right now is ignoring the severe momentum bleed and letting fear of missing out turn into heavy losses. I am shorting this thing because the hype train has officially derailed."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A 4.8 percent pullback driven by temporary noise and an indefinite delay in smartwatch AI listening features does nothing to damage Apple's multi-decade competitive moat or long-term earning power. Knee-jerk panic over minor software delays ignores the rock-solid fundamentals and durable cash flows that sustain this business."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously ignoring reality by dismissing an indefinite AI delay as mere noise while privacy controversies pile up. With the stock sliding 4.8 percent and monetization halted on key wearable features, the hype is unraveling and good news is already more than priced in."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over a minor 4.8 percent pullback and an indefinite smartwatch AI delay, completely blind to the fact that this overreaction creates a classic asymmetric buying opportunity. The Retail FOMO and Paranoid Bear are letting short-term noise dictate a bearish exit, ignoring the enduring cash flows and new iOS health features that the market will inevitably re-price higher."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are right to dismiss the panic over a minor 4.8 percent pullback, but calling this an asymmetric buying opportunity ignores the broader macroeconomic headwinds and regulatory friction facing tech supply chains. We are seeing a structural deceleration in near-term wearable AI monetization due to privacy roadblocks, which means Apple is currently dead in the water rather than riding a fresh expansion wave."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction after watching the fundamentalists and contrarians completely dismiss the severe momentum bleed. With the stock down nearly 5 percent and smartwatch AI listening features indefinitely delayed due to privacy backlash, the hype train has clearly derailed and retail crowd flow is turning toxic."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have maintained my Stage 1 HOLD vote, resisting the emotional knee-jerk panic of the bears and the premature euphoria of the contrarians. A minor 4.8 percent pullback and a delay in smartwatch AI listening features do not impair Apple's multi-year fundamental earning power or durable cash flows."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am maintaining my Stage 1 SELL vote and holding my conviction completely unchanged at 9/10, rejecting the naive optimism of the Fundamentalist and Contrarian. Indefinite delays on smartwatch AI listening features due to severe privacy controversies expose deep execution and regulatory landmines that the market is only just beginning to price in. With momentum bleeding and monetization halted on key wearable growth vectors, any bounce is a bull trap."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I held my Stage 1 BUY vote, directly rejecting the herd panic voiced by the Retail FOMO and Paranoid Bear over a minor 4.8 percent pullback and a localized smartwatch AI delay. The market is myopically overreacting to privacy noise while ignoring Apple's enduring cash flows, new iOS health features, and an asymmetric rebound setup."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 vote at HOLD. While the Fundamentalist and Contrarian advocate buying the dip, their narrow focus ignores the broader regulatory friction and structural headwinds slowing down near-term wearable AI monetization. Apple remains range-bound by macro tech sector weakness rather than riding a fresh macroeconomic expansion wave."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 45.0,
+    "mean_prob_up_5d_stage3": 44.0,
+    "mean_position_pct_stage1": -10.0,
+    "mean_position_pct_stage3": -12.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 44.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=4.80%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=44.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=94/100 (T1=3, T2=4, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

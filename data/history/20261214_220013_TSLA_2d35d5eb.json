@@ -1,0 +1,355 @@
+{
+  "schema_version": "2.3",
+  "session_id": "2d35d5eb",
+  "created_at_utc": "2026-12-14T22:00:13Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Tesla Hikes Prices Of Model Y, While Its Rivals Cut Their EV Prices",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-14T21:02:23Z",
+      "summary": "Tesla stock bounced about 4% on Monday.",
+      "url": "https://www.investors.com/news/tesla-model-y-price-rivian-honda-hyundai-elon-musk-electric-vehicle/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.691,
+      "allocated_chars": 106
+    },
+    {
+      "title": "Tesla Sets Up Supercharger Stations Exclusively For Robotaxi; Shares Jump",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-14T21:01:58Z",
+      "summary": "Tesla opened two new Supercharger stations in Austin, Texas reserved for robotaxis. The stock jumped about 4.5% on Monday, brushing off last weeks slump after calling off the SpaceX merger.",
+      "url": "https://www.investors.com/news/tesla-robotaxi-elon-musk-ai-texas-electric-vehicle-ev-cybercab/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.691,
+      "allocated_chars": 262
+    },
+    {
+      "title": "Tesla's merger premium is gone. SpaceX has nearly erased its losses.",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-14T14:54:14Z",
+      "summary": "A week after Tesla (TSLA) and SpaceX (SPCX) called off merger talks, Tesla had erased its gains and SpaceX had recovered most of its losses. Both are lower than they started ,",
+      "url": "https://finance.yahoo.com/technology/article/teslas-merger-premium-is-gone-spacex-has-nearly-erased-its-losses-145414341.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.634,
+      "allocated_chars": 243
+    },
+    {
+      "title": "Elon Musk Frames Robotaxi Use As Cheaper Alternative To Vehicle Ownership Even As Tesla Eyes Selling Its Cybercabs",
+      "publisher": "Stocktwits",
+      "published_at": "2026-12-14T21:04:42Z",
+      "summary": "",
+      "url": "https://stocktwits.com/news-articles/markets/equity/elon-musk-frames-robotaxi-use-as-cheaper-alternative-to-vehicle-ownership-even-as-tesla-eyes-selling-its-cybercabs/cN5wIM1R96x",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 114
+    },
+    {
+      "title": "Elon Musk Calls Nvidia's Chips \"the Best.\" So Why Is He Building His Own?",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-14T20:51:02Z",
+      "summary": "Scaling AI chip supply is more about quantity…",
+      "url": "https://www.fool.com/investing/2026/12/14/elon-musk-calls-nvidia-s-chips-the-best-so-why-is-he-building-his-own/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 119
+    },
+    {
+      "title": "‘Tesla Makes Great Cars,’ Says Elon Musk. The Stock Just Climbed 4%, but It’s Still Down 11% in a Week After the SpaceX Merger Talks Collapsed",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-14T20:02:22Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/14/tesla-makes-great-cars-says-elon-musk-the-stock-just-climbed-4-but-its-still-down-11-in-a-week-after-the-spacex-merger-talks-collapsed/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 142
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-14T21:58:29Z",
+    "price_start_7d": 368.12,
+    "price_start_date": "2026-12-07",
+    "price_end": 362.57,
+    "price_end_date": "2026-12-14",
+    "price_change_7d_pct": -1.51,
+    "executive_summary": "Tesla shares moved down 1.51% over the 7-day period from $368.12 to $362.57, following turbulence from the called-off merger talks with SpaceX. Recent news highlights Tesla opening exclusive Supercharger stations for robotaxis in Austin, Texas, increasing Model Y prices despite rival price cuts, and ongoing discussions regarding Elon Musk's strategies for robotaxis and custom AI chips.",
+    "verified_facts": [
+      "[T2] Tesla stock bounced roughly 4% on Monday following a prior weekly slump.",
+      "[T2] Tesla opened two new Supercharger stations in Austin, Texas, exclusively reserved for robotaxis.",
+      "[T2] Tesla called off merger talks with SpaceX, after which Tesla erased previous merger gains.",
+      "[T2] Tesla recently hiked prices on the Model Y while competitors cut their EV prices.",
+      "[T3] Elon Musk framed robotaxi use as a cheaper alternative to vehicle ownership while the company eyes selling Cybercabs."
+    ],
+    "key_catalysts": [
+      "Deployment of exclusive robotaxi Supercharger stations in Austin, Texas.",
+      "Pricing power demonstrated by hiking Model Y prices against competitor price cuts."
+    ],
+    "key_risks": [
+      "Retreat of merger premium following the cancellation of talks with SpaceX.",
+      "Intensifying pricing pressure from rivals cutting EV prices while Tesla hikes its own."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 73.2,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 60,
+      "reasoning": "Tesla is making massive waves with exclusive robotaxi Supercharger stations in Austin and a bold Model Y price hike that screams ultimate pricing power! Sure, the SpaceX merger hype popped, but Musk's robotaxi narrative and that recent 4% Monday bounce prove the retail crowd and momentum are ready to rip this higher over the next week."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 1.51% dip and the unwinding of speculative merger talks with SpaceX simply strip away short-term noise without impacting Tesla's fundamental long-term cash flows. While hiking Model Y prices against competitor cuts demonstrates admirable pricing power, and robotaxi infrastructure development is progressing, these headlines do not materially alter intrinsic earning power over a 3-5 year horizon. I default to a HOLD as we await substantive financial metrics on unit economics rather than reacting to transient hype."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -80,
+      "reasoning": "The recent collapse of merger talks with SpaceX strips away an artificial valuation crutch, and good news is already aggressively priced in while hidden landmines multiply. Hiking Model Y prices against aggressive competitor price cuts is a desperate margin gamble that invites severe volume destruction, and exclusive robotaxi charging in Austin remains a speculative distraction from core execution risks. I am shorting this vulnerability immediately before reality catches up to the narrative."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is overly fixated on the fading merger premium with SpaceX and minor weekly losses, ignoring Tesla's genuine display of pricing power with Model Y price hikes. By panicking over cancelled merger talks, the market has created an asymmetric buying opportunity around real fundamental progress like exclusive robotaxi infrastructure."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Tesla is demonstrating critical macroeconomic pricing power by hiking Model Y prices against a backdrop of competitor EV price cuts, signalling robust structural demand. Furthermore, the tangible rollout of exclusive robotaxi Supercharger infrastructure in Austin indicates that the autonomous ecosystem transition is advancing past mere speculation into real-world utility."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously sleeping on the Austin robotaxi Superchargers and Musk's vision for cheaper shared rides just because of a tiny 1.5% weekly dip? With three of us already voting BUY, the momentum is right there to ride this hype wave before the crowd catches on!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO wants to chase a hype wave over robotaxi charging stations and canceled merger talks, but none of that alters immediate unit economics or durable earning power. A 1.5% weekly move is standard short-term noise, and I maintain my HOLD stance until there is concrete evidence of sustained margin expansion from autonomous operations rather than speculative chatter."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is completely ignoring that the merger premium with SpaceX just evaporated into thin air, and hiking Model Y prices while competitors aggressively slash theirs is a recipe for catastrophic volume collapse. Sleeping on these landmines guarantees you will get crushed when the reality of margin compression catches up to the hype."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over the evaporated SpaceX merger premium and a minor Model Y price hike, completely overlooking genuine pricing power and exclusive Austin robotaxi infrastructure. While the Paranoid Bear and Fundamentalist see a volume collapse, this contrarian sees an overdone sell-off and a prime asymmetric entry point as the market resets its expectations."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Contrarian are missing the forest for the trees; Tesla's deployment of dedicated robotaxi infrastructure in Austin and its willingness to buck industry-wide price cuts signal a high-margin ecosystem pivot rather than standard auto-cycle vulnerability. While the Paranoid Bear obsesses over evaporated merger premiums, real capital expenditure waves in custom AI chips and autonomous scaling represent structural tailwinds that outweigh short-term noise."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 70,
+      "reasoning": "I am holding my Stage 1 BUY vote with increased confidence because the Macro Analyst and Contrarian completely validate the massive hype around the Austin robotaxi infrastructure and the bold Model Y price hikes. The bears are hyperventilating over a tiny 1.5% dip and canceled merger talks, but real retail momentum is building around Musk's AI and robotaxi vision."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. The brief 1.5% weekly dip and the cancellation of SpaceX merger talks are short-term noise that do not fundamentally impair Tesla's long-term earning power. While the Austin robotaxi infrastructure and Model Y pricing moves show intriguing strategic shifts, concrete evidence of sustained margin expansion is still required before justifying any capital deployment."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -80,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, completely unconvinced by the other members who dismiss the evaporated SpaceX merger premium and dangerous Model Y price hikes. Hiking prices against aggressive competitor cuts while relying on speculative robotaxi hype in Austin is a classic setup for a severe volume and margin collapse."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I held my Stage 1 BUY conviction because the herd is excessively panicking over the evaporated SpaceX merger premium and minor price hikes, completely missing Tesla's genuine pricing power and the strategic rollout of exclusive Austin robotaxi infrastructure. As the market digests this overdone pessimism, we are left with an attractive asymmetric entry point."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have maintained my Stage 1 BUY vote, agreeing with the Contrarian that the market is overreacting to the evaporated SpaceX merger premium. From a top-down macro perspective, Tesla's divergence from industry-wide price cuts by hiking Model Y prices, alongside strategic capital deployment into custom AI chips and exclusive robotaxi infrastructure in Austin, signals a robust structural transition into high-margin ecosystem revenue rather than standard automotive cyclicality."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 57.0,
+    "mean_prob_up_5d_stage3": 58.0,
+    "mean_position_pct_stage1": 16.0,
+    "mean_position_pct_stage3": 18.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "LONG",
+    "horizon_days": 5,
+    "alloc_pct": 8.0,
+    "effective_prob_up_5d": 58.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=1.51%, verified_facts=5.",
+      "PASS Edge Gate: P(Up 5D)=58.0% (council_stage3) -> LONG.",
+      "PASS Consensus Gate: Council verdict=BUY.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=73/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
