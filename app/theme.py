@@ -311,6 +311,17 @@ details.welcome[open] summary {{ color: {p.INK}; margin-bottom: 0.3rem; }}
 .alert {{ border-radius: 12px; padding: 0.6rem 0.9rem; margin: 0.4rem 0; font-size: 0.95rem; border: 1px solid {p.RULE}; }}
 .alert.up {{ background: {p.FOREST_BG}; color: {p.FOREST}; }} .alert.down {{ background: {p.OXBLOOD_BG}; color: {p.OXBLOOD}; }}
 abbr.term {{ text-decoration: underline dotted {p.INK_MUTED}; text-underline-offset: 3px; cursor: help; }}
+.tblwrap {{ overflow: auto; border: 1px solid {p.RULE}; border-radius: 12px; background: {p.SURFACE}; }}
+.tbl {{ width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }}
+.tbl th {{ position: sticky; top: 0; background: {p.PAPER_ALT}; color: {p.INK_MUTED}; font-weight: 500;
+    text-align: left; padding: 0.55rem 0.75rem; white-space: nowrap; border-bottom: 1px solid {p.RULE}; }}
+.tbl td {{ padding: 0.55rem 0.75rem; border-bottom: 1px solid {p.RULE}; color: {p.INK}; white-space: nowrap; }}
+.tbl tr:last-child td {{ border-bottom: none; }}
+.tbl tbody tr:hover td {{ background: {p.PAPER_ALT}; }}
+.tbl .n {{ text-align: right; }}
+.tbl td.up {{ color: {p.FOREST}; }} .tbl td.down {{ color: {p.OXBLOOD}; }}
+.tbl td:first-child {{ font-weight: 600; }}
+.tbl a {{ color: {p.NAVY}; }}
 /* screener rows: our own HTML rows (themed in light and dark), each covered by an invisible full-row button */
 .srow {{ display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1.35fr) minmax(0,1fr) minmax(0,0.95fr) 88px; align-items: center; gap: 0.75rem; box-sizing: border-box;
     padding: 0.45rem 0.75rem; border-radius: 10px; min-height: 52px; font-variant-numeric: tabular-nums; }}
@@ -396,8 +407,33 @@ input, textarea, [data-baseweb="select"] span, [data-testid="stDateInputField"] 
 [data-testid="stCode"] pre, [data-testid="stCode"] code {{ background-color: {p.PAPER_ALT} !important; color: {p.INK}; }}
 [data-baseweb="popover"] ul, [data-baseweb="popover"] li, [data-baseweb="menu"] {{
     background-color: {p.SURFACE} !important; color: {p.INK} !important; }}
+/* floating layers live outside the page (popover body, select menus, calendar, tooltips): repaint them too */
+[data-testid="stPopoverBody"], [data-testid$="VirtualDropdown"], [data-baseweb="calendar"],
+[data-baseweb="calendar"] > div, [data-baseweb="datepicker"], [data-testid="stTooltipContent"],
+[data-baseweb="tooltip"] > div {{ background-color: {p.SURFACE} !important; color: {p.INK} !important;
+    border-color: {p.RULE} !important; }}
+[data-testid="stPopoverBody"] {{ border: 1px solid {p.RULE} !important; }}
+[role="option"], [role="option"] *, [data-baseweb="calendar"] *, [data-testid="stTooltipContent"] * {{ color: {p.INK} !important; }}
+[role="option"]:hover, [role="option"][aria-selected="true"] {{ background-color: {p.SLATE_BG} !important; }}
+[data-baseweb="calendar"] [aria-selected="true"] div, [data-baseweb="calendar"] [aria-selected="true"] {{
+    background-color: {p.NAVY} !important; color: {p.PAPER} !important; }}
+[data-testid="stPopoverButton"] {{ background-color: {p.SURFACE} !important; color: {p.INK} !important;
+    border-color: {p.RULE} !important; }}
+[data-testid="stPopoverButton"] * {{ color: {p.INK} !important; }}
+[data-testid="stTable"] table, [data-testid="stTable"] th, [data-testid="stTable"] td {{
+    background-color: {p.SURFACE} !important; color: {p.INK} !important; border-color: {p.RULE} !important; }}
 [data-testid="stSidebarNavLink"]:hover, [data-testid="stSidebarNavLink"][aria-current="page"] {{
     background-color: {p.SLATE_BG} !important; }}
+/* switches and radio dots keep the other theme's colours otherwise (light knob on a light page) */
+[data-testid="stCheckbox"] label > span + div {{ background-color: {p.RULE} !important; }}
+[data-testid="stCheckbox"] label:has(input:checked) > span + div {{ background-color: {p.NAVY} !important; }}
+[data-testid="stCheckbox"] label > span + div > div {{ background-color: {p.SURFACE} !important;
+    box-shadow: 0 0 0 1px {p.INK_MUTED}55 !important; }}
+[data-testid="stRadioOption"] > span + div > div:not([data-testid]) {{ background-color: {p.SURFACE} !important;
+    border: 1px solid {p.INK_MUTED} !important; }}
+[data-testid="stRadioOption"][data-selected="true"] > span + div > div:not([data-testid]) {{ background-color: {p.NAVY} !important;
+    border-color: {p.NAVY} !important; }}
+[data-testid="stRadioOption"] > span + div > div:not([data-testid]) > div {{ background-color: {p.SURFACE} !important; }}
 </style>
 """
 
@@ -620,3 +656,34 @@ def plotly_layout(**overrides) -> dict:
     )
     layout.update(overrides)
     return layout
+
+
+def html_table(rows: list[dict], cols: list[tuple[str, str, str]], max_height: int = 520) -> None:
+    """A table in the app's own colours (st.dataframe draws on a canvas that ignores the dark toggle).
+    cols: (key, label, kind), kind one of text | num | int | pct (value already in %) | signed (in %, arrow and
+    colour) | r (R multiple, arrow and colour) | link."""
+    def cell(v, kind: str) -> str:
+        if v is None or (isinstance(v, float) and v != v):
+            return '<td class="n">–</td>' if kind != "text" else "<td>–</td>"
+        if kind == "num":
+            return f'<td class="n">{float(v):,.2f}</td>'
+        if kind == "int":
+            return f'<td class="n">{int(v)}</td>'
+        if kind == "pct":
+            return f'<td class="n">{float(v):+.2f}%</td>'
+        if kind in ("signed", "r"):
+            x = round(float(v), 2) + 0.0
+            cls = "up" if x > 0 else ("down" if x < 0 else "")
+            arrow = "↑ " if x > 0 else ("↓ " if x < 0 else "")
+            txt = f"{x:+.2f}%" if kind == "signed" else f"{x:+.2f} R"
+            return f'<td class="n {cls}">{arrow}{txt}</td>'
+        if kind == "link":
+            u = esc(str(v))
+            label = esc(str(v).split("//", 1)[-1].split("/", 1)[0].removeprefix("www."))
+            return f'<td><a href="{u}" target="_blank" rel="noopener">{label} ↗</a></td>'
+        return f"<td>{esc(str(v))}</td>"
+
+    head = "".join(f'<th class="{"n" if k not in ("text", "link") else ""}">{esc(lbl)}</th>' for _, lbl, k in cols)
+    body = "".join("<tr>" + "".join(cell(r.get(key), k) for key, _, k in cols) + "</tr>" for r in rows)
+    st.markdown(f'<div class="tblwrap" style="max-height:{max_height}px"><table class="tbl"><thead><tr>{head}'
+                f"</tr></thead><tbody>{body}</tbody></table></div>", unsafe_allow_html=True)

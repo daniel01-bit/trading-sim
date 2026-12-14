@@ -268,13 +268,12 @@ with tab_tr:
             reason = {"target": t("target", "แตะเป้า"), "stop": "stop", "time": t("time", "ครบเวลา"),
                       "flip": t("signal flip", "สัญญาณกลับ"), "trail": "trailing stop"}
             show = tr_.sort_values("exit_date", ascending=False).head(50)
-            st.dataframe(pd.DataFrame({
-                t("Stock", "หุ้น"): show["ticker"],
-                t("Entry", "เข้า"): [fmt_date(d) for d in show["entry_date"]],
-                t("Exit", "ออก"): [fmt_date(d) for d in show["exit_date"]],
-                t("Why", "เหตุผล"): show["exit_reason"].map(lambda r: reason.get(r, r)),
-                "R": show["r_multiple"].round(2),
-                t("Return", "ผลตอบแทน"): (show["ret"] * 100).round(2),
-                "SPY": (show["spy_ret"] * 100).round(2),
-                t("Days", "วัน"): show["hold_days"],
-            }), hide_index=True, width="stretch")
+            theme.html_table([{
+                "ticker": r.ticker, "entry": fmt_date(r.entry_date), "exit": fmt_date(r.exit_date),
+                "why": reason.get(r.exit_reason, r.exit_reason), "r": r.r_multiple, "ret": r.ret * 100,
+                "spy": r.spy_ret * 100, "days": r.hold_days,
+            } for r in show.itertuples()], [
+                ("ticker", t("Stock", "หุ้น"), "text"), ("entry", t("Entry", "เข้า"), "text"),
+                ("exit", t("Exit", "ออก"), "text"), ("why", t("Why", "เหตุผล"), "text"), ("r", "R", "r"),
+                ("ret", t("Return", "ผลตอบแทน"), "signed"), ("spy", "SPY", "signed"), ("days", t("Days", "วัน"), "int"),
+            ])

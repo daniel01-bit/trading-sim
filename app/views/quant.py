@@ -10,7 +10,7 @@ import streamlit as st
 from app import actions, charts, theme
 from app.i18n import lang, tr
 from app.live_quant import live_quant
-from app.views.common import bar_color, ctx, fmt_date, source_names
+from app.views.common import ctx, fmt_date, source_names
 
 
 def t(en: str, th: str) -> str:
@@ -74,7 +74,7 @@ with st.container(key="hero_quant"):
     r = latest[latest["ticker"] == ticker].iloc[0]
     m = meta_of(r)
     label, _ = holding(float(r["prob_up"]))
-    act, _w = actions.decide("quant", float(r["prob_up"]))
+    act = actions.classify("quant", float(r["prob_up"]))
     with big:
         theme.hero_number(tr("quant_prob"), actions.chip(act, float(r["prob_up"])),
                           f"{label}, {m.get('strategy', '–')}, {m.get('regime', '–')}, {fmt_date(r['as_of'], year=True)}"
@@ -102,9 +102,10 @@ with st.container(key="sheet_quant"):
             parts.append(t("computed now, not scored", "คำนวณสด ไม่นับคะแนน"))
         label, _kind = holding(float(x["prob_up"]))
         sub = f"<b>{theme.esc(label)}</b>, " + theme.esc(", ".join(parts) or tr("no_detail"))
-        act, _w = actions.decide("quant", float(x["prob_up"]))
+        act = actions.classify("quant", float(x["prob_up"]))
         items.append(theme.row_html(
-            x["ticker"], sub, actions.chip(act, float(x["prob_up"])), act, x["prob_up"], bar_color(x["direction"]),
+            x["ticker"], sub, actions.chip(act, float(x["prob_up"])), actions.kind(act), x["prob_up"],
+            {"IN": theme.pal().FOREST, "OUT": theme.pal().SLATE}.get(act, theme.pal().OCHRE),
             f"{x['prob_up']:.0%}",
         ))
     theme.rows(items)
