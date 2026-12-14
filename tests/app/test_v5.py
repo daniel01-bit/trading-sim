@@ -75,7 +75,14 @@ def test_portfolio_and_screener_on_sample(monkeypatch):
     assert not at.exception, at.exception
     html = " ".join(str(m.value) for m in at.markdown)
     assert "All stocks" in html and ("On trial" in html or "Too early to tell" in html) and "backtest" in html
-    assert at.dataframe(key="scr_table") is not None
+    rows = [b for b in at.button if str(b.key).startswith("srow_btn_")]
+    assert rows, "screener rows are buttons"
+    last = rows[-1]
+    last.click().run()
+    assert not at.exception, at.exception
+    assert at.session_state["scr_pick"] == last.label
+    html = " ".join(str(m.value) for m in at.markdown)
+    assert 'class="srow sel' in html
     at.switch_page("views/portfolio.py").run()
     assert not at.exception, at.exception
     html = " ".join(str(m.value) for m in at.markdown)

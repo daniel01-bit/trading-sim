@@ -113,3 +113,18 @@ def chip(action: str, prob: float | None = None) -> str:
     """Text for an action chip with its arrow: '↑ Buy 0.75' / '↑ ซื้อ 0.75'."""
     a = arrow(action)
     return (f"{a} " if a and a != "·" else "") + label(action) + (f" {prob:.2f}" if prob is not None else "")
+
+
+# short words for tight rows (the screener); the full label and its meaning stay on filters and the board
+SHORT = {"IN": ("In trend", "ในเทรนด์"), "PART": ("Partly", "บางส่วน"), "OUT": ("Out", "นอกเทรนด์"),
+         "BOOK": ("Buy", "ซื้อ"), "BUYX": ("Book full", "พอร์ตเต็ม"), "PASS": ("No buy", "ไม่ซื้อ")}
+
+
+def short_chip(code: str) -> str:
+    """'↑ ซื้อ': arrow plus a short word; falls back to the full chip for codes without one."""
+    if code not in SHORT:
+        return chip(code)
+    from app.i18n import lang
+    en, th = SHORT[code]
+    a = arrow(code)
+    return (f"{a} " if a and a != "·" else "") + (th if lang() == "th" else en)
