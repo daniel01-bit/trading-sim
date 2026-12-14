@@ -72,12 +72,13 @@ def fresh_state(latest: date | None, now_utc: datetime) -> str:
 def fresh_html(signals: pd.DataFrame, mode: str) -> str:
     """'Data to 11 Dec ●' for the top bar; the dot is green when up to date, ochre one day behind, red older."""
     if mode == "sample":
-        return f'<span class="fresh"><span class="dot late"></span>{theme.esc(tr("sample_short"))}</span>'
+        return (f'<span class="fresh" title="{theme.esc(tr("sample_short"))}"><span class="dot late"></span>'
+                f'<span class="ft">{theme.esc(tr("sample_short"))}</span></span>')
     latest = pd.to_datetime(signals["as_of"].max()).date() if not signals.empty else None
     state = fresh_state(latest, datetime.now(timezone.utc))
     tip = {"ok": tr("fresh_ok"), "late": tr("fresh_late"), "old": tr("fresh_old")}[state]
     return (f'<span class="fresh" title="{theme.esc(tip)}"><span class="dot {state}"></span>'
-            f'{theme.esc(tr("data_to"))} {theme.esc(fmt_date(latest) if latest else "–")}</span>')
+            f'<span class="ft">{theme.esc(tr("data_to"))} {theme.esc(fmt_date(latest) if latest else "–")}</span></span>')
 
 
 def freshness_line(signals: pd.DataFrame) -> None:

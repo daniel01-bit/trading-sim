@@ -8,6 +8,7 @@ import math
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 from app import actions, picker, plan, prices, runs, status, theme
 from app import council_run as cr
@@ -71,20 +72,19 @@ if watch and not allsig.empty:
     allsig = allsig[allsig["ticker"].isin(watch)]
 stat = status.statuses(frames.outcomes)
 
-# ---- first visit: three lines on how to read the page ----------------------------------------------------------
-if not ss.get("welcome_done"):
-    with st.container(key="welcome_box"):
-        st.markdown('<div class="welcome">' + "".join(f"<p>{theme.esc(x)}</p>" for x in [
-            t("This is a paper-trading research desk: it records signals every weekday and scores them 5 trading "
-              "days later. Nothing here is investment advice.",
-              "นี่คือโต๊ะวิจัยการเทรดจำลอง ระบบบันทึกสัญญาณทุกวันทำการ แล้วตรวจผลอีก 5 วันทำการต่อมา ไม่ใช่คำแนะนำการลงทุน"),
-            t("Each source carries a trust label. Until one is Proven, treat its calls as an experiment.",
-              "แต่ละแหล่งสัญญาณมีป้ายบอกความน่าเชื่อถือ ถ้ายังไม่ได้ป้าย 'พิสูจน์แล้ว' ให้มองเป็นการทดลอง"),
-            t("Click a row in the table for the chart, target and stop. Star up to 5 stocks to follow them on every page.",
-              "กดแถวในตารางเพื่อดูกราฟ เป้า และ stop ติดดาวหุ้นได้สูงสุด 5 ตัว เพื่อให้ทุกหน้าโชว์เฉพาะตัวนั้น"),
-        ]) + "</div>", unsafe_allow_html=True)
-        st.button(t("Got it", "เข้าใจแล้ว"), key="welcome_ok", type="tertiary", icon=":material/check:",
-                  on_click=lambda: ss.update(welcome_done=True))
+# ---- how to read the page: one line, opened only when wanted ------------------------------------------------
+st.markdown('<details class="welcome"><summary>' + theme.esc(t(
+    "A paper-trading research desk, not investment advice. How to read this page",
+    "โต๊ะวิจัยการเทรดจำลอง ไม่ใช่คำแนะนำการลงทุน · วิธีอ่านหน้านี้")) + "</summary>"
+    + "".join(f"<p>{theme.esc(x)}</p>" for x in [
+        t("Signals are recorded every weekday and scored 5 trading days later.",
+          "ระบบบันทึกสัญญาณทุกวันทำการ แล้วตรวจผลอีก 5 วันทำการต่อมา"),
+        t("Each source carries a trust label. Until one is Proven, treat its calls as an experiment.",
+          "แต่ละแหล่งสัญญาณมีป้ายบอกความน่าเชื่อถือ ถ้ายังไม่ได้ป้าย 'พิสูจน์แล้ว' ให้มองเป็นการทดลอง"),
+        t("Tap a stock in the table for its chart, target and stop. Star up to 5 stocks to follow them on every page.",
+          "แตะหุ้นในตารางเพื่อดูกราฟ เป้า และ stop ติดดาวหุ้นได้สูงสุด 5 ตัว เพื่อให้ทุกหน้าโชว์เฉพาะตัวนั้น"),
+    ]) + "</details>", unsafe_allow_html=True)
+
 
 # ---- my stocks: a slim line, opened only when you want to change it ----------------------------------------
 def my_stocks() -> None:
@@ -278,20 +278,30 @@ with st.container(key="sheet_screener"):
         "sector": st.column_config.TextColumn(t("Sector", "กลุ่มธุรกิจ")),
         "cap": st.column_config.TextColumn(t("Size", "ขนาด"), width="small"),
     }
-    order = ["ticker", "price", "change", "spark", "signal", "prob"] + (["target", "stop"] if show_plan_cols else []) \
-        + ["sector", "cap"]
+    # the signal sits next to the name, so a phone shows it without scrolling sideways
+    order = ["ticker", "signal", "prob"] + (["target", "stop"] if show_plan_cols else []) \
+        + ["price", "change", "spark", "sector", "cap"]
     left, right = st.columns([1.55, 1], gap="medium")
     with left:
         ev = st.dataframe(view[order] if not view.empty else pd.DataFrame(columns=order), column_config=cfg,
-                          hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row",
+                          hide_index=True, width="stretch", on_select="rerun", selection_mode="single-cell",
                           key="scr_table", height=min(36 * (len(view) + 1) + 4, 620))
-        st.caption(t("Click a row for details. Click a column title to sort.",
-                     "กดที่แถวเพื่อดูรายละเอียด กดหัวคอลัมน์เพื่อเรียง") + " " + tr("not_advice"))
-    sel_rows = (ev.selection.rows if ev is not None and hasattr(ev, "selection") else []) or []
-    chosen = view.iloc[sel_rows[0]]["ticker"] if sel_rows and not view.empty else (
+        st.caption(t("Tap any cell of a stock for details. Tap a column title to sort.",
+                     "แตะช่องไหนก็ได้ของหุ้นเพื่อดูรายละเอียด แตะหัวคอลัมน์เพื่อเรียง") + " " + tr("not_advice"))
+    sel = getattr(ev, "selection", None) if ev is not None else None
+    cells = (sel.get("cells") if isinstance(sel, dict) else getattr(sel, "cells", None)) or []
+    sel_rows = [c[0] for c in cells]
+    chosen = view.iloc[sel_rows[0]]["ticker"] if sel_rows and sel_rows[0] < len(view) else (
         view.iloc[0]["ticker"] if not view.empty else None)
+    picked_now = bool(sel_rows) and ss.get("scr_prev") != chosen
+    ss["scr_prev"] = chosen if sel_rows else None
+    if picked_now:
+        # on a phone the panel sits under the table: bring it into view so the tap visibly does something
+        components.html("<script>/*" + theme.esc(str(chosen)) + "*/ const d = window.parent.document;"
+                        " if (window.parent.innerWidth < 768) { const a = d.querySelector('.st-key-scr_detail');"
+                        " if (a) a.scrollIntoView({behavior: 'smooth', block: 'start'}); }</script>", height=0)
 
-    with right:
+    with right, st.container(key="scr_detail"):
         if chosen is None:
             st.caption(t("No stock matches the filters.", "ไม่มีหุ้นตรงกับตัวกรอง"))
         else:

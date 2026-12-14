@@ -94,11 +94,11 @@ A source that misses these is reported as "no edge found".
 
 ## Dashboard
 
-Seven pages: **Today** (pick up to 5 **My stocks**, kept in the page link; every page then follows them; how strongly each stock points up or down, a BUY / HOLD / SELL / WAIT per ticker, price chart in 15m / 1h / 1D with signal markers), **Council** (pick up to 5 stocks with group and 7-day-mover helpers, run the council in the background, get a clear BUY / HOLD / SELL / WAIT; plus the scored daily council with each persona's vote, headlines and summary), **Quant** (how much of each stock the best price-only strategy holds, with strategy and market regime; stocks the daily run skips are computed on the spot), **Strategies on trial** (the research candidates `reversal` / `news_split`: each day's move vs SPY in z, headline count and both probabilities, no BUY / SELL), **History** (every council run with its action, and the Scores tab: each metric with its 95% block-bootstrap range, the SPY-relative Brier and hit-rate, pass/fail per criterion judged on the whole range, and the research candidates `reversal` / `news_split` in their own list) **How to use** (a user guide) and **API keys** (setup guide). The API key goes in the sidebar and stays in your browser session. Dark mode and language toggles are pinned at the top. Thai / English, light / dark.
+Nine pages. **Today**: one signal source at a time with a trust label (Proven / No edge found / Too early / On trial), the new version's trade plans, and a screener of every stock (signal, chance, target, stop, price, day %, one-month line, sector), with a side panel that draws entry, targets and stop on the chart. Star up to 5 **My stocks** (kept in the page link) and every page follows them; starred stocks alert when they reach target or stop. **Council** (run the AI council in the background on up to 5 stocks), **Quant** (how much of each stock the trend strategy holds), **Results** (one plain sentence per source, then scores with 95% ranges judged against the pre-registered rules, right-call rate over time, paper equity vs SPY, calibration and the trade journal), **Paper portfolio** (the new version's 10-stock paper book vs SPY), **History**, **Strategies on trial**, **How to use** and **API keys**. Data freshness, dark mode and language sit at the top right. Thai / English, light / dark.
 
-| Today | Council | Scoreboard (dark) |
-| :---: | :---: | :---: |
-| ![Today](docs/screenshots/dashboard_today.png) | ![Council](docs/screenshots/dashboard_council.png) | ![Scoreboard](docs/screenshots/dashboard_scoreboard_dark.png) |
+| Today | Results | Paper portfolio (dark, sample) |
+|---|---|---|
+| ![Today](docs/screenshots/dashboard_today.png) | ![Results](docs/screenshots/dashboard_results.png) | ![Paper portfolio](docs/screenshots/dashboard_portfolio_dark.png) |
 
 The screenshots use the built-in sample data, which is random by design, so the numbers in them mean nothing.
 
