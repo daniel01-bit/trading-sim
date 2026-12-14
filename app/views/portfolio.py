@@ -78,9 +78,12 @@ with st.container(key="hero_book"):
         "ต่อขา เป็นการจำลองเท่านั้น backtest ยังไม่พบ edge ของแหล่งนี้")) + "</div>", unsafe_allow_html=True)
 
 if book.empty and closed.empty:
-    st.info(t("Nothing here yet. The new version records its first trade plans from the next daily run, and this page "
-              "fills in from then.",
-              "ยังไม่มีข้อมูล เวอร์ชันใหม่จะเริ่มบันทึกแผนเทรดจากรอบรันประจำวันถัดไป แล้วหน้านี้จะเริ่มมีข้อมูล"))
+    st.markdown('<div class="empty"><b>' + theme.esc(t("No positions yet", "ยังไม่มีตำแหน่ง")) + "</b>" + theme.esc(t(
+        "The new version records trade plans after each weekday's daily run. Positions appear here once a plan "
+        "is a buy that fits the 10-stock book.",
+        "เวอร์ชันใหม่บันทึกแผนเทรดหลังรอบรันประจำวันทุกวันทำการ ตำแหน่งจะขึ้นที่นี่เมื่อมีแผน 'ซื้อ' ที่เข้าพอร์ต 10 ตัวได้"))
+        + "</div>", unsafe_allow_html=True)
+    st.page_link("views/today.py", label=t("See today's plans", "ดูแผนเทรดของวันนี้"), icon=":material/today:")
     st.stop()
 
 # ---- open positions ------------------------------------------------------------------------------------------------

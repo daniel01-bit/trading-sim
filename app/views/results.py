@@ -46,10 +46,17 @@ state, winners = overall(sb, beats)
 min_n = int(sb["n"].min()) if not sb.empty else 0
 headline = {"edge": f"{tr('verdict_edge')}: " + ", ".join(names.get(w, w) for w in winners),
             "none": tr("verdict_none"), "early": tr("verdict_early")}[state]
+if state == "early":
+    # some sources may already be judged while others are still collecting: say both, never only "too early"
+    judged = [r["source"] for _, r in sb.iterrows() if verdict(r, beats.get(r["source"])) == "fail"]
+    if judged:
+        headline = (", ".join(names.get(x, x) for x in judged) + ": " + tr("verdict_none")
+                    + t(" · the rest are still collecting", " · ที่เหลือยังเก็บข้อมูลไม่ครบ"))
 
 with st.container(key="hero_score"):
     theme.hero_top(tr("sb_title"), theme.esc(t("rules set before seeing results", "เกณฑ์ตั้งไว้ก่อนเห็นผล")))
-    theme.hero_number("", headline, "", align="left")
+    st.markdown(f'<div class="hero-big left{" long" if len(headline) > 22 else ""}">{theme.esc(headline)}</div>',
+                unsafe_allow_html=True)
     n_by = out.groupby("source").size()
     st.markdown(theme.progress_rows([(names.get(s_, s_), int(n_by.get(s_, 0)), MIN_N) for s_ in main_src
                                      if s_ in n_by.index]), unsafe_allow_html=True)

@@ -19,7 +19,7 @@ from app.views import common  # noqa: E402
 
 def test_quant_low_is_out_of_trend_not_sell():
     code = actions.classify("quant", 0.25, 0.6, None, {})
-    assert code == "OUT" and actions.kind(code) == "down" and actions.arrow(code) == "↓"
+    assert code == "OUT" and actions.kind(code) == "flat" and actions.arrow(code) == "↓"  # grey, not red: not a sell
     assert "ขาย" not in actions.label(code) or "ไม่ได้แปลว่าให้ขาย" in actions.meaning(code)
     assert actions.classify("quant", 0.75, 0.6, None, {}) == "IN"
 

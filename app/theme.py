@@ -112,7 +112,7 @@ div[data-testid="stExpander"] summary {{ color: {p.INK_MUTED}; }}
 
 /* hero panel: any container with key starting "hero" */
 div[class*="st-key-hero"] {{ background: {p.HERO_BG}; color: {p.HERO_INK}; border-radius: 20px;
-    padding: 1.4rem 1.6rem 1.1rem 1.6rem; margin-bottom: -0.4rem; }}
+    padding: 1.4rem 1.6rem 1.6rem 1.6rem; margin-bottom: 0; }}
 div[class*="st-key-hero"] p, div[class*="st-key-hero"] label, div[class*="st-key-hero"] span {{ color: {p.HERO_INK}; }}
 div[class*="st-key-hero"] [data-testid="stSelectbox"] [role="group"],
 div[class*="st-key-hero"] [data-baseweb="select"] > div {{ background: {p.HERO_CHIP} !important; border: none !important;
@@ -250,7 +250,7 @@ div[class*="st-key-sheet"] {{ background: {p.SURFACE}; border-radius: 16px; padd
 .bcol.zero .bn {{ color: {p.HERO_MUTED}; }}
 .hero-top {{ display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 1rem; }}
 .hero-title {{ font-size: 1.35rem; font-weight: 600; color: {p.HERO_INK}; }}
-.hero-note {{ font-size: 0.86rem; color: {p.HERO_MUTED}; }}
+.hero-note {{ font-size: 0.86rem; color: {p.HERO_MUTED}; line-height: 1.55; padding-bottom: 0.25rem; }}
 .prog {{ display: grid; grid-template-columns: minmax(6rem, 10rem) 1fr 3.6rem; gap: 0.35rem 0.9rem; align-items: center;
     margin: 0.9rem 0 0.4rem 0; }}
 .prog .pn {{ font-size: 0.92rem; color: {p.HERO_INK}; }}
@@ -299,6 +299,15 @@ details.stats .row-sub {{ margin: 0.3rem 0; }}
 .welcome {{ border: 1px solid {p.RULE}; border-left: 4px solid {p.NAVY}; border-radius: 12px; padding: 0.8rem 1rem;
     background: {p.SURFACE}; margin: 0.4rem 0 0.8rem 0; }}
 .welcome p {{ margin: 0.2rem 0; font-size: 0.95rem; }}
+details.welcome {{ padding: 0.5rem 1rem; }}
+details.welcome summary {{ cursor: pointer; font-size: 0.92rem; color: {p.INK_MUTED}; min-height: 2rem;
+    display: flex; align-items: center; list-style: none; }}
+details.welcome summary::before {{ content: "ⓘ"; margin-right: 0.5rem; color: {p.NAVY}; }}
+details.welcome[open] summary {{ color: {p.INK}; margin-bottom: 0.3rem; }}
+.empty {{ border: 1px dashed {p.SLATE}; background: {p.SURFACE}; border-radius: 16px; padding: 1.5rem; text-align: left; color: {p.INK_MUTED}; }}
+.empty b {{ display: block; color: {p.INK}; font-weight: 600; margin-bottom: 0.25rem; }}
+.bcol.k-flat .bn {{ color: {p.HERO_MUTED}; }}
+.hero-big.long {{ font-size: 2.1rem !important; line-height: 1.2; }}
 .alert {{ border-radius: 12px; padding: 0.6rem 0.9rem; margin: 0.4rem 0; font-size: 0.95rem; border: 1px solid {p.RULE}; }}
 .alert.up {{ background: {p.FOREST_BG}; color: {p.FOREST}; }} .alert.down {{ background: {p.OXBLOOD_BG}; color: {p.OXBLOOD}; }}
 abbr.term {{ text-decoration: underline dotted {p.INK_MUTED}; text-underline-offset: 3px; cursor: help; }}
@@ -362,9 +371,18 @@ TOPBAR_CSS = """
 .st-key-topbar [data-testid="stWidgetLabel"] p, .st-key-topbar label p { font-size: 0.92rem; }
 .st-key-topbar [data-testid="stMarkdownContainer"] p { margin: 0; }
 .st-key-topbar .fresh { white-space: nowrap; }
+.st-key-topbar [data-testid="stMarkdown"], .st-key-topbar [data-testid="stMarkdownContainer"] { margin: 0 !important; display: flex; align-items: center; }
+/* bigger hit areas: the whole label is clickable, so give it a 44px box */
+.st-key-topbar [role="radiogroup"] label, .st-key-topbar [data-testid="stCheckbox"] label {
+    min-height: 44px; align-items: center; padding: 0 0.35rem; cursor: pointer; }
+.st-key-topbar [role="radiogroup"] { gap: 0.2rem; }
+.st-key-topbar [data-testid="stRadio"] [data-testid="stWidgetLabel"] { display: none; }
+.st-key-topbar [data-testid="stElementContainer"] { display: flex; align-items: center; min-height: 44px; }
+.st-key-topbar [role="radiogroup"] label, .st-key-topbar [data-testid="stCheckbox"] label { display: flex; margin: 0; }
+.st-key-topbar [data-testid="stCheckbox"], .st-key-topbar [data-testid="stRadio"] { display: flex; align-items: center; }
 @media (max-width: 640px) {
   .st-key-topbar { right: 0.8rem; top: 3.4rem; gap: 0.5rem; }
-  .st-key-topbar .fresh { display: none; }
+  .st-key-topbar .fresh .ft { display: none; }
 }
 </style>
 """

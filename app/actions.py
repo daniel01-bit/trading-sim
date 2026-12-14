@@ -28,7 +28,7 @@ CODES = {
     "IN": ("In trend", "อยู่ในเทรนด์", "The trend strategy is fully invested", "กลยุทธ์ตามเทรนด์ถือเต็ม", "up", "↑"),
     "PART": ("Partly", "ถือบางส่วน", "The trend strategy holds part", "กลยุทธ์ตามเทรนด์ถือบางส่วน", "hold", "→"),
     "OUT": ("Out of trend", "นอกเทรนด์", "Not in an uptrend: the strategy holds none (not a sell call)",
-            "ไม่อยู่ในขาขึ้น กลยุทธ์ไม่ถือ (ไม่ได้แปลว่าให้ขาย)", "down", "↓"),
+            "ไม่อยู่ในขาขึ้น กลยุทธ์ไม่ถือ (ไม่ได้แปลว่าให้ขาย)", "flat", "↓"),
     "BOOK": ("Buy, in the book", "ซื้อ (เข้าพอร์ต)", "A trade plan that made the 10-stock book",
              "มีแผนเทรด และได้เข้าพอร์ต 10 ตัว", "up", "↑"),
     "BUYX": ("Buy, book full", "ซื้อได้ แต่พอร์ตเต็ม", "A valid plan that did not fit the 10-stock book",
