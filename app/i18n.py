@@ -54,7 +54,6 @@ STRINGS: dict[str, tuple[str, str]] = {
     "read_reasons": ("Read full reasoning", "อ่านเหตุผลเต็ม"),
     "council_prob": ("Council prob_up", "ความน่าจะเป็นขึ้น (council)"),
     "quant_prob": ("Quant prob_up", "ความน่าจะเป็นขึ้น (quant)"),
-    "all_tickers": ("All tickers", "หุ้นทั้งหมด"),
     "date": ("Date", "วันที่"),
     "random": ("Random", "สุ่ม"),
     "always_up": ("Always up", "ทายขึ้นตลอด"),

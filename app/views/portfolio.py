@@ -112,17 +112,13 @@ if not book.empty:
     with st.container(key="sheet_book"):
         theme.sheet_head(t("Open positions", "ตำแหน่งที่ถืออยู่"),
                          t(f"{len(book)} of 10, newest first", f"{len(book)} จาก 10 ตัว ล่าสุดอยู่บน"))
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", key="book_table", column_config={
-            "ticker": st.column_config.TextColumn(t("Stock", "หุ้น"), pinned=True),
-            "since": st.column_config.TextColumn(t("Signal day", "วันสัญญาณ")),
-            "entry": st.column_config.NumberColumn(t("Entry", "เข้า"), format="%.2f"),
-            "now": st.column_config.NumberColumn(t("Now", "ตอนนี้"), format="%.2f"),
-            "pnl": st.column_config.NumberColumn(t("P&L %", "กำไร %"), format="%+.2f%%"),
-            "target": st.column_config.TextColumn(t("Target", "เป้า")),
-            "stop": st.column_config.NumberColumn("Stop", format="%.2f"),
-            "days": st.column_config.TextColumn(t("Days held", "ถือมาแล้ว (วัน)")),
-            "where": st.column_config.TextColumn(t("Where it is", "สถานะ")),
-        })
+        theme.html_table(rows, [
+            ("ticker", t("Stock", "หุ้น"), "text"), ("since", t("Signal day", "วันสัญญาณ"), "text"),
+            ("entry", t("Entry", "เข้า"), "num"), ("now", t("Now", "ตอนนี้"), "num"),
+            ("pnl", t("P&L", "กำไร"), "signed"), ("target", t("Target", "เป้า"), "text"),
+            ("stop", "Stop", "num"), ("days", t("Days held", "ถือมาแล้ว (วัน)"), "text"),
+            ("where", t("Where it is", "สถานะ"), "text"),
+        ])
         st.caption(t("Entry is the signal-day close; the paper fill is the next open. ", "ราคาเข้าคือราคาปิดวันสัญญาณ "
                      "ส่วนการจำลองซื้อจริงใช้ราคาเปิดวันถัดไป ") + tr("not_advice"))
 
@@ -152,18 +148,14 @@ if not closed.empty:
         fig.update_layout(height=320, margin=dict(l=8, r=8, t=16, b=8),
                           legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0))
         st.plotly_chart(fig, width="stretch", key="book_chart")
-        show = cl.sort_values("exit_date", ascending=False).assign(
-            exit_reason=lambda d: d["exit_reason"].map(lambda x: t(*EXIT_TH.get(x, (x, x)))),
-            ret=lambda d: d["ret"] * 100, spy_ret=lambda d: d["spy_ret"] * 100,
-            exit_date=lambda d: d["exit_date"].dt.date)
-        st.dataframe(show[["ticker", "entry_date", "exit_date", "exit_reason", "r_multiple", "ret", "spy_ret", "hold_days"]],
-                     hide_index=True, width="stretch", key="closed_table", column_config={
-                         "ticker": st.column_config.TextColumn(t("Stock", "หุ้น"), pinned=True),
-                         "entry_date": st.column_config.DateColumn(t("In", "เข้า"), format="D MMM"),
-                         "exit_date": st.column_config.DateColumn(t("Out", "ออก"), format="D MMM"),
-                         "exit_reason": st.column_config.TextColumn(t("Why it closed", "ปิดเพราะ")),
-                         "r_multiple": st.column_config.NumberColumn("R", format="%+.2f"),
-                         "ret": st.column_config.NumberColumn(t("Return %", "ผลตอบแทน %"), format="%+.2f%%"),
-                         "spy_ret": st.column_config.NumberColumn("SPY %", format="%+.2f%%"),
-                         "hold_days": st.column_config.NumberColumn(t("Days", "วัน"), format="%d"),
-                     })
+        show = cl.sort_values("exit_date", ascending=False)
+        theme.html_table([{
+            "ticker": r.ticker, "entry": fmt_date(r.entry_date), "exit": fmt_date(r.exit_date),
+            "why": t(*EXIT_TH.get(r.exit_reason, (r.exit_reason, r.exit_reason))), "r": r.r_multiple,
+            "ret": r.ret * 100, "spy": r.spy_ret * 100, "days": r.hold_days,
+        } for r in show.itertuples()], [
+            ("ticker", t("Stock", "หุ้น"), "text"), ("entry", t("In", "เข้า"), "text"),
+            ("exit", t("Out", "ออก"), "text"), ("why", t("Why it closed", "ปิดเพราะ"), "text"),
+            ("r", "R", "r"), ("ret", t("Return", "ผลตอบแทน"), "signed"), ("spy", "SPY", "signed"),
+            ("days", t("Days", "วัน"), "int"),
+        ])

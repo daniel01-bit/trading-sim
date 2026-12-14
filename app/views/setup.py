@@ -43,8 +43,7 @@ for k in KEYS:
                                else "○ " + t("not set", "ยังไม่ตั้ง")),
         t("Get it", "ขอได้ที่"): k.get_url,
     })
-st.dataframe(rows, hide_index=True, width="stretch",
-             column_config={t("Get it", "ขอได้ที่"): st.column_config.LinkColumn()})
+theme.html_table(rows, [(c, c, "link" if c == t("Get it", "ขอได้ที่") else "text") for c in rows[0]] if rows else [])
 
 # ---- where to put keys ------------------------------------------------------------------
 st.subheader(t("Where to put the keys", "ใส่ key ไว้ที่ไหน"))
