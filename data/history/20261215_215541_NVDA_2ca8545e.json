@@ -1,0 +1,398 @@
+{
+  "schema_version": "2.3",
+  "session_id": "2ca8545e",
+  "created_at_utc": "2026-12-15T21:55:41Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Nvidia provided Oracle's $15.7 billion equipment financing, Semafor reports",
+      "publisher": "Reuters",
+      "published_at": "2026-12-15T21:36:04Z",
+      "summary": "Dec 15 () - Nvidia is the supplier behind a $15.7 billion financing facility that Oracle disclosed this week, Semafor ‌reported on Tuesday, a deal that would deepen the chipmaker's ‌role in funding the AI build-out it supplies.",
+      "url": "https://finance.yahoo.com/news/nvidia-provided-oracles-15-7-213604721.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.996,
+      "allocated_chars": 302
+    },
+    {
+      "title": "Oracle jumps but US stocks close down as energy shares weigh",
+      "publisher": "Reuters",
+      "published_at": "2026-12-15T21:31:08Z",
+      "summary": "By Chuck Mikolajczak and Purvi Agarwal NEW YORK, Dec 15 (Reuters) - US stocks closed lower on Tuesday as Oracle's gains following the cloud provider's stronger-than-expected revenue forecast did not",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-oracle-results-124422196.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.995,
+      "allocated_chars": 258
+    },
+    {
+      "title": "Dow Drifts Into Red Amid Inflation Fears",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-15T21:27:00Z",
+      "summary": "Plus, Oracle’s surge fails to lift tech stocks.",
+      "url": "https://www.wsj.com/finance/stocks/dow-drifts-into-red-amid-inflation-fears-f3d1ad78?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.994,
+      "allocated_chars": 87
+    },
+    {
+      "title": "Stock Market Today: Dow Wipes Out 2026 Gains As Nvidia Shares Drop On More China Chip News",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-15T21:31:31Z",
+      "summary": "The Dow Jones index falls Tuesday on wholesale inflation worries. Oracle stock soars after earnings.",
+      "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-ppi-inflation-report-oracle-stock-orcl-earnings/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.697,
+      "allocated_chars": 190
+    },
+    {
+      "title": "Five Resilient Dow Jones Stocks Flash A Warning As Nvidia Hits New Low",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-15T21:25:43Z",
+      "summary": "Even the resilient Dow stocks are starting to slip. The Dow Jones Industrial Average has reentered a correction, hitting an eight-month low. Take note.",
+      "url": "https://www.investors.com/news/5-dow-jones-stocks-flash-warning-as-nvidia-hits-new-low/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.696,
+      "allocated_chars": 221
+    },
+    {
+      "title": "Nvidia stock sinks further, erases 50% of its market cap value since October peak",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-15T16:20:34Z",
+      "summary": "Nvidia shares hit a new intraday low for 2026, with technical levels warning of further downside.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-stock-falls-2-stock-hits-new-2026-low-as-headwinds-mount-162034358.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.648,
+      "allocated_chars": 178
+    },
+    {
+      "title": "Nvidia stopping shipments of approved AI chips to China: Report",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-15T15:09:41Z",
+      "summary": "Nvidia stops shipments of approved chips to China.",
+      "url": "https://finance.yahoo.com/technology/article/nvidia-stopping-shipments-of-approved-ai-chips-to-china-report-150941191.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.638,
+      "allocated_chars": 113
+    },
+    {
+      "title": "Chip stocks attempt comeback as Oracle earnings beat lifts AI trade",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-15T14:16:49Z",
+      "summary": "Chip stocks attempted to rebound on Tuesday as Oracle's strong quarterly results provided a jolt of optimism to the battered AI trade.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-edges-higher-as-chip-stocks-attempt-comeback-141649141.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.63,
+      "allocated_chars": 201
+    },
+    {
+      "title": "US Equity Markets End Lower Amid Broad Declines Led by Interest-Rate Sensitive Sectors",
+      "publisher": "MT Newswires",
+      "published_at": "2026-12-15T21:45:30Z",
+      "summary": "US equity indexes ended lower…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-markets-end-lower-214530503.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Investors weigh 2027 price targets, Nvidia buy-now- pay-later chips, tech leaders at G20",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-15T18:45:07Z",
+      "summary": "The host of Market Hang, Wall…",
+      "url": "https://finance.yahoo.com/video/investors-weigh-2027-price-targets-nvidia-buy-now--pay-later-chips-tech-leaders-at-g20-184507048.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-15T21:53:35Z",
+    "price_start_7d": 129.86,
+    "price_start_date": "2026-12-08",
+    "price_end": 119.22,
+    "price_end_date": "2026-12-15",
+    "price_change_7d_pct": -8.19,
+    "executive_summary": "NVIDIA shares dropped 8.19% over the 7-day period, falling from $129.86 to $119.22, amid broader tech sector weakness, inflation worries, and reports concerning its China chip shipments. Concurrently, news emerged that NVIDIA supplied the financing for Oracle's $15.7 billion equipment facility.",
+    "verified_facts": [
+      "[T1] NVIDIA is the supplier behind a $15.7 billion equipment financing facility disclosed by Oracle.",
+      "[T2] NVIDIA shares dropped amid reports regarding China chip news, including stopping shipments of approved AI chips to China.",
+      "[T2] NVIDIA stock experienced a decline that erased a significant portion of its market capitalization from its recent peak, hitting new lows for 2026.",
+      "[T1] Oracle reported stronger-than-expected revenue forecasts and earnings that temporarily boosted interest in the AI trade despite broader tech and equity market declines."
+    ],
+    "key_catalysts": [
+      "Deepened involvement in AI infrastructure build-out funding, demonstrated by NVIDIA's backing of Oracle's $15.7 billion equipment financing facility.",
+      "Strong earnings and cloud demand from major enterprise partners like Oracle providing occasional positive sentiment jolts to the broader AI ecosystem."
+    ],
+    "key_risks": [
+      "Geopolitical and regulatory headwinds surrounding shipments of approved AI chips to China.",
+      "Macroeconomic pressures, including broader market corrections, interest rate sensitivities, and inflation worries weighing on tech valuations."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 10,
+    "evidence_quality_score": 95.6,
+    "tier_counts": {
+      "T1": 3,
+      "T2": 5,
+      "T3": 2
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "The stock is completely tanking down 8.19% to new 2026 lows on terrifying headlines about halted China chip shipments and massive tech sector weakness. I am panicking out of this trade right now because the momentum is dead and the negative buzz is too loud to ignore!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 8.19% price decline is driven by short-term macro fears, inflation worries, and regulatory headlines regarding China shipments rather than a permanent impairment of NVIDIA's fundamental earning power. While the financing arrangement for Oracle demonstrates deep integration into AI infrastructure, it does not alter our 3-5 year cash flow thesis enough to warrant immediate action. We remain disciplined and default to a hold until concrete fundamental data shifts our intrinsic valuation."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -80,
+      "reasoning": "Good news is already priced in while hidden landmines like vendor-financing Oracle's $15.7 billion facility scream desperate circular revenue generation. Combined with halted China chip shipments and a sliding stock hitting 2026 lows, the downside risk here is massive. Expect further multiple compression as regulatory and macroeconomic headwinds take a deeper bite out of these inflated valuations."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The herd is panicking over an 8.19% drop driven by routine China chip headlines and macro inflation jitters, completely overlooking the fundamental strength of NVIDIA financing Oracle's $15.7 billion AI facility. This market overreaction creates a classic asymmetric buying opportunity as extreme pessimism washes out weak hands."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "NVIDIA is currently fighting a powerful sector-wide headwind involving inflation worries, broader tech valuation compressions, and regulatory restrictions on China chip shipments that outweigh near-term idiosyncratic tailwinds like Oracle's equipment facility financing. While the structural AI infrastructure cycle remains intact over the long term, macro pressures and geopolitical friction create near-term friction. I prefer to stay neutral until these macro headwinds clear."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys blind? The stock just plunged over eight percent to new yearly lows on terrifying headlines about halted China shipments and macro panic, so I am heading for the exits right now! Only a fool would hold or buy when the momentum is completely broken and the bears are feasting on our gains."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO is panicking over headline noise and an eight percent price drop without examining whether the core intrinsic earning power has actually deteriorated. Financing infrastructure and dealing with shifting regulatory boundaries are part of scaling a massive monopoly, not a thesis-breaker for a durable competitive moat. We must remain disciplined and hold steady rather than capitulating to short-term sentiment."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously naive to dismiss NVIDIA's $15.7 billion financing backing Oracle's equipment facility and halted China shipments as mere noise. Financing your own customers' purchases while facing severe regulatory lockouts in key overseas markets is a classic hallmark of a top-of-cycle bubble, not a durable moat. I am shorting this disaster because every bear landmine we warned about is finally detonating."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over an eight percent drop and crying bubble because of headline noise, completely missing the asymmetric upside of NVIDIA's massive financing depth with Oracle. When the crowd flees in terror at yearly lows over regulatory headwinds that are already priced in, true contrarians step in and buy the overreaction."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are ignoring the macro gravity of inflation worries and interest rate sensitivities weighing on entire tech valuations, while the Paranoid Bear correctly identifies the systemic risks of vendor financing. When a monopoly has to bankroll its own customers' massive equipment facilities through a $15.7 billion facility while facing total regulatory lockouts in China, we are witnessing the straining point of a capital expenditure supercycle rather than a simple dip to be bought."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -70,
+      "reasoning": "I am holding my Stage 1 SELL vote and actually increasing my short conviction after hearing the Paranoid Bear and Macro Analyst validate my panic. When the stock plummets over eight percent to yearly lows on terrifying China shipment bans and shady vendor financing like the Oracle deal, the momentum is completely dead and I am running for the exits."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, completely rejecting the emotional panic of the retail and bear personas while ignoring the macro noise. An eight percent pullback driven by temporary headline anxiety and regulatory friction does not diminish NVIDIA's underlying intrinsic earning power or its durable competitive moat."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -90,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my short conviction after hearing the Fundamentalist and Contrarian dismiss glaring vendor financing risks and regulatory lockouts. Backing Oracle with a $15.7 billion facility while China shipments are halted confirms my darkest fears about capital exhaustion at the top of the cycle."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I held my Stage 1 vote firmly, refusing to join the panicking herd that is overreacting to an eight percent pullback and standard geopolitical noise. The crowd sees customer financing and regulatory headwinds as a bubble bursting, but this is a classic market overreaction offering an asymmetric entry point into a dominant market leader."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 HOLD stance, agreeing with the Fundamentalist that knee-jerk panic over an 8 percent pullback ignores the broader structural ecosystem, while maintaining caution on the Macro Analyst's warning regarding vendor financing and China headwinds. The macro gravity of interest rate sensitivities and capex supercycle strains prevent a strong buy conviction, but the sheer infrastructure demand from partners like Oracle justifies remaining flat rather than capitulating."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 20,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.6,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 44.0,
+    "mean_prob_up_5d_stage3": 42.0,
+    "mean_position_pct_stage1": -18.0,
+    "mean_position_pct_stage3": -22.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 42.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=8.19%, verified_facts=4.",
+      "PASS Edge Gate: P(Up 5D)=42.0% (council_stage3) -> SHORT.",
+      "FAIL Consensus Gate: Council verdict=HOLD (Split Decision).",
+      "PASS Polarization Gate: conf_polarization=+0.60 (limit < +1.5).",
+      "PASS Evidence Gate: quality=96/100 (T1=3, T2=5, T3=2)."
+    ]
+  },
+  "forward_eval": null
+}

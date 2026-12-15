@@ -1,0 +1,344 @@
+{
+  "schema_version": "2.3",
+  "session_id": "d605090c",
+  "created_at_utc": "2026-12-15T21:57:06Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "How major US stock indexes fared Tuesday 12/15/2026",
+      "publisher": "Associated Press",
+      "published_at": "2026-12-15T21:16:21Z",
+      "summary": "Stocks slumped again on Wall Street as trading for big technology companies remained unsteady amid worries about AI profits, inflation and interest rates. The Dow Jones Industrial Average fell 786 points, or 1.",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-211621873.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.991,
+      "allocated_chars": 261
+    },
+    {
+      "title": "Meta’s Faustian Bargain Is Getting Expensive",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-15T19:08:00Z",
+      "summary": "Meta dominates the cutthroat social-media business and thrills Wall Street. Is that a good thing?",
+      "url": "https://www.barrons.com/articles/a-musing-on-metas-mountainous-money-needs-39f64fa4?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.673,
+      "allocated_chars": 141
+    },
+    {
+      "title": "Why the creators of Apple iOS Shortcuts left to create OpenAI's Skydive",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-15T21:33:36Z",
+      "summary": "\"In The Loop\" host Ejaaz Ahamadeen sits down…",
+      "url": "https://finance.yahoo.com/video/why-the-creators-of-apple-ios-shortcuts-left-to-create-openais-skydive-213336900.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 116
+    },
+    {
+      "title": "OpenAI's Skydive wows users: Watch the YF demo",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-15T21:23:01Z",
+      "summary": "In the video above, Yahoo Finance's Deirdre Bosa demos OpenAI's…",
+      "url": "https://finance.yahoo.com/video/openais-skydive-wows-users-watch-the-yf-demo-212301839.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 110
+    },
+    {
+      "title": "Franklin Templeton Grew Its 13F Portfolio 2.5% to $474 Billion, With Microsoft, Apple and Nvidia on Top",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-15T20:53:50Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/15/franklin-templeton-grew-its-13f-portfolio-2-5-to-474-billion-with-microsoft-apple-and-nvidia-on-top/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 103
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-15T21:55:41Z",
+    "price_start_7d": 354.05,
+    "price_start_date": "2026-12-08",
+    "price_end": 327.68,
+    "price_end_date": "2026-12-15",
+    "price_change_7d_pct": -7.45,
+    "executive_summary": "Apple Inc. shares experienced a 7-day decline of 7.45%, moving from $354.05 to $327.68 amid broader technology sector weakness. Wall Street trading for big tech companies remained unsteady due to ongoing market concerns regarding artificial intelligence profits, inflation, and interest rates.",
+    "verified_facts": [
+      "[T1] Wall Street experienced a broad slump in trading, with the Dow Jones Industrial Average falling 786 points.",
+      "[T1] Trading for big technology companies remained unsteady amid market worries regarding AI profits, inflation, and interest rates.",
+      "[T3] Franklin Templeton grew its 13F portfolio by 2.5% to $474 billion, maintaining Apple alongside Microsoft and Nvidia among its top holdings.",
+      "[T3] The original creators of Apple iOS Shortcuts reportedly departed to work on OpenAI's Skydive."
+    ],
+    "key_catalysts": [
+      "Institutional backing remains intact as major investment firms like Franklin Templeton hold Apple among their top positions.",
+      "Ongoing developments and talent shifts in the artificial intelligence sector continue to capture market attention regarding future ecosystem integrations."
+    ],
+    "key_risks": [
+      "Broad macroeconomic pressures including persistent inflation, interest rate concerns, and broader technology sector volatility.",
+      "Investor anxiety surrounding the monetization and ultimate profitability of artificial intelligence investments across major tech peers."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 68.7,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "Apple just crashed 7.45% in a week while big tech is getting hammered by scary macro headlines and AI panic. The original iOS Shortcuts creators just jumped ship to OpenAI, and the bloodbath in the markets means everyone is running for the exits—I am not sticking around to catch a falling knife!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 7.45% share price decline is driven by macro noise, interest rate concerns, and broader tech sector sentiment rather than any structural impairment to Apple's cash flows or competitive moat. Institutional holding patterns remain stable, and short-term talent shifts do not alter the company's multi-year intrinsic earning power. Therefore, I maintain a disciplined HOLD position, ignoring short-term market fluctuations."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Apple is plummeting alongside the broader tech sector as macroeconomic headwinds, persistent inflation, and interest rate anxieties crush valuations. Good news like institutional holding is already priced in, while talent bleeding to competitors like OpenAI exposes severe structural risks in the AI ecosystem. Good luck buying the dip when the landmines of monetization failure and sector-wide margin pressure are just starting to detonate."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is excessively panicking over a routine 7.45% macroeconomic drawdown driven by broad tech sector jitters and AI monetization fears. With institutional backing firmly intact from major players like Franklin Templeton, this overreaction creates a classic asymmetric buying opportunity for a contrarian."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 55,
+      "position_pct": 25,
+      "reasoning": "Apple's recent 7.45% pullback is primarily a function of broader macroeconomic headwinds, including inflation concerns, interest rate anxiety, and sector-wide tech volatility rather than any company-specific fundamental failure. Institutional backing remains resilient, with major asset managers like Franklin Templeton keeping Apple anchored among their top tier holdings. Looking at the broader capital expenditure and ecosystem cycle, temporary sentiment-driven corrections in premier large-cap tech offer attractive accumulation points for long-term structural tailwinds."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Apple just took a brutal 7.45 percent hit down to $327.68 while the whole tech sector and the Dow are getting dragged through the mud by inflation panic. Anyone trying to buy this dip right now is totally ignoring the panic selling and talent bleeding over to OpenAI. I am heavily short because the momentum is dead and fear is taking over!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A 7.45% pullback driven by macro interest rate anxiety and sector noise changes nothing about Apple's multi-year cash flow generation or institutional backing by firms like Franklin Templeton. Panic over talent departures or short-term momentum is entirely immaterial to the long-term intrinsic earning power of the business. We are holding steady because knee-jerk sentiment does not alter durable competitive moats."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist's blind faith in cash flow completely ignores how macro inflation, soaring interest rates, and crippling talent drains to OpenAI will compress multiples. With the stock down 7.45 percent and institutional sentiment unraveling over unproven AI monetization, assuming this dip is safe is pure delusion. I am holding my short position because a 30 percent five-day probability of bouncing leaves zero margin of safety against a deeper tech sector rout."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is completely blinded by panic, splitting the anonymous Stage 1 vote right down the middle while crying over a routine 7.45 percent macro-driven dip. As Franklin Templeton quietly maintains Apple among its massive core holdings, the Retail FOMO and Paranoid Bear are letting short-term inflation and AI anxiety trick them into selling the absolute bottom."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Paranoid Bear are myopically obsessing over short-term inflation noise and isolated talent exits, completely ignoring the broader macroeconomic reality that tier-one institutional heavyweights like Franklin Templeton continue to anchor their multi-billion dollar portfolios in Apple's ecosystem. This 7.45 percent selloff is a textbook sector-wide valuation contraction driven by interest rate jitters, not a fundamental breakdown of Apple's secular demand cycle or capital allocation dominance."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -70,
+      "reasoning": "I am holding my Stage 1 sell vote and doubling down on my short conviction because the momentum is clearly broken with a 7.45 percent drop, and panic is driving the price down. The fundamentalists and macro analysts can talk about institutional backing all they want, but the market is bleeding and talent is fleeing to OpenAI right now."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. The 7.45% decline is a byproduct of macro sector volatility, inflation worries, and interest rate anxiety rather than any erosion of Apple's durable moat or multi-year cash flow generation. Short-term noise regarding AI monetization and minor talent shifts provides no fundamental justification to alter long-term intrinsic earning power."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I have held my Stage 1 vote firmly at SELL with identical conviction, completely rejecting the Fundamentalist and Macro Analyst's naive dismissal of macro pressures and talent drain to OpenAI as mere noise. With the broader tech sector routing amid inflation and interest rate panics, and the severe execution risks hanging over unproven AI monetization, any bounce attempt is a bull trap waiting to collapse."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 vote firmly in place because the crowd is once again falling for fear-mongering over a modest 7.45 percent macro-induced pullback. While the Retail FOMO and Paranoid Bear panic over inflation and isolated talent shifts, institutional anchors like Franklin Templeton quietly maintain their massive stakes, proving this selloff is a classic overreaction."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 58,
+      "position_pct": 25,
+      "reasoning": "I have HELD my Stage 1 BUY vote and conviction level. The 7.45 percent pullback is purely a macro-driven valuation compression stemming from interest rate and inflation anxieties rather than any structural decay in Apple's ecosystem dominance, as reinforced by continued heavy institutional accumulation from giants like Franklin Templeton."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 20,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 55,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 58,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 3
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 45.0,
+    "mean_prob_up_5d_stage3": 44.6,
+    "mean_position_pct_stage1": -7.0,
+    "mean_position_pct_stage3": -9.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 44.6,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": true,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=7.45%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=44.6% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=69/100 (T1=1, T2=1, T3=3).",
+      "FLAG Anti-FOMO Divergence: Retail FOMO opposes both Contrarian & Macro Analyst."
+    ]
+  },
+  "forward_eval": null
+}

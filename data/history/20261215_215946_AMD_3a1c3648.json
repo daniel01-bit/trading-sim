@@ -1,0 +1,328 @@
+{
+  "schema_version": "2.3",
+  "session_id": "3a1c3648",
+  "created_at_utc": "2026-12-15T21:59:46Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Chip stocks attempt comeback as Oracle earnings beat lifts AI trade",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-15T14:16:49Z",
+      "summary": "Chip stocks attempted to rebound on Tuesday as Oracle's strong quarterly results provided a jolt of optimism to the battered AI trade.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-edges-higher-as-chip-stocks-attempt-comeback-141649141.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.629,
+      "allocated_chars": 201
+    },
+    {
+      "title": "Marvell’s (MRVL) Growth Has More Room to Run",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-15T21:10:00Z",
+      "summary": "Marvell Technology’s (MRVL) growth has more room to run, supported by…",
+      "url": "https://finance.yahoo.com/technology/articles/marvell-mrvl-growth-more-room-211000245.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 114
+    },
+    {
+      "title": "AMD Is Up 97% This Year but Has Tumbled 21% in the Past Month. Can AMD Stock Climb to $500 Before the End of 2027?",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-15T19:02:25Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/15/amd-is-up-97-this-year-but-has-tumbled-21-in-the-past-month-can-amd-stock-climb-to-500-before-the-end-of-2027/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.288,
+      "allocated_chars": 114
+    },
+    {
+      "title": "2 AI Stocks That Could Be the Next NVIDIA by 2027",
+      "publisher": "Zacks",
+      "published_at": "2026-12-15T19:00:00Z",
+      "summary": "With NVIDIA facing headwinds, Micron and Sandisk offer compelling AI…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-could-next-190000198.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.288,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-15T21:58:33Z",
+    "price_start_7d": 418.96,
+    "price_start_date": "2026-12-08",
+    "price_end": 415.79,
+    "price_end_date": "2026-12-15",
+    "price_change_7d_pct": -0.76,
+    "executive_summary": "AMD shares declined 0.76% over the 7-day period from $418.96 to $415.79. Recent market coverage highlights broader chip stock movements tied to Oracle's quarterly earnings beat and ongoing retail commentary regarding the company's annual performance and valuation targets.",
+    "verified_facts": [
+      "[T2] Chip stocks attempted a rebound supported by Oracle's strong quarterly results which lifted optimism around the AI trade.",
+      "[T3] AMD's stock has risen 97% over the course of the year while experiencing a 21% pullback over the prior month according to retail commentary."
+    ],
+    "key_catalysts": [
+      "Renewed investor optimism in the AI trade driven by strong sector earnings reports such as Oracle's."
+    ],
+    "key_risks": [
+      "Recent short-term volatility and downward price pressure following a substantial annual gain."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 49.5,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Look at the big picture—the stock is up a massive 97% this year, and Oracle's killer earnings are reigniting the entire AI trade right now! Sure, it dipped slightly over the last week, but that's just a minor speed bump before the next massive wave of retail momentum kicks in."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "A minor 0.76% 7-day price fluctuation and external sector sentiment driven by Oracle's earnings do not materially alter AMD's long-term intrinsic earning power, unit economics, or competitive moat. I ignore short-term noise and default to a hold until fundamental data on revenue and cash flow dictates otherwise."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news like Oracle's earnings beat is already completely priced in while hidden landmines of a 21 percent prior-month pullback signal severe exhaustion. Management narratives are spinning a massive 97 percent annual gain, completely ignoring the fragile execution risks and massive margin pressures lurking beneath the surface."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is showing signs of unwarranted fatigue after a minor 0.76% pullback and a recent 21% monthly correction, completely ignoring an impressive 97% annual gain and strong sector tailwinds from Oracle's earnings beat. This is classic herd anxiety overreacting to short-term volatility, creating an asymmetric buying opportunity as the AI trade regains momentum."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "AMD remains well-positioned to ride the structural tailwind of enterprise AI infrastructure spending, supported by broader sector momentum following Oracle's strong earnings beat. Although the stock is experiencing near-term consolidation after a massive annual run, the macro ecosystem and AI capex wave continue to provide robust fundamental backing."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously sleeping on a stock up 97% this year just because of a tiny one-percent dip? Oracle just proved the AI trade is still printing money, and we need to chase this momentum before the rocket leaves us behind!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a stock purely because it is up 97% this year ignores the cold reality of fundamental valuation and long-term cash flow durability. A headline earnings beat from Oracle tells us nothing about AMD's multi-year unit economics or durable competitive moat against entrenched rivals. I maintain a HOLD because short-term momentum chatter does not substitute for verified enterprise earning power."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is completely blind to the hidden landmines, completely ignoring the fact that AMD has already suffered a severe 21 percent pullback over the prior month despite its annual gains. Oracle's earnings beat is a fragile crutch, and anyone chasing this momentum right now is walking straight into a valuation trap where all the good news is already aggressively priced in."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over a minor 0.76 percent weekly dip and a prior month pullback, entirely missing the forest for the trees after a stellar 97 percent annual run. The Paranoid Bear and Fundamentalist are suffering from recency bias, ignoring that Oracle's strong earnings beat has revitalized AI sentiment right as weak hands are shaken out. I am buying this artificial fear because the crowd is overreacting to routine consolidation."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out from short-term retail noise and localized pullbacks, Oracle's strong quarterly report proves that enterprise AI capital expenditure waves remain fully intact and structurally supportive for the semiconductor ecosystem. While the Fundamentalist and Paranoid Bear fixate on micro-volatility, they are missing the broader macro tailwind driving secular demand across the entire AI hardware supply chain."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "I held my Stage 1 BUY vote because Oracle's strong earnings beat proves the AI momentum trade is alive and well, completely drowning out the boring valuation lectures from the Fundamentalist and the scary noise from the Paranoid Bear. We are riding this rocket back up after a minor dip, and I am not missing out on the crowd flow!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 vote as a HOLD because external macro noise like Oracle's earnings and emotional retail momentum chatter do nothing to change AMD's fundamental 3-5 year cash flows or durable competitive moat. The stock has experienced a significant annual gain followed by a recent pullback, and routine sector headlines do not warrant altering a disciplined, long-term valuation stance."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I have held my Stage 1 vote firmly at SELL, completely unmoved by the loose optimism of the Retail FOMO, Contrarian, and Macro Analyst. A 21 percent prior-month pullback following a massive 97 percent annual run is not routine consolidation; it is a clear distribution phase where smart money exits and retail holds the bag on a fragile Oracle-fueled narrative."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote unchanged because the crowd continues to overreact to routine consolidation and a minor 0.76 percent weekly dip following a massive annual run. While the Paranoid Bear and Fundamentalist fixate on recency bias and short-term volatility, Oracle's robust earnings beat proves that foundational AI demand remains intact, offering an asymmetric entry point as weak hands are shaken out."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY conviction because broader macro data and enterprise AI capex waves, evidenced by Oracle's earnings beat, remain fully intact and supportive of the semiconductor ecosystem. While micro-bearish members obsess over short-term volatility and recent pullbacks, the macro structural tailwind easily overrides their narrow, localized noise."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 58.0,
+    "mean_prob_up_5d_stage3": 58.0,
+    "mean_position_pct_stage1": 26.0,
+    "mean_position_pct_stage3": 26.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 58.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=0.76% (<5.0%) and verified_facts=2 (<3).",
+      "PASS Edge Gate: P(Up 5D)=58.0% (council_stage3) -> LONG.",
+      "PASS Consensus Gate: Council verdict=BUY.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=50/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

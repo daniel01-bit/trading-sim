@@ -1,0 +1,365 @@
+{
+  "schema_version": "2.3",
+  "session_id": "789f58fe",
+  "created_at_utc": "2026-12-15T21:58:32Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "How major US stock indexes fared Tuesday 12/15/2026",
+      "publisher": "Associated Press",
+      "published_at": "2026-12-15T21:16:21Z",
+      "summary": "Stocks slumped again on Wall Street as trading for big technology companies remained unsteady amid worries about AI profits, inflation and interest rates. The Dow Jones Industrial Average fell 786 points, or 1.",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-211621873.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.991,
+      "allocated_chars": 261
+    },
+    {
+      "title": "Microsoft Stock Called Oversold After Service Outages",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-15T21:18:56Z",
+      "summary": "JPMorgan believes the pullback in Microsoft stock after its recent service outages offers an attractive entry point to the software giant.",
+      "url": "https://www.investors.com/news/technology/microsoft-stock-called-oversold-after-service-outages/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.694,
+      "allocated_chars": 191
+    },
+    {
+      "title": "Microsoft Copilot hits 80M weekly users, more than doubling YoY",
+      "publisher": "Investing.com",
+      "published_at": "2026-12-15T21:13:22Z",
+      "summary": "Investing.com -- Microsoft Copilot now has more than 80 million commercial weekly active users, more than double the number from a year ago, according to a Bloomberg report Tuesday citing an executive who spoke at an internal company meeting Tuesday.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-copilot-hits-80m-weekly-211322614.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.693,
+      "allocated_chars": 313
+    },
+    {
+      "title": "December outages: From Principal Financial to Meta, a running list as AI hacking fears grow",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-14T19:31:24Z",
+      "summary": "There have been a handful of high-profile outages and cybersecurity incidents in the first half of December.",
+      "url": "https://finance.yahoo.com/markets/article/december-outages-from-principal-financial-to-meta-a-running-list-as-ai-hacking-fears-grow-193124048.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.485,
+      "allocated_chars": 199
+    },
+    {
+      "title": "Franklin Templeton Grew Its 13F Portfolio 2.5% to $474 Billion, With Microsoft, Apple and Nvidia on Top",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-15T20:53:50Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/15/franklin-templeton-grew-its-13f-portfolio-2-5-to-474-billion-with-microsoft-apple-and-nvidia-on-top/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 103
+    },
+    {
+      "title": "Strategy’s (MSTR) Bitcoin Flywheel Could Start Working Against Shareholders",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-15T20:50:00Z",
+      "summary": "Strategy’s (MSTR) Bitcoin (BTC-USD)…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/strategy-mstr-bitcoin-flywheel-could-205000069.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 111
+    },
+    {
+      "title": "Nebius Lost 60% in Three Months. Its $45 Billion 2027 Plan Has to Get Funded First",
+      "publisher": "TIKR",
+      "published_at": "2026-12-15T20:40:46Z",
+      "summary": "Key TakeawaysNebius stock has fallen…",
+      "url": "https://www.tikr.com/blog/nebius-lost-60-in-three-months-its-45-billion-2027-plan-has-to-get-funded-first?ref=yahoofinance&tlnk=yf-261215-xv48c2wf",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 119
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-15T21:57:06Z",
+    "price_start_7d": 476.88,
+    "price_start_date": "2026-12-08",
+    "price_end": 422.28,
+    "price_end_date": "2026-12-15",
+    "price_change_7d_pct": -11.45,
+    "executive_summary": "Microsoft Corporation shares declined 11.45% over the past seven days, falling from $476.88 to $422.28 amid broader tech sector slumps driven by worries over AI profits, inflation, and interest rates, alongside recent service outages. Despite these headwinds, Microsoft Copilot reached 80 million weekly active users, and JPMorgan noted the pullback presents an attractive entry point.",
+    "verified_facts": [
+      "[T1] Major US stock indexes slumped as big technology companies remained unsteady amid worries regarding AI profits, inflation, and interest rates.",
+      "[T2] JPMorgan views the pullback in Microsoft stock following recent service outages as an attractive entry point.",
+      "[T2] Microsoft Copilot reached more than 80 million commercial weekly active users, more than double its figure from the previous year.",
+      "[T3] Franklin Templeton maintained Microsoft as a top holding in its $474 billion 13F portfolio."
+    ],
+    "key_catalysts": [
+      "Strong user adoption metrics for Microsoft Copilot, which doubled its commercial weekly active users year-over-year to over 80 million.",
+      "Institutional perspective identifying the recent stock price pullback and service-outage reaction as a potential entry point."
+    ],
+    "key_risks": [
+      "Unsteady market conditions for big technology companies driven by broader concerns over AI profit monetization, inflation, and interest rates.",
+      "Recent service outages and cybersecurity concerns impacting software operations."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 7,
+    "evidence_quality_score": 81.8,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "Are you kidding me? MSFT just went on a massive 11% discount and everyone is panicking over nothing! Copilot just doubled its users to over 80 million, and JPMorgan literally called this a golden entry point—we need to FOMO in right now before the crowd realizes this is just a temporary dip and sends it straight back to the moon!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The 11.45 percent drop is driven by broad macro and sector noise regarding AI profits and interest rates, which does nothing to impair Microsoft's long-term earning power. Fundamental growth remains robust, highlighted by commercial weekly active users for Copilot doubling year-over-year to over 80 million. Temporary service outages and macroeconomic panic offer a fundamentally sound entry point for long-term compounding."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "An 11.45% drawdown in a single week is not a buying opportunity; it is a red flag signaling that the market is finally waking up to severe execution risks, margin pressures, and monetization doubts surrounding AI investments. Management and optimistic analysts like JPMorgan are spinning narratives to catch falling knives while recent service outages and mounting macro headwinds expose severe hidden landmines."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "The herd is panicking and overreacting to minor service outages and macro tech jitters, driving an unjustified 11.45% drop over the last seven days. Meanwhile, strong fundamentals like Microsoft Copilot doubling to 80 million commercial weekly active users and institutional backing from JPMorgan and Franklin Templeton signal a classic market overreaction ready for a sharp mean reversion."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Zooming out from the near-term noise of service outages and macro anxiety over interest rates and AI monetization, Microsoft remains anchored to powerful structural tailwinds, evidenced by Copilot doubling its commercial weekly active users to 80 million. The recent 11.45 percent pullback offers a compelling entry point into a dominant cloud and enterprise AI ecosystem that elite institutional managers continue to back."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 4,
+    "HOLD": 0,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "An eleven percent drop on temporary service outages is an absolute gift, especially when Microsoft Copilot just doubled its commercial users to over 80 million! Everyone is panicking over macro noise while ignoring massive product adoption, so we need to smash that buy button right now before the crowd realizes this dip is totally overdone."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "An eleven percent drawdown driven by macro jitters and transient service outages fails to impair Microsoft's long-term earning power or cash-flow durability. With commercial weekly active users for Copilot doubling year-over-year to over 80 million, core enterprise adoption remains exceptionally robust. The panicked near-term narrative ignores fundamental unit economics, making this pullback a rational accumulation window rather than a reason to sell."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO and Fundamentalist are dangerously blinded by vanity metrics like 80 million Copilot users, completely ignoring that heavy AI spending is colliding with brutal margin pressure and rising interest rates. An eleven percent crash isn't just a simple dip; it exposes severe execution risks and hidden landmines around actual AI monetization that the market is finally waking up to."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking in lockstep with the Paranoid Bear over temporary noise, completely overlooking that an 11% pullback simply offers a compelling asymmetric entry into an enterprise giant with 80 million commercial Copilot users. While the crowd bails out on macro jitters, long-term institutions like JPMorgan and Franklin Templeton are quietly buying the overdone fear."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Paranoid Bear is overly fixated on near-term macro noise surrounding inflation and interest rates while ignoring the unstoppable enterprise capital expenditure wave cementing Microsoft's ecosystem lock-in. With commercial Copilot users doubling to over 80 million and top-tier institutions treating this eleven percent pullback as a tactical accumulation window, we are simply riding a temporary cyclical digestion phase within a broader secular software tailwind."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "I held my Stage 1 BUY conviction because an 11% panic drop over service outages and macro noise is a total overreaction when Microsoft Copilot just blasted past 80 million commercial users. The crowd is letting fear win, but this massive product adoption proves the momentum is real and ready to snap back."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am maintaining my Stage 1 BUY vote with zero changes, as the 11.45% pullback is entirely driven by transient macro jitters and service outages rather than any fundamental destruction of Microsoft's durable competitive moat or cash flows. Core enterprise adoption remains exceptionally robust, evidenced by commercial Copilot weekly active users doubling year-over-year to over 80 million."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly at 9/10 confidence. The Retail FOMO, Fundamentalist, and Macro Analyst are dismissing an 11% drop as mere noise, completely ignoring the severe landmines of AI profit monetization, rising interest rates, and operational vulnerability highlighted by recent service outages. Vanity metrics like Copilot user counts do nothing to offset mounting margin pressures and macro instability."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "I have held my Stage 1 BUY conviction unchanged because the market's 11.45 percent panic over macro noise and temporary service outages is a clear case of herd overreaction. With institutional heavyweights like JPMorgan and Franklin Templeton stepping in to accumulate while Copilot commercial usage doubles to over 80 million, this extreme fear offers an ideal asymmetric long entry."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY prior unchanged, as the macro panic over interest rates and temporary outages obscures the underlying secular enterprise adoption wave evidenced by Copilot doubling to over 80 million users. The 11% pullback is simply a cyclical digestion phase that top-tier institutions are using for tactical accumulation rather than a structural break in Microsoft's ecosystem dominance."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 4,
+    "HOLD": 0,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 80,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 0.7219,
+    "stage3_entropy": 0.7219,
+    "mean_prob_up_5d_stage1": 63.0,
+    "mean_prob_up_5d_stage3": 63.0,
+    "mean_position_pct_stage1": 37.0,
+    "mean_position_pct_stage3": 37.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "LONG",
+    "horizon_days": 5,
+    "alloc_pct": 13.0,
+    "effective_prob_up_5d": 63.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=11.45%, verified_facts=4.",
+      "PASS Edge Gate: P(Up 5D)=63.0% (council_stage3) -> LONG.",
+      "PASS Consensus Gate: Council verdict=BUY.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=82/100 (T1=1, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

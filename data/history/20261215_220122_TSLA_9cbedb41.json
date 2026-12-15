@@ -1,0 +1,364 @@
+{
+  "schema_version": "2.3",
+  "session_id": "9cbedb41",
+  "created_at_utc": "2026-12-15T22:01:22Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Tesla’s Future Hangs on Self-Driving. Europe Is About to Test That Bet.",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-15T21:06:00Z",
+      "summary": "The automaker believes subscriptions to its Full Self-Driving (Supervised) technology will be core to its business.",
+      "url": "https://www.wsj.com/business/autos/teslas-future-hangs-on-self-driving-europe-is-about-to-test-that-bet-9882ba2a?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.988,
+      "allocated_chars": 186
+    },
+    {
+      "title": "Tesla gets approval for cars to go hands-free in Europe, a big win as it tries to revive sales there",
+      "publisher": "Associated Press",
+      "published_at": "2026-12-15T19:39:13Z",
+      "summary": "NEW YORK (AP) — Elon Musk's car company received approval from European regulators for hands-free driving on the continent, a significant if delayed victory in the billionaire's efforts to revive sales.Regulators from the European Union on Tuesday voted to allow Tesla to start selling its so-called self-driving software in 27 member states.",
+      "url": "https://finance.yahoo.com/technology/articles/tesla-gets-approval-cars-hands-193913227.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.968,
+      "allocated_chars": 442
+    },
+    {
+      "title": "Tesla Becomes First Carmaker To Win EU Approval For Self-Driving Software",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-15T21:01:50Z",
+      "summary": "Tesla stock rose as much as 4.5% as it became the first car company to win EU-wide approval for a driver-assistance program.",
+      "url": "https://www.investors.com/news/tesla-fsd-eu-europe-approval-tsla-stock/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.691,
+      "allocated_chars": 197
+    },
+    {
+      "title": "Tesla stock jumps after EU votes to approve Assisted Driving",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-15T12:59:02Z",
+      "summary": "Tesla (TSLA) shares rose more than 2% in premarket trading Tuesday after it announced that European Union member states backed a plan to let the automaker roll out its assisted-driving software.",
+      "url": "https://finance.yahoo.com/technology/article/tesla-stock-jumps-after-eu-votes-to-approve-assisted-driving-125902501.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.617,
+      "allocated_chars": 254
+    },
+    {
+      "title": "Musk Thanks the EU, Which “Voted Overwhelmingly” to Approve FSD. Is Europe Worth $1 Billion a Year to Tesla?",
+      "publisher": "TIKR",
+      "published_at": "2026-12-15T21:20:45Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/musk-thanks-the-eu-which-voted-overwhelmingly-to-approve-fsd-is-europe-worth-1-billion-a-year-to-tesla?ref=yahoofinance&tlnk=yf-261215-jh27r7h3",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 108
+    },
+    {
+      "title": "Is Tesla Stock a Smart Buy After Its Failed SpaceX Merger?",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-15T21:15:01Z",
+      "summary": "Is Tesla stronger as a standalone company?",
+      "url": "https://www.fool.com/investing/2026/12/15/is-tesla-stock-a-smart-buy-after-its-failed-spacex-merger/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 100
+    },
+    {
+      "title": "SpaceX Turning Into Boeing One Day? Cathie Wood Reassures on Elon Musk’s Worst Fear With ‘True Talent Is Treasure’",
+      "publisher": "Benzinga",
+      "published_at": "2026-12-15T20:30:05Z",
+      "summary": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-turning-boeing-one-day-203005131.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 114
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-15T21:59:46Z",
+    "price_start_7d": 364.7,
+    "price_start_date": "2026-12-08",
+    "price_end": 366.18,
+    "price_end_date": "2026-12-15",
+    "price_change_7d_pct": 0.41,
+    "executive_summary": "Tesla's stock posted a modest 0.41% gain over the 7-day period, moving from $364.70 to $366.18. The primary driver was the approval from European Union regulators enabling Tesla to roll out its hands-free driving software across 27 member states, marking a major milestone for the company's European sales strategy.",
+    "verified_facts": [
+      "[T1] Tesla received approval from European Union regulators for hands-free driving software across 27 member states.",
+      "[T2] Tesla became the first carmaker to win EU-wide approval for this specific driver-assistance program.",
+      "[T2] Tesla shares rose more than 2% in premarket trading and up to 4.5% following the EU approval announcement.",
+      "[T1] Tesla considers subscriptions to its Full Self-Driving (Supervised) technology to be core to its future business."
+    ],
+    "key_catalysts": [
+      "Regulatory approval in 27 European Union member states for Tesla's hands-free/assisted-driving software.",
+      "Potential for reviving regional sales and driving subscription revenue for Full Self-Driving (Supervised) in Europe."
+    ],
+    "key_risks": [
+      "Execution risk regarding the successful commercial rollout and adoption rate of subscription-based software in European markets."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 7,
+    "evidence_quality_score": 84.9,
+    "tier_counts": {
+      "T1": 2,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 80,
+      "reasoning": "EU-wide approval for hands-free driving software across 27 countries is massive headline hype that will have everyone rushing to chase this breakout! Shares already popped up to 4.5% on the news, and the momentum train is leaving the station right now. You simply cannot miss out on this viral product catalyst!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 25,
+      "reasoning": "The EU regulatory approval for Tesla's hands-free driving software across 27 member states materially enhances the company's long-term software subscription monetization model. This concrete structural catalyst expands addressable markets and supports intrinsic earning power over a multi-year horizon, moving past short-term noise."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news regarding EU regulatory approval for hands-free driving is already fully priced in following the initial spike. Execution risks, regulatory compliance overhead, and low adoption rates for subscription software in fragmented European markets pose severe landmines. Management's narrative is overly optimistic; expect a classic sell-the-news pullback as the underlying macro and valuation traps catch up."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The herd is overly euphoric about the EU regulatory approval, treating it as an immediate cash cow when subscription adoption in European markets still faces severe execution and competitive risks. Markets love to price in perfection on regulatory headlines, making this a classic overreaction setup to fade before reality sets in."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Tesla is riding a powerful structural tailwind with the EU-wide regulatory approval for its hands-free driving software across 27 member states, cementing its competitive moat in software-defined mobility. This unlocks a high-margin recurring software subscription revenue stream that shifts the valuation paradigm beyond legacy automotive cyclicality. Zooming out from short-term noise, regulatory milestones of this scale validate the ecosystem expansion and materially strengthen the macroeconomic demand curve in Europe."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 0,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "EU regulators just gave Tesla the green light across all 27 member states for hands-free driving, sparking a massive premarket rally that proves momentum is firmly on our side. Anyone ignoring this massive regulatory catalyst and the explosive subscription revenue it unlocks is completely missing the boat while the crowd piles in."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "While The Retail FOMO is busy chasing a headline rally, my buy thesis rests entirely on the foundational expansion of high-margin recurring software revenue unlocked by EU-wide regulatory approval. This is not about short-term momentum; it is a durable structural catalyst that materially enhances Tesla's 3-to-5-year earning power across 27 member states."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO and The Fundamentalist are completely ignoring the massive execution landmine that comes after this EU headline, blindly pricing in high-margin subscription adoption across 27 distinct regulatory and cultural markets before a single euro of recurring revenue is actually realized. Good news like this EU approval is already entirely priced in at $366, leaving the stock dangerously exposed to severe margin pressure if European consumers balk at paying for supervised driver-assistance software."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is letting a single regulatory headline blind them to the reality that a meager 0.41% weekly net move on major EU approval means the good news is already completely priced in. The Retail FOMO and The Fundamentalist are suffering from acute euphoria, ignoring that turning a regulatory green light into actual European subscription revenue is an uphill execution battle."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist is right to focus on the macro structural expansion across 27 EU states, while The Paranoid Bear is dangerously myopic about execution headwinds by ignoring the multi-year tailwind of software-driven capital allocation. This EU-wide regulatory clearance fundamentally changes Tesla's ecosystem monetization potential far beyond isolated near-term pricing debates."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 80,
+      "reasoning": "I am holding my Stage 1 BUY vote completely unchanged because the massive EU regulatory approval for 27 member states is a viral catalyst that is sending the stock surging. The skeptics are totally missing the unstoppable crowd momentum and viral excitement driving this rally right now."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 25,
+      "reasoning": "I have held my Stage 1 BUY conviction because EU-wide regulatory clearance for hands-free driving represents a fundamental structural milestone, unlocking high-margin recurring software revenue across 27 member states. Short-term noise and bearish hand-wringing over execution ignore the multi-year expansion of Tesla's core earning power."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly at a 9/10 confidence level and -50% position. The Fundamentalist and The Macro Analyst are ignoring the steep execution hurdles of turning a broad EU regulatory green light into actual recurring subscription cash flow across 27 fragmented markets. With the stock already trading near $366 after a premarket pop, all the euphoric good news is fully priced in, leaving immense downside exposure if consumer adoption falters."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged as the crowd and my fellow council members continue to exhibit dangerous euphoria over a single regulatory headline that has already been completely absorbed by the market's meager 0.41% weekly net move. Turning 27 distinct European member states into a thriving subscription business is an uphill execution battle that the herd is entirely overlooking."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have held my Stage 1 BUY vote as my top-down macroeconomic thesis remains firmly intact: EU-wide regulatory clearance for hands-free driving fundamentally alters Tesla's software monetization potential across 27 member states. While bears obsess over near-term execution, the macro structural expansion of recurring software revenue overrides isolated valuation concerns."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 0,
+    "SELL": 2
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 0.971,
+    "stage3_entropy": 0.971,
+    "mean_prob_up_5d_stage1": 56.0,
+    "mean_prob_up_5d_stage3": 56.0,
+    "mean_position_pct_stage1": 13.0,
+    "mean_position_pct_stage3": 13.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 56.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=0.41%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=56.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=85/100 (T1=2, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
