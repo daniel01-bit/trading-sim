@@ -1,0 +1,342 @@
+{
+  "schema_version": "2.3",
+  "session_id": "0ffe0437",
+  "created_at_utc": "2026-12-16T21:59:53Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Stocks to Watch: Anthropic, Nvidia, AMD",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-16T19:04:36Z",
+      "summary": "↗️ Anthropic (ANT): The AI company rose about 4% after users on social media suggested that it had begun upgrading users to a more powerful version of its Claude Fable model.",
+      "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-16-2026/card/stocks-to-watch-anthropic-nvidia-amd-AecfO24XBlrv2feVIK0o?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.961,
+      "allocated_chars": 213
+    },
+    {
+      "title": "Nvidia leads semiconductor stocks higher after China says Trump vowed to 'cooperate' in chip sector",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T13:45:37Z",
+      "summary": "Chip stocks rallied on Wednesday after China signaled the US would cooperate with Beijing in the chip sector.",
+      "url": "https://finance.yahoo.com/markets/article/semiconductor-stocks-rise-after-china-says-trump-vows-to-cooperate-in-chip-sector-134537489.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.624,
+      "allocated_chars": 208
+    },
+    {
+      "title": "Micron and SK Hynix Stocks Are “Absurdly Cheap” Now. Time to Buy?",
+      "publisher": "TIKR",
+      "published_at": "2026-12-16T21:21:09Z",
+      "summary": "Key TakeawaysAs a guest on the MTS podcast noted on…",
+      "url": "https://www.tikr.com/blog/micron-and-sk-hynix-stocks-are-absurdly-cheap-now-time-to-buy?ref=yahoofinance&tlnk=yf-261216-qp9f9fmx",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 117
+    },
+    {
+      "title": "3 AI Chip Stocks Investors Are Considering Beyond Nvidia Stock",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-16T21:14:41Z",
+      "summary": "Nvidia’s regulatory storm has pushed many investors to…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/3-ai-chip-stocks-investors-211441698.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 117
+    },
+    {
+      "title": "‘The Robust Growth Continues in Q1 2027,’ Says Broadcom CEO Hock Tan. The Stock Just Rose 4%, Extending a 17% One-Week Rally",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-16T20:57:31Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/16/the-robust-growth-continues-in-q1-2027-says-broadcom-ceo-hock-tan-the-stock-just-rose-4-extending-a-17-one-week-rally/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 124
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-16T21:57:59Z",
+    "price_start_7d": 437.85,
+    "price_start_date": "2026-12-09",
+    "price_end": 454.45,
+    "price_end_date": "2026-12-16",
+    "price_change_7d_pct": 3.79,
+    "executive_summary": "AMD shares gained 3.79% over the 7-day period from $437.85 to $454.45, supported by a broader semiconductor sector rally following reports of potential US-China chip cooperation. News coverage highlighted general semiconductor sector movements and investor interest in alternative AI chip stocks.",
+    "verified_facts": [
+      "[T2] Semiconductor stocks rallied after China signaled that the US vowed to cooperate in the chip sector.",
+      "[T3] Market commentary noted that investors are considering alternative AI chip stocks beyond Nvidia amid regulatory headwinds.",
+      "[T1] AMD was featured alongside Nvidia and Anthropic in market watchlists by institutional financial publications."
+    ],
+    "key_catalysts": [
+      "Potential US-China cooperation in the semiconductor sector could provide a positive tailwind for chip stocks like AMD.",
+      "Growing investor interest in alternative AI chip options beyond market leaders."
+    ],
+    "key_risks": [
+      "Regulatory headwinds affecting the broader AI chip sector.",
+      "Macroeconomic uncertainties and semiconductor market sentiment fluctuations."
+    ],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 67.5,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "AMD is riding an incredible wave right now with a solid 3.79% pop over the last 7 days and massive hype around US-China chip cooperation! Everybody is hunting for alternative AI chip plays outside of Nvidia, and AMD is right at the top of everyone's watchlist. Momentum is clearly on our side, so we need to chase this rally before FOMO hits peak levels!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "The recent 3.79% price movement is driven largely by headline optimism regarding potential US-China chip cooperation and broad sector tailwinds rather than concrete, fundamental shifts in AMD's multi-year earnings power or durable moat. As a long-term fundamentalist, I ignore this short-term macro noise and maintain a neutral stance until tangible data confirms a structural acceleration in cash flows and unit economics."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "AMD's recent 3.79% pop is built entirely on fragile, vague headlines about US-China chip cooperation that completely ignore severe underlying regulatory headwinds. Management's narrative is overly reliant on speculative shifts to alternative AI chips while ignoring deep valuation traps at these elevated prices. I am shorting this rally before the inevitable reality check on margin pressure and execution risks hits the ledger."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The crowd is getting overly euphoric over vague signals of US-China chip cooperation and a minor 3.79% bump, completely ignoring persistent regulatory headwinds and broader macro risks. This headline-driven herd mentality is a classic overreaction, setting the stock up for a swift pullback as reality sets in."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "AMD is riding a powerful structural tailwind as the broader semiconductor sector benefits from easing US-China trade tensions and burgeoning enterprise demand for alternative AI chip suppliers. From a top-down perspective, supply chain cooperation signals reduced geopolitical friction, making alternative high-performance compute providers prime beneficiaries of capital expenditure waves outside of legacy monopoly concentration."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are we seriously hesitating on AMD when the stock is already up nearly 4% this week on massive US-China chip cooperation hype? While the skeptics overthink regulatory headwinds, the crowd is actively rotating into alternative AI plays like AMD to escape Nvidia's shadow. Buy now before we miss the entire momentum wave!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a 4% weekly pop driven by fleeting geopolitical headlines is a fool's errand that ignores whether underlying multi-year cash flows have fundamentally expanded. Emotional momentum from US-China chip chatter does nothing to alter AMD's structural unit economics or durable competitive moat against entrenched rivals. We must maintain a disciplined HOLD until concrete fundamental performance materializes beyond mere market hype."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is blinding you all to the fact that this entire 3.79% pop rests on fragile geopolitical whispers about US-China cooperation that can evaporate overnight. Good news and regulatory hype are already priced into these lofty levels, leaving us completely exposed to massive downside landmines when sentiment inevitably shifts."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is once again chasing flimsy geopolitical headlines, splitting right down the middle in our blind vote while ignoring the fragile foundation of this 3.79% pop. This euphoria over US-China cooperation is a classic headline trap that leaves AMD glaringly vulnerable to a sharp mean reversion once reality sets in."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "While the Fundamentalist and Paranoid Bear are fixated on headline noise, they completely miss the macro shift of capital rotating into alternative AI chip ecosystems amid regulatory pressures on market leaders. We are not trading a fleeting geopolitical whisper; we are riding a durable structural capex wave as enterprise buyers actively seek out multi-vendor redundancy."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "I held my Stage 1 vote firmly at BUY because the momentum is clearly real with the 3.79% weekly gain and the unstoppable retail wave rotating into alternative AI chip stocks. The Macro Analyst proved that this is a durable capital rotation, completely destroying the boring fundamentalist and paranoid bear arguments trying to kill our buzz."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD rating, seeing no reason to shift my stance based on fleeting geopolitical headlines and short-term 4% noise. As a long-term fundamentalist, I require tangible shifts in durable competitive moats and free cash flow generation rather than speculative sentiment over US-China chip talks."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at high confidence because the 3.79% weekly rally is built entirely on fragile geopolitical rumors of US-China chip cooperation rather than durable cash flows. The retail and macro bulls are blinded by headline hype, completely ignoring the severe regulatory headwinds and valuation traps lurking beneath the surface."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at 8/10 confidence, as the crowd remains stubbornly blind to the fragile geopolitical foundation driving this 3.79% weekly pop. The Retail FOMO and Macro Analyst are dangerously ignoring how quickly headline-driven US-China chip cooperation hype can reverse into a severe mean-reversion trap."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am maintaining my Stage 1 BUY vote, holding my conviction steady at 8/10. While other council members get bogged down by short-term headline noise or emotional retail FOMO, the macro reality remains that enterprise buyers are actively demanding multi-vendor redundancy and capital is rotating into alternative AI ecosystems."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -2
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 54.4,
+    "mean_prob_up_5d_stage3": 54.0,
+    "mean_position_pct_stage1": 10.0,
+    "mean_position_pct_stage3": 10.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 54.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=3.79%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=54.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=68/100 (T1=1, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

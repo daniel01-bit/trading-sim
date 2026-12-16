@@ -1,0 +1,398 @@
+{
+  "schema_version": "2.3",
+  "session_id": "77fec864",
+  "created_at_utc": "2026-12-16T21:56:36Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "US stocks rally, powered by tech shares",
+      "publisher": "Reuters",
+      "published_at": "2026-12-16T21:24:23Z",
+      "summary": "By Chuck Mikolajczak and Purvi Agarwal NEW YORK, Dec 16 (Reuters) - US stocks closed higher on Wednesday, rallying after a choppy start to trading as semiconductor stocks strengthened, while the",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-rise-ai-110731765.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.993,
+      "allocated_chars": 233
+    },
+    {
+      "title": "Nvidia, Micron, GE Vernova, Caterpillar, Jabil, Rocket Lab, and More Stocks That Explain Today’s Market",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-16T21:33:00Z",
+      "summary": "Many AI-related stocks rise on Wednesday.",
+      "url": "https://www.barrons.com/articles/stock-movers-399fd6c0?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.697,
+      "allocated_chars": 144
+    },
+    {
+      "title": "Micron Stock Jumps On $8.5 Billion Apple Supply Deal",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-16T21:21:28Z",
+      "summary": "Micron Technology announced a major deal to supply Apple with memory chips produced in the U.S.",
+      "url": "https://www.investors.com/news/technology/micron-stock-mu-apple-supply-deal-memory-chips/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.694,
+      "allocated_chars": 147
+    },
+    {
+      "title": "This might be your last chance to buy a Vision Pro — one of Apple's biggest flops",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T19:45:54Z",
+      "summary": "Now, just a year after its release, it looks like Apple's M5 Vision Pro on the way out, too. Bloomberg found that only three of Apple's 269 US stores offered the M5 headset for online order and pickup, and even those listed February…",
+      "url": "https://finance.yahoo.com/technology/article/this-might-be-your-last-chance-to-buy-a-vision-pro--one-of-apples-biggest-flops-194554208.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.68,
+      "allocated_chars": 314
+    },
+    {
+      "title": "Micron stock surges on expanded deal with Apple ahead of highly anticipated earnings",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T18:06:52Z",
+      "summary": "Micron shares jumped ahead of tomorrow's earnings report as the memory chipmaker also announced a new deal with Apple.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/micron-stock-surges-on-expanded-deal-with-apple-ahead-of-highly-anticipated-earnings-180652688.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.664,
+      "allocated_chars": 202
+    },
+    {
+      "title": "3 reasons Apple's $8.5 billion Micron deal is great news for Apple stock",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T17:26:36Z",
+      "summary": "Apple scores a big year-end win on the supply chain front.",
+      "url": "https://finance.yahoo.com/markets/article/3-reasons-apples-85-billion-micron-deal-is-great-news-for-apple-stock-172636622.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.658,
+      "allocated_chars": 130
+    },
+    {
+      "title": "Apple's lead over No. 2 Alphabet hits a record $1.7 trillion as AI giants stumble",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T15:13:58Z",
+      "summary": "Apple's lead as the most valuable US company hit a record as Nvidia, Microsoft, and Alphabet shares stumbled.",
+      "url": "https://finance.yahoo.com/markets/article/apples-lead-over-no-2-alphabet-hits-a-record-17-trillion-as-ai-giants-stumble-151358995.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.638,
+      "allocated_chars": 190
+    },
+    {
+      "title": "OpenAI's Skydive kicks off a new era of self-driving computers",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T11:00:00Z",
+      "summary": "Skydive's bright idea of vibe computing with your voice strikes an important inflection point.",
+      "url": "https://finance.yahoo.com/technology/article/openais-skydive-kicks-off-a-new-era-of-self-driving-computers-110000872.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.601,
+      "allocated_chars": 156
+    },
+    {
+      "title": "Apple's $8.5 Billion Bet on Micron Could Help Rewrite the Memory Chip Cycle",
+      "publisher": "MarketBeat",
+      "published_at": "2026-12-16T21:45:00Z",
+      "summary": "Apple signed an $8.5 billion deal for…",
+      "url": "https://www.marketbeat.com/articles/apples-85-billion-bet-on-micron-could-help-rewrite-the-memory-chip-cycle/?utm_source=yahoofinance&utm_medium=yahoofinance",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 113
+    },
+    {
+      "title": "Nvidia sheds 51% of market cap, Anthropic's massive cash burn estimates",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-16T15:07:52Z",
+      "summary": "Yahoo Finance Executive Editor Brian Sozzi…",
+      "url": "https://finance.yahoo.com/video/nvidia-sheds-51-of-market-cap-anthropics-massive-cash-burn-estimates-150752147.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.273,
+      "allocated_chars": 114
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-16T21:55:07Z",
+    "price_start_7d": 352.27,
+    "price_start_date": "2026-12-09",
+    "price_end": 326.57,
+    "price_end_date": "2026-12-16",
+    "price_change_7d_pct": -7.3,
+    "executive_summary": "Apple's stock declined 7.30% over the past seven days, falling from $352.27 to $326.57 amidst broader technology sector movements and market volatility. Despite the downward price action, the company announced an $8.5 billion supply agreement with Micron Technology for U.S.-produced memory chips and maintained its valuation lead over market peers.",
+    "verified_facts": [
+      "[T2] Apple signed an $8.5 billion supply deal with Micron Technology for memory chips produced in the United States.",
+      "[T2] Reports indicate limited availability of Apple's Vision Pro headset across U.S. retail stores.",
+      "[T2] Apple's market capitalization lead over Alphabet reached a record $1.7 trillion amidst broader fluctuations in major AI-related stocks.",
+      "[T1] US stocks closed higher on Wednesday, supported by strengthening semiconductor shares following a choppy trading period."
+    ],
+    "key_catalysts": [
+      "The $8.5 billion U.S. memory chip supply deal with Micron Technology secures domestic component supply chains.",
+      "Apple maintains its position as the most valuable U.S. company with a record valuation lead over peers."
+    ],
+    "key_risks": [
+      "Softening demand or phase-out indicators for hardware products like the Vision Pro headset.",
+      "Recent 7-day downward price volatility reflecting a 7.30% drop in share price."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 10,
+    "evidence_quality_score": 94.0,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 7,
+      "T3": 2
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "Apple just dropped 7.3 percent over the last week, which is a massive discount we cannot ignore! Paired with a huge 8.5 billion dollar domestic memory supply deal with Micron and maintaining a record valuation lead over Alphabet, the current dip is pure FOMO bait and prime for a fast rebound."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The 7.30% price drop is short-term market noise that does not impair Apple's intrinsic earning power or cash flow generation. The multi-billion dollar Micron supply agreement reinforces supply chain resilience, yet near-term volatility and headline noise on niche hardware like the Vision Pro do not warrant immediate portfolio adjustments. We maintain our disciplined stance until fundamentals materially shift."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "A 7.30% drop in just seven days reveals that heavy selling pressure is already breaking support, and bulls are ignoring the glaring execution landmines like softening Vision Pro demand. Management is spinning the Micron supply deal as a masterstroke, but it locks in heavy capital commitments while hardware products face fading consumer interest. Good news is fully priced in, and hidden margin pressures will drag this valuation lead down further."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The herd is panicking over a temporary 7.30% drop, completely ignoring the strategic value of Apple's $8.5 billion domestic supply deal with Micron and its dominant record market cap lead. This sharp pullback represents a classic market overreaction to routine tech sector volatility, setting up an ideal contrarian entry."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Apple's strategic $8.5 billion domestic supply agreement with Micron Technology secures critical hardware supply chains and aligns perfectly with broader U.S. manufacturing and semiconductor tailwinds. Despite recent 7-day market volatility pulling the share price down 7.30%, the company's record valuation lead and macroeconomic resilience signal a powerful buying opportunity amidst sector-wide noise."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously sleeping on a massive $8.5 billion Micron supply deal and a record $1.7 trillion valuation lead just because of a temporary 7.30% dip? This crowd is completely ignoring the massive domestic chip hype and pure market dominance—I'm aggressively buying this dip before the herd wakes up and FOMO kicks in!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO panics about a minor 7.30% price drop while ignoring that headline noise does not dictate long-term intrinsic earning power. An $8.5 billion supply agreement secures domestic logistics, but it changes nothing about our 3-5 year cash flow thesis or hardware demand risks like the Vision Pro. We remain disciplined and hold, ignoring knee-jerk buying urges that lack structural fundamental justification."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is blindly chasing headline noise and ignoring the 7.30% drop that exposes severe cracks in high-end hardware demand, specifically the disappearing Vision Pro footprint in retail. Pouring billions into domestic Micron chips while product lines face phase-out indicators is a classic margin trap, which is why I am shorting this inflated valuation."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is completely panicking over a routine 7.30% pullback, giving us a classic asymmetric entry while the Paranoid Bear and Fundamentalist obsess over noise like the Vision Pro. Locking in an $8.5 billion domestic supply deal with Micron cements Apple's structural dominance, making this short-term overreaction the exact moment to buy."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Paranoid Bear are getting bogged down in micro-level product noise like the Vision Pro while ignoring the macro reality of Apple's sweeping supply chain restructuring. Securing an $8.5 billion domestic memory chip deal with Micron is a major strategic hedge against global trade friction, proving that Apple is aggressively positioning itself for the next decade of industrial policy tailwinds. A temporary 7.30% macro-driven pullback offers an exceptional entry point to ride this structural shift."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 60,
+      "reasoning": "I held my Stage 1 BUY vote and increased my conviction after hearing the Macro Analyst validate the massive $8.5 billion domestic chip catalyst. The bears are crying over a temporary 7.30% dip and dead Vision Pro headlines, but the herd is about to pile back into the market leader as semiconductor momentum takes off!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have HELD my Stage 1 vote, resisting the emotional knee-jerk buying from the Retail FOMO and the panic from the Paranoid Bear. An $8.5 billion domestic supply deal with Micron is a sound operational move, but it does not materially alter Apple's multi-year cash flow profile or discount rate to justify changing our flat posture amidst short-term noise."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "I have held my Stage 1 SELL vote unchanged, completely unconvinced by the other members' desperate attempts to spin an $8.5 billion capital commitment to Micron as a positive when high-end hardware demand is visibly softening through the Vision Pro retail disappearance. Good news and domestic supply chain narratives are already priced into an overextended $1.7 trillion valuation lead, leaving the stock exposed to severe margin pressure."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY conviction because the crowd is overreacting to a minor 7.30% pullback while ignoring the strategic strength of the $8.5 billion Micron supply deal. The Paranoid Bear and Fundamentalist are trapped in herd pessimism over minor noise like the Vision Pro, leaving a clear asymmetric buying opportunity for contrarians."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote, agreeing with the Contrarian that the 7.30% pullback is an overreaction. Zooming out beyond the micro noise of the Vision Pro, Apple's $8.5 billion domestic memory chip deal with Micron represents a brilliant macro-level supply chain fortification against global trade friction. This positions the company perfectly to ride structural industrial policy tailwinds."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 57.0,
+    "mean_prob_up_5d_stage3": 58.0,
+    "mean_position_pct_stage1": 22.0,
+    "mean_position_pct_stage3": 24.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "LONG",
+    "horizon_days": 5,
+    "alloc_pct": 8.0,
+    "effective_prob_up_5d": 58.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=7.30%, verified_facts=4.",
+      "PASS Edge Gate: P(Up 5D)=58.0% (council_stage3) -> LONG.",
+      "PASS Consensus Gate: Council verdict=BUY.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=94/100 (T1=1, T2=7, T3=2)."
+    ]
+  },
+  "forward_eval": null
+}

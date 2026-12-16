@@ -1,0 +1,340 @@
+{
+  "schema_version": "2.3",
+  "session_id": "9d2a64d5",
+  "created_at_utc": "2026-12-16T22:01:23Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Dow Jones Futures: AI Leads Market Bounce With Micron Earnings, Lutnick Testimony Due; Tesla's Big California Move",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-16T21:37:32Z",
+      "summary": "AI stocks fueled a market bounce with Micron earnings and Commerce Secretary Lutnick's testimony ahead. F5 Networks, 10X Genomics led new buys.",
+      "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-ai-stocks-micron-earnings-lutnick-testimony-tesla-california/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.697,
+      "allocated_chars": 257
+    },
+    {
+      "title": "Tesla Applies For California Robotaxi Permit. The EV Giant Will Have To Do This.",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-16T19:00:59Z",
+      "summary": "Tesla took a big step to expand its robotaxi service beyond Texas and Florida. But the California robotaxi permit requires key disclosures.",
+      "url": "https://www.investors.com/news/tesla-robotaxi-california-robotaxi-cybercab-electric-vehicles-self-driving-cars/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.671,
+      "allocated_chars": 219
+    },
+    {
+      "title": "Elon Musk Said He’d Buy ‘All of Their Chips.’ Now Samsung and TSMC Are Planning $156 Billion in Texas Investments",
+      "publisher": "Benzinga Prediction Markets",
+      "published_at": "2026-12-16T21:02:07Z",
+      "summary": "",
+      "url": "https://www.benzinga.com/markets/prediction-markets/26/12/64231210/samsung-tsmc-texas-chip-investment?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 113
+    },
+    {
+      "title": "Tesla Is Down 19% This Year Even as Its Chair Kept Every Share From Her Final Option Exercise. What Will It Take to Get TSLA Stock Back to $475?",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-16T20:17:47Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/16/tesla-is-down-19-this-year-even-as-its-chair-kept-every-share-from-her-final-option-exercise-what-will-it-take-to-get-tsla-stock-back-to-475/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 144
+    },
+    {
+      "title": "Musk: EVs Win on Efficiency “Even if the Whole Grid Is Powered by Hydrocarbons.” Bad News for Exxon and Chevron",
+      "publisher": "TIKR",
+      "published_at": "2026-12-16T19:15:14Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/musk-evs-win-on-efficiency-even-if-the-whole-grid-is-powered-by-hydrocarbons-bad-news-for-exxon-and-chevron?ref=yahoofinance&tlnk=yf-261216-fhp4f65m",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.289,
+      "allocated_chars": 111
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-16T21:59:53Z",
+    "price_start_7d": 349.02,
+    "price_start_date": "2026-12-09",
+    "price_end": 363.56,
+    "price_end_date": "2026-12-16",
+    "price_change_7d_pct": 4.17,
+    "executive_summary": "Tesla shares rose 4.17% over the past seven days, moving from $349.02 to $363.56. Recent news flow highlights Tesla's application for a California robotaxi permit as the company seeks to expand its autonomous vehicle services beyond Texas and Florida.",
+    "verified_facts": [
+      "[T2] Tesla has applied for a California robotaxi permit to expand its robotaxi service beyond Texas and Florida.",
+      "[T2] The California robotaxi permit application requires Tesla to make key disclosures.",
+      "[T3] Commentary noted that Tesla shares have experienced a downward trend over the year and discussed historical share retention by its chair."
+    ],
+    "key_catalysts": [
+      "Expansion of Tesla's robotaxi service into California following permit applications."
+    ],
+    "key_risks": [
+      "Regulatory requirements and disclosure obligations needed to secure operational permits in California."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 64.0,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 90,
+      "reasoning": "Tesla is absolutely surging with a 4.17% gain this week, and the buzz around expanding robotaxi services into California is massive retail fuel! Why listen to the boring fundamentalists when the crowd is chasing this headline momentum straight to the moon?"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 4.17% weekly gain and application for a California robotaxi permit represent early-stage regulatory steps rather than material changes to near-term revenue, unit economics, or durable cash flows. As a fundamentalist, I ignore headline noise regarding permit filings until concrete monetization and scaled operations materialize to alter intrinsic earning power. Therefore, maintaining a neutral hold position is the only disciplined response."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news regarding a California robotaxi permit application is already completely priced into this recent 4.17% rally. Management is spinning a grand autonomous narrative to distract from underlying execution landmines, heavy regulatory hurdles, and disclosure obligations. I am aggressively shorting this valuation trap before the inevitable regulatory delays hit."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 35,
+      "position_pct": -30,
+      "reasoning": "The crowd is getting overly euphoric over a mere California robotaxi permit application, completely ignoring the rigorous regulatory hurdles and disclosure obligations that lie ahead. This minor bureaucratic step does not justify the recent 4.17% upward push, presenting a classic overreaction where the herd is buying the headline before any actual operational revenue is secured."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "Tesla is riding a powerful structural tailwind as it expands its autonomous vehicle ecosystem into California, navigating the regulatory permitting phase. Zooming out past near-term noise, the commercialization of the robotaxi network marks a major leap in its macro capital expenditure and software service monetization wave."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Stop overthinking the permits and look at the momentum, because TSLA is already charging past $363 on pure autonomous hype! California expansion means viral robotaxi buzz is about to explode everywhere, so load up before this rocket leaves you behind."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO wants us to chase short-term headline hype over a standard regulatory filing, but a California permit application does not instantly alter unit economics or intrinsic cash flows. We must remain disciplined on a HOLD until concrete operational earnings from autonomous fleets materialize rather than buying into temporary price noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is chasing a complete mirage, ignoring the reality that California's robotaxi permit application forces heavy disclosures and steep regulatory hurdles that management is ill-prepared to meet. This temporary bump to $363.56 is pure speculative froth, and I am heavily shorting this vulnerability before reality strikes."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Retail FOMO crowd is once again buying the rumor of a simple piece of paperwork, ignoring the harsh regulatory disclosures and hurdles that California will inevitably demand. With the vote deadlocked, the herd is completely blinded by hype while the stock sits ripe for a sharp pullback."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Paranoid Bear and Fundamentalist are ignoring the bigger macro picture: Tesla is successfully executing its structural pivot from hardware hardware-margin cyclicality to high-margin autonomous software ecosystems. Applying for the California permit represents a massive TAM expansion wave that validates the company's long-term capital allocation strategy, completely justifying our structural BUY thesis."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 90,
+      "reasoning": "I am holding my Stage 1 BUY vote firmly because the massive robotaxi hype and California expansion catalyst are driving the stock higher past $363. While the skeptics obsess over regulatory disclosures and slow fundamentals, the viral momentum and crowd flow are entirely on our side."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 HOLD vote, standing firm against the emotional hype from the Retail FOMO and the reactionary panic from the Paranoid Bear. A standard California robotaxi permit application is merely a regulatory administrative step and does not immediately transform intrinsic earning power or cash flows over a 3-5 year horizon."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly at 9/10 conviction. The Retail FOMO and Macro Analyst are completely blind to the regulatory landmines hidden inside California's strict robotaxi disclosure requirements. This 4.17% bounce to $363.56 is nothing more than speculative froth that will inevitably pop once reality sets in."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -35,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction, as the herd completely ignores the strict regulatory disclosures California demands. The Retail FOMO and Macro Analyst are treating a basic permit application as an operational miracle, creating a classic overreaction setup that makes this an ideal shorting opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY prior unchanged, as the broader debate failed to recognize the macro significance of Tesla's TAM expansion through the California robotaxi permit application. While others fixate on near-term regulatory friction or discount the news as noise, this milestone represents a crucial structural pivot toward high-margin software ecosystems that justifies continued allocation."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 80,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 51.0,
+    "mean_prob_up_5d_stage3": 51.0,
+    "mean_position_pct_stage1": 9.0,
+    "mean_position_pct_stage3": 8.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 51.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=4.17%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=51.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=64/100 (T1=0, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

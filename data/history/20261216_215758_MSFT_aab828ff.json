@@ -1,0 +1,343 @@
+{
+  "schema_version": "2.3",
+  "session_id": "aab828ff",
+  "created_at_utc": "2026-12-16T21:57:58Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "US stocks rally, powered by tech shares",
+      "publisher": "Reuters",
+      "published_at": "2026-12-16T21:24:23Z",
+      "summary": "By Chuck Mikolajczak and Purvi Agarwal NEW YORK, Dec 16 (Reuters) - US stocks closed higher on Wednesday, rallying after a choppy start to trading as semiconductor stocks strengthened, while the",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-rise-ai-110731765.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.993,
+      "allocated_chars": 233
+    },
+    {
+      "title": "Cybersecurity experts say don't panic about recent AI announcements",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T18:52:51Z",
+      "summary": "Cyberattacks are on the rise, but experts say not to panic.",
+      "url": "https://finance.yahoo.com/technology/article/cybersecurity-experts-say-dont-panic-about-recent-ai-announcements-185251349.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.671,
+      "allocated_chars": 126
+    },
+    {
+      "title": "Oracle Is Down 42% This Year Even After a 15% Rebound in the Past Week. What Will It Take to Get ORCL Stock Back to $125?",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-16T20:57:47Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/16/oracle-is-down-42-this-year-even-after-a-15-rebound-in-the-past-week-what-will-it-take-to-get-orcl-stock-back-to-125/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 121
+    },
+    {
+      "title": "Microsoft Was the One Stock Retirees Never Worried About. It Just Fell 23% in Six Weeks",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-16T20:37:48Z",
+      "summary": "You may own far more Microsoft…",
+      "url": "https://247wallst.com/investing/2026/12/16/microsoft-was-the-one-stock-retirees-never-worried-about-it-just-fell-23-in-six-weeks/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Energy watchdog Ofgem targeted by cyber attack",
+      "publisher": "The Telegraph",
+      "published_at": "2026-12-16T20:15:40Z",
+      "summary": "Ofgem, the energy watchdog, was forced to take some of its systems…",
+      "url": "https://uk.finance.yahoo.com/news/energy-watchdog-ofgem-targeted-cyber-201540161.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 113
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-16T21:56:36Z",
+    "price_start_7d": 457.89,
+    "price_start_date": "2026-12-09",
+    "price_end": 422.29,
+    "price_end_date": "2026-12-16",
+    "price_change_7d_pct": -7.77,
+    "executive_summary": "Microsoft Corporation shares declined by 7.77% over the past seven days, falling from $457.89 to $422.29. Recent commentary highlights a broader pullback in the stock, while broader markets experienced a rally powered by technology and semiconductor shares.",
+    "verified_facts": [
+      "[T1] US stocks closed higher on December 16, 2026, rallying after a choppy start as semiconductor shares strengthened.",
+      "[T3] Retail commentary noted that Microsoft shares experienced a 23% decline over a six-week period.",
+      "[T2] Cybersecurity experts have advised against panicking regarding recent artificial intelligence announcements amid rising cyberattacks."
+    ],
+    "key_catalysts": [
+      "Broader market momentum and recovery in technology and semiconductor sectors could influence tech sentiment.",
+      "Continued institutional focus on AI development and cybersecurity integration."
+    ],
+    "key_risks": [
+      "Recent significant downward price momentum, highlighted by a 7.77% seven-day drop and broader multi-week pullbacks.",
+      "Broader concerns regarding cybersecurity threats and volatile market sentiment surrounding AI announcements."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 68.6,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 15,
+      "position_pct": -80,
+      "reasoning": "Are you kidding me? A 7.77% drop in just a week and a massive 23% slide over six weeks means the momentum is totally dead and panic is taking over! I am dumping this immediately before everyone else realizes the crowd has completely abandoned the narrative and heads for the exits."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 7.77% price pullback is driven by short-term market noise and sentiment rather than any fundamental deterioration in Microsoft's underlying revenue, cash flows, or durable competitive moat. Without concrete evidence of structural impairment to intrinsic earning power, knee-jerk selling is unwarranted, but I also see no immediate fundamental catalyst demanding an aggressive long addition at this exact moment."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Microsoft is suffering from intense downward momentum, evidenced by a brutal 7.77% seven-week drop and a 23% plunge over six weeks while broader tech indices rally. Management's narrative around AI and cybersecurity masks heavy execution risks, rising threat landscapes, and an obvious valuation trap. Good news is fully priced in, and hidden landmines in sentiment make this a prime short candidate."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is excessively panicking over a 7.77% weekly drop and a broader multi-week pullback while the rest of the tech sector rallies. This is a textbook overreaction by a fickle market ignoring Microsoft's strong fundamentals and AI positioning. I am fading the herd and buying the fear."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 25,
+      "reasoning": "Zooming out from the near-term 7.77% pullback, Microsoft remains firmly anchored to structural secular tailwinds in enterprise AI integration and cybersecurity infrastructure. While short-term market sentiment has wobbled, the broader macro environment favoring technology recovery and heavy enterprise capital expenditure waves creates a compelling entry point for long-term positioning."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously blind to the bloodbath? Microsoft just dropped a brutal 7.77% in seven days and is down 23% over six weeks while the rest of tech rallies, so I am shorting this falling knife before the crowd completely abandons it."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Panic selling a fundamentally robust enterprise over a multi-week pullback ignores the underlying cash flows and durable competitive moat that matter over a 3 to 5-year horizon. A short-term 7.77% drop driven by market noise does not alter Microsoft's core earning power, making a knee-jerk short position financially unjustified."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously naive to dismiss a 23% six-week crater as mere market noise, especially while cybersecurity threats and AI volatility mount. Good news is fully priced in, and I am doubling down on my short because hidden landmines and margin pressures are about to break this overvalued narrative."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking right at the bottom, with retail and bears aggressively shorting a 23% multi-week washout just as the broader tech sector rallies. This is a classic overreaction and textbook asymmetric buying opportunity for contrarians willing to ignore the noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Paranoid Bear and Retail FOMO are myopically fixated on a short-term price correction while ignoring the massive enterprise capex and AI-cybersecurity integration wave powering the broader tech sector. Microsoft is simply digesting a cyclical consolidation phase within a durable structural uptrend, making this pullback a classic top-down accumulation opportunity rather than a structural breakdown."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 15,
+      "position_pct": -80,
+      "reasoning": "I am holding my Stage 1 SELL vote because a brutal 7.77% seven-week drop and a 23% six-week crater show clear negative momentum that the fundamentalists are foolishly ignoring. The crowd is fleeing this stock, and I am not sticking around to catch a falling knife while everyone else abandons it."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote as nothing in the debate or fact briefing provides fundamental evidence that Microsoft's 3 to 5-year earning power or cash flows have been structurally impaired. Short-term price drops and market noise do not justify panicking out of a fundamentally sound business, nor do they warrant buying aggressively into momentum-driven sentiment without clearer valuation adjustments."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly at conviction 9, ignoring the naive optimism of the Fundamentalist and Contrarian who brush off a staggering 23 percent multi-week drawdown. The underlying execution risks, compounding cybersecurity vulnerabilities, and overhyped AI narrative ensure that hidden landmines will trigger further downside."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY conviction because the herd is engaging in maximum panic by shorting a 23% multi-week washout right as broader tech recovers. The Retail FOMO and Paranoid Bear are suffering from severe recency bias, creating a textbook overreaction and asymmetric buying opportunity for contrarians."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 25,
+      "reasoning": "I have maintained my Stage 1 BUY vote, holding my conviction steady at 7/10 as the top-down macro picture remains intact. While retail and bear perspectives focus myopically on short-term price drops, the broader structural trend of enterprise AI adoption and cybersecurity integration supports accumulation during this cyclical pullback."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 15,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 15,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 44.0,
+    "mean_prob_up_5d_stage3": 44.0,
+    "mean_position_pct_stage1": -11.0,
+    "mean_position_pct_stage3": -11.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 44.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": true,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=7.77%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=44.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=69/100 (T1=1, T2=1, T3=3).",
+      "FLAG Anti-FOMO Divergence: Retail FOMO opposes both Contrarian & Macro Analyst."
+    ]
+  },
+  "forward_eval": null
+}

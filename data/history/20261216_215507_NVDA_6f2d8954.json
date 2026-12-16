@@ -1,0 +1,399 @@
+{
+  "schema_version": "2.3",
+  "session_id": "6f2d8954",
+  "created_at_utc": "2026-12-16T21:55:07Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Cantor Fitzgerald releases 'fact sheet' defending its deals ahead of Lutnick's testimony",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T20:28:08Z",
+      "summary": "Cantor Fitzgerald, the financial services empire that Commerce Secretary Howard Lutnick ran for nearly three decades, is expected to feature prominently when he testifies before the Senate Banking Committee on Thursday.",
+      "url": "https://finance.yahoo.com/markets/article/cantor-fitzgerald-releases-fact-sheet-defending-its-deals-ahead-of-lutnicks-testimony-202808988.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.686,
+      "allocated_chars": 307
+    },
+    {
+      "title": "Nvidia's board faces growing scrutiny over the decision to reinstate Jensen Huang",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T19:36:41Z",
+      "summary": "Nvidia's board has come under increasing scrutiny over their handling of Jensen Huang's removal and reinstatement as CEO.",
+      "url": "https://finance.yahoo.com/technology/article/nvidias-board-faces-growing-scrutiny-over-the-decision-to-reinstate-jensen-huang-193641996.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.678,
+      "allocated_chars": 202
+    },
+    {
+      "title": "Half of all AI companies could fail in the next 5 years, former Cisco CEO warns",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T17:41:37Z",
+      "summary": "Embattled Nvidia isn't the tech company former Cisco CEO John Chambers is worried about.",
+      "url": "https://finance.yahoo.com/technology/article/half-of-all-ai-companies-could-fail-in-the-next-5-years-former-cisco-ceo-warns-174137394.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.66,
+      "allocated_chars": 167
+    },
+    {
+      "title": "New York attorney general investigating Nvidia over affairs, Megaspeed relationship",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T17:38:49Z",
+      "summary": "A source familiar confirmed the New York attorney general has joined California in probing Nvidia over Jensen Huang's affairs.",
+      "url": "https://finance.yahoo.com/technology/ai/article/new-york-attorney-general-investigating-nvidia-over-affairs-megaspeed-relationship-173849172.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.66,
+      "allocated_chars": 209
+    },
+    {
+      "title": "Anthropic in talks to buy $17 billion in Nvidia chips",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T17:13:27Z",
+      "summary": "Anthropic is reportedly in talks to purchase some $17 billion worth of Nvidia chips.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/anthropic-in-talks-to-buy-17-billion-in-nvidia-chips-171327710.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.656,
+      "allocated_chars": 137
+    },
+    {
+      "title": "Apple's lead over No. 2 Alphabet hits a record $1.7 trillion as AI giants stumble",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T15:13:58Z",
+      "summary": "Apple's lead as the most valuable US company hit a record as Nvidia, Microsoft, and Alphabet shares stumbled.",
+      "url": "https://finance.yahoo.com/markets/article/apples-lead-over-no-2-alphabet-hits-a-record-17-trillion-as-ai-giants-stumble-151358995.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.638,
+      "allocated_chars": 190
+    },
+    {
+      "title": "Nvidia leads semiconductor stocks higher after China says Trump vowed to 'cooperate' in chip sector",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-16T13:45:37Z",
+      "summary": "Chip stocks rallied on Wednesday after China signaled the US would cooperate with Beijing in the chip sector.",
+      "url": "https://finance.yahoo.com/markets/article/semiconductor-stocks-rise-after-china-says-trump-vows-to-cooperate-in-chip-sector-134537489.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.625,
+      "allocated_chars": 208
+    },
+    {
+      "title": "Volatility and stagflation ahead for markets, Nvidia pares back all gains from Huang's return",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-16T18:39:15Z",
+      "summary": "Market Hang host and…",
+      "url": "https://finance.yahoo.com/video/volatility-and-stagflation-ahead-for-markets-nvidia-pares-back-all-gains-from-huangs-return-183915938.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 114
+    },
+    {
+      "title": "Nvidia stock is down 42%: Can it stage a comeback?",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-16T18:33:32Z",
+      "summary": "Nvidia (NVDA) has had a rocky fourth quarter. The GPU maker has lost…",
+      "url": "https://finance.yahoo.com/video/nvidia-stock-is-down-42-can-it-stage-a-comeback-183332548.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.286,
+      "allocated_chars": 119
+    },
+    {
+      "title": "Could the next stage of the AI boom see new leadership step up to the plate?",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-16T15:25:29Z",
+      "summary": "JC2 Ventures founder and CEO John Chambers…",
+      "url": "https://finance.yahoo.com/video/could-the-next-stage-of-the-ai-boom-see-new-leadership-step-up-to-the-plate-152529523.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.274,
+      "allocated_chars": 119
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-16T21:53:42Z",
+    "price_start_7d": 132.82,
+    "price_start_date": "2026-12-09",
+    "price_end": 123.28,
+    "price_end_date": "2026-12-16",
+    "price_change_7d_pct": -7.18,
+    "executive_summary": "NVIDIA shares declined 7.18% over the past week, moving from $132.82 to $123.28 amidst growing board scrutiny and regulatory investigations regarding executive leadership. Despite headwinds and wider tech sector stumbles, the company is reportedly in talks with Anthropic regarding a potential $17 billion chip purchase.",
+    "verified_facts": [
+      "[T2] Nvidia's board is facing scrutiny regarding its handling of CEO Jensen Huang's removal and subsequent reinstatement.",
+      "[T2] The New York Attorney General has joined California in probing Nvidia over Jensen Huang's affairs and its relationship with Megaspeed.",
+      "[T2] Anthropic is reportedly in talks to purchase approximately $17 billion worth of Nvidia chips.",
+      "[T2] Chip stocks experienced a rally following statements from China indicating US cooperation in the chip sector.",
+      "[T2] Nvidia shares stumbled alongside other AI giants as Apple's market value lead expanded."
+    ],
+    "key_catalysts": [
+      "Potential large-scale chip supply agreements, such as ongoing discussions with Anthropic for up to $17 billion in purchases.",
+      "Potential for geopolitical and trade cooperation between the US and China in the semiconductor sector."
+    ],
+    "key_risks": [
+      "Ongoing regulatory probes and investigations by state attorneys general involving executive matters and corporate relationships.",
+      "Increasing board-level scrutiny and governance concerns surrounding executive leadership changes."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 10,
+    "evidence_quality_score": 91.6,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 7,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Seventeen billion dollars in chip talks with Anthropic is massive viral catalyst news that the crowd is ignoring while obsessing over boring regulatory noise! The stock is down over 7 percent this week, making it a screaming dip-buying opportunity before the FOMO momentum kicks back in and everyone piles back into AI."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "While the 7% price pullback is driven by headline noise regarding governance probes and regulatory inquiries, these short-term distractions do not materially impair Nvidia's long-term enterprise earning power or its core competitive moat in accelerated computing. Conversely, potential massive commercial orders like the reported Anthropic discussions reinforce strong demand fundamentals, warranting a steady hold rather than an emotional reaction."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news like a potential Anthropic chip deal is already fully priced in, while governance landmines and expanding regulatory probes by state attorneys general are severely underestimated by the market. Executive leadership instability and board scrutiny create massive downside execution risks that will weigh heavily on the stock."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "The herd is panicking over governance noise and state-level investigations, driving a sharp 7% weekly drop that completely overlooks fundamental tailwinds. Meanwhile, massive commercial momentum like the reported $17 billion Anthropic deal and improving US-China semiconductor cooperation provide an asymmetric setup for a sharp relief rally as peak pessimism passes."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 45,
+      "reasoning": "While noise surrounding executive governance and state-level probes creates short-term choppiness, we must zoom out and look at the broader structural capex cycle. The potential $17 billion chip purchase from Anthropic demonstrates that foundational AI demand remains intensely robust, overriding isolated headline risks and keeping Nvidia firmly atop the secular technology tailwind."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously sleeping on a massive seventeen billion dollar chip deal with Anthropic just because of some noise and a seven percent pullback? That kind of massive product buzz is exactly what sparks an instant monster rally, so load up your bags before we miss the rocket!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO is mistaking headline noise and boardroom drama for a permanent destruction of intrinsic value, while ignoring that a seventeen billion dollar order from Anthropic speaks directly to unyielding core demand. Short-term regulatory probes and seven percent pullbacks do not alter Nvidia's multi-year compounding power or cash flow dominance, making a steady HOLD the only rational stance against emotional panic."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO and Fundamentalist are dangerously naive to brush off state-level regulatory probes from both California and New York into executive leadership and ties with Megaspeed as mere noise. A potential chip deal with Anthropic is a classic distraction tactic while board-level governance turmoil and mounting legal liabilities threaten to permanently impair valuation multiples."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over board drama and state probes while completely overlooking the asymmetric upside of a seventeen billion dollar Anthropic deal. I am aggressively buying this overdone seven percent dip because the market is myopically fixated on governance noise while core demand remains bulletproof."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Paranoid Bear and Fundamentalist are both missing the macro forest for the micro trees by obsessing over state-level legal probes while ignoring the massive structural capex wave driven by frontier labs like Anthropic. When a company commands a seventeen billion dollar order pipeline and potential US-China trade cooperation in the broader semiconductor ecosystem, temporary governance noise is merely a cyclical entry point for top-down macro investors."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "I am holding my Stage 1 BUY vote with even greater conviction after seeing the Contrarian and Macro Analyst back up the massive momentum of the $17 billion Anthropic deal. The seven percent pullback is just a gift, and I am not letting scary regulatory headlines steal our rocket ship."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have HELD my Stage 1 vote. While the $17 billion Anthropic pipeline confirms robust underlying demand, the escalating state-level regulatory probes and board scrutiny warrant maintaining a disciplined, flat position rather than chasing short-term noise. Intrinsic earning power remains intact, but governance risks argue against expanding exposure until legal clarity improves."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote steady at high conviction, completely unpersuaded by the bullish complacency around the Anthropic deal. The Fundamentalist and Contrarian are ignoring the severe landmines of dual state attorney general probes in California and New York targeting executive leadership and the Megaspeed relationship, which introduce unpriced governance and regulatory tail risks."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "I have held my Stage 1 vote firmly at BUY, refusing to capitulate alongside the herd's panic over temporary governance noise and state probes. The market is myopically overreacting to headline drama while completely ignoring the massive asymmetric upside of the seventeen billion dollar Anthropic chip deal and bulletproof structural demand."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 45,
+      "reasoning": "I have maintained my Stage 1 BUY vote with high conviction, holding my position steady at +45%. Zooming out from the micro noise of state-level governance probes, the overarching macro reality is that frontier AI capex demand remains an unstoppable structural wave, highlighted by the massive $17 billion Anthropic chip pipeline and potential US-China semiconductor cooperation."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 57.0,
+    "mean_prob_up_5d_stage3": 58.0,
+    "mean_position_pct_stage1": 23.0,
+    "mean_position_pct_stage3": 24.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "LONG",
+    "horizon_days": 5,
+    "alloc_pct": 8.0,
+    "effective_prob_up_5d": 58.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=7.18%, verified_facts=5.",
+      "PASS Edge Gate: P(Up 5D)=58.0% (council_stage3) -> LONG.",
+      "PASS Consensus Gate: Council verdict=BUY.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=92/100 (T1=0, T2=7, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
