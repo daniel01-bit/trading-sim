@@ -1,0 +1,341 @@
+{
+  "schema_version": "2.3",
+  "session_id": "7f483172",
+  "created_at_utc": "2026-12-18T22:05:55Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Microsoft Stock Named Top Large-Cap Pick For 2027",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-18T21:08:41Z",
+      "summary": "Investment bank Morgan Stanley has named Microsoft stock as its \"top pick\" among large-cap enterprise software names for 2027.",
+      "url": "https://www.investors.com/news/technology/microsoft-stock-named-top-large-cap-pick-for-2027/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.691,
+      "allocated_chars": 175
+    },
+    {
+      "title": "Microsoft, Palo Alto, and More Stocks That Can Survive the Next Wave of AI Selling",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-18T18:46:00Z",
+      "summary": "Some artificial-intelligence stocks are under pressure. A handful of tech stocks are thriving.",
+      "url": "https://www.barrons.com/articles/microsoft-stock-palo-alto-crowdstrike-ai-selling-7b9b92f7?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.668,
+      "allocated_chars": 176
+    },
+    {
+      "title": "IREN Stock’s Massive Sell-Off May Be Overlooking One Key Detail",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-18T21:16:00Z",
+      "summary": "IREN (IREN) stock’s massive sell-off may be overlooking…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/iren-stock-massive-sell-off-211600375.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 119
+    },
+    {
+      "title": "“I’m Taking the Under” on $1.6 Trillion of AI Capex, Says Marathon’s CEO. Nvidia Has the Most to Lose",
+      "publisher": "TIKR",
+      "published_at": "2026-12-18T21:12:43Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/im-taking-the-under-on-1-6-trillion-of-ai-capex-says-marathons-ceo-nvidia-has-the-most-to-lose?ref=yahoofinance&tlnk=yf-261218-gwcpcq56",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 101
+    },
+    {
+      "title": "“Where Is the Money?” Meta and Microsoft Need More Cash to Fund the AI Buildout",
+      "publisher": "TIKR",
+      "published_at": "2026-12-18T20:43:11Z",
+      "summary": "Key TakeawaysRockefeller International…",
+      "url": "https://www.tikr.com/blog/where-is-the-money-meta-and-microsoft-need-more-cash-to-fund-the-ai-buildout?ref=yahoofinance&tlnk=yf-261218-x5mw24x4",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-18T22:04:37Z",
+    "price_start_7d": 439.91,
+    "price_start_date": "2026-12-11",
+    "price_end": 452.15,
+    "price_end_date": "2026-12-18",
+    "price_change_7d_pct": 2.78,
+    "executive_summary": "Microsoft Corporation shares rose 2.78% over the past seven days, moving from $439.91 to $452.15. Recent news flow highlights Morgan Stanley naming Microsoft as a top large-cap enterprise software pick for 2027, alongside ongoing industry discussions regarding capital expenditure and financing for artificial intelligence buildouts.",
+    "verified_facts": [
+      "[T2] Morgan Stanley named Microsoft stock as its top pick among large-cap enterprise software names for 2027.",
+      "[T2] Barrons reported that Microsoft is positioned among tech stocks capable of navigating the current pressure and selling within the artificial-intelligence sector.",
+      "[T3] Commentary from Rockefeller International noted that major tech companies, including Meta and Microsoft, require substantial cash resources to fund ongoing AI infrastructure buildouts."
+    ],
+    "key_catalysts": [
+      "Endorsement from major financial institutions such as Morgan Stanley designating Microsoft as a top large-cap pick for 2027.",
+      "Perceived resilience in navigating the AI-related market shifts compared to peers."
+    ],
+    "key_risks": [
+      "High capital expenditure requirements and cash demands associated with the ongoing artificial intelligence infrastructure buildout."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 64.0,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Morgan Stanley just named Microsoft their top large-cap enterprise software pick for 2027, and the stock is already riding a strong 2.78% momentum wave over the last week. We cannot ignore this massive institutional hype and positive analyst validation while the crowd is piling in."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "The recent 2.78% price move and analyst endorsements like Morgan Stanley's top pick designation are short-term sentiment drivers that do not fundamentally alter Microsoft's multi-year cash flows or underlying intrinsic earning power. While heavy AI capital expenditure demands require close monitoring of unit economics and ROI, they do not immediately compromise the company's durable enterprise moat. I maintain a neutral stance as headline hype and near-term noise lack concrete, long-term structural changes to justify adjusting our allocation today."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Morgan Stanley crowning Microsoft as a top 2027 pick is classic sell-side cheerleading designed to provide exit liquidity while the hype is priced to perfection. Meanwhile, the brutal reality of skyrocketing capital expenditure demands for unproven AI infrastructure is quietly draining cash resources. Good news is fully front-run, and hidden margin pressure from these multi-billion dollar data center builds will inevitably trigger a severe landmine reaction."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Morgan Stanley naming Microsoft the top large-cap enterprise software pick for 2027 represents classic peak-euphoria herd consensus right after a 2.78% weekly gain. The crowd is ignoring the immense cash burn and heavy capital expenditure demands required for AI infrastructure buildouts that Rockefeller International rightly highlighted as a major risk. I am fading this overhyped institutional endorsement to capitalize on an impending market overreaction reversal."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Zooming out to the broader ecosystem, Microsoft is successfully riding the structural enterprise software and artificial intelligence capex wave, cementing its dominance as Morgan Stanley's top large-cap software pick for 2027. While massive infrastructure buildouts require heavy cash resources, Microsoft possesses the balance sheet resilience to navigate sector-wide pressures far better than its competitors."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Morgan Stanley just slapped a massive 2027 top-pick crown on Microsoft while everyone else is still sweating AI spending, proving the institutional momentum is completely on our side. Look at that +2.78% seven-day pop—anyone voting sell or hold is totally blind to the relentless hype train driving this stock right now."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "We must ignore the short-term hype train cited by the Retail FOMO and look strictly at the multi-year capital expenditure required for AI infrastructure. Analyst endorsements and a two percent weekly price move do not alter the fundamental cash demands or the long-term earning power of the business. Therefore, maintaining a disciplined HOLD is the only rational stance until these heavy infrastructure outlays translate into durable cash flows."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is blinding themselves to reality by celebrating a minor 2.78% bounce while ignoring the massive cash incinerators required for AI infrastructure buildouts noted in our briefing. With a split 2-2-1 vote tally, the market is dangerously complacent, and institutional endorsements are just exit liquidity disguised as optimism."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Retail FOMO is riding a blind hype train straight into an obvious institutional exit, celebrating a meager 2.78% bounce while completely ignoring the crushing capital expenditure demands laid out by Rockefeller International. With our split vote tally showing dangerous complacency, this Morgan Stanley endorsement looks less like a catalyst and more like a trap for unsuspecting bulls."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and the Contrarian are myopically obsessing over near-term capex numbers while ignoring the macro reality that enterprise software consolidation into AI-driven platforms always rewards the dominant balance sheet. Morgan Stanley’s top-pick designation for 2027 reflects structural tailwinds and multi-year enterprise migration waves that will easily absorb these infrastructure costs. We are riding a multi-year secular expansion cycle, not facing an isolated capital burn."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "I am holding firm to my Stage 1 BUY vote and actually increasing my conviction because Morgan Stanley's top-pick endorsement and the solid 2.78% weekly momentum completely drown out the overly cautious bears. The hype train and institutional backing are fully engaged, and ignoring this clear upside momentum out of fear of capex is a massive mistake."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "I have maintained my Stage 1 HOLD vote without shifting. While analyst endorsements and short-term price momentum offer pleasant noise, they do not fundamentally alter the underlying 3-5 year cash flow realities or the heavy capital expenditure demands of the AI infrastructure buildout."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I held my Stage 1 SELL vote completely unchanged because the bullish consensus relies on blind optimism and Wall Street analyst narratives that conveniently downplay the crushing capex demands of AI infrastructure. The Retail FOMO and Macro Analyst are ignoring the massive cash incinerators required for these buildouts, setting up retail investors as exit liquidity for institutions."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have held my Stage 1 SELL vote unchanged, doubling down against the herd mentality of the Retail FOMO and Macro Analyst who are blindly cheering institutional endorsements. While the crowd gets euphoric over Morgan Stanley's 2027 top-pick label after a mere 2.78% bounce, they are completely ignoring the massive, escalating cash demands required for AI infrastructure buildouts."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have maintained my Stage 1 BUY vote, agreeing with my prior conviction. The macro reality remains that enterprise software consolidation into AI-driven platforms favors dominant balance sheets riding a structural multi-year secular expansion cycle, easily absorbing near-term infrastructure capex."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 52.4,
+    "mean_prob_up_5d_stage3": 53.4,
+    "mean_position_pct_stage1": 8.0,
+    "mean_position_pct_stage3": 9.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 53.4,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=2.78%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=53.4% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=64/100 (T1=0, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

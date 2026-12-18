@@ -1,0 +1,352 @@
+{
+  "schema_version": "2.3",
+  "session_id": "b33516f8",
+  "created_at_utc": "2026-12-18T22:03:06Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Letter raises questions about when Nvidia board decided to bring back Jensen Huang as CEO",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-18T18:13:07Z",
+      "summary": "A letter sent by Nvidia's board to Sen. Corey Booker raises questions about when the board decided to bring back Jensen Huang.",
+      "url": "https://finance.yahoo.com/technology/article/letter-raises-questions-about-when-nvidia-board-decided-to-bring-back-jensen-huang-as-ceo-215251935.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.664,
+      "allocated_chars": 215
+    },
+    {
+      "title": "Nvidia reportedly upping chip compliance controls amid smuggling scandal",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-18T15:22:03Z",
+      "summary": "Nvidia is increasing its export control efforts.",
+      "url": "https://finance.yahoo.com/technology/article/nvidia-reportedly-upping-chip-compliance-controls-amid-smuggling-scandal-152203156.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.638,
+      "allocated_chars": 120
+    },
+    {
+      "title": "Micron's disappointing guidance drags down Nvidia, Sandisk, and other chip stocks",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-18T13:55:18Z",
+      "summary": "Chip stocks moved lower on Friday after Micron's earnings failed to impress Wall Street.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-leads-chip-stocks-lower-as-micron-guidance-dissapoints-135518820.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.626,
+      "allocated_chars": 169
+    },
+    {
+      "title": "Darden Restaurants, Inc. Q2 2027 Earnings Call Summary",
+      "publisher": "Moby",
+      "published_at": "2026-12-18T21:44:51Z",
+      "summary": "Moby summary of Darden Restaurants, Inc.'s Q2 2027 earnings call",
+      "url": "https://app.moby.co/home/research/tools/earningsCalendar/earnings-darden-restaurants-inc-q2-2027-earnings-call-summary?utm_source=yahoo_finance&utm_medium=rss",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 118
+    },
+    {
+      "title": "CSP Inc. Q4 2026 Earnings Call Summary",
+      "publisher": "Moby",
+      "published_at": "2026-12-18T21:44:48Z",
+      "summary": "Moby summary of CSP Inc.'s Q4 2026 earnings call",
+      "url": "https://app.moby.co/home/research/tools/earningsCalendar/earnings-csp-inc-q4-2026-earnings-call-summary?utm_source=yahoo_finance&utm_medium=rss",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 86
+    },
+    {
+      "title": "Winnebago Industries, Inc. Q1 2027 Earnings Call Summary",
+      "publisher": "Moby",
+      "published_at": "2026-12-18T21:44:34Z",
+      "summary": "Moby summary of Winnebago Industries, Inc.'s Q1 2027 earnings…",
+      "url": "https://app.moby.co/home/research/tools/earningsCalendar/earnings-winnebago-industries-inc-q1-2027-earnings-call-summary?utm_source=yahoo_finance&utm_medium=rss",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-18T22:01:44Z",
+    "price_start_7d": 127.53,
+    "price_start_date": "2026-12-11",
+    "price_end": 141.22,
+    "price_end_date": "2026-12-18",
+    "price_change_7d_pct": 10.73,
+    "executive_summary": "NVIDIA Corporation experienced a 7-day price increase of 10.73%, moving from $127.53 to $141.22. Recent news flow highlights questions regarding board decisions on executive leadership, enhanced chip compliance and export control measures, and broader sector pressures from Micron's earnings guidance.",
+    "verified_facts": [
+      "[T2] A letter sent by Nvidia's board to Sen. Corey Booker raises questions regarding the timeline of the board's decision to bring back Jensen Huang as CEO.",
+      "[T2] Nvidia is reportedly increasing its export control and chip compliance efforts in response to a smuggling scandal.",
+      "[T2] Chip stocks, including Nvidia, moved lower following disappointing earnings guidance from Micron."
+    ],
+    "key_catalysts": [
+      "Increased export control and compliance initiatives to address regulatory and smuggling challenges."
+    ],
+    "key_risks": [
+      "Board timeline inquiry involving executive leadership.",
+      "Negative sentiment and sector-wide drag from peer chipmaker Micron's disappointing earnings guidance."
+    ],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 72.3,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 90,
+      "reasoning": "Are you kidding me? The stock just ripped over ten percent in seven days to $141.22 and the momentum crowd is completely unstoppable right now! Ignore the boring boardroom noise and Micron's weeping—the hype train is moving and I am not missing out on these massive gains."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 10.73% price increase and short-term noise surrounding board inquiries, export compliance measures, and Micron's guidance do not materially alter Nvidia's multi-year unit economics or durable competitive moat. As a fundamentalist, I ignore these transient headlines and sector-wide sympathy drops since they fail to change the company's long-term intrinsic earning power."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -60,
+      "reasoning": "After a massive 10.73% run, all the good news is aggressively priced in while severe landmines are completely ignored by the market. We are facing unaddressed board leadership inquiries, tightening export controls due to smuggling scandals, and a massive macro sector drag from Micron's disappointing guidance. I am aggressively shorting this valuation trap before reality sets in."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "The crowd is getting carried away by a 10.73% weekly surge, completely ignoring the smoke around regulatory export scrutiny, a board timeline inquiry, and the reality check from Micron's weak guidance. This herd mentality creates a clear asymmetric short setup as overextended optimism hits genuine headwinds."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 10,
+      "reasoning": "While Nvidia is benefiting from massive structural tailwinds in the AI capital expenditure wave, we must zoom out to weigh near-term macro headwinds. Peer warnings from Micron create sector-wide friction, and heightened export controls combined with regulatory compliance scrutiny introduce regulatory friction that tempers our enthusiasm despite the strong 7-day price momentum."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you all blind to the momentum here, with the stock tearing up over ten percent in just seven days to $141.22? Stop crying about Micron's guidance or board letters while the crowd is aggressively chasing this rally and leaving the skeptics in the dust!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a 10.73 percent weekly bounce driven by retail momentum ignores the substantive risks of export compliance headwinds and sector drag from Micron's guidance. A letter regarding executive leadership timelines and regulatory smuggling challenges does nothing to alter long-term intrinsic value, making a knee-jerk reaction completely unwarranted. We must maintain a disciplined hold until these fundamental uncertainties clear."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO and the Fundamentalist are both dangerously blind to the reality that a 10.73 percent weekly surge completely ignores ticking time bombs like board leadership inquiries, export compliance smuggling scandals, and Micron's grim sector guidance. Good news is already priced in, and these hidden landmines will violently pop this overextended bubble."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The evenly split Stage 1 vote proves the herd is dangerously complacent, chasing a 10.73 percent rally while completely ignoring ticking time bombs like board inquiries and export compliance scandals. Retail FOMO is blinding everyone to the reality that this overextended pop is an invitation to short the top before the landmines detonate."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Retail FOMO is ignoring how tightening export controls and regulatory compliance measures directly impact the broader semiconductor capex ecosystem and international supply chains. We must zoom out beyond the recent 10.73 percent weekly bounce to evaluate how macro headwinds and peer guidance from Micron will constrain sector-wide momentum."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 90,
+      "reasoning": "I am holding my Stage 1 prior vote of BUY because a 10.73 percent weekly surge to $141.22 demonstrates undeniable momentum that the crowd is chasing aggressively. The skeptics whining about board letters and Micron's guidance are completely missing the explosive energy driving this stock right now."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have maintained my Stage 1 HOLD vote without shifting. The 10.73 percent weekly price surge is short-term market noise that fails to change the company's long-term intrinsic earning power. Competing concerns regarding export compliance, board inquiries, and peer sector drag from Micron warrant disciplined patience rather than emotional buying or selling."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 vote firmly at SELL, maintaining my conviction that the 10.73 percent weekly surge completely ignores ticking time bombs like board leadership inquiries, export compliance smuggling scandals, and Micron's grim sector guidance. Good news is fully priced in, and these hidden landmines will violently pop this overextended bubble."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote steady because the crowd is chasing a euphoric 10.73 percent weekly surge completely blind to underlying board leadership inquiries, export compliance scandals, and weak peer guidance. Retail FOMO is driving an unsustainable overextended pop that ignores mounting regulatory landmines, making this an ideal asymmetric short setup."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 10,
+      "reasoning": "I am holding my Stage 1 vote as a HOLD, maintaining my conviction in a neutral posture. While the 10.73 percent weekly bounce reflects strong retail momentum, zooming out reveals structural headwinds from tightening export controls, compliance smuggling investigations, and broader supply chain drags signaled by Micron's guidance that counterbalance short-term exuberance."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 80,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 49.4,
+    "mean_prob_up_5d_stage3": 49.4,
+    "mean_position_pct_stage1": -2.0,
+    "mean_position_pct_stage3": -2.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 49.4,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=10.73%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=49.4% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=72/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

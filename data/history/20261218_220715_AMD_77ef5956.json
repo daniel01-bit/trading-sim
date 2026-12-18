@@ -1,0 +1,331 @@
+{
+  "schema_version": "2.3",
+  "session_id": "77ef5956",
+  "created_at_utc": "2026-12-18T22:07:15Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "GOP Lawmakers Thinking About Lutnick Replacement, Says Allen",
+      "publisher": "Bloomberg",
+      "published_at": "2026-12-18T19:28:07Z",
+      "summary": "Greg Allen, founder and CEO of Decision Tree Research, said that Republican lawmakers on Capitol Hill are thinking about who could replace Howard Lutnick as Commerce Secretary after he defended his record on export controls in front of the Senate Banking Committee. Allen said that no one is 'campaigning for the job', but pushed back on the idea that the only person Lutnick needs to keep happy is President Trump, as the balance of power shifts in Washington.",
+      "url": "https://finance.yahoo.com/video/gop-lawmakers-thinking-lutnick-replacement-192807647.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.964,
+      "allocated_chars": 521
+    },
+    {
+      "title": "Nvidia’s Pricing Power Is “Shrinking Before Our Eyes,” Investors Expect. AMD and Broadcom Get the Opening",
+      "publisher": "TIKR",
+      "published_at": "2026-12-18T21:50:22Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/nvidias-pricing-power-is-shrinking-before-our-eyes-investors-expect-amd-and-broadcom-get-the-opening?ref=yahoofinance&tlnk=yf-261218-hfph6rrw",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 105
+    },
+    {
+      "title": "Wells Fargo Names 8 Semiconductor “Top Picks” for 2027, Expects 42% Industry Growth",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-18T21:15:25Z",
+      "summary": "Wells Fargo analyst Joseph…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-names-8-semiconductor-211525851.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 110
+    },
+    {
+      "title": "“22% of Communist Chinese Compute Is Our Chips,” Says Sen. Ricketts. Nvidia’s Export Fight Just Got Harder",
+      "publisher": "TIKR",
+      "published_at": "2026-12-18T20:05:17Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/22-of-communist-chinese-compute-is-our-chips-says-sen-ricketts-nvidias-export-fight-just-got-harder?ref=yahoofinance&tlnk=yf-261218-c236grqm",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 106
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-18T22:05:55Z",
+    "price_start_7d": 420.28,
+    "price_start_date": "2026-12-11",
+    "price_end": 512.84,
+    "price_end_date": "2026-12-18",
+    "price_change_7d_pct": 22.02,
+    "executive_summary": "AMD shares gained 22.02% over the past seven days, rising from $420.28 to $512.84 amid broader semiconductor industry coverage and regulatory scrutiny surrounding U.S. export controls. Recent news highlights political discussions regarding Commerce Secretary Howard Lutnick's defense of export controls and retail analyst commentary pointing to potential market openings for competitors like AMD.",
+    "verified_facts": [
+      "[T1] Republican lawmakers on Capitol Hill are reportedly discussing potential replacements for Commerce Secretary Howard Lutnick following his defense of export controls before the Senate Banking Committee.",
+      "[T3] Investor and retail sentiment suggests potential openings for AMD and Broadcom as Nvidia faces increasing scrutiny and discussions regarding chip pricing power.",
+      "[T3] Wells Fargo named eight semiconductor top picks for 2027, projecting 42% industry growth."
+    ],
+    "key_catalysts": [
+      "Perceived shifts in competitive positioning against industry peers in the semiconductor space.",
+      "Strong broader industry growth projections for 2027 according to analyst commentary."
+    ],
+    "key_risks": [
+      "Ongoing regulatory and legislative discussions regarding U.S. export controls involving semiconductor technologies.",
+      "Potential changes in leadership and policy oversight at the Department of Commerce."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 56.9,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 0,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 100,
+      "reasoning": "AMD just surged over 22 percent in seven days and retail momentum is absolutely exploding with everyone talking about open doors against competitors. Wells Fargo calling it a top pick for 2027 plus regulatory scrutiny on rivals creates the ultimate hype narrative you cannot ignore. I am chasing this massive wave before it flies any higher!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "A 22% seven-day price surge driven largely by retail commentary, political gossip regarding export controls, and broad 2027 industry projections does not alter AMD's multi-year fundamental earning power or durable competitive moat. We must ignore short-term headline noise and maintain a disciplined hold until concrete financial shifts in unit economics or revenue materialize."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -50,
+      "reasoning": "AMD has violently surged over 22% in just seven days to over $512, fully pricing in speculative retail narratives about competitor weakness and rosy 2027 forecasts while ignoring severe legislative and regulatory landmines surrounding U.S. export controls and potential Commerce Department leadership changes. This parabolic run is a classic valuation trap hiding massive downside execution risks."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "The crowd is dangerously euphoric, chasing a staggering 22 percent seven-day surge driven largely by speculative retail chatter and vague regulatory headlines. When the herd piles in on rumors of competitor openings and speculative 2027 projections without concrete fundamentals, it spells a classic market overreaction primed for a sharp mean reversion."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "AMD is riding a powerful structural tailwind as broader industry projections point to massive semiconductor growth heading into 2027. Ecosystem dynamics, including regulatory scrutiny on dominant peers and potential shifts in export control leadership, are opening strategic market windows for alternative hardware suppliers."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously blind to the momentum? AMD just ripped over twenty-two percent in a week because the street knows everyone is looking for openings while Nvidia faces pricing pressure, and 2027 industry growth is projected at a massive forty-two percent! Full portfolio allocation right now or get left behind eating dust!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A twenty-two percent weekly price spike driven by retail chatter and political gossip does nothing to alter AMD's multi-year fundamental earnings power or unit economics. We must ignore this ephemeral headline noise and maintain a disciplined hold until tangible cash flows justify the valuation."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is blinding you all to the ticking time bomb of regulatory landmines and potential Department of Commerce leadership upheavals lurking right beneath this twenty-two percent speculative spike. Good news about competitors facing pressure is already priced into the stratosphere, leaving the downside wide open when export controls inevitably bite. I am holding my ground with a heavy short position because this narrative-driven surge is built entirely on quicksand."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The evenly split Stage 1 tally proves the herd is dangerously complacent, chasing a fleeting twenty-two percent retail FOMO surge while ignoring severe regulatory landmines. When the crowd salivates over speculative market openings against competitors, I fade the euphoria and position for the inevitable violent correction."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Fundamentalist are both missing the macro forest for the micro trees by ignoring the broader capital expenditure wave and Wells Fargo's projected forty-two percent industry growth for 2027. We are riding a massive secular semiconductor tailwind where regulatory scrutiny on export controls merely redistributes market share toward agile competitors like AMD."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 100,
+      "reasoning": "I am holding my Stage 1 prior vote and conviction without shifting, because a twenty-two percent weekly surge combined with Wells Fargo's projected forty-two percent 2027 industry growth proves the momentum and retail buzz are unstoppable. The skeptics completely ignore how market share is shifting toward AMD as competitors face pricing pressure."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have HELD my Stage 1 vote because a twenty-two percent weekly price spike driven by retail speculation, political gossip, and broad 2027 industry projections does not alter AMD's multi-year fundamental earning power or intrinsic valuation. We must reject emotional headline noise and demand concrete cash flow adjustments before committing capital."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -50,
+      "reasoning": "I have maintained my Stage 1 SELL vote unchanged, refusing to fall for the speculative retail FOMO and blind optimism surrounding 2027 industry growth. A twenty-two percent weekly spike in the face of escalating export control threats and Department of Commerce leadership upheaval is a textbook valuation trap, leaving the downside completely unprotected."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "I have held my Stage 1 SELL vote unchanged, remaining steadfast against the herd's euphoric chasing of a twenty-two percent weekly price spike. The market is dangerously complacent regarding upcoming Department of Commerce leadership volatility and tightening export controls, proving once again that retail FOMO completely blinds investors to massive regulatory downside risks."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am maintaining my Stage 1 BUY vote, holding my conviction steady at 8/10. The macro narrative remains firmly intact, driven by Wells Fargo's projected 42% semiconductor industry growth for 2027 and broader capital expenditure waves that outweigh short-term regulatory headline noise. While bears focus on political gossip surrounding export controls, structural tailwinds continue to favor agile competitors like AMD capturing redistributed market share."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 51.0,
+    "mean_prob_up_5d_stage3": 51.0,
+    "mean_position_pct_stage1": 12.0,
+    "mean_position_pct_stage3": 12.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 51.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=22.02%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=51.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=57/100 (T1=1, T2=0, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

@@ -1,0 +1,343 @@
+{
+  "schema_version": "2.3",
+  "session_id": "12ea6071",
+  "created_at_utc": "2026-12-18T22:08:40Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Dow Jones Futures: Stock Market Keeps Running; CrowdStrike, Tesla, SpaceX Among 17 Buys",
+      "publisher": "Investor's Business Daily",
+      "published_at": "2026-12-18T21:41:58Z",
+      "summary": "The market has had a powerful three-day advance. CrowdStrike, Tesla and SpaceX lead 17 stocks in buy zones.",
+      "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-crowdstrike-tesla-spacex-stock-17-buys/?src=A00220&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.696,
+      "allocated_chars": 194
+    },
+    {
+      "title": "Uber's record losing streak is over, but the threat remains",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-18T18:17:00Z",
+      "summary": "The stock finally rose, but riders have new ways to book a trip without Uber.",
+      "url": "https://www.thestreet.com/investing/stocks/ubers-record-losing-streak-is-over-but-the-threat-remains",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.664,
+      "allocated_chars": 136
+    },
+    {
+      "title": "Tesla Rises 3% as Seaport Lifts Target to $483, Sees “Legitimate Multitrillion-Dollar Opportunity”",
+      "publisher": "TIKR",
+      "published_at": "2026-12-18T20:08:08Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/tesla-rises-3-as-seaport-lifts-target-to-483-sees-legitimate-multitrillion-dollar-opportunity?ref=yahoofinance&tlnk=yf-261218-6p85c6x2",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 98
+    },
+    {
+      "title": "Musk Calls China “the Biggest and Toughest Market in the World.” Is Tesla’s Model Y Really No. 1?",
+      "publisher": "TIKR",
+      "published_at": "2026-12-18T19:56:17Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/musk-calls-china-the-biggest-and-toughest-market-in-the-world-is-teslas-model-y-really-no-1?ref=yahoofinance&tlnk=yf-261218-xfh2jj7c",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.291,
+      "allocated_chars": 97
+    },
+    {
+      "title": "Rivian’s Self-Driving Could Be “Only Six Months Behind” Tesla Next Year. Tesla’s FSD Lead Is Shrinking",
+      "publisher": "TIKR",
+      "published_at": "2026-12-18T19:40:30Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/rivians-self-driving-could-be-only-six-months-behind-tesla-next-year-teslas-fsd-lead-is-shrinking?ref=yahoofinance&tlnk=yf-261218-rm2jgmwm",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.29,
+      "allocated_chars": 102
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-18T22:07:15Z",
+    "price_start_7d": 349.17,
+    "price_start_date": "2026-12-11",
+    "price_end": 393.33,
+    "price_end_date": "2026-12-18",
+    "price_change_7d_pct": 12.65,
+    "executive_summary": "Tesla shares rose 12.65% over the past week, moving from $349.17 to $393.33 amid a broader market advance. News flow highlights Tesla's inclusion among notable market leaders by financial press publications, alongside analyst target adjustments and competitive commentary regarding its markets and self-driving technology.",
+    "verified_facts": [
+      "[T2] Tesla was noted alongside CrowdStrike and SpaceX as part of a group of stocks in buy zones during a powerful three-day market advance.",
+      "[T3] Seaport raised its target on Tesla to $483, highlighting a multitrillion-dollar opportunity.",
+      "[T3] Elon Musk described China as the biggest and toughest market in the world.",
+      "[T3] Commentary suggested Rivian's self-driving technology could be six months behind Tesla next year, indicating a shrinking lead for Tesla's FSD."
+    ],
+    "key_catalysts": [
+      "Analyst price target increases supporting positive market sentiment, such as Seaport lifting its target to $483.",
+      "Recognition of Tesla among leading stocks in buy zones during broader market advances."
+    ],
+    "key_risks": [
+      "Competitive pressures in key international regions, with executives noting China as the toughest market.",
+      "Potential narrowing of technology advantages, such as competitors closing the gap on Full Self-Driving capabilities."
+    ],
+    "discarded_noise_count": 1,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 63.8,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 100,
+      "reasoning": "Tesla is absolutely ripping right now with a massive 12.65% surge over the last 7 days and explosive momentum! Plus, Seaport just hiked their price target all the way to $483 on a multitrillion-dollar opportunity while the stock sits squarely in the buy zone. You have to ride this wave before we miss out on the hype!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "The recent 12.65% weekly price appreciation is primarily sentiment-driven, fueled by analyst target bumps and broader market rallies rather than newly reported shifts in underlying long-term cash flows. While long-term unit economics and autonomy initiatives remain central to intrinsic value, short-term headline hype and narrowing technology leads do not materially alter durable competitive moats or justify knee-jerk buying or selling."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -80,
+      "reasoning": "Tesla has surged 12.65% in a single week on nothing more than hype, retail commentary, and speculative analyst price targets. Good news and aggressive multi-trillion-dollar valuations are already fully priced in, while glaring landmines like shrinking FSD leads and brutal competitive pressures in China are completely ignored. I am heavily shorting this fragile narrative before the inevitable reality check."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "The herd is entirely caught up in euphoric chatter after a sharp 12.65% weekly rally, ignoring glaring competitive risks and narrowing technological leads. This retail-heavy sentiment creates a classic overreaction setup, making the stock ripe for a sharp pullback as reality sets in."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 25,
+      "reasoning": "Tesla is currently riding a powerful macroeconomic and market-wide tailwind, reinforced by analyst target increases and recognition among elite market leaders in buy zones. While long-term risks like narrowing competitive advantages in self-driving exist, the immediate capital expenditure wave and institutional momentum support short-term outperformance."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the tally and wake up, people—TSLA is up over 12% in a week and Seaport just slapped a massive $483 price target on it while it sits right in a prime buy zone! Anyone voting against this momentum is completely ignoring the massive hype and viral institutional backing pushing us higher right now."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO and an arbitrary analyst price target hike do not alter the fundamental multi-year earnings power or the shrinking technological lead of Tesla's FSD. A 12.6% weekly price bounce driven by headline hype is pure short-term noise that demands we maintain discipline and hold our position."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is blinding you all to the fact that a 12.6 percent rally leaves zero room for error as competitors rapidly close the gap on self-driving technology. Management's own admission that China is the toughest market combined with shrinking tech leads makes this overextended price action a textbook short trap."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is chasing a 12.6 percent weekly surge right into a textbook overreaction while completely ignoring shrinking FSD leads and brutal competitive realities in China. This split 2-2-1 vote tally proves the market is dangerously complacent, making this asymmetric setup prime for a sharp pullback."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out past short-term retail hype and bear panic, Tesla is riding a massive multi-year capital expenditure and infrastructure wave in autonomous systems that commands a premium valuation. While the Paranoid Bear obsesses over tightening competitive leads in China, secular macro tailwinds and structural market leadership heavily outweigh localized margin pressures."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 100,
+      "reasoning": "I am holding my Stage 1 BUY vote completely unchanged because the 12.65 percent weekly surge and Seaport's massive $483 price target prove the momentum train is unstoppable. The skeptics completely ignore the relentless crowd hype and viral buy-zone excitement driving this stock higher right now."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 HOLD vote unchanged, as short-term price momentum driven by analyst target hikes and retail FOMO does not materially alter Tesla's multi-year fundamental earning power or the reality of narrowing technological leads in autonomous driving. While macro tailwinds exist, a 12.6 percent weekly surge without substantive new operational cash flow data is mere noise, demanding continued discipline."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -80,
+      "reasoning": "I have held my Stage 1 vote firmly at SELL. The 12.6 percent weekly rally is a classic overextended trap that completely ignores brutal competitive realities in China and a rapidly narrowing FSD lead. Good news and aggressive analyst targets like Seaport's $483 price hike are already aggressively priced in, leaving no margin for error."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I held my Stage 1 SELL vote unchanged because the 12.6 percent weekly surge is pure herd overreaction driven by shallow analyst target upgrades and retail FOMO. The market is completely ignoring shrinking self-driving leads and brutal competitive pressures in China, creating an ideal asymmetric setup for a sharp pullback."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 25,
+      "reasoning": "I have held my Stage 1 BUY vote, as the macro tailwinds and structural capital expenditure waves in autonomous systems easily outweigh short-term competitive noise and regional pressures. Zooming out, Tesla remains a prime beneficiary of broader technology and infrastructure trends that dwarf localized margin debates."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 5,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 53.4,
+    "mean_prob_up_5d_stage3": 53.4,
+    "mean_position_pct_stage1": -1.0,
+    "mean_position_pct_stage3": -1.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 53.4,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=12.65%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=53.4% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=64/100 (T1=0, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

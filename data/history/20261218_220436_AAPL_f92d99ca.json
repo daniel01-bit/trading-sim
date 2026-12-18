@@ -1,0 +1,317 @@
+{
+  "schema_version": "2.3",
+  "session_id": "f92d99ca",
+  "created_at_utc": "2026-12-18T22:04:36Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "If Apple and Nvidia Traded at the Same P/E Valuation, This Is How Much Nvidia's Stock Would Be Worth",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-18T21:32:02Z",
+      "summary": "",
+      "url": "https://www.fool.com/investing/2026/12/18/if-apple-and-nvidia-had-the-same-valuation-this-is-how-much-nvidia-s-stock-would-be-worth/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 100
+    },
+    {
+      "title": "US Equity Indexes Rise This Week as Santa Rally in Big Tech Defies Higher Treasury Yields, Dollar's 21-Month High",
+      "publisher": "MT Newswires",
+      "published_at": "2026-12-18T21:16:21Z",
+      "summary": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-rise-week-211621976.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 113
+    },
+    {
+      "title": "VOO Owns More Than 500 Stocks. Vanguard Sells a 0.05% ETF That Keeps Only About 170 of the Biggest",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-18T20:33:34Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/etf/2026/12/18/voo-owns-more-than-500-stocks-vanguard-sells-a-0-05-etf-that-keeps-only-about-170-of-the-biggest/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 98
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-18T22:03:06Z",
+    "price_start_7d": 338.65,
+    "price_start_date": "2026-12-11",
+    "price_end": 337.76,
+    "price_end_date": "2026-12-18",
+    "price_change_7d_pct": -0.26,
+    "executive_summary": "Apple Inc. saw a minor 7-day price decrease of -0.26%, moving from $338.65 to $337.76. Recent market commentary notes broader tech sector movements amid higher Treasury yields and a strong US dollar.",
+    "verified_facts": [
+      "[T3] Broad US equity indexes rose during the week, with big tech experiencing a Santa rally despite higher Treasury yields and a 21-month high in the US dollar.",
+      "[T3] Financial commentary discussed valuation comparisons between Apple and Nvidia."
+    ],
+    "key_catalysts": [
+      "Continued strength in big tech equities during seasonal market rallies."
+    ],
+    "key_risks": [
+      "Macroeconomic headwinds including higher Treasury yields and a strong US dollar."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 3,
+    "evidence_quality_score": 33.2,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 0,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "Big tech is riding the wave of a massive Santa rally right now and everyone is talking about it! Ignore the tiny seven-day dip—the hype train is moving and we cannot afford to miss out on this momentum."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The minor 0.26% price movement and general macro chatter regarding Treasury yields and dollar strength are short-term noise that do not materially alter Apple's long-term revenue, unit economics, or durable competitive moat. As a fundamentalist, I ignore these transient headlines and default to a HOLD until concrete business substance warrants a change in intrinsic earning power."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Good news and seasonal 'Santa rally' optimism are already fully priced into Apple's lofty valuation, leaving zero margin for error. Persistent macroeconomic headwinds, including surging Treasury yields and a multi-month high US dollar, create major landmines for margin compression and suppressed international demand that naive bulls are completely ignoring."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The crowd is overly fixated on macro noise like Treasury yields and USD strength while ignoring the quiet resilience of the Santa rally in big tech. Apple's minor 0.26% pullback represents a classic overreaction to minor headwinds, creating an asymmetric setup to buy the dip before the broader market recognizes the ongoing seasonal momentum."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Apple is currently trading sideways amid macroeconomic crosscurrents, caught between seasonal tech sector strength and headwinds from higher Treasury yields and a strong US dollar. Without fundamental company-specific catalysts or shifts in the broader capital expenditure cycle in this briefing, a neutral stance is warranted."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Stop overthinking the macro noise and look at the actual momentum; big tech is riding a massive Santa rally right now! If we hesitate while the crowd is piling into the seasonal hype, we are going to miss the entire upside wave."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A minor 0.26% weekly drift amid macro noise about Treasury yields and a strong dollar changes nothing about Apple's multi-year intrinsic earning power. The Retail FOMO crowd chasing a seasonal Santa rally ignores that durable competitive moats and cash flows are built on fundamentals, not short-term holiday hype."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO crowd is dangerously blinded by a fragile Santa rally while ignoring glaring macro landmines like a 21-month high in the US dollar and surging Treasury yields. Apple is fully priced at $337.76 with zero room for error, and any sudden liquidity squeeze will violently burst this valuation bubble."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is split right down the middle with a 2-2-1 vote, proving the crowd has completely lost its conviction amid a minor -0.26% drift. While the Paranoid Bear panics over Treasury yields and Retail FOMO chases seasonal hype, Apple's quiet consolidation near $337.76 offers an ideal contrarian asymmetric entry before the broader market realizes the macro headwinds are already priced in."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "While the Retail FOMO camp chases a seasonal Santa rally and the Paranoid Bear hyperventilates over Treasury yields and a 21-month high in the US dollar, both extremes ignore the broader cross-currents steering the entire tech sector. Apple is currently caught between seasonal equity tailwinds and heavy macro headwinds, completely validating our balanced HOLD stance."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote because the Santa rally momentum and big tech holiday hype are completely real, despite the sky-is-falling macro warnings from the Paranoid Bear and the slow fundamentalist lectures. The crowd is driving this upside wave, and missing out on seasonal momentum is the only real risk here."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 prior vote unchanged because the recent -0.26% weekly drift and high Treasury yields do not materially alter Apple's long-term intrinsic earning power or cash flow fundamentals. The short-term seasonal Santa rally cited by Retail FOMO and the macro panic from the Paranoid Bear both represent noise that fails to justify any structural change to our allocation."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote steady at conviction 8, remaining completely unconvinced by the Retail FOMO crowd's holiday hype. As I argued in the debate, a 21-month high in the US dollar combined with surging Treasury yields creates severe macro landmines that make Apple's valuation completely untenable at $337.76."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I have held my Stage 1 BUY vote, refusing to get dragged into the Paranoid Bear's macro panic or the Macro Analyst's fence-sitting. Apple's negligible -0.26% drift shows the crowd is paralyzed by noise while the stock quietly holds its ground, offering a solid contrarian asymmetry."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, as the macro cross-currents between seasonal equity tailwinds and a 21-month high in the US dollar keep the tech sector strictly range-bound. While other council members chase short-term hype or panic over yields, Apple's fundamental ecosystem position remains perfectly balanced against broader macro conditions."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 5,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 55.0,
+    "mean_prob_up_5d_stage3": 55.0,
+    "mean_position_pct_stage1": 9.0,
+    "mean_position_pct_stage3": 9.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 55.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": false,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=0.26% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=55.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "FAIL Evidence Gate: quality=33/100 (<35) and 0 Tier-1 institutional sources."
+    ]
+  },
+  "forward_eval": null
+}
