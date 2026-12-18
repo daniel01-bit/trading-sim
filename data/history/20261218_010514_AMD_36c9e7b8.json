@@ -1,0 +1,314 @@
+{
+  "schema_version": "2.3",
+  "session_id": "36c9e7b8",
+  "created_at_utc": "2026-12-18T01:05:14Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Nasdaq Futures Ease After Micron Earnings Fail To Impress Following Strong AI Bounce — NVDA, MU, MRNA, GOOG In Focus",
+      "publisher": "Stocktwits",
+      "published_at": "2026-12-18T00:29:22Z",
+      "summary": "",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-futures-ease-after-micron-earnings-fail-to-impress-following-strong-ai-bounce-nvda-mu-mrna-goog-in-focus/cNdd5hjRa26",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 116
+    },
+    {
+      "title": "OpenAI “Owes About $750 Billion” in Computing Contracts, per Kara Swisher. Oracle Holders Are First in Line",
+      "publisher": "TIKR",
+      "published_at": "2026-12-17T23:22:47Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/openai-owes-about-750-billion-in-computing-contracts-per-kara-swisher-oracle-holders-are-first-in-line?ref=yahoofinance&tlnk=yf-261217-p8p63g3m",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 107
+    },
+    {
+      "title": "Opinion: Nvidia Has “the Best Chip in the World” at 9.6x Forward Earnings, per David Katz. Time to Buy?",
+      "publisher": "TIKR",
+      "published_at": "2026-12-17T23:08:06Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/opinion-nvidia-has-the-best-chip-in-the-world-at-9-6x-forward-earnings-per-david-katz-time-to-buy?ref=yahoofinance&tlnk=yf-261217-hwf5m5h2",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 103
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-18T01:03:49Z",
+    "price_start_7d": 437.85,
+    "price_start_date": "2026-12-09",
+    "price_end": 454.45,
+    "price_end_date": "2026-12-16",
+    "price_change_7d_pct": 3.79,
+    "executive_summary": "AMD experienced a 7-day price increase of 3.79% from $437.85 to $454.45. Recent news flow consists entirely of broader market commentary regarding semiconductor peers, AI computing contracts, and competitor valuations, with no direct company-specific announcements for AMD provided.",
+    "verified_facts": [
+      "[T3] Stocktwits noted that Nasdaq futures eased following Micron earnings that failed to impress after a strong AI bounce, placing focus on AI-related tickers."
+    ],
+    "key_catalysts": [],
+    "key_risks": [
+      "Broader sector sentiment fluctuations driven by competitor earnings reports and high-profile AI computing contract cost discussions."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 3,
+    "evidence_quality_score": 33.1,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 0,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "AMD is riding a sweet 3.79% 7-day momentum wave and all eyes are locked onto AI tickers after the recent chatter. We can't miss out on this massive crowd energy while the hype train is moving. Buy in now before the FOMO really kicks in and leaves the skeptics in the dust!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 3.79% price movement is driven entirely by short-term macroeconomic and competitor sentiment rather than any fundamental change in AMD's multi-year earnings power or competitive moat. In the absence of direct company-specific data altering our long-term thesis on cash flows or unit economics, we default to a disciplined HOLD."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news and skyrocketing expectations are already fully priced in following a 3.79% rally to $454.45, yet the evidence briefing reveals zero company-specific catalysts and highlights severe sector vulnerability from cooling semiconductor earnings. Management is riding a fragile AI hype wave while hidden landmines in competitor contract costs and wavering peer guidance threaten imminent multiple compression."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 35,
+      "position_pct": -30,
+      "reasoning": "The herd is mindlessly chasing a 3.79% upside move on zero company-specific fundamental news, driven entirely by speculative spillover from semiconductor peers. With evidence quality sitting at an abysmal 33 and broader sector sentiment vulnerable to lukewarm competitor earnings, this is a classic retail overreaction ripe for a pullback."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "We must zoom out beyond isolated price action and examine the broader macro environment; recent semiconductor peer earnings and fluctuating AI sector sentiment create cross-currents without any company-specific catalysts for AMD. As top-down strategists evaluating supply chain cycles and capital expenditure waves, we see no clear structural tailwind or headhold to justify capital deployment right now."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at that +3.79% pop and stop sleeping on the unstoppable AI momentum driving the whole semis space right now! Anyone voting to hold or sell is just letting fear talk while the rest of us ride this massive wave higher."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO's excitement over a minor 3.79% weekly fluctuation ignores the complete absence of company-specific fundamental catalysts in the briefing. We cannot compound intrinsic earning power on short-term sector sympathy moves alone, which is why a disciplined HOLD remains the only rational stance."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is riding blind sentiment while ignoring that Micron's uninspiring earnings expose severe fragility across the entire AI hardware ecosystem. With zero company-specific catalysts and a pitiful 33 evidence score, this overextended rally is a clear landmine waiting to detonate."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Retail FOMO's blind euphoria completely ignores how easily a single soft competitor report like Micron's can puncture this entire sector's momentum. With zero company-specific catalysts backing this overextended move, this crowded trade is primed for a sharp reversal."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out from the retail noise, the split 1-2-2 tally shows the council is rightly wrestling with sector-wide contagion risks rather than company-specific execution. As Micron's underwhelming report demonstrates, broad AI computing infrastructure sentiment can sour overnight, making it perilous to ride sector sympathy moves without hard fundamental catalysts."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "I am holding my Stage 1 BUY prior because the momentum is clearly positive with a 3.79% weekly gain and the AI crowd flow is too strong to ignore. The skeptics keep whining about lack of company-specific catalysts and Micron's earnings, but price action rules and the bulls are still in control of this wave."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have maintained my Stage 1 HOLD vote, as the council debate confirms there are no new fundamental catalysts or changes to AMD's intrinsic earning power. While sector sentiment fluctuates based on peer reports like Micron, a disciplined long-term view dictates remaining flat in the absence of concrete company-specific substance."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -50,
+      "reasoning": "I held my Stage 1 vote firmly at SELL as the debate completely validated my initial thesis on sector fragility and execution risks exposed by Micron's uninspiring results. With zero company-specific catalysts and overextended sentiment driving this price action, the hidden landmines in this valuation trap are primed to detonate."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction, as the herd completely ignores how uninspiring earnings from peer Micron expose severe ecosystem fragility. With zero company-specific catalysts backing this +3.79% sympathy move, the crowd is walking straight into an overextended trap."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have HELD my Stage 1 vote, remaining flat as macroeconomic contagion risks from semiconductor peers like Micron outweigh the minor +3.79% price drift. Without company-specific catalysts, riding sector-wide sentiment leaves us vulnerable to broader hardware expenditure corrections."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 5,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 48.0,
+    "mean_prob_up_5d_stage3": 46.0,
+    "mean_position_pct_stage1": 0.0,
+    "mean_position_pct_stage3": -2.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 46.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": false,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=3.79% (<5.0%) and verified_facts=1 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=46.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "FAIL Evidence Gate: quality=33/100 (<35) and 0 Tier-1 institutional sources."
+    ]
+  },
+  "forward_eval": null
+}

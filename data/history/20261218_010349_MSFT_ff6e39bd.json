@@ -1,0 +1,350 @@
+{
+  "schema_version": "2.3",
+  "session_id": "ff6e39bd",
+  "created_at_utc": "2026-12-18T01:03:49Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Raydium executive says pairing meme coins with tokenized stocks brought Wall Street to traders without brokerage accounts",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-17T23:17:11Z",
+      "summary": "Ben Ungvari says fee-sharing meme coin pairs helped push tokenized stock wallets from 400,000 to 1.9 million.",
+      "url": "https://www.thestreet.com/crypto/markets/raydium-executive-says-pairing-meme-coins-with-tokenized-stocks-brought-wall-street-to-traders-without-brokerage-accounts",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.683,
+      "allocated_chars": 230
+    },
+    {
+      "title": "FTC, DOJ tighten antitrust oversight on reverse acquihire transactions",
+      "publisher": "Investing.com",
+      "published_at": "2026-12-17T22:53:50Z",
+      "summary": "Investing.com -- The Federal Trade Commission and the U.S. Department of Justice issued a joint policy statement on Thursday requiring companies to submit certain \"reverse acquihire\" deals for mandatory federal antitrust review. The guidance closes…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/ftc-doj-tighten-antitrust-oversight-225350075.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.68,
+      "allocated_chars": 319
+    },
+    {
+      "title": "Growth Stocks? Value Stocks? Why Long-Term Investors Shouldn’t Care.",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-17T22:16:00Z",
+      "summary": "Comparing growth versus value over short periods and trying to game it isn’t an investment strategy so much as a game of whack-a-mole.",
+      "url": "https://www.barrons.com/advisor/articles/growth-stocks-value-stocks-investing-60c61def?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.673,
+      "allocated_chars": 202
+    },
+    {
+      "title": "OpenAI “Owes About $750 Billion” in Computing Contracts, per Kara Swisher. Oracle Holders Are First in Line",
+      "publisher": "TIKR",
+      "published_at": "2026-12-17T23:22:47Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/openai-owes-about-750-billion-in-computing-contracts-per-kara-swisher-oracle-holders-are-first-in-line?ref=yahoofinance&tlnk=yf-261217-p8p63g3m",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 107
+    },
+    {
+      "title": "Cerebras Systems (CBRS) Stock Fair Value Edges Lower As AI Multiple Resets Hit Targets",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-17T23:17:25Z",
+      "summary": "The Fair Value estimate for…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/cerebras-systems-cbrs-stock-fair-231725926.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 114
+    },
+    {
+      "title": "Stock Market Today, Dec. 17: Apple Rises Amid Micron Deal as Tech Stocks Rebound",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-17T23:07:28Z",
+      "summary": "Today, Dec. 17, 2026, Apple edged…",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-apple-rises-amid-micron-deal-as-tech-stocks-rebound/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 114
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-18T01:02:32Z",
+    "price_start_7d": 457.89,
+    "price_start_date": "2026-12-09",
+    "price_end": 422.29,
+    "price_end_date": "2026-12-16",
+    "price_change_7d_pct": -7.77,
+    "executive_summary": "Over the past 7 days, Microsoft Corporation (MSFT) experienced a price decline of 7.77%, moving from $457.89 to $422.29. The general news landscape features broader regulatory changes concerning antitrust oversight on reverse acquihire transactions from the FTC and DOJ, alongside commentary regarding AI computing contracts and market tech sector movements.",
+    "verified_facts": [
+      "[T2] The FTC and the U.S. Department of Justice issued a joint policy statement requiring companies to submit certain \"reverse acquihire\" deals for mandatory federal antitrust review.",
+      "[T3] Commentary and retail reports highlighted potential massive computing contract commitments tied to key industry players like OpenAI."
+    ],
+    "key_catalysts": [
+      "Potential continued industry focus on enterprise AI infrastructure and cloud computing integration."
+    ],
+    "key_risks": [
+      "Increased regulatory scrutiny from federal agencies like the FTC and DOJ regarding corporate transactions and reverse acquihire deals."
+    ],
+    "discarded_noise_count": 4,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 73.4,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "MSFT just plummeted nearly 8 percent over the last seven days and is bleeding momentum fast. Add in scary new antitrust clampdowns from the FTC and DOJ on tech deals plus massive AI spending worries, and the crowd is heading straight for the exits. I am not sticking around to watch this drop further while the bears take over the narrative."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 7.77 percent price drop is driven by short-term regulatory noise regarding reverse acquihire oversight and general tech sector sentiment. These headlines do not materially alter Microsoft's core long-term earning power, cloud cash flows, or durable enterprise moat. We maintain a disciplined HOLD, ignoring the knee-jerk price action as fundamental business substance remains unchanged."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 25,
+      "position_pct": -50,
+      "reasoning": "The recent 7.77% drop is just the beginning as the market starts pricing in severe regulatory crackdowns from the FTC and DOJ targeting reverse acquihire transactions and AI partnerships. Management is spinning massive computing contract commitments as bullish, but hidden landmines of compliance costs, margin pressure, and antitrust scrutiny lurk beneath every headline."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is excessively panicking over a nearly 8% drop driven by broad regulatory headlines and AI contract noise. This sharp selloff represents a classic market overreaction creating an asymmetric buying opportunity for a fundamental powerhouse like Microsoft."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "Microsoft is caught in a broader tech sector correction compounded by fresh regulatory headwinds from the FTC and DOJ targeting reverse acquihire transactions. While the long-term enterprise cloud and AI infrastructure tailwinds remain intact, the immediate macro and regulatory uncertainty justifies holding off on new capital deployments until the ecosystem dust settles."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at that brutal 7.77% plunge and tell me you are not sweating bullets over the FTC and DOJ breathing down our necks! Half the council is already jumping ship, and with regulators cracking down on reverse acquihire deals alongside massive AI infrastructure pressures, this momentum is straight-up toxic. I am bailing out before the panic turns this into a total bloodbath!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Panic selling a seven percent drop caused by regulatory noise ignores Microsoft's multi-year enterprise earning power and cash flow durability. The FTC and DOJ policy statements on reverse acquihire deals do not alter the core cloud and AI unit economics that actually drive intrinsic value."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously naive to dismiss the FTC and DOJ joint policy statement as mere noise when mandatory antitrust reviews threaten the very backbone of AI expansion strategies. With MSFT already plunging 7.77%, ignoring regulatory landmines and massive computing contract commitments with players like OpenAI is a recipe for a catastrophic drawdown."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking right into the trap, with an even split and two sellers bailing out purely over a standard regulatory headline after a 7.77% drop. This exaggerated fear creates a classic contrarian asymmetry where long-term enterprise cloud and AI integration fundamentals easily outweigh transient antitrust noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are right to look past the transient regulatory noise, as the FTC and DOJ policy on reverse acquihire deals does not break Microsoft's structural enterprise tailwinds. However, with the market evenly split and a 7.77% pullback reflecting legitimate sector-wide digestion of massive AI infrastructure commitments, holding our ground until these capital expenditure waves prove their long-term ROI is the only rational macro stance."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote and conviction because the brutal 7.77% downward momentum combined with terrifying FTC and DOJ antitrust crackdowns makes holding this stock completely radioactive. The fundamentalists and contrarians are totally ignoring the immediate panic and regulatory bloodbath hitting the tape right now."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 HOLD vote. The 7.77% pullback is driven by transient regulatory noise regarding reverse acquihire scrutiny and AI infrastructure spending, none of which impairs Microsoft's durable multi-year enterprise earning power or core cloud cash flows."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction-weighted short allocation because the Fundamentalist and Contrarian are dangerously ignoring the cascading risks of mandatory antitrust scrutiny and massive, unproven AI infrastructure commitments. Good news is already priced into management's aggressive AI narrative, leaving MSFT deeply vulnerable to further downside landmines as regulatory friction mounts."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote unchanged at conviction 8, matching my initial prior. The crowd and the fearful sellers are completely overreacting to routine regulatory headlines from the FTC and DOJ after a modest 7.77% pullback, creating an incredible asymmetric buying opportunity that completely ignores Microsoft's underlying cash flow and enterprise AI tailwinds."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 vote, resisting the urge to panic or chase because the 7.77% pullback reflects macro digestion of capital expenditure waves and transient regulatory noise rather than broken structural tailwinds. Maintaining a neutral position until these massive AI infrastructure investments prove their enterprise ROI remains the correct top-down approach."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 20,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 43.4,
+    "mean_prob_up_5d_stage3": 42.4,
+    "mean_position_pct_stage1": -12.0,
+    "mean_position_pct_stage3": -14.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 42.4,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=7.77%, verified_facts=2.",
+      "FAIL Edge Gate: P(Up 5D)=42.4% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=73/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

@@ -1,0 +1,353 @@
+{
+  "schema_version": "2.3",
+  "session_id": "12dfd49d",
+  "created_at_utc": "2026-12-18T01:02:32Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Buffett’s Death Brings Change to Berkshire’s Board. Tim Cook Would Be Good Addition.",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-17T22:57:00Z",
+      "summary": "Some Berkshire board members have seen their role as privilege and relished their ability to interact with Buffett. But they may see their role as more of a job now that Buffett isn’t around.",
+      "url": "https://www.barrons.com/articles/buffett-berkshire-board-cook-8ec87cc3?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.68,
+      "allocated_chars": 275
+    },
+    {
+      "title": "Growth Stocks? Value Stocks? Why Long-Term Investors Shouldn’t Care.",
+      "publisher": "Barrons.com",
+      "published_at": "2026-12-17T22:16:00Z",
+      "summary": "Comparing growth versus value over short periods and trying to game it isn’t an investment strategy so much as a game of whack-a-mole.",
+      "url": "https://www.barrons.com/advisor/articles/growth-stocks-value-stocks-investing-60c61def?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.673,
+      "allocated_chars": 202
+    },
+    {
+      "title": "Apple stock could be in serious trouble in 2027 as these risks loom",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-17T11:57:26Z",
+      "summary": "Apple is not a perfect stock, despite current views to the contrary.",
+      "url": "https://finance.yahoo.com/markets/article/apple-stock-could-be-in-serious-trouble-in-2027-as-these-risks-loom-115726156.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.584,
+      "allocated_chars": 135
+    },
+    {
+      "title": "Micron Technology Q1 Earnings Call Highlights",
+      "publisher": "MarketBeat",
+      "published_at": "2026-12-18T00:12:27Z",
+      "summary": "Micron Technology (NASDAQ:MU) reported record fiscal first-quarter…",
+      "url": "https://www.marketbeat.com/instant-alerts/transcript-micron-technology-q1-earnings-call-highlights-2026-12-17/?utm_source=yahoofinance&utm_medium=yahoofinance",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 112
+    },
+    {
+      "title": "CNBC’s Scott Wapner Says the Nasdaq Just Did Something It Hasn’t Done Since 2008",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-18T00:07:50Z",
+      "summary": "Three straight days of morning rallies…",
+      "url": "https://247wallst.com/investing/2026/12/17/cnbcs-scott-wapner-says-the-nasdaq-just-did-something-it-hasnt-done-since-2008/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 119
+    },
+    {
+      "title": "How Investors Are Reacting To Apple (AAPL) $8.5 Billion Chip Partnership",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-17T23:19:25Z",
+      "summary": "Micron Technology announced an expanded…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/investors-reacting-apple-aapl-8-231925046.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 112
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-18T01:01:08Z",
+    "price_start_7d": 352.27,
+    "price_start_date": "2026-12-09",
+    "price_end": 326.57,
+    "price_end_date": "2026-12-16",
+    "price_change_7d_pct": -7.3,
+    "executive_summary": "Apple Inc. (AAPL) experienced a 7-day price decrease of 7.30%, moving from $352.27 to $326.57. Recent coverage highlights discussions around leadership board dynamics involving Tim Cook and Berkshire Hathaway, an $8.5 billion chip partnership involving Micron Technology, and general macroeconomic or sector-wide commentary regarding potential risks facing the stock in 2027.",
+    "verified_facts": [
+      "[T2] Barrons published commentary suggesting Apple CEO Tim Cook could be a good addition to Berkshire Hathaway's board following leadership changes.",
+      "[T3] Simply Wall St reported investor reactions regarding an $8.5 billion chip partnership tied to Micron Technology involving Apple.",
+      "[T2] Yahoo Finance reported that Apple faces various looming risks that could impact the stock heading into 2027."
+    ],
+    "key_catalysts": [
+      "Potential strategic leadership or board opportunities such as Tim Cook being discussed as a strong addition to Berkshire Hathaway's board.",
+      "Major supply chain and component partnerships, including an $8.5 billion chip collaboration."
+    ],
+    "key_risks": [
+      "Identified looming risks and challenges that could potentially impact Apple's stock performance going into 2027.",
+      "Recent downward price momentum, reflected by a 7-day price decline of 7.30% down to $326.57."
+    ],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 72.3,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -50,
+      "reasoning": "Apple is getting crushed with a steep 7.30% drop over the last seven days, and scary headlines about looming 2027 risks are spreading everywhere. I am not going to stick around while the momentum is completely red and panic selling is taking over the feed. Get me out before this dip turns into a total landslide!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 7.30% price pullback is driven by speculative noise, board speculation, and general 2027 macroeconomic commentary rather than any material deterioration in Apple's underlying revenue, margins, or cash flows. These transient headlines do not alter the company's long-term earning power or competitive moat. Consequently, maintaining a neutral posture is the only disciplined response."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news like strategic board speculation and supply chain headlines are merely surface-level distractions masking severe underlying margin and execution risks heading into 2027. With the stock already plunging 7.30% over the last week down to $326.57, the broader macroeconomic landmines are taking over, proving that all the optimism is already priced in. I am aggressively shorting this narrative trap."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 68,
+      "position_pct": 50,
+      "reasoning": "The herd is panicking over a 7.30% drop and vague macroeconomic noise heading into 2027, completely ignoring fundamental catalysts like the massive $8.5 billion chip partnership and strong institutional alignment. This sharp sell-off is a classic overreaction, presenting an asymmetric entry point for a rebound."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Apple is feeling the weight of broader macroeconomic uncertainties and impending sector-wide headwinds heading into 2027, as reflected in its recent 7.30% pullback. While heavy supply chain investments like the $8.5 billion chip partnership with Micron demonstrate robust structural ecosystem commitments, near-term macro turbulence warrants a neutral stance rather than chasing the downward momentum."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the tally, half the room is sitting on their hands while the stock just took a brutal 7.30% nosedive to $326.57! With scary looming risks for 2027 hanging over us, I am heading for the exits before this momentum drags us down any further."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO is panicking over a routine 7% pullback and vague 2027 macro risks that have zero impact on Apple's actual cash generation or competitive moat. An $8.5 billion chip partnership and boardroom musings do not change fundamental earning power, so I am maintaining my HOLD until the noise clears."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is completely dismissing the brutal 7.30% nosedive as mere noise, ignoring the tangible landmines and looming 2027 headwinds that the market is clearly starting to price in. Good news and partnerships like the Micron deal are already fully baked into the multiple, leaving the stock aggressively exposed to execution risks and further downside."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over a standard 7.30% pullback and rushing to sell into weakness, completely falling for the bearish trap. With Berkshire board chatter and major supply chain partnerships like the Micron deal backing it up, this overreaction to vague 2027 risks presents a prime asymmetric buying opportunity."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are missing the forest for the trees by reducing this 7.30% drawdown to mere noise while ignoring the macro headwinds and looming 2027 sector risks priced into the supply chain. With an $8.5 billion chip partnership highlighting massive capital expenditure waves, we must look at how broader semiconductor cycles and tightening ecosystem conditions will pressure margins before committing fresh capital."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -50,
+      "reasoning": "I am maintaining my Stage 1 SELL vote because the brutal 7.30% price drop and scary 2027 headwinds are dominating the momentum and scaring everyone out. The fundamentalists and contrarians are ignoring the immediate panic bleeding into the order books, and I refuse to stay on board while the chart bleeds."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my original Stage 1 HOLD vote, dismissing the 7-30% price pullback and vague 2027 macro chatter as short-term noise that leaves the company's core earning power intact. Neither the board speculation nor the supply chain updates materially alter Apple's long-term cash flows or durable competitive moat."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly at 9/10 confidence. The Fundamentalist and Contrarian are dangerously blind to the execution risks and looming 2027 headwinds, while management's touted supply chain deals offer zero protection against margin erosion and downward momentum."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 68,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote unchanged, as the panic among other council members over a minor 7.30% drawdown is a classic market overreaction. The fearful crowd is ignoring solid fundamental anchors like the Micron chip partnership and Berkshire board chatter, creating an ideal asymmetric buying opportunity against overblown 2027 macro fears."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have maintained my Stage 1 HOLD vote, refusing to get swept up in either the retail panic or the contrarian buying frenzy. From a macro perspective, the $8.5 billion chip partnership and looming 2027 sector-wide risks highlight a heavy capital expenditure cycle and tighter macroeconomic conditions that warrant patience rather than aggressive capital deployment."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 68,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 68,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 5,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 44.6,
+    "mean_prob_up_5d_stage3": 44.6,
+    "mean_position_pct_stage1": -10.0,
+    "mean_position_pct_stage3": -10.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 44.6,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=7.30%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=44.6% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=72/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

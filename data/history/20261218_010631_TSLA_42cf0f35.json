@@ -1,0 +1,354 @@
+{
+  "schema_version": "2.3",
+  "session_id": "42cf0f35",
+  "created_at_utc": "2026-12-18T01:06:31Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Tesla Cybercab Crashes in Austin Suburb After Taking ‘Evasive Action’",
+      "publisher": "The Wall Street Journal",
+      "published_at": "2026-12-17T19:21:00Z",
+      "summary": "The driverless car, which didn’t have occupants, hit a road barrier in one of the worst crashes it has suffered on public roads to date.",
+      "url": "https://www.wsj.com/business/autos/tesla-cybercab-crashes-in-austin-suburb-after-taking-evasive-action-4d3b0016?siteid=yhoof2&yptr=yahoo",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.923,
+      "allocated_chars": 205
+    },
+    {
+      "title": "Elon Musk says owning a Tesla, or any car, will soon be optional",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-17T22:33:00Z",
+      "summary": "One quiet pay plan twist backs his claim.",
+      "url": "https://www.thestreet.com/investing/stocks/elon-musk-says-owning-a-tesla-or-any-car-will-soon-be-optional",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.675,
+      "allocated_chars": 105
+    },
+    {
+      "title": "Tesla faces Robotaxi setback with crash in Round Rock, Texas",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-17T15:14:19Z",
+      "summary": "Tesla's burgeoning robotaxi network hit a setback in Texas this week.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/tesla-faces-robotaxi-setback-with-crash-in-round-rock-texas-151419262.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.61,
+      "allocated_chars": 129
+    },
+    {
+      "title": "Tesla Stock Is Down 18% in 2026. Europe Could Help in 2027.",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-17T23:20:02Z",
+      "summary": "Tesla's stock has been under pressure, but a vote in Europe…",
+      "url": "https://www.fool.com/investing/2026/12/17/tesla-stock-is-down-18-in-2026-europe-could-help-in-2027/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 119
+    },
+    {
+      "title": "Elon Musk's Tesla Cybercab Undercuts Uber by Nearly 70% During Surge Pricing in Austin, Says YouTuber Dave Lee: 'Can't Wait to See...'",
+      "publisher": "Benzinga",
+      "published_at": "2026-12-17T22:30:08Z",
+      "summary": "",
+      "url": "https://finance.yahoo.com/technology/articles/elon-musks-tesla-cybercab-undercuts-223008308.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.289,
+      "allocated_chars": 134
+    },
+    {
+      "title": "Musk Promises 2027 “Will Be Even Wilder.” Tesla’s Robotaxi Now Has to Show Up in Its Revenue",
+      "publisher": "TIKR",
+      "published_at": "2026-12-17T21:03:11Z",
+      "summary": "Key TakeawaysElon Musk…",
+      "url": "https://www.tikr.com/blog/musk-promises-2027-will-be-even-wilder-teslas-robotaxi-now-has-to-show-up-in-its-revenue?ref=yahoofinance&tlnk=yf-261217-mcfgjvmj",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.284,
+      "allocated_chars": 115
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-18T01:05:15Z",
+    "price_start_7d": 349.02,
+    "price_start_date": "2026-12-09",
+    "price_end": 363.56,
+    "price_end_date": "2026-12-16",
+    "price_change_7d_pct": 4.17,
+    "executive_summary": "Tesla shares moved up 4.17% over the past week, shifting from $349.02 to $363.56 amidst reports of a driverless Cybercab crash in Texas, ongoing discussion about robotaxi economics, and broader projections looking toward 2027 performance.",
+    "verified_facts": [
+      "[T1] A driverless Tesla Cybercab without occupants crashed into a road barrier in an Austin suburb after taking evasive action.",
+      "[T2] Tesla's robotaxi network experienced a setback due to the reported crash in Round Rock, Texas.",
+      "[T3] Commentary and retail reports noted that Cybercab pricing undercuts traditional ride-sharing options during surge periods in Austin.",
+      "[T3] Analyses suggest Tesla's robotaxi initiative faces pressure to demonstrate meaningful revenue contributions."
+    ],
+    "key_catalysts": [
+      "Potential for strong pricing competitiveness against traditional ride-hailing services like Uber during high-demand periods.",
+      "Anticipated expansion or operational focus in European markets and future roadmap milestones for 2027."
+    ],
+    "key_risks": [
+      "Safety incidents and regulatory scrutiny following the driverless Cybercab crash into a road barrier in Texas.",
+      "Pressure on execution and the requirement for autonomous services to convert into tangible revenue."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 75.3,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Tesla is up over 4% in the last week, showing great momentum and major buzz around its Cybercab undercutting traditional ride-sharing prices. Everyone is talking about the robotaxi future, and the hype train is unstoppable heading into 2027. Let's ride this wave before we miss out on the massive gains!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "A single isolated driverless test crash in Texas creates short-term headlines and regulatory noise, but it does not materially alter the long-term cash flows, unit economics, or core automotive manufacturing business. While the robotaxi initiative carries execution and safety risks, the recent price movement lacks fundamental structural backing to justify a decisive allocation shift either way."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news is already baked into the price after the recent +4.17% run, ignoring glaring safety landmines and regulatory threats. The driverless Cybercab crash in Texas exposes severe execution risks and premature technology deployment that will inevitably trigger intense regulatory scrutiny and margin-crushing delays."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 40,
+      "position_pct": -30,
+      "reasoning": "The herd is overly dismissive of the recent driverless Cybercab crash in Texas, choosing to focus blindly on vague 2027 roadmap milestones and minor cost advantages. This safety incident invites inevitable regulatory scrutiny and highlights the immense pressure facing autonomous revenue conversion, setting up the stock for a short-term reality check."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Tesla is caught between powerful long-term structural tailwinds in autonomous ride-sharing and near-term regulatory friction following the Cybercab crash in Texas. While its pricing power undercuts traditional services during surge demand, the macro timeline for autonomous commercialization to translate into tangible top-line revenue faces immediate safety and scrutiny hurdles."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the tally right now—two holds and two sells are completely missing the massive upside momentum as TSLA charges up over four percent this week! Cybercab is totally undercutting traditional ride-sharing prices during surge periods in Austin, and retail hype is building fast toward 2027 catalysts. Stop overthinking a fender-bender and buy this breakout before you get left behind!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO over a four percent weekly bump ignores the fundamental reality that autonomous safety incidents directly threaten regulatory approval and multi-year unit economics. A single driverless crash into a road barrier proves we are still far from concrete, scalable revenue contributions that justify valuation. I maintain a disciplined HOLD while we wait for substantive earnings proof rather than headline-driven hype."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is completely ignoring the catastrophic regulatory landmine sitting right in front of us, evidenced by the recent driverless Cybercab crash into an Austin road barrier. When safety incidents derail autonomous deployment, the market's speculative valuation narrative collapses, which is why I am aggressively shorting this overhyped bounce."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is once again blindly chasing a minor four percent weekly bounce straight into a brick wall, ignoring that an actual driverless Cybercab just crashed into a road barrier in Texas. While the crowd is distracted by cheap surge pricing fantasies, this safety incident guarantees heightened regulatory scrutiny that will instantly deflate the market's overhyped autonomous narrative."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Retail FOMO and the Paranoid Bear are both missing the forest for the trees, as a four percent weekly move is absolute noise against the broader multi-year macro capex cycle for autonomy. While the Austin Cybercab crash and subsequent regulatory scrutiny highlight real execution friction, the structural shift toward autonomous fleet economics remains a macro inevitability rather than an immediate binary outcome. We must remain neutral on a HOLD until these early fleet economics translate into tangible, systemic revenue contributions across broader geographic roadmaps."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "I am holding my Stage 1 BUY vote firm because the skeptics are completely missing the explosive retail momentum and the unbeatable surge pricing power of the Cybercab in Austin. While the bears panic over a minor test incident, the four percent weekly price rally proves that the crowd is ignoring the noise and chasing the massive 2027 autonomy upside."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have maintained my Stage 1 HOLD vote without shifting. The recent four percent weekly bounce driven by retail FOMO and surge-pricing hype is entirely offset by fundamental concerns regarding regulatory scrutiny and safety incidents from the Cybercab crash. Until autonomous deployments translate into concrete, scalable revenue contributions that support multi-year intrinsic earning power, remaining flat is the only rational stance."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction after listening to the retail FOMO ignore the catastrophic regulatory landmines exposed by the driverless Cybercab crash in Austin. Good news and surge pricing fantasies are fully priced in while real-world safety incidents and regulatory backlash threaten to collapse the speculative valuation narrative."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have shifted my vote slightly more aggressive from my Stage 1 prior, increasing my conviction on the short side after listening to the Retail FOMO crowd blindly chase a minor four percent weekly bounce. The herd completely overlooks the severe regulatory landmine and execution friction highlighted by the recent driverless Cybercab crash into a Texas road barrier, creating an asymmetric setup for a pullback as safety scrutiny intensifies."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, resisting the Retail FOMO on one side and the panic of the Paranoid Bear on the other. A four percent weekly move is pure noise against the backdrop of a massive macro capex cycle, and while the Austin Cybercab crash underscores genuine regulatory hurdles, the structural rollout of autonomy remains a slow, multi-year evolution rather than a binary near-term trade."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 40,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.6,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 50.0,
+    "mean_prob_up_5d_stage3": 48.0,
+    "mean_position_pct_stage1": 0.0,
+    "mean_position_pct_stage3": -4.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 48.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=4.17%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=48.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.60 (limit < +1.5).",
+      "PASS Evidence Gate: quality=75/100 (T1=1, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
