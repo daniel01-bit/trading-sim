@@ -109,7 +109,6 @@ def test_scoreboard_ci_brackets_the_point_estimate():
 
 import sqlite3  # noqa: E402
 
-from trading_sim.evaluation.scoring import ROUND_TRIP_COST  # noqa: E402
 
 
 def _s(prob):

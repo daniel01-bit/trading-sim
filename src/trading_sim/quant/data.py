@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import pandas as pd
 import sqlite3
 import yfinance as yf
 from datetime import datetime
+
+logger = logging.getLogger(__name__)
 
 
 
@@ -25,11 +28,12 @@ def fetch_ohlcv(ticker: str, period: str, force_refresh: bool = False) -> dict[s
 
         ohlcv, _ = fetch_ohlcv_cached(ticker, period, force_refresh=force_refresh)
         return ohlcv
-    except Exception:
+    except Exception as cache_exc:
+        logger.warning("price cache failed for %s (%s): %s; downloading directly", ticker, period, cache_exc)
         df = yf.download(ticker, period=period, progress=False, auto_adjust=False)
         df = df.dropna(how="all")
         if df.empty:
-            raise ValueError(f"ไม่พบข้อมูลสำหรับ {ticker} (period={period})")
+            raise ValueError(f"ไม่พบข้อมูลสำหรับ {ticker} (period={period})") from cache_exc
         close = extract_series(df, "Close", ticker).dropna()
         high = extract_series(df, "High", ticker).reindex(close.index).fillna(close)
         low = extract_series(df, "Low", ticker).reindex(close.index).fillna(close)
