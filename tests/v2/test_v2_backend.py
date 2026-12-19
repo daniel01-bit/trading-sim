@@ -12,7 +12,7 @@ from trading_sim.signals import Signal, Source
 from trading_sim.v2 import universe as U
 from trading_sim.v2.aux_store import AuxStore
 from trading_sim.v2.baselines import follow_spy_prob, follow_spy_series
-from trading_sim.v2.combine import CombinerState, Platt, cap_weights, combine_v2, fit_platt, fit_state
+from trading_sim.v2.combine import CombinerState, cap_weights, combine_v2, fit_platt, fit_state
 from trading_sim.v2.earnings import EarningsEvent, earnings_drift_signal, reaction_sessions, signal_for
 from trading_sim.v2.features import MODEL_FEATURES, compute_features, tradable_forward_return
 from trading_sim.v2.news_event import HeadlineEvent, NewsExtraction, prepare_items, run_news_event, score_events

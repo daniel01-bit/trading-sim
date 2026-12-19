@@ -18,13 +18,10 @@ from trading_sim.council.data_fetcher import (
 )
 from trading_sim.council.evaluator import (
     evaluate_all_history_sessions,
-    evaluate_session_forward,
-    rebuild_judge_scoreboard_from_history,
 )
 from trading_sim.council.llm_client import GeminiLLMClient, MissingAPIKeyError
 from trading_sim.council.orchestrator import (
     CouncilOrchestrator,
-    compute_anonymized_tally,
     compute_behavioral_metrics,
     compute_verdict,
     select_peer_winner,
@@ -44,7 +41,7 @@ from trading_sim.council.schemas import (
     ResearcherBriefingOutput,
     VoteTally,
 )
-from trading_sim.council.storage import list_sessions, load_session, save_session
+from trading_sim.council.storage import list_sessions, load_session
 
 TModel = TypeVar("TModel", bound=BaseModel)
 
