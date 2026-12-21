@@ -26,6 +26,23 @@ Add a row **before** a new source starts recording, and never delete a row.
 | `spy_sma200` | 2026-12-13 (review) | Research, backtest only. Hold SPY when close(t-1) > SMA200(t-1), else cash at 0%; same timing and cost as `spy_vol_target`. | backtested 2026-12-13: fails. Sharpe 0.42 vs 0.49 (2000-on), 0.67 vs 0.81 (2017-on), 0.22 vs 0.61 (2022-on); cuts drawdown (-28% vs -55% since 2000) but whipsaws |
 | `quant_5d_hold60` | 2026-12-13 (review) | Research, backtest only. The quant_5d book with the 10-session time stop replaced by 60 sessions; every other plan rule unchanged. Tests whether the 10-session exit is what loses to SPY. Compared with the same random-name control at 60 sessions. | backtested 2026-12-13 (docs/backtests/2026-12-13b-v2-review.md): average hold only rose 6.0 -> 7.4 sessions (stops and targets end most trades first). Book CAGR 5.6% vs 7.1% for random names and 10.4% for SPY at the same exposure: no edge; the exits, not the signal, drive the result |
 
+## v3 core rules (added 2026-12-21, before their first run)
+
+Slow, low-cost allocation rules, recorded forward in `data/core.db`. Rules, benchmarks and verdict
+bars: docs/v3-core-design.md. The owner lifted the source freeze on 2026-12-21. Results are filled in
+after the run; the rules do not change.
+
+| Rule | What it is | Status |
+| --- | --- | --- |
+| `core_vol` | SPY scaled to 15% volatility, T-bills on the rest | pre-registered |
+| `core_trend` | SPY at the share of 3/6/9/12-month trends that are up | pre-registered |
+| `core_gtaa` | 5 asset classes, each held above its 10-month average | pre-registered |
+| `core_dual` | SPY or EFA by 12-month return, bonds when SPY trails T-bills | pre-registered |
+| `sector_mom` | Top 3 of 9 sector ETFs by 12-1 month return, with a buffer | pre-registered |
+| `stock_mom` | Top 10 of the 70 stocks by 12-1 month return, with a buffer | pre-registered |
+| `stock_multi` | As `stock_mom`, ranked on momentum, low vol, 52-week high, 1-month reversal | pre-registered |
+| `core_blend` | Thirds of `core_vol`, `sector_mom`, `core_gtaa`: the main paper portfolio | pre-registered |
+
 ## Backtested only (legacy projects, before this repo)
 
 | Idea | Where | Result |
