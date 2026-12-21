@@ -47,12 +47,14 @@ def main() -> int:
 
     start = f"{datetime.now(timezone.utc).year - 10}-01-01"
 
+    # Late at night Yahoo can list today's SPY row with an empty close; only finished closes count,
+    # otherwise the run aimed at a session it had no price for and crashed (17 Dec 2026).
+    as_of = last_completed_session(collect.fetch_history("SPY", start=start)["close"].dropna().index)
+
     @lru_cache(maxsize=None)
     def history(t: str):
-        return collect.fetch_history(t, start=start)
+        return collect.fetch_history(t, start=start, want=as_of)
 
-    spy = history("SPY")
-    as_of = last_completed_session(spy.index)
     now = datetime.now(timezone.utc)
     current = news_is_current(as_of, now)
     if not current:

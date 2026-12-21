@@ -649,8 +649,8 @@ def plotly_layout(**overrides) -> dict:
         plot_bgcolor=p.SURFACE,
         font=dict(family="Anuphan, IBM Plex Sans Thai, sans-serif", color=p.INK, size=13),
         margin=dict(l=48, r=16, t=40, b=40),
-        xaxis=dict(gridcolor=p.RULE, linecolor=p.RULE, zeroline=False),
-        yaxis=dict(gridcolor=p.RULE, linecolor=p.RULE, zeroline=False),
+        xaxis=dict(gridcolor=p.RULE, linecolor=p.RULE, zeroline=False, automargin=True),
+        yaxis=dict(gridcolor=p.RULE, linecolor=p.RULE, zeroline=False, automargin=True),
         legend=dict(orientation="h", y=1.1, x=0, bgcolor="rgba(0,0,0,0)"),
         height=320,
     )

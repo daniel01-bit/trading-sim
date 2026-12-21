@@ -3,34 +3,21 @@
 from __future__ import annotations
 
 import io
-import logging
-import time
 import zipfile
+from datetime import date
 
 import pandas as pd
 
-log = logging.getLogger(__name__)
 IRX = "^IRX"
 FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
 FRENCH_INDUSTRIES = 12
 
 
-def fetch_closes(tickers, start: str = "1993-01-01", tries: int = 3, wait: float = 5.0) -> pd.DataFrame:
-    """Dividend-adjusted closes, one column per ticker. A ticker that fails every try raises."""
+def fetch_closes(tickers, start: str = "1993-01-01", want: date | None = None) -> pd.DataFrame:
+    """Dividend-adjusted closes, one column per ticker. A ticker that fails every retry raises."""
     from trading_sim.v2.collect import fetch_history
 
-    out = {}
-    for t in tickers:
-        for k in range(tries):
-            try:
-                out[t] = fetch_history(t, start=start)["close"].dropna()
-                break
-            except Exception as exc:
-                log.warning("%s: %s (try %d)", t, exc, k + 1)
-                if k == tries - 1:
-                    raise
-                time.sleep(wait * (k + 1))
-    return pd.DataFrame(out).sort_index()
+    return pd.DataFrame({t: fetch_history(t, start=start, want=want)["close"].dropna() for t in tickers}).sort_index()
 
 
 def parse_french_daily(text: str) -> pd.DataFrame:

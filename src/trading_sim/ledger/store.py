@@ -240,14 +240,18 @@ class Ledger:
     def list_trade_results(self) -> pd.DataFrame:
         """Columns: signal_id, ticker, as_of, source, prob_up, entry_date, entry_px, exit_date,
         exit_px, exit_reason (target|stop|trail|time|flip), ret (after cost), r_multiple, spy_ret,
-        hold_days, mfe, mae (both in ATR), scored_at."""
+        hold_days, mfe, mae (both in ATR), scored_at, selected (bool: the plan was picked for the
+        10-position book; every other row is a simulated plan nobody "bought") and size_pct."""
         df = pd.read_sql_query(
             "SELECT t.signal_id, s.ticker, s.as_of, s.source, s.prob_up, t.entry_date, t.entry_px, t.exit_date,"
-            " t.exit_px, t.exit_reason, t.ret, t.r_multiple, t.spy_ret, t.hold_days, t.mfe, t.mae, t.scored_at"
+            " t.exit_px, t.exit_reason, t.ret, t.r_multiple, t.spy_ret, t.hold_days, t.mfe, t.mae, t.scored_at, s.meta_json"
             " FROM trade_results t JOIN signals s ON s.id = t.signal_id ORDER BY s.as_of, t.signal_id",
             self.conn,
         )
         df["as_of"] = pd.to_datetime(df["as_of"]).dt.date
+        plans = [(json.loads(m).get("plan") or {}) for m in df.pop("meta_json")]
+        df["selected"] = pd.Series([bool(p.get("selected")) for p in plans], index=df.index, dtype=bool)
+        df["size_pct"] = pd.Series([p.get("size_pct") for p in plans], index=df.index, dtype=float)
         return df
 
 

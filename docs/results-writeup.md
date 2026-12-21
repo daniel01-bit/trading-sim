@@ -1,6 +1,6 @@
 # trading-sim: what was tried, what failed, and why
 
-13 December 2026. A short write-up for readers who want the result without the code.
+13 December 2026, updated 21 December with v3. A short write-up for readers who want the result without the code.
 
 ## The question
 
@@ -43,6 +43,21 @@ signals, or (c) both, over 5 trading days to 3 months?
   worst drawdown (-44% vs -55%), at a lower return (6.6% vs 7.9% a year since 2000). After 2022 the
   Sharpe gain is tiny (0.62 vs 0.61). It manages risk; it does not add return.
 
+## v3: does holding for months help? (21 December)
+
+Eight slow rules, fixed before the run, tested at 0.3% per side (`docs/backtests/2026-12-21-v3-core.md`).
+None is proven better than its benchmark, and no ETF rule made more money than SPY.
+
+- **The main portfolio** (`core_blend`) made 7.3% a year vs 10.6% for SPY since December 2006, with the
+  same Sharpe (0.53) and a worst drop of -21% vs -55%. Since 2017 it lags on Sharpe too (0.58 vs 0.70).
+- **Stock momentum** made 28.3% vs 24.2% for the average of the same 70 stocks. It took more risk, the
+  list is today's winners, and 30 of 100 random portfolios had a Sharpe at least as high.
+- **1927-1998 data** without survivorship bias leans the same way for two rules (volatility scaling and
+  sector momentum, raw p 0.042 each), which is a reason to keep recording them, not proof.
+
+For someone who wants the most money, holding SPY was the better choice in this test. The slow rules suit
+someone who would sell in a -55% fall.
+
 ## Why, most likely
 
 1. **Large and liquid US stocks are hard to forecast over days** with public price data. The only
@@ -62,7 +77,8 @@ signals, or (c) both, over 5 trading days to 3 months?
 - A scoring bug was found and fixed on 13 Dec: short signals were compared with long SPY, so a
   falling market was credited twice. Old values are kept for audit.
 - The news sources (council, news_event) have only days of forward data. Their verdict waits for
-  the 3-month review (~8 Mar 2027); no new sources are added until then.
+  the 3-month review (~8 Mar 2027). v3 was added on 21 Dec after the owner lifted the freeze; it
+  records separately and changes no earlier source's rules.
 
 ## What this project demonstrates
 

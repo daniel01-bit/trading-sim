@@ -150,7 +150,7 @@ with tab_scores:
                                                      pal_.SOURCE_COLORS.get(pick, pal_.NAVY), HIT_MIN,
                                                      t(f"{HIT_MIN:.0%} bar", f"เกณฑ์ {HIT_MIN:.0%}"),
                                                      t("coin flip", "โยนเหรียญ")),
-                            width="stretch", key="hit_time_chart")
+                            width="stretch", theme=None, key="hit_time_chart")
             st.caption(t("The shaded band assumes signals are independent, so it is narrower than the range the "
                          "verdict uses. Read it for the trend; the verdict above is the official one.",
                          "แถบจางคิดแบบให้แต่ละสัญญาณเป็นอิสระกัน จึงแคบกว่าช่วงที่ใช้ตัดสินจริง ใช้ดูแนวโน้ม "
@@ -182,7 +182,7 @@ with tab_scores:
             "- **n**: จำนวนสัญญาณที่ปิดผลแล้ว\n- **R**: กำไรขาดทุนของเทรด วัดเป็นเท่าของความเสี่ยงที่วางไว้ "
             "(จากจุดเข้าถึง stop) +2 R = ได้กำไรสองเท่าของที่ยอมเสี่ยง"))
     with st.expander(tr("brier_over_time"), icon=":material/timeline:"):
-        st.plotly_chart(charts.fig_cumulative_brier(out, names, "", baselines=base_out), width="stretch")
+        st.plotly_chart(charts.fig_cumulative_brier(out, names, "", baselines=base_out), width="stretch", theme=None)
 
 
 def pick_source(key: str, frame: pd.DataFrame, prefer: list[str]) -> str | None:
@@ -220,7 +220,7 @@ with tab_eq:
                            f"{s['trade_days']}/{s['days']} " + t("days with a buy", "วันที่มีซื้อ")),
             ])
             st.plotly_chart(charts.fig_equity(curve, names.get(src, src), "SPY", t("Return", "ผลตอบแทน"),
-                                              t("Drawdown from peak", "ร่วงจากจุดสูงสุด")), width="stretch")
+                                              t("Drawdown from peak", "ร่วงจากจุดสูงสุด")), width="stretch", theme=None)
             st.caption(t("Rule: each day buy that source's 'up' signals with the highest probability (at most 5), equal "
                          "weight, at the next open; sell at the close 5 sessions later. Each day gets 1/5 of the money, "
                          "days without a buy stay in cash, 0.1% cost per trade. SPY gets the same days.",
@@ -237,7 +237,7 @@ with tab_cal:
             table = perf.calibration_table(all_out, src)
             color = theme.pal().SOURCE_COLORS.get(src, theme.pal().ACCENT)
             st.plotly_chart(charts.fig_calibration_one(table, names.get(src, src), color, "", tr("predicted"),
-                                                       tr("actual"), tr("perfect")), width="stretch")
+                                                       tr("actual"), tr("perfect")), width="stretch", theme=None)
             st.caption(t("Dots on the dotted line = the probabilities can be taken at face value. Above the line = it "
                          "was too cautious; below = too sure. Bigger dot = more signals; under ~30 per dot it is noise.",
                          "จุดอยู่บนเส้นประ = เชื่อตัวเลขความน่าจะเป็นได้ตรงๆ · เหนือเส้น = ระวังเกินไป · ใต้เส้น = มั่นใจเกินไป "
@@ -264,7 +264,7 @@ with tab_tr:
                 theme.stat(t("Average hold", "ถือเฉลี่ย"), f"{tr_['hold_days'].mean():.1f} " + t("days", "วัน")),
             ])
             st.plotly_chart(charts.fig_r_multiples(tr_, t("Result per trade (R)", "ผลต่อเทรด (R)")),
-                            width="stretch")
+                            width="stretch", theme=None)
             reason = {"target": t("target", "แตะเป้า"), "stop": "stop", "time": t("time", "ครบเวลา"),
                       "flip": t("signal flip", "สัญญาณกลับ"), "trail": "trailing stop"}
             show = tr_.sort_values("exit_date", ascending=False).head(50)

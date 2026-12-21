@@ -32,6 +32,7 @@ STRINGS: dict[str, tuple[str, str]] = {
     "nav_setup": ("API keys & brokers", "คู่มือ API key"),
     "last_data": ("Latest data", "ข้อมูลล่าสุด"),
     "data_to": ("Data to", "ข้อมูลถึง"),
+    "nav_core": ("Core portfolio", "พอร์ตหลัก"),
     "nav_portfolio": ("Paper portfolio", "พอร์ตจำลอง"),
     "sample_short": ("Sample data", "ข้อมูลตัวอย่าง"),
     "fresh_ok": ("Up to date with the last daily run", "ตรงกับรอบรันล่าสุดแล้ว"),

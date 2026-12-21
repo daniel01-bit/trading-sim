@@ -27,7 +27,7 @@ CANDIDATES = ["reversal", "news_split", "earnings_drift", "news_event"]  # resea
 V2_SOURCES = ["quant_5d", "combined_v2"]
 EXTRA_BASELINES = ["follow_spy"]  # shown next to the baselines; the pre-registered verdict still uses BASELINES
 TRADE_COLUMNS = ["signal_id", "ticker", "as_of", "source", "entry_date", "entry_px", "exit_date", "exit_px",
-                 "exit_reason", "r_multiple", "ret", "spy_ret", "hold_days", "mfe", "mae"]
+                 "exit_reason", "r_multiple", "ret", "spy_ret", "hold_days", "mfe", "mae", "selected", "size_pct"]
 
 
 @dataclass

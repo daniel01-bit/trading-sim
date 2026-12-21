@@ -115,4 +115,4 @@ if not out.empty:
     with st.container(key="sheet_equity"):
         with st.expander(tr("equity_title"), icon=":material/show_chart:"):
             st.caption(tr("equity"))
-            st.plotly_chart(charts.fig_cumulative_excess(out, source_names(), ""), width="stretch")
+            st.plotly_chart(charts.fig_cumulative_excess(out, source_names(), ""), width="stretch", theme=None)
