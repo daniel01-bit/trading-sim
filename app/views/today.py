@@ -10,7 +10,7 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
-from app import actions, picker, plan, prices, runs, status, theme
+from app import actions, decide, picker, plan, prices, runs, status, theme
 from app import council_run as cr
 from app.i18n import lang, tr
 from app.views.common import ctx, fmt_date, price_chart
@@ -190,10 +190,15 @@ with st.container(key="hero_today"):
                 f'<span class="sx">{theme.esc(status.note(src))}</span></div>', unsafe_allow_html=True)
     vocab = actions.VOCAB[actions.vocab_of(src)]
     probs = dict(zip(day["ticker"], day["prob_up"]))
-    cols = []
+    cols, counts = [], {}
     for code in vocab:
         tks = sorted([tk for tk, cd in code_of.items() if cd == code], key=lambda x: -abs(probs.get(x, 0.5) - 0.5))
+        counts[code] = tks
         cols.append((actions.kind(code), actions.label(code), actions.meaning(code), tks))
+    # one sentence first: what the board asks you to do today
+    st.markdown('<div class="todo"><span class="tl">' + theme.esc(t("Today", "วันนี้")) + "</span>"
+                + theme.esc(decide.today_line(actions.vocab_of(src), counts, stat.get(src) == "proven"))
+                + "</div>", unsafe_allow_html=True)
     st.markdown(theme.board(cols, arrows=[actions.arrow(cd) for cd in vocab]), unsafe_allow_html=True)
     if stat.get(src) != "proven":
         st.markdown('<div class="hero-note">' + theme.esc(t(
@@ -253,6 +258,40 @@ if not plans.empty and src == "quant_5d":
         else:
             st.caption(t("No buy today: nothing meets the entry rules.", "วันนี้ไม่มีตัวที่เข้าเงื่อนไขซื้อ"))
         st.caption(tr("plans_hint"))
+
+def decision_box(tk: str, p_: dict) -> None:
+    """Before-you-buy checklist and what a chosen amount would make or lose, for one plan."""
+    agree = others = 0
+    for s_ in have:
+        if s_ == plan.PLAN_SOURCE:
+            continue
+        rr = day_all[(day_all["source"] == s_) & (day_all["ticker"] == tk)]
+        if rr.empty:
+            continue
+        others += 1
+        agree += int(float(rr.iloc[0]["prob_up"]) > 0.5)
+    checks = decide.checklist(p_, stat.get(plan.PLAN_SOURCE) == "proven", agree, others)
+    passed = sum(1 for ok, _ in checks if ok)
+    total = sum(1 for ok, _ in checks if ok is not None)
+    items = "".join(f'<li class="{"ok" if ok else ("na" if ok is None else "no")}">'
+                    f'<span class="ck">{"✓" if ok else ("–" if ok is None else "✗")}</span>{theme.esc(txt)}</li>'
+                    for ok, txt in checks)
+    st.markdown(f'<div class="decide"><div class="dh"><span>{theme.esc(t("Before you buy", "ก่อนตัดสินใจซื้อ"))}</span>'
+                f'<span class="dn">{passed}/{total}</span></div><ul class="checklist">{items}</ul></div>',
+                unsafe_allow_html=True)
+    amt = st.number_input(t("If I put in (baht)", "ถ้าลงเงิน (บาท)"), min_value=1000, max_value=10_000_000,
+                          value=int(ss.get("dec_amt", 10_000)), step=1000, key=f"dec_amt_{tk}")
+    ss["dec_amt"] = amt
+    m = decide.money(p_, float(amt))
+    st.markdown('<div class="stats money">' + "".join([
+        theme.stat(t("At the stop", "ถ้าโดน stop"), f"{m['stop']:+,.0f}", t("most the plan risks", "เสียมากสุดตามแผน"),
+                   "down"),
+        theme.stat(t("At P50", "ถึงเป้า P50"), f"{m['p50']:+,.0f}", t("half of past buys", "ครึ่งหนึ่งในอดีตถึง"), "up"),
+        theme.stat(t("At P75", "ถึงเป้า P75"), f"{m['p75']:+,.0f}", t("a quarter of them", "หนึ่งในสี่ถึง"), "up"),
+    ]) + "</div>", unsafe_allow_html=True)
+    st.caption(t("In baht, before costs and slippage. A paper-trading aid, not advice.",
+                 "หน่วยเป็นบาท ยังไม่หักค่าธรรมเนียมและส่วนต่างราคา ใช้ช่วยคิดสำหรับเทรดจำลอง ไม่ใช่คำแนะนำ"))
+
 
 # ---- screener -----------------------------------------------------------------------------------------------
 rows = []
@@ -382,6 +421,8 @@ with st.container(key="sheet_screener"):
                 why_ = p_.get("reasons") or []
                 if why_:
                     st.caption(t("Why: ", "เหตุผล: ") + ", ".join(str(x) for x in why_))
+                if p_.get("action") == "buy":
+                    decision_box(chosen, p_)
             # every source's view of this stock, each with its trust label
             items = []
             for s_ in have:

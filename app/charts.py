@@ -100,7 +100,7 @@ def tradingview_html(ticker: str, ohlc: pd.DataFrame, markers: list[dict], heigh
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"/>
 <style>
 html,body{{margin:0;padding:0;background:transparent;overflow:hidden;
-  font-family:Anuphan,'IBM Plex Sans Thai',sans-serif;}}
+  font-family:'IBM Plex Sans Thai',sans-serif;}}
 .shell{{background:transparent;border:none;padding:0;box-sizing:border-box;}}
 .legend{{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:{p.INK};margin-bottom:6px;}}
 .title{{font-weight:700;letter-spacing:.03em;}}
@@ -119,7 +119,7 @@ html,body{{margin:0;padding:0;background:transparent;overflow:hidden;
   const chart = LightweightCharts.createChart(el, {{
     autoSize: true,
     layout: {{ background: {{ type: 'solid', color: '{p.SURFACE}' }}, textColor: '{p.INK}',
-              fontFamily: "Anuphan, sans-serif" }},
+              fontFamily: "IBM Plex Mono, monospace" }},
     grid: {{ vertLines: {{ color: '{p.GRID}' }}, horzLines: {{ color: '{p.GRID}' }} }},
     rightPriceScale: {{ borderColor: '{p.RULE}' }},
     timeScale: {{ borderColor: '{p.RULE}', timeVisible: {str(intraday).lower()}, secondsVisible: false }},

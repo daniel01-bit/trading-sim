@@ -113,6 +113,9 @@ with st.sidebar:
             sources = st.multiselect(tr("sources"), data.SOURCES, default=data.SOURCES,
                                      format_func={s: tr(s) for s in data.SOURCES}.get) or sources
 
+    with st.expander("คำศัพท์" if st.session_state.get("lang") == "th" else "Words used here", icon=":material/help:"):
+        from app import decide
+        st.markdown(decide.glossary_html(), unsafe_allow_html=True)
     if watch:
         st.caption("⭐ " + tr("watch_active") + " " + ", ".join(watch))
     if frames.mode == "sample":
