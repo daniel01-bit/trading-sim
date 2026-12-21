@@ -46,11 +46,14 @@ with st.container(key="sheet_guide_pages"):
     theme.sheet_head(t("What each page is for", "แต่ละหน้ามีไว้ทำอะไร"))
     pages = [
         (tr("nav_today"), t(
-            "Your stocks and today's lead signal for each, strongest first. The bar chart shows how strongly each "
-            "stock points up (right) or down (left). Below it is the price chart with the signals marked on it; "
-            "choose 15 minutes, 1 hour or 1 day.",
-            "หุ้นที่คุณเลือกกับสัญญาณหลักของวันนี้ เรียงจากมั่นใจมากไปน้อย กราฟแท่งบอกว่าหุ้นแต่ละตัวชี้ขึ้น (ขวา) "
-            "หรือชี้ลง (ซ้าย) แรงแค่ไหน ด้านล่างเป็นกราฟราคาที่มีจุดสัญญาณ เลือกดูได้ 15 นาที 1 ชั่วโมง หรือ 1 วัน",
+            "Start with the one line marked Today: it says what, if anything, the board asks you to do. Below it, "
+            "each stock's signal, trade plan and price. Tap a stock for its chart with entry, targets and stop, a "
+            "before-you-buy checklist, and what an amount you type would make or lose at the stop and targets. "
+            "Words such as R, P50 or edge are explained under Words used here in the sidebar.",
+            "เริ่มจากบรรทัด 'วันนี้' ซึ่งบอกว่าวันนี้ควรทำอะไรหรือไม่ต้องทำอะไร ด้านล่างเป็นสัญญาณ แผนเทรด และราคาของ"
+            "แต่ละหุ้น แตะหุ้นเพื่อดูกราฟพร้อมเส้นราคาเข้า เป้า และ stop เช็กลิสต์ก่อนตัดสินใจซื้อ และตัวคำนวณว่าถ้าลงเงิน"
+            "เท่าที่พิมพ์ จะเสียหรือได้เท่าไรเมื่อโดน stop หรือถึงเป้า คำอย่าง R, P50 หรือ edge มีคำอธิบายในหัวข้อ "
+            "'คำศัพท์' ที่แถบด้านข้าง",
         )),
         (tr("nav_core"), t(
             "Plans that hold for months and trade little. See what each plan holds now, split over your own amount, "

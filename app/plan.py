@@ -134,7 +134,8 @@ def plan_card(ticker: str, prob: float, p: dict) -> str:
             f'<span class="chip {kind}">{theme.esc(act)} {prob:.2f}</span></div>'
             f'{_ladder(p) if buy else ""}<div class="pgrid">{grid}</div>'
             + (f'<div class="flags">{flags}</div>' if flags else "")
-            + (f'<div class="pfoot">{theme.esc(" · ".join(foot))}</div>' if foot else "") + "</div>")
+            + (f'<details class="pfoot"><summary>{theme.esc(" · ".join(foot))}</summary></details>' if foot else "")
+            + "</div>")
 
 
 def plan_cards(cards: list[str]) -> str:

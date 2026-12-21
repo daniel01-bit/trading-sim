@@ -1,6 +1,5 @@
-"""Visual theme: a dark "hero" panel with one big number and a slim bar strip, above
-light rounded "sheets" of rows with thin progress bars. Colors stay with AI Stock Council
-Sim (paper, charcoal-navy ink, forest / ochre / oxblood). Light and dark palettes."""
+"""Visual theme, "trading desk": a hero panel with one big number, above flat hairline "sheets" of rows; figures in
+IBM Plex Mono, text in IBM Plex Sans Thai, one amber focus colour. Light and dark palettes."""
 
 from __future__ import annotations
 
@@ -50,23 +49,23 @@ class Palette:
         return {"up": self.FOREST, "down": self.OXBLOOD, "flat": self.SLATE}
 
 
-# "Jade and lacquer": a cool mineral page, deep slate ink, and the four action colours doing all the talking
-# (jade = buy/up, steel blue = hold, brass = wait, lacquer red = sell/down). No decoration beyond those.
+# "Trading desk": graphite, hairline rules instead of floating cards, tabular mono numbers, one amber focus colour
+# (ACCENT). The action colours do the talking: jade = buy/up, steel blue = hold, amber = wait, coral = sell/down.
 LIGHT = Palette(
-    name="light", PAPER="#E9EDEB", PAPER_ALT="#DFE5E2", SURFACE="#FAFBFA", INK="#13212B",
-    INK_MUTED="#5B6871", RULE="#DCE2DF", NAVY="#2E5A88", FOREST="#0B6E55", OCHRE="#7A5D0A",
-    OXBLOOD="#B3342B", SLATE="#56636C", FOREST_BG="#DDEFE7", OCHRE_BG="#F2EAD2", OXBLOOD_BG="#F6E1DE",
-    SLATE_BG="#E4EAEE", GRID="rgba(19,33,43,0.08)", HEADER_BG="rgba(233,237,235,0.94)",
-    HERO_BG="#13212B", HERO_INK="#EEF3F1", HERO_MUTED="#93A3AD", HERO_BAR="#3B4E5B",
-    HERO_CHIP="rgba(255,255,255,0.08)", ACCENT="#0B6E55", TRACK="#E3E8E5",
+    name="light", PAPER="#F5F6F7", PAPER_ALT="#EDEFF1", SURFACE="#FFFFFF", INK="#11171C",
+    INK_MUTED="#5C6872", RULE="#E1E5E8", NAVY="#2D5B8A", FOREST="#08734F", OCHRE="#8F5D06",
+    OXBLOOD="#B3322A", SLATE="#5C6872", FOREST_BG="#E2F2EA", OCHRE_BG="#F6EBD6", OXBLOOD_BG="#F8E3E0",
+    SLATE_BG="#EDEFF1", GRID="rgba(17,23,28,0.07)", HEADER_BG="rgba(245,246,247,0.94)",
+    HERO_BG="#11161A", HERO_INK="#EEF2F4", HERO_MUTED="#8E9BA4", HERO_BAR="#26313A",
+    HERO_CHIP="rgba(255,255,255,0.06)", ACCENT="#E3A63E", TRACK="#E6E9EC",
 )
 DARK = Palette(
-    name="dark", PAPER="#0E1418", PAPER_ALT="#131B20", SURFACE="#172127", INK="#E4EBE8",
-    INK_MUTED="#8D9CA5", RULE="#24323A", NAVY="#8DB4E2", FOREST="#3FC69A", OCHRE="#D8B456",
-    OXBLOOD="#F0695D", SLATE="#93A3AD", FOREST_BG="#123329", OCHRE_BG="#332B14", OXBLOOD_BG="#3A1C1A",
-    SLATE_BG="#1F2B33", GRID="rgba(228,235,232,0.07)", HEADER_BG="rgba(14,20,24,0.94)",
-    HERO_BG="#1C2930", HERO_INK="#EEF3F1", HERO_MUTED="#8D9CA5", HERO_BAR="#33454F",
-    HERO_CHIP="rgba(255,255,255,0.07)", ACCENT="#3FC69A", TRACK="#24323A",
+    name="dark", PAPER="#0A0D10", PAPER_ALT="#0E1216", SURFACE="#11161A", INK="#DCE3E7",
+    INK_MUTED="#8C99A2", RULE="#1F272D", NAVY="#7FA9D6", FOREST="#34C38F", OCHRE="#E3A63E",
+    OXBLOOD="#F16A5E", SLATE="#8C99A2", FOREST_BG="#11281F", OCHRE_BG="#2A2112", OXBLOOD_BG="#2C1614",
+    SLATE_BG="#182026", GRID="rgba(220,227,231,0.06)", HEADER_BG="rgba(10,13,16,0.94)",
+    HERO_BG="#11161A", HERO_INK="#EEF2F4", HERO_MUTED="#8C99A2", HERO_BAR="#26313A",
+    HERO_CHIP="rgba(255,255,255,0.05)", ACCENT="#E3A63E", TRACK="#1F272D",
 )
 
 ACTION_KIND = {"BUY": "up", "HOLD": "hold", "WAIT": "warn", "SELL": "down"}
@@ -90,18 +89,19 @@ def pal() -> Palette:
     return DARK if is_dark() else LIGHT
 
 
-FONT = "'Anuphan', 'IBM Plex Sans Thai', -apple-system, sans-serif"
+FONT = "'IBM Plex Sans Thai', -apple-system, sans-serif"
+MONO = "'IBM Plex Mono', ui-monospace, monospace"  # numbers and tickers: columns of figures line up
 
 
 def _css(p: Palette) -> str:
     return f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap');
 
 html, body, [class*="css"], .stApp, .stMarkdown, button, input, textarea {{ font-family: {FONT}; }}
 .stApp {{ background-color: {p.PAPER}; color: {p.INK}; }}
 header[data-testid="stHeader"] {{ background-color: {p.HEADER_BG}; }}
-.block-container {{ padding-top: 3.6rem; padding-bottom: 3rem; max-width: 1080px; }}
+.block-container {{ padding-top: 3.6rem; padding-bottom: 3rem; max-width: 1360px; }}
 [data-testid="stToolbar"] [data-testid="stAppDeployButton"], [data-testid="stMainMenu"] {{ display: none; }}
 :focus-visible {{ outline: 2px solid {p.NAVY} !important; outline-offset: 2px; }}
 .stApp {{ font-feature-settings: "tnum" 1; }}
@@ -463,9 +463,75 @@ TOPBAR_CSS = """
 """
 
 
+NUM = (".hero-big, .bcol .bn, .stat .v, .pgrid .v, .tbl td.n, .row-pct, "
+       ".chip, .sheet-aside, .fresh, .prog .pv")
+
+
+def _desk_css(p: Palette) -> str:
+    """The "trading desk" layer: flat hairline panels, mono figures, amber focus rule on the hero."""
+    return f"""
+<style>
+section[data-testid="stSidebar"] {{ background: {p.PAPER_ALT} !important; border-right: 1px solid {p.RULE} !important; }}
+[data-testid="stSidebarNavLink"][aria-current="page"] {{ background: transparent !important; box-shadow: inset 2px 0 0 {p.ACCENT}; }}
+{NUM} {{ font-family: {MONO} !important; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }}
+.hero-big {{ font-weight: 500 !important; font-size: 3.4rem !important; }}
+.bcol .bn {{ font-weight: 500; font-family: {MONO}; }}
+/* panels: flat, hairline, square-ish; the hero is the same surface with an amber rule on top */
+div[class*="st-key-hero"] {{ border-radius: 4px; border: 1px solid {p.RULE if p.name == "dark" else p.HERO_BAR};
+    box-shadow: inset 0 2px 0 {p.ACCENT}; }}
+div[class*="st-key-sheet"] {{ border-radius: 4px; border: 1px solid {p.RULE}; padding: 1rem 1.2rem 0.6rem 1.2rem; margin-top: 0.7rem; }}
+.sheet-head {{ border-bottom: 1px solid {p.RULE}; padding-bottom: 0.5rem; margin-bottom: 0.6rem; }}
+.sheet-title {{ font-size: 1.0rem; font-weight: 600; }}
+.pcards {{ grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 0; border-top: 1px solid {p.RULE};
+    border-left: 1px solid {p.RULE}; }}
+.pcard {{ border-radius: 0; border: none; border-right: 1px solid {p.RULE}; border-bottom: 1px solid {p.RULE};
+    background: transparent; }}
+.pcard.BUY {{ border-top: none; box-shadow: inset 2px 0 0 {p.FOREST}; }}
+.pcard.HOLD {{ border-top: none; box-shadow: inset 2px 0 0 {p.NAVY}; }}
+.pcard.WAIT {{ border-top: none; }}
+.pcard .tk {{ font-family: {MONO}; font-size: 1.1rem; }}
+.pgrid .n {{ white-space: nowrap; }}
+.chip {{ border-radius: 3px; }}
+.bcol {{ border-top-width: 2px; }}
+.bcol .bt span {{ border-radius: 2px; font-family: {MONO}; font-size: 0.78rem; }}
+.stat {{ border-radius: 3px; }}
+.srow {{ min-height: 52px !important; }}
+.srow .nm b, .srow .nm strong {{ font-family: {MONO}; }}
+.row-pct {{ width: auto; min-width: 3.4rem; white-space: nowrap; }}
+.welcome {{ border-radius: 3px; border-left: 2px solid {p.ACCENT}; }}
+details.pfoot {{ font-size: 0.82rem; color: {p.INK_MUTED}; margin-top: 0.5rem; }}
+details.pfoot summary {{ cursor: pointer; list-style: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+details.pfoot summary::-webkit-details-marker {{ display: none; }}
+details.pfoot summary::before {{ content: "▸ "; color: {p.ACCENT}; }}
+details.pfoot[open] summary {{ white-space: normal; }}
+details.pfoot[open] summary::before {{ content: "▾ "; }}
+.todo {{ display: flex; gap: 0.7rem; align-items: baseline; margin: 0.7rem 0 0.1rem 0; padding: 0.55rem 0.8rem;
+    border-left: 2px solid {p.ACCENT}; background: {p.HERO_CHIP}; color: {p.HERO_INK}; font-size: 0.98rem; line-height: 1.5; }}
+.todo .tl {{ font-family: {MONO}; font-size: 0.78rem; color: {p.ACCENT}; white-space: nowrap; }}
+.decide {{ border: 1px solid {p.RULE}; border-radius: 3px; padding: 0.7rem 0.9rem 0.4rem 0.9rem; margin: 0.7rem 0 0.6rem 0; }}
+.decide .dh {{ display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 0.35rem; }}
+.decide .dn {{ font-family: {MONO}; color: {p.ACCENT}; }}
+.checklist {{ list-style: none; padding: 0 !important; margin: 0 !important; }}
+.checklist li {{ margin: 0 !important; }}
+.checklist li {{ display: flex; gap: 0.55rem; padding: 0.28rem 0; font-size: 0.92rem; border-top: 1px solid {p.RULE}; }}
+.checklist .ck {{ width: 1.1rem; font-weight: 600; text-align: center; }}
+.checklist li.ok .ck {{ color: {p.FOREST}; }} .checklist li.no .ck {{ color: {p.OXBLOOD}; }}
+.checklist li.na {{ color: {p.INK_MUTED}; }}
+
+.stats.money {{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }}
+.stats.money .stat {{ padding: 0.5rem 0.6rem; }}
+.stats.money .v {{ font-size: 1.15rem; }}
+.pgrid .k {{ white-space: nowrap; }}
+dl.gloss {{ margin: 0; font-size: 0.86rem; }}
+dl.gloss dt {{ font-weight: 600; margin-top: 0.55rem; }}
+dl.gloss dd {{ margin: 0.1rem 0 0 0; color: {p.INK_MUTED}; line-height: 1.45; }}
+</style>
+"""
+
+
 def inject() -> None:
     p = pal()
-    css = _css(p) + TOPBAR_CSS
+    css = _css(p) + _desk_css(p) + TOPBAR_CSS
     if is_dark() != base_is_dark():
         css += _base_override(p)
     st.markdown(css, unsafe_allow_html=True)
@@ -647,7 +713,7 @@ def plotly_layout(**overrides) -> dict:
     layout = dict(
         paper_bgcolor=p.SURFACE,
         plot_bgcolor=p.SURFACE,
-        font=dict(family="Anuphan, IBM Plex Sans Thai, sans-serif", color=p.INK, size=13),
+        font=dict(family="IBM Plex Sans Thai, sans-serif", color=p.INK, size=13),
         margin=dict(l=48, r=16, t=40, b=40),
         xaxis=dict(gridcolor=p.RULE, linecolor=p.RULE, zeroline=False, automargin=True),
         yaxis=dict(gridcolor=p.RULE, linecolor=p.RULE, zeroline=False, automargin=True),

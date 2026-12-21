@@ -1,19 +1,19 @@
 # Light and dark themes; the app follows the viewer's system setting until the Dark toggle is used.
-# Palette "jade and lacquer" (app/theme.py).
+# Palette "trading desk" (app/theme.py).
 [theme]
 font = "sans serif"
 
 [theme.light]
-primaryColor = "#2E5A88"
-backgroundColor = "#E9EDEB"
-secondaryBackgroundColor = "#DFE5E2"
-textColor = "#13212B"
+primaryColor = "#2D5B8A"
+backgroundColor = "#F5F6F7"
+secondaryBackgroundColor = "#EDEFF1"
+textColor = "#11171C"
 
 [theme.dark]
-primaryColor = "#8DB4E2"
-backgroundColor = "#0E1418"
-secondaryBackgroundColor = "#131B20"
-textColor = "#E4EBE8"
+primaryColor = "#7FA9D6"
+backgroundColor = "#0A0D10"
+secondaryBackgroundColor = "#0E1216"
+textColor = "#DCE3E7"
 
 [client]
 toolbarMode = "minimal"
