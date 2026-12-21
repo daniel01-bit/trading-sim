@@ -8,7 +8,7 @@ trading-sim merges two earlier experiments into one project with one question:
 
 > Do news signals (an LLM investor council), price signals (rule-based quant strategies), or the two combined, forecast 5-day returns better than holding SPY?
 
-**Short answer today (13 Dec 2026): no edge found so far.** A 10-year walk-forward backtest of the v2 price sources (70 stocks, 2017-2026, rules fixed before the run) found no source that beats simple baselines after costs. The news sources cannot be backtested and have only 1-2 weeks of forward data. Full results: [docs/results-writeup.md](docs/results-writeup.md).
+**Short answer today (21 Dec 2026): no edge proven so far. Holding SPY made more money than every ETF plan tested here.** Eight slower, low-cost rules (v3, 1993-2026) mostly had smaller worst losses, but none proved better than its benchmark after costs ([report](docs/backtests/2026-12-21-v3-core.md)). A 10-year walk-forward backtest of the v2 price sources (70 stocks, 2017-2026, rules fixed before the run) found no source that beats simple baselines after costs. The news sources cannot be backtested and have only 1-2 weeks of forward data. Full results: [docs/results-writeup.md](docs/results-writeup.md).
 
 ---
 
@@ -16,15 +16,25 @@ trading-sim merges two earlier experiments into one project with one question:
 
 | Area | Status |
 | :--- | :--- |
-| Stage | Collecting forward data until the 3-month review (~8 Mar 2027). Source count frozen until then |
+| Stage | Collecting forward data until the 3-month review (~8 Mar 2027). The original and v2 sources keep their rules; the owner lifted the source freeze on 21 Dec, and v3 records separately in `data/core.db` |
 | Forward data (to 11 Dec) | 11 trading days, 1,604 signals on `collected-data`: quant 330, random 330, always_up 330, reversal 300, news_split 240, council 37, combined 37. The v2 sources (below) start recording from the 14 Dec run |
 | Scored | 804 signals from 6 dates (27 Nov - 4 Dec). Far too few for any verdict: the intervals are wide and 30 stocks on one day are close to one bet |
 | v2 backtest verdict | **No edge** for `quant_5d`, `earnings_drift`, `follow_spy`. `reversal` has a real cross-sectional signal (rank IC +0.016, passes Holm over 32 tests) but is **not** profitable long-only after a realistic 0.3% per side cost (-0.51% per 5 days vs the universe). The 10-stock trade book made 3.6% a year vs 10.2% for SPY at the same exposure, in the middle of 20 random-name controls (1.6% to 8.6%). Reports: [first run](docs/backtests/2026-12-13-v2-walk-forward.md), [review rerun](docs/backtests/2026-12-13b-v2-review.md), [20-seed control, hashed data](docs/backtests/2026-12-13c-v2-20-seed-control.md) |
-| Only rule that met its bar | `spy_vol_target` (hold SPY, scale to 15% vol): higher Sharpe than SPY in all three periods, but only just after 2022, and lower CAGR. A risk-control result, not a return edge. `spy_sma200` failed |
+| v3 backtest verdict | **0 of 8 rules proven** (Holm over 40 tests). The main portfolio `core_blend` made 7.3% a year vs 10.6% for SPY since Dec 2006, same Sharpe (0.53), worst drop -21% vs -55%. `stock_mom` made 28.3% vs 24.2% for its 70-stock average, but with more risk, on a list of today's winners, and 30 of 100 random portfolios did as well on Sharpe. [Report](docs/backtests/2026-12-21-v3-core.md) |
+| Only v2-era rule that met its bar | `spy_vol_target` (hold SPY, scale to 15% vol): higher Sharpe than SPY in all three periods, but only just after 2022, and lower CAGR. A risk-control result, not a return edge. `spy_sma200` failed |
 | Bug fixed 13 Dec | Excess return for DOWN signals was measured against long SPY, double-counting a falling market (quant DOWN +5.8% -> +1.7%). Now vs short SPY; old values kept in `excess_return_v1`. See [docs/strategies-tried.md](docs/strategies-tried.md) |
-| Tests | ~107 `pytest` tests (CI: Ubuntu 3.11/3.12, Windows 3.12). LLM calls are mocked |
+| Tests | ~228 `pytest` tests (CI: Ubuntu 3.11/3.12, Windows 3.12). LLM calls are mocked |
 | Authorship | Code written primarily by AI coding assistants (Claude, with later bugfixes/audits by Antigravity). The author set the goals, the success criteria, the design direction, and reviewed the work |
 | Live demo | Streamlit Community Cloud (badge above). Viewing needs no API key |
+
+### v3 core (21 Dec 2026)
+
+The v2 trades were held for days, and cost ate most of any gain. v3 asks whether holding for months does better. Eight rules, fixed in [docs/v3-core-design.md](docs/v3-core-design.md) before the first run:
+
+- Four ETF timing rules (volatility scaling, trend, 5 asset classes, SPY or international), one sector momentum rule, two stock rules on the 70 names, and `core_blend`, the main paper portfolio (a third each of volatility scaling, sector momentum and 5 asset classes).
+- 0.3% cost per side, T-bill interest on cash, trades one session after the decision.
+- What the ETF rules are good for so far: smaller losses in bad markets, not more money.
+- The daily run records each rule's holdings in `data/core.db` before the outcome is known, and never overwrites a recorded day.
 
 ### v2 (13 Dec 2026)
 
@@ -94,13 +104,15 @@ A source that misses these is reported as "no edge found".
 
 ## Dashboard
 
-Nine pages. **Today**: one signal source at a time with a trust label (Proven / No edge found / Too early / On trial), the new version's trade plans, and a screener of every stock (signal, chance, target, stop, price, day %, one-month line, sector), with a side panel that draws entry, targets and stop on the chart. Star up to 5 **My stocks** (kept in the page link) and every page follows them; starred stocks alert when they reach target or stop. **Council** (run the AI council in the background on up to 5 stocks), **Quant** (how much of each stock the trend strategy holds), **Results** (one plain sentence per source, then scores with 95% ranges judged against the pre-registered rules, right-call rate over time, paper equity vs SPY, calibration and the trade journal), **Paper portfolio** (the new version's 10-stock paper book vs SPY), **History**, **Strategies on trial**, **How to use** and **API keys**. Data freshness, dark mode and language sit at the top right. Thai / English, light / dark.
+Ten pages. **Today**: one signal source at a time with a trust label (Proven / No edge found / Too early / On trial), the new version's trade plans, and a screener of every stock (signal, chance, target, stop, price, day %, one-month line, sector), with a side panel that draws entry, targets and stop on the chart. Star up to 5 **My stocks** (kept in the page link) and every page follows them; starred stocks alert when they reach target or stop. **Core portfolio** (what each v3 rule holds now, split over an amount you type, and its full test result against SPY), **Council** (run the AI council in the background on up to 5 stocks), **Quant** (how much of each stock the trend strategy holds), **Results** (one plain sentence per source, then scores with 95% ranges judged against the pre-registered rules, right-call rate over time, paper equity vs SPY, calibration and the trade journal), **Paper portfolio** (the new version's 10-stock paper book vs SPY), **History**, **Strategies on trial**, **How to use** and **API keys**. Data freshness, dark mode and language sit at the top right. Thai / English, light / dark.
 
 | Today | Results | Paper portfolio (dark, sample) |
 |---|---|---|
 | ![Today](docs/screenshots/dashboard_today.png) | ![Results](docs/screenshots/dashboard_results.png) | ![Paper portfolio](docs/screenshots/dashboard_portfolio_dark.png) |
 
-The screenshots use the built-in sample data, which is random by design, so the numbers in them mean nothing.
+![Core portfolio](docs/screenshots/dashboard_core_dark.png)
+
+The core portfolio picture shows real backtest numbers. The other three use the built-in sample data, which is random by design, so the numbers in them mean nothing.
 
 **Open it:**
 - **Online:** the Streamlit badge at the top.
@@ -132,9 +144,11 @@ src/trading_sim/
   quant/        price signal: indicators, 4 strategies, walk-forward, universe scan
   strategies/   candidate strategies (reversal, news_split)
   v2/           v2 sources, trade planner, triple-barrier scoring, backtest (docs/v2-design.md)
+  core/         v3 slow rules, engine, forward record (docs/v3-core-design.md)
   broker/       local paper broker + circuit breaker
   daily.py      the daily run (signals -> ledger -> scoring)
-scripts/daily_run.py, daily_v2.py, backtest_v2.py
+scripts/daily_run.py, daily_v2.py, daily_core.py, backtest_v2.py, backtest_core.py
+scripts/check_store.py   stops the daily push if any history table lost rows
 app/            Streamlit dashboard
 ```
 

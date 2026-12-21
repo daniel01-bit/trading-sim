@@ -200,7 +200,8 @@ def build_sample_v2(prices: dict[str, pd.DataFrame], signal_days: int = 30, seed
                                "exit_date": dates[k].date(), "exit_px": x["exit_px"], "exit_reason": x["reason"],
                                "r_multiple": (x["exit_px"] - x["entry_px"]) / x["risk"] if x["risk"] > 0 else 0.0,
                                "ret": x["exit_px"] / x["entry_px"] - 1, "spy_ret": spy_ret,
-                               "hold_days": k - d_i, "mfe": x["mfe"], "mae": x["mae"]})
+                               "hold_days": k - d_i, "mfe": x["mfe"], "mae": x["mae"],
+                               "selected": bool(plan.get("selected", True)), "size_pct": plan.get("size_pct")})
     out = pd.DataFrame(outs)
     if not out.empty:  # same dtypes as Ledger.list_outcomes
         out = out.astype({"up": int, "beat_spy": int, "hit": float, "hit_vs_spy": float})

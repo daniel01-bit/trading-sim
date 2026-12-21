@@ -1,0 +1,38 @@
+# Backtest of the v3 core rules (docs/v3-core-design.md). Results and the exact data go to the
+# `backtest-results` branch under core/<UTC timestamp>/.
+name: backtest-core
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-ua4qhq]
+    paths: [".github/workflows/backtest-core.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: backtest-core
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: repo
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e ./repo
+      - run: python repo/scripts/backtest_core.py --out out
+      - name: Save to backtest-results
+        if: always()
+        working-directory: repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          stamp=$(date -u +%Y%m%dT%H%MZ)
+          git fetch --depth 1 origin backtest-results
+          git worktree add ../res FETCH_HEAD && git -C ../res checkout -B backtest-results
+          mkdir -p ../res/core/$stamp
+          cp -r ../out/. ../res/core/$stamp/
+          echo "${{ github.sha }}" > ../res/core/$stamp/commit.txt
+          cd ../res && git add -A && git commit -m "core backtest $stamp (${GITHUB_SHA::7})" && git push origin backtest-results

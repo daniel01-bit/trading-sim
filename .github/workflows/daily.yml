@@ -1,7 +1,7 @@
 # Daily run: council (news) on TICKERS, quant (price) and the random / always-up baselines on the
 # 30-stock universe (QUANT_TICKERS empty = default), and combined signals go into the ledger, and every
 # signal whose 5-day horizon has passed is scored against SPY. All data lives on the
-# `collected-data` branch: data/ledger.db, data/council/history/, data/quant/price_cache.db.
+# `collected-data` branch: data/ledger.db, data/aux.db, data/core.db, data/council/history/, data/quant/price_cache.db.
 name: daily
 on:
   schedule:
@@ -69,10 +69,18 @@ jobs:
         env:
           NEWS_EVENT_MAX_CALLS: "30"
         run: python repo/scripts/daily_v2.py ${{ inputs.no_council && '--no-llm' || '' }}
+      # v3 core rules (docs/v3-core-design.md): own step, own database (data/core.db).
+      - name: v3 core daily run
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python repo/scripts/daily_core.py
       - name: Save to collected-data
         if: always()
         working-directory: store
         run: |
+          # never commit a database that lost rows compared with the last commit
+          python ../repo/scripts/check_store.py .
           git add -A
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "daily: $(date -u +%F)"

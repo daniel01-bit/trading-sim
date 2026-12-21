@@ -52,6 +52,13 @@ with st.container(key="sheet_guide_pages"):
             "หุ้นที่คุณเลือกกับสัญญาณหลักของวันนี้ เรียงจากมั่นใจมากไปน้อย กราฟแท่งบอกว่าหุ้นแต่ละตัวชี้ขึ้น (ขวา) "
             "หรือชี้ลง (ซ้าย) แรงแค่ไหน ด้านล่างเป็นกราฟราคาที่มีจุดสัญญาณ เลือกดูได้ 15 นาที 1 ชั่วโมง หรือ 1 วัน",
         )),
+        (tr("nav_core"), t(
+            "Plans that hold for months and trade little. See what each plan holds now, split over your own amount, "
+            "and how it did in the test. No ETF plan has made more than SPY so far; they mainly lose less in "
+            "bad markets.",
+            "แผนที่ถือเป็นเดือนและซื้อขายน้อย ดูได้ว่าแต่ละแผนถืออะไรอยู่ แบ่งตามจำนวนเงินของคุณ และผลทดสอบย้อนหลัง "
+            "ตอนนี้ยังไม่มีแผน ETF ไหนได้เงินมากกว่า SPY จุดเด่นคือขาดทุนน้อยลงตอนตลาดแย่",
+        )),
         (tr("nav_council"), t(
             "Run the AI council on up to 5 stocks with your key, then see what to do and why: each persona's vote, "
             "the headlines it read and a summary. Below that are the official daily council results that are scored.",

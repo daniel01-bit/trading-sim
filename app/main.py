@@ -63,6 +63,7 @@ if watch:
 pages = {
     tr("sec_signals"): [
         st.Page("views/today.py", title=tr("nav_today"), icon=":material/today:", default=True),
+        st.Page("views/core.py", title=tr("nav_core"), icon=":material/savings:", url_path="core"),
         st.Page("views/council.py", title=tr("nav_council"), icon=":material/forum:"),
         st.Page("views/quant.py", title=tr("nav_quant"), icon=":material/monitoring:"),
     ],
@@ -79,7 +80,7 @@ pages = {
     ],
 }
 nav = st.navigation(pages)
-uses_filters = nav.url_path not in ("setup", "history", "guide")
+uses_filters = nav.url_path not in ("setup", "history", "guide", "core")
 
 sig = frames.signals
 start = end = None

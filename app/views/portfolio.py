@@ -42,13 +42,26 @@ def open_positions(signals: pd.DataFrame, trades: pd.DataFrame) -> pd.DataFrame:
     return s.drop_duplicates("ticker")  # one position per stock: a newer plan replaces an older one
 
 
+def book_trades(trades: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(trades of plans picked for the 10-position book, trades of all other plans). Every buy plan gets a
+    simulated result, but only picked ones used the account's money. Until 21 Dec 2026 this page added up all of
+    them at 10% each, which showed far more profit than ten positions can make."""
+    if trades.empty:
+        return trades, trades
+    q = trades[trades["source"] == plan.PLAN_SOURCE]
+    picked = q["selected"].astype(bool) if "selected" in q else pd.Series(True, index=q.index)
+    size = pd.to_numeric(q["size_pct"], errors="coerce") if "size_pct" in q else pd.Series(np.nan, index=q.index)
+    q = q.assign(weight=size.fillna(0.10))
+    return q[picked], q[~picked]
+
+
 c = ctx()
 frames = c["frames"]
 signals = c.get("all_signals", c["signals"])
 trades = c.get("trades")
 trades = trades if trades is not None else pd.DataFrame()
 book = open_positions(signals, trades)
-closed = trades[trades["source"] == plan.PLAN_SOURCE] if not trades.empty else trades
+closed, unpicked = book_trades(trades)
 stat = status.statuses(frames.outcomes)
 
 # ---- hero: how many positions are open and how the closed ones did against SPY ----------------------------------
@@ -56,9 +69,8 @@ with st.container(key="hero_book"):
     theme.hero_top(t("Paper portfolio (new version)", "พอร์ตจำลอง (เวอร์ชันใหม่)"),
                    status.badge_html(plan.PLAN_SOURCE, stat.get(plan.PLAN_SOURCE)))
     if not closed.empty:
-        size = 0.10
-        pnl = float((closed["ret"] * size).sum())
-        spy = float((closed["spy_ret"] * size).sum())
+        pnl = float((closed["ret"] * closed["weight"]).sum())
+        spy = float((closed["spy_ret"] * closed["weight"]).sum())
         diff = pnl - spy
         arrow = "↑" if diff >= 0 else "↓"
         theme.hero_number(t("ahead of SPY with the same money", "ชนะ SPY ด้วยเงินเท่ากัน") if diff >= 0
@@ -72,9 +84,9 @@ with st.container(key="hero_book"):
         theme.hero_number(t("positions open, none closed yet", "ตำแหน่งที่ถืออยู่ ยังไม่มีเทรดปิด"),
                           f"{len(book)}/10", "", align="left")
     st.markdown('<div class="hero-note">' + theme.esc(t(
-        "Each position is 10% of a paper account, at most 30% in one sector. Fills at the next open, costs 0.1% "
+        "Each position is at most 10% of a paper account, at most 30% in one sector. Fills at the next open, costs 0.1% "
         "per side. Paper only: the backtest found no edge for this source yet.",
-        "แต่ละตำแหน่งใช้เงิน 10% ของพอร์ตจำลอง ไม่เกิน 30% ต่อกลุ่มธุรกิจ เข้าที่ราคาเปิดวันถัดไป หักค่าธรรมเนียม 0.1% "
+        "แต่ละตำแหน่งใช้เงินไม่เกิน 10% ของพอร์ตจำลอง ไม่เกิน 30% ต่อกลุ่มธุรกิจ เข้าที่ราคาเปิดวันถัดไป หักค่าธรรมเนียม 0.1% "
         "ต่อขา เป็นการจำลองเท่านั้น backtest ยังไม่พบ edge ของแหล่งนี้")) + "</div>", unsafe_allow_html=True)
 
 if book.empty and closed.empty:
@@ -127,11 +139,11 @@ if not closed.empty:
     pal = theme.pal()
     cl = closed.copy()
     cl["exit_date"] = pd.to_datetime(cl["exit_date"])
-    daily = cl.groupby("exit_date")[["ret", "spy_ret"]].sum().sort_index() * 0.10
+    daily = (cl[["ret", "spy_ret"]].mul(cl["weight"], axis=0)).groupby(cl["exit_date"]).sum().sort_index()
     cum = daily.cumsum()
     with st.container(key="sheet_closed"):
         theme.sheet_head(t("Closed trades: running profit", "เทรดที่ปิดแล้ว: กำไรสะสม"),
-                         t("each trade 10% of the account", "ใช้เงินเทรดละ 10% ของพอร์ต"))
+                         t("weighted by each trade's size", "ถ่วงตามขนาดไม้จริงของแต่ละเทรด"))
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=cum.index, y=cum["ret"], mode="lines", name=t("Portfolio", "พอร์ต"),
                                  line=dict(color=pal.FOREST, width=2.4), hovertemplate="%{x|%-d %b} %{y:+.2%}<extra></extra>"))
@@ -147,7 +159,7 @@ if not closed.empty:
             fig.update_xaxes(dtick=86400000.0)
         fig.update_layout(height=320, margin=dict(l=8, r=8, t=16, b=8),
                           legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0))
-        st.plotly_chart(fig, width="stretch", key="book_chart")
+        st.plotly_chart(fig, width="stretch", theme=None, key="book_chart")
         show = cl.sort_values("exit_date", ascending=False)
         theme.html_table([{
             "ticker": r.ticker, "entry": fmt_date(r.entry_date), "exit": fmt_date(r.exit_date),
@@ -159,3 +171,10 @@ if not closed.empty:
             ("r", "R", "r"), ("ret", t("Return", "ผลตอบแทน"), "signed"), ("spy", "SPY", "signed"),
             ("days", t("Days", "วัน"), "int"),
         ])
+
+if not unpicked.empty:
+    st.caption(t(
+        f"{len(unpicked)} other buy plans also closed but did not fit the 10-position book, so they are not counted "
+        f"here. Their average return was {unpicked['ret'].mean():+.2%} each. See Results for all of them.",
+        f"มีแผนซื้ออีก {len(unpicked)} แผนที่ปิดแล้วแต่ไม่ได้เข้าพอร์ต 10 ตัว จึงไม่นับในหน้านี้ เฉลี่ยแผนละ "
+        f"{unpicked['ret'].mean():+.2%} ดูทั้งหมดได้ที่หน้าผลลัพธ์"))

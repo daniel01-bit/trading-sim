@@ -187,7 +187,10 @@ async def run_daily_v2(
     vix_now = float(vix.iloc[-1]) if vix is not None and len(vix) else None
     pending: dict[str, Signal] = {}
     for t, f in feats.items():
-        if (t, "quant_5d") in already or f.index[-1] != ts:
+        if (t, "quant_5d") in already:
+            continue
+        if f.index[-1] != ts:  # no bar for this session: say so instead of dropping the name silently
+            rep.failed["quant_5d"].append(t)
             continue
         if model is None:
             rep.failed["quant_5d"].append(t)
@@ -299,7 +302,11 @@ def score_trades_due(ledger: Ledger, hist: dict[str, pd.DataFrame], spy: pd.Data
         h = hist[r.ticker]
         later = sigs[(sigs["ticker"] == r.ticker) & (sigs["as_of"] > r.as_of) & (sigs["prob_up"] < EXIT_PROB)]
         flips = {pd.Timestamp(d) for d in later["as_of"]}
-        res = simulate_trade(h, pd.Timestamp(r.as_of), atr=plan["atr"], target_atr=plan["target_atr"],
+        # The plan's ATR is in the prices of its own day. A split or dividend since then rescales the
+        # adjusted history, so rescale the ATR with it (a 10:1 split would put the stop below zero).
+        day = pd.Timestamp(r.as_of)
+        k = float(h.loc[day, "close"]) / float(plan["entry"]) if day in h.index and plan.get("entry") else 1.0
+        res = simulate_trade(h, day, atr=plan["atr"] * k, target_atr=plan["target_atr"],
                              stop_atr=plan["stop_atr"], max_hold=plan["max_hold_days"],
                              trail_after_atr=plan.get("trail_atr"), flip_dates=flips)
         if res is None:

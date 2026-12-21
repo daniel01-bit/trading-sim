@@ -26,6 +26,23 @@ Add a row **before** a new source starts recording, and never delete a row.
 | `spy_sma200` | 2026-12-13 (review) | Research, backtest only. Hold SPY when close(t-1) > SMA200(t-1), else cash at 0%; same timing and cost as `spy_vol_target`. | backtested 2026-12-13: fails. Sharpe 0.42 vs 0.49 (2000-on), 0.67 vs 0.81 (2017-on), 0.22 vs 0.61 (2022-on); cuts drawdown (-28% vs -55% since 2000) but whipsaws |
 | `quant_5d_hold60` | 2026-12-13 (review) | Research, backtest only. The quant_5d book with the 10-session time stop replaced by 60 sessions; every other plan rule unchanged. Tests whether the 10-session exit is what loses to SPY. Compared with the same random-name control at 60 sessions. | backtested 2026-12-13 (docs/backtests/2026-12-13b-v2-review.md): average hold only rose 6.0 -> 7.4 sessions (stops and targets end most trades first). Book CAGR 5.6% vs 7.1% for random names and 10.4% for SPY at the same exposure: no edge; the exits, not the signal, drive the result |
 
+## v3 core rules (added 2026-12-21, before their first run)
+
+Slow, low-cost allocation rules, recorded forward in `data/core.db`. Rules, benchmarks and verdict
+bars: docs/v3-core-design.md. The owner lifted the source freeze on 2026-12-21. Results are filled in
+after the run; the rules do not change. Full report: docs/backtests/2026-12-21-v3-core.md.
+
+| Rule | What it is | Status |
+| --- | --- | --- |
+| `core_vol` | SPY scaled to 15% volatility, T-bills on the rest | collecting. Backtested 2026-12-21: not proven. 8.9% vs 10.6% a year, worst drop -43% vs -55% |
+| `core_trend` | SPY at the share of 3/6/9/12-month trends that are up | collecting. Backtested 2026-12-21: not proven. 8.9% vs 10.6%, -28% vs -55% |
+| `core_gtaa` | 5 asset classes, each held above its 10-month average | collecting. Backtested 2026-12-21: not proven. 4.0% vs 10.6%, -15% vs -55% |
+| `core_dual` | SPY or EFA by 12-month return, bonds when SPY trails T-bills | collecting. Backtested 2026-12-21: not proven. 8.5% vs 11.0%, -34% vs -55% |
+| `sector_mom` | Top 3 of 9 sector ETFs by 12-1 month return, with a buffer | collecting. Backtested 2026-12-21: not proven. 7.7% vs 8.1%, -30% vs -55% |
+| `stock_mom` | Top 10 of the 70 stocks by 12-1 month return, with a buffer | collecting. Backtested 2026-12-21: not proven. 28.3% vs 24.2% (70-stock average), -44% vs -37%; lower Sharpe (0.94 vs 1.02), 30 of 100 random portfolios did as well, survivorship-biased |
+| `stock_multi` | As `stock_mom`, ranked on momentum, low vol, 52-week high, 1-month reversal | collecting. Backtested 2026-12-21: not proven. 15.1% vs 24.2%, -28% vs -37% |
+| `core_blend` | Thirds of `core_vol`, `sector_mom`, `core_gtaa`: the main paper portfolio | collecting. Backtested 2026-12-21: not proven. 7.3% vs 10.6%, -21% vs -55%, same Sharpe (0.53) |
+
 ## Backtested only (legacy projects, before this repo)
 
 | Idea | Where | Result |
@@ -47,7 +64,13 @@ Ordered by expected value for this project. Each needs its own row above before 
 
 - **2026-12-13, reproducibility (reporting, not a rule change).** The two 2026-12-13 backtest runs gave different numbers (quant book CAGR 3.7% then 4.3%; control 2.8% then 4.4%) because each run downloaded fresh yfinance data (adjusted prices and earnings dates get revised) and the random control used one seed. From now on each run saves and hashes its data, and the control is run with 20 seeds and reported as a range (docs/v2-design.md s.10). No source is added, so the source count stays 16.
 
+- **2026-12-21, paper portfolio page.** The page added up every closed `quant_5d` plan at 10% each, although only plans marked `selected` belong to the 10-position book. It showed about +13.9% (SPY +12.3%); counting only the 2 picked plans at their planned size gives +0.49% (SPY +0.24%). Display only: no stored row changed.
+- **2026-12-21, missing names.** On 17 December 13 of 70 names got no `quant_5d` row, and two later runs stopped on a missing SPY bar. Downloads now retry failed or late bars, and the run reports the names it missed. The 17 December rows were not filled in afterwards.
+- **2026-12-21, splits and dividends in trade scoring.** A plan's ATR is now rescaled when adjusted prices change after the plan was written. The rules are the same.
+
 ## Multiple testing
+
+*Update 2026-12-21:* v3 adds 8 rules with one test each, so the v3 report uses Holm over 40 tests. The text below is the count before v3.
 
 16 sources have been tried so far (baselines not counted; `quant` counts 3 because it picks 1 of 3 strategies daily; legacy `buy_hold` and council v1 count 1 each). With two tests per source (rank IC > 0, Brier better than always_up) that is 32 tests. The backtest report applies Holm's correction over 32 tests; a source "passes" only if its Holm-adjusted p is below 0.05. `news_event` also has ~13 hand-set constants (7 half-lives, the 1.5 / 1.25 / 0.5 / 0.3 multipliers, tier weights, scale) that cannot be backtested. They are frozen as researcher choices (docs/v2-design.md s.3) and are another reason to demand more of it than of a one-parameter rule.
 

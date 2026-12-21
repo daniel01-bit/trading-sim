@@ -11,8 +11,35 @@ import pandas as pd
 from trading_sim.v2.earnings import NEW_YORK, EarningsEvent
 
 
-def fetch_history(ticker: str, start: str = "2014-01-01") -> pd.DataFrame:
-    """Daily split/dividend-adjusted OHLCV, lower-case columns, tz-naive date index."""
+def fetch_history(ticker: str, start: str = "2014-01-01", want: date | None = None, tries: int = 3,
+                  wait: float = 5.0) -> pd.DataFrame:
+    """Daily split/dividend-adjusted OHLCV, lower-case columns, tz-naive date index.
+
+    Retries when Yahoo fails, and, with `want`, when the close of that session is still missing (17 Dec
+    2026: 13 of 70 names had no bar yet, so quant_5d lost them for the day). After the last try a late
+    history is returned as it is; an error is raised."""
+    import logging
+    import time as _time
+
+    df = None
+    for k in range(tries):
+        last = k == tries - 1
+        try:
+            df = _fetch_once(ticker, start)
+            closes = df["close"].dropna()
+            if want is None or (len(closes) and closes.index[-1].date() >= want) or last:
+                return df
+            why = f"no {want} close yet"
+        except Exception as exc:
+            if last:
+                raise
+            why = str(exc)
+        logging.getLogger(__name__).warning("%s: %s, retrying", ticker, why)
+        _time.sleep(wait * (k + 1))
+    return df
+
+
+def _fetch_once(ticker: str, start: str) -> pd.DataFrame:
     import yfinance as yf
 
     df = yf.Ticker(ticker).history(start=start, auto_adjust=True)
