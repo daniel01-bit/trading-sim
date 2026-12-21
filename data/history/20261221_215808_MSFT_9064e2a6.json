@@ -1,0 +1,339 @@
+{
+  "schema_version": "2.3",
+  "session_id": "9064e2a6",
+  "created_at_utc": "2026-12-21T21:58:08Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Wall St closes higher for fourth straight day as Alphabet, Meta climb",
+      "publisher": "Reuters",
+      "published_at": "2026-12-21T21:24:36Z",
+      "summary": "By Saeed Azhar, Purvi Agarwal and Anjana Jayakrishnan Nair NEW YORK, Dec 21 (Reuters) - The S&P 500 and the Nasdaq posted a fourth straight session of gains on Monday at the start of a holiday-",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-futures-hit-five-125245389.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.993,
+      "allocated_chars": 262
+    },
+    {
+      "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-21T13:30:11Z",
+      "summary": "From Nvidia to newcomer SpaceX, 2026's biggest stocks swung by record amounts in a single day.",
+      "url": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.622,
+      "allocated_chars": 206
+    },
+    {
+      "title": "Scott Galloway Says Data Center Crackdown Could Favor Microsoft, Meta Over OpenAI, Anthropic",
+      "publisher": "Benzinga Prediction Markets",
+      "published_at": "2026-12-21T21:30:08Z",
+      "summary": "Scott Galloway thinks the…",
+      "url": "https://www.benzinga.com/markets/prediction-markets/26/12/64361938/data-center-curbs-microsoft-meta?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Why I’m Bearish on Anthropic (ANT) Despite Claude’s Growth",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-21T21:21:00Z",
+      "summary": "I’m Bearish on Anthropic (ANT) despite Claude’s growth…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/why-m-bearish-anthropic-ant-212100671.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 113
+    },
+    {
+      "title": "OpenAI Grew 1% in November, Bloomberg’s Singh Says: “Pressure Even on the Frontier Labs.” Micron and Nvidia Should Worry",
+      "publisher": "TIKR",
+      "published_at": "2026-12-21T20:50:23Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/openai-grew-1-in-november-bloombergs-singh-says-pressure-even-on-the-frontier-labs-micron-and-nvidia-should-worry?ref=yahoofinance&tlnk=yf-261221-2mrp3686",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 120
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-21T21:56:45Z",
+    "price_start_7d": 428.19,
+    "price_start_date": "2026-12-14",
+    "price_end": 458.76,
+    "price_end_date": "2026-12-21",
+    "price_change_7d_pct": 7.14,
+    "executive_summary": "Microsoft Corporation shares gained 7.14% over the past seven days, rising from $428.19 to $458.76 alongside broader market gains on the S&P 500 and Nasdaq. Recent commentary points to potential regulatory or data center headwinds favoring established tech giants like Microsoft and Meta over standalone AI startups.",
+    "verified_facts": [
+      "[T1] The S&P 500 and the Nasdaq posted a fourth straight session of gains on Monday at the start of a holiday week.",
+      "[T3] Commentary from market analysts suggests potential data center crackdowns could disproportionately favor established players like Microsoft and Meta over standalone entities such as OpenAI and Anthropic."
+    ],
+    "key_catalysts": [
+      "Potential regulatory scrutiny or data center constraints on pure-play AI labs could benefit heavily capitalized incumbents like Microsoft."
+    ],
+    "key_risks": [
+      "Broader sector volatility and potential regulatory crackdowns on data center infrastructure could impact AI scaling and capital expenditure plans."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 68.0,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 80,
+      "reasoning": "Look at that momentum! MSFT just ripped 7.14% over the last seven days and everyone is talking about how regulatory crackdowns on small AI startups will only push more power and market share straight into the hands of deep-pocketed giants like Microsoft. We need to chase this trend right now before the rocket leaves the station!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "The recent 7.14% price increase is largely tied to broader market momentum and speculation regarding regulatory advantages for incumbents over standalone AI startups. Without fundamental shifts in unit economics or verified long-term cash flow drivers, this noise does not materially alter Microsoft's intrinsic earning power over a 3-5 year horizon. Therefore, I maintain a neutral stance and default to HOLD."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "A 7.14% surge over the last week prices in aggressive optimism while completely ignoring looming regulatory crackdowns and data center constraints highlighted in the briefing. Management spin is masking the heavy landmines of infrastructure bottlenecks and rising capital expenditure pressures. Good news is already fully priced in, leaving massive downside risk for the upcoming sessions."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "The crowd is chasing a sharp 7.14% weekly rally driven by holiday market euphoria and speculative optimism over regulatory shifts. This creates an asymmetric downside risk, as the market is ignoring the very real threats of data center infrastructure constraints and regulatory crackdowns on capital expenditure scaling. I am fading this overreaction."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 25,
+      "reasoning": "Microsoft is exceptionally well-positioned to weather potential regulatory headwinds and data center infrastructure constraints that threaten standalone AI startups. As a heavily capitalized incumbent, regulatory tightening on resource-intensive pure-play AI labs acts as an economic moat, driving enterprise consolidation directly into Microsoft's ecosystem."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at that strong seven-day momentum pushing us past $458 while the S&P and Nasdaq keep ripping! Regulatory crackdowns on data centers are going to crush standalone AI startups and hand total market dominance right to heavily capitalized giants like Microsoft on a silver platter. Anyone voting against this rally is completely blind to the unstoppable momentum and viral crowd flow!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A seven percent weekly price move driven by broad index momentum and vague regulatory chatter does nothing to alter Microsoft's multi-year fundamental earning power. Chasing short-term sentiment spikes or panicking over macro noise ignores the actual capital expenditure realities of scaling enterprise AI. We must maintain a disciplined HOLD until concrete cash flow metrics justify a valuation shift."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is completely ignoring the core danger that data center regulatory crackdowns and infrastructure constraints will directly hit capital expenditure plans, crushing margins rather than protecting them. A seven percent spike on thin holiday momentum is a textbook valuation trap, which is why I am maintaining a aggressive short posture at minus fifty percent."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is letting a mere seven percent holiday pop blind them to the obvious valuation trap, split evenly in our blind vote because half the council refuses to see the cliff. Regulatory crackdowns on data centers will crush infrastructure scaling and hammer capital expenditure plans, making Microsoft's current momentum an ideal short setup."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Paranoid Bear are myopically hyper-fixated on micro-level capex noise while completely missing the macro regulatory forest. Potential data center constraints and regulatory crackdowns will act as a massive moat, consolidating enterprise AI market share away from fragile standalone startups and directly toward heavily capitalized incumbents like Microsoft. This structural consolidation fully justifies our upside momentum and a long allocation."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 80,
+      "reasoning": "I held my Stage 1 vote firmly at BUY because the unstoppable seven-day momentum past $458 and massive market hype completely validate my thesis. While the Fundamentalist and Paranoid Bear panic over regulatory noise, this consolidation of power will only funnel more dominance to Microsoft, leaving doubters behind as we rip higher."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 HOLD vote because a 7 percent weekly price move driven by holiday market momentum and vague regulatory commentary does not fundamentally alter Microsoft's multi-year cash flows or enterprise unit economics. The debate merely highlights competing speculative interpretations of data center regulations rather than providing concrete financial evidence required to adjust long-term valuation."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I have held my Stage 1 vote firmly at SELL, unmoved by the fleeting holiday momentum pushed by the Retail FOMO. A seven percent spike into thin holiday liquidity is a textbook valuation trap, and any regulatory data center crackdown will brutally compress capital expenditure efficiency and squeeze margins rather than serving as a reliable moat."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, refusing to chase the herd's euphoric seven percent holiday pop that ignores looming data center regulatory crackdowns. While the consensus swallows the narrative that infrastructure constraints favor incumbents, the reality is that these constraints and regulatory pressures will severely hammer capital expenditure plans and margin expansion."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 25,
+      "reasoning": "I am holding my Stage 1 BUY vote unchanged. The bearish council members continue to hyper-fixate on isolated capex noise, missing the broader macro reality that regulatory consolidation heavily favors well-capitalized incumbents over fragile standalone AI startups."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 5,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 53.4,
+    "mean_prob_up_5d_stage3": 53.4,
+    "mean_position_pct_stage1": 3.0,
+    "mean_position_pct_stage3": 3.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 53.4,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=7.14%, verified_facts=2.",
+      "FAIL Edge Gate: P(Up 5D)=53.4% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=68/100 (T1=1, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

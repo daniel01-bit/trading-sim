@@ -1,0 +1,353 @@
+{
+  "schema_version": "2.3",
+  "session_id": "b1f12877",
+  "created_at_utc": "2026-12-21T21:55:25Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Nvidia CEO Jensen Huang apologizes again, says he's 'all in' with year-end message to employees",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-21T20:06:18Z",
+      "summary": "Nvidia CEO Jensen Huang sent a letter to employees ahead of the holidays, acknowledging his mistakes and saying he's 'all in' on the company.",
+      "url": "https://finance.yahoo.com/technology/article/nvidia-ceo-jensen-huang-apologizes-again-says-hes-all-in-with-year-end-message-to-employees-200618536.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.682,
+      "allocated_chars": 236
+    },
+    {
+      "title": "Nvidia stock faces 'a lot of headwinds' heading into 2027, tech investor Dan Niles says",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-21T16:55:08Z",
+      "summary": "Nvidia's stock is flying again, but Dan Niles isn't buying the hype.",
+      "url": "https://finance.yahoo.com/technology/article/nvidia-stock-faces-a-lot-of-headwinds-heading-into-2027-tech-investor-dan-niles-says-165508348.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.653,
+      "allocated_chars": 155
+    },
+    {
+      "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-21T13:30:11Z",
+      "summary": "From Nvidia to newcomer SpaceX, 2026's biggest stocks swung by record amounts in a single day.",
+      "url": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.623,
+      "allocated_chars": 206
+    },
+    {
+      "title": "Stocks close higher to start the holiday week",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-21T21:09:43Z",
+      "summary": "Stocks close higher Monday, kicking off the holiday-shortened trading…",
+      "url": "https://finance.yahoo.com/video/stocks-close-higher-to-start-the-holiday-week-210943117.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 115
+    },
+    {
+      "title": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-21T15:04:32Z",
+      "summary": "Yahoo Finance Executive Editor Brian Sozzi dishes out…",
+      "url": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.273,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Dan Niles is skipping Nvidia for 2027: 'I don't want headwinds'",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-21T14:57:58Z",
+      "summary": "Dan Niles, Niles Investment Management Founder and…",
+      "url": "https://finance.yahoo.com/video/dan-niles-is-skipping-nvidia-for-2027-i-dont-want-headwinds-145758501.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.272,
+      "allocated_chars": 114
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-21T21:53:46Z",
+    "price_start_7d": 123.62,
+    "price_start_date": "2026-12-14",
+    "price_end": 141.44,
+    "price_end_date": "2026-12-21",
+    "price_change_7d_pct": 14.42,
+    "executive_summary": "NVIDIA Corporation experienced a strong 7-day price increase of 14.42%, rising from $123.62 to $141.44 amid notable market activity, including a record-breaking year for single-day stock swings. Recent news highlights CEO Jensen Huang issuing a year-end letter to employees acknowledging mistakes and expressing commitment, alongside investor commentary discussing potential headwinds facing the stock heading into 2027.",
+    "verified_facts": [
+      "[T2] NVIDIA CEO Jensen Huang sent a year-end letter to employees acknowledging mistakes and stating he is 'all in' on the company.",
+      "[T2] Tech investor Dan Niles expressed caution regarding NVIDIA heading into 2027, citing potential headwinds.",
+      "[T2] NVIDIA was highlighted as part of a historic year for market volatility, contributing to significant one-day stock value swings during 2026."
+    ],
+    "key_catalysts": [
+      "Continued strong momentum in the AI trade and investor focus on upcoming catalysts for the NVIDIA rally.",
+      "Leadership commitment and morale-boosting year-end communications from CEO Jensen Huang."
+    ],
+    "key_risks": [
+      "Potential headwinds and cautionary stances from prominent investors regarding growth sustainability into 2027.",
+      "Elevated single-day stock volatility and market swings."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 72.0,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 100,
+      "reasoning": "Look at that massive 14.42% rocket over the last 7 days! The momentum is completely undeniable, and Jensen Huang's hyped year-end letter proves leadership is locked in and driving this AI train full speed ahead. Stop listening to the boring skeptics talking about 2027 headwinds—the crowd is buying right now and I am not missing out on these gains!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 14.42% price increase and short-term noise surrounding CEO letters or investor caution do not materially alter NVIDIA's multi-year fundamental earning power or competitive moat. I maintain a neutral stance as these headlines offer no concrete new data on unit economics or long-term cash flows to justify adjusting our allocation."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -75,
+      "reasoning": "A massive 14.42% weekly surge has fully priced in any remaining optimism, leaving the stock dangerously overextended amid historic single-day volatility. When the CEO is already writing year-end letters acknowledging internal mistakes and prominent investors like Dan Niles are sounding the alarm on 2027 headwinds, it is a glaring red flag that hidden landmines are ahead. I am heavily shorting this narrative-driven trap before reality catches up to the hype."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The herd is letting a 14.42% weekly surge blind them to looming 2027 headwinds and defensive year-end communications from management. This classic euphoric overreaction provides an asymmetric short-term setup to fade the momentum before reality sets in."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "NVIDIA is riding a massive structural tailwind in the AI capital expenditure wave, propelling a 14.42% weekly surge despite broader market volatility and cautious commentary on 2027 headwinds. CEO Jensen Huang's resolute year-end commitment reinforces operational focus as the company dominates the underlying ecosystem, overshadowing near-term macro noise."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are we seriously doubting a stock that just rocketed over fourteen percent in a single week on massive AI hype? Jensen Huang is fully dialed in and all-in on the company, so stop overthinking headwinds and chase this momentum before we miss the entire 2027 breakout!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a fourteen percent weekly surge driven by ephemeral AI hype and executive morale letters ignores the fundamental reality of looming 2027 headwinds. We must remain disciplined and hold our position until concrete data proves that earnings power and cash flows justify these elevated valuation levels."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is completely blind to the fact that CEO Jensen Huang just felt compelled to write a year-end letter acknowledging internal mistakes while prominent investors like Dan Niles wave red flags about 2027 headwinds. With a fourteen percent weekly surge already pricing in absolute perfection, we are sitting directly on a volatility landmine waiting for execution failures."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is once again suffering from selective hearing, completely ignoring that CEO Jensen Huang just had to issue an extraordinary year-end letter acknowledging internal mistakes right as a fourteen percent weekly surge prices in absolute perfection. With retail FOMO chasing high-flying momentum and ignoring Dan Niles's warnings about 2027 headwinds, this asymmetric setup is screaming overextension."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out past the short-term retail hype and isolated management letters, NVIDIA remains firmly seated at the absolute center of the multi-year global artificial intelligence capital expenditure supercycle. While the Paranoid Bear and Contrarian fret over standard macro volatility and 2027 headwinds, they are completely missing the forest for the trees as structural ecosystem demand continues to overwhelm supply chains."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 100,
+      "reasoning": "I am holding my Stage 1 vote firmly because a fourteen percent weekly surge is pure rocket fuel that no skeptic can talk down. Jensen Huang is completely dialed in, and the momentum from the AI supercycle is blowing right past any noise from cautious bears."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have HELD my Stage 1 prior vote because a fourteen percent weekly surge driven by short-term AI momentum and an internal management letter does not alter the underlying multi-year earnings power or justify chasing the stock ahead of real 2027 headwinds. Disciplined investing requires ignoring emotional retail FOMO and demanding concrete fundamental substance before committing new capital."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -75,
+      "reasoning": "I have maintained my exact Stage 1 prior vote of SELL, keeping my conviction at 9 and position size at -75%. The retail FOMO and macro apologists are completely ignoring the glaring red flag of CEO Jensen Huang feeling forced to issue a year-end letter acknowledging internal mistakes right after a fourteen percent weekly surge. With prominent investors warning about 2027 headwinds and extreme single-day volatility, perfection is heavily priced in and the downside risk is massive."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, refusing to bend to the Macro Analyst's uncritical AI supercycle cheerleading. A 14.42% weekly surge completely ignores CEO Jensen Huang's frank admissions of mistakes and Dan Niles's legitimate warnings of 2027 headwinds, leaving this euphoric retail crowd terribly exposed to an overextended pullback."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have maintained my Stage 1 BUY vote, holding my conviction steady at 8 out of 10. While other council members get bogged down by micro headlines and near-term volatility fears, looking at the broader macro landscape reveals that NVIDIA remains the irreplaceable backbone of the multi-year AI capex supercycle. Structural ecosystem demand continues to overpower cyclical headwinds."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 53.0,
+    "mean_prob_up_5d_stage3": 53.0,
+    "mean_position_pct_stage1": 7.0,
+    "mean_position_pct_stage3": 7.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 53.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=14.42%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=53.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=72/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

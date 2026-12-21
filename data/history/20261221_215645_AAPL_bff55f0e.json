@@ -1,0 +1,332 @@
+{
+  "schema_version": "2.3",
+  "session_id": "bff55f0e",
+  "created_at_utc": "2026-12-21T21:56:45Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Cybersecurity firm warns iPhone users to act now to avoid hacks",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-21T21:37:36Z",
+      "summary": "Kaspersky identifies exploit kits targeting vulnerable iPhones to hack online wallets.",
+      "url": "https://www.thestreet.com/crypto/markets/cybersecurity-firm-warns-iphone-users-to-act-now-to-avoid-hacks",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.697,
+      "allocated_chars": 149
+    },
+    {
+      "title": "From $1,000 to More Than $12,000 in a Decade: Apple’s Run Continues, With Shares Up More Than 20% in 2026",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-21T21:51:48Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/21/from-1000-to-more-than-12000-in-a-decade-apples-run-continues-with-shares-up-more-than-20-in-2026/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.3,
+      "allocated_chars": 105
+    },
+    {
+      "title": "Stock markets rise on AI bounceback as US mulls export controls",
+      "publisher": "AFP",
+      "published_at": "2026-12-21T21:13:54Z",
+      "summary": "Stock markets rose Monday at the start of a…",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-start-week-front-023847975.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 107
+    },
+    {
+      "title": "Apple CEO John Ternus Just Made an $8.5 Billion Deal With Micron. Is Apple Stock a Buy in December?",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-21T20:50:02Z",
+      "summary": "",
+      "url": "https://www.fool.com/investing/2026/12/21/apple-ceo-john-ternus-made-usd8-billion-deal-micron-apple-stock-buy-december/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 99
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-21T21:55:25Z",
+    "price_start_7d": 332.67,
+    "price_start_date": "2026-12-14",
+    "price_end": 342.01,
+    "price_end_date": "2026-12-21",
+    "price_change_7d_pct": 2.81,
+    "executive_summary": "Apple shares rose 2.81% over the past seven days, moving from $332.67 to $342.01 amidst reports of multi-year equity performance and sector-wide AI bouncebacks. Concurrently, cybersecurity warnings emerged regarding exploit kits targeting vulnerable iPhones, while retail commentary noted leadership developments and supply agreements.",
+    "verified_facts": [
+      "[T2] Cybersecurity firm Kaspersky identified exploit kits targeting vulnerable iPhones to hack online wallets.",
+      "[T3] Commentary noted Apple shares are up more than 20% in 2026, reflecting long-term historical gains over the past decade.",
+      "[T3] Broad stock markets rose alongside an AI bounceback while the US mulls export controls.",
+      "[T3] Retail reports highlighted leadership activity and a reported agreement involving Micron."
+    ],
+    "key_catalysts": [
+      "Continued positive long-term stock performance and historical appreciation exceeding 20% in 2026.",
+      "Broader market upside driven by AI sector momentum."
+    ],
+    "key_risks": [
+      "Cybersecurity warnings regarding active exploit kits targeting iPhone user online wallets.",
+      "Potential regulatory or trade uncertainties regarding US export controls."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 51.4,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "Apple is riding a strong +2.81% 7-day momentum wave and is up over 20% in 2026, fueled by massive AI sector bouncebacks and non-stop retail hype. Who cares about cybersecurity warnings when the crowd is piling in and the charts are green? We need to chase this momentum right now before we miss the rocket."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 2.81% price move and short-term noise regarding exploit kits or broad AI bouncebacks do not fundamentally alter Apple's multi-year earnings power, cash flow generation, or core competitive moat. Without concrete evidence of material financial impact on unit economics, I remain neutral and default to a hold."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news and macro AI bouncebacks are already fully priced in following a 20%+ run this year, leaving the stock vulnerable to profit-taking. Severe hidden landmines like active exploit kits targeting iPhone wallets and looming US export controls threaten execution and consumer trust. I am aggressively shorting this overvalued narrative."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 40,
+      "position_pct": -30,
+      "reasoning": "The crowd is getting dangerously euphoric over a 20-percent yearly gain and a superficial AI sector bounceback, completely ignoring active cybersecurity exploit kits targeting user wallets and impending export control risks. As a contrarian, I smell a classic market overreaction to fleeting momentum, making this an asymmetric setup to short the complacency."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "Apple is successfully riding the broader macroeconomic AI sector momentum and delivering strong multi-year performance with over 20% gains in 2026. While short-term cybersecurity exploit warnings and export controls pose headline risks, the overarching structural tailwinds of consumer tech adoption and market liquidity support continued upside."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Apple is up over 20% this year and riding a massive AI-driven sector bounceback, so sitting on the sidelines or shorting this momentum is pure insanity! Who cares about minor cybersecurity noise when the crowd and the multi-year price trend are screaming buy right now?"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a 20% yearly price move or riding short-term AI sentiment bounces is pure noise that fails to impact Apple's multi-year earnings power or fundamental unit economics. Cybersecurity vulnerabilities and regulatory trade uncertainties require monitoring, but none of these headlines materially alter the durable cash flows of the business to justify altering our position. I maintain my HOLD stance because true long-term investing demands rigorous focus on substance over ephemeral market hype."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is ignoring active exploit kits targeting iPhone online wallets, leaving a massive regulatory and security landmine completely unpriced. Good news and AI sector hype are already baked into these elevated prices, making a short position the only rational play against incoming downside."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The evenly split Stage 1 tally proves the herd is dangerously complacent, entirely blinded by the crowd's euphoric AI narrative and a 20 percent yearly gain. Retail FOMO completely ignores the glaring cybersecurity warnings and active exploit kits targeting iPhone wallets, creating a severe overreaction that leaves this stock ripe for a sharp pullback."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Retail FOMO are both missing the forest for the trees by ignoring how macro sector-wide AI tailwinds and structural supply chain agreements with players like Micron drive Apple's top-down capital allocation cycle. Cybersecurity headlines and export control mulls are localized noise that pale against the overarching macro liquidity and multi-year equity performance wave."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote because the 7-day momentum and AI sector bounceback are too strong to ignore. The bearish crowd keeps whining about cybersecurity noise, but the price action and multi-year trend prove the momentum is clearly on our side."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 prior because the arguments presented in the debate—ranging from the Retail FOMO's emotional chasing of a 20% yearly gain to the Paranoid Bear's panic over short-term exploit kits—fail to fundamentally alter Apple's long-term intrinsic earning power or durable moat. Short-term security headlines and macro sector AI bounces are noise that do not justify altering our neutral conviction-weighted allocation."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I have held my Stage 1 prior and maintain a SELL vote because retail FOMO and macro optimists completely ignore active exploit kits targeting iPhone wallets and incoming export control threats. Good news and AI hype are thoroughly priced into these overextended levels, leaving the stock vulnerable to a sharp, sudden downside correction."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 38,
+      "position_pct": -40,
+      "reasoning": "I have held my Stage 1 SELL vote and increased my conviction to 8, as the crowd remains dangerously blind to active exploit kits targeting iPhone wallets amid euphoric AI sentiment. The market's complacency regarding these cybersecurity risks creates an asymmetric downside setup where retail overreaction leaves the stock ripe for a sharp reality check."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY vote and conviction level. Zooming out from isolated cybersecurity and regulatory headlines, Apple remains firmly anchored to structural macro tailwinds, including sector-wide AI momentum and foundational supply chain integration with partners like Micron, ensuring continued top-down capital allocation strength."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 40,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 38,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -2
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 52.0,
+    "mean_prob_up_5d_stage3": 51.6,
+    "mean_position_pct_stage1": 1.0,
+    "mean_position_pct_stage3": -1.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 51.6,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=2.81%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=51.6% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=51/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

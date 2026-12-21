@@ -1,0 +1,317 @@
+{
+  "schema_version": "2.3",
+  "session_id": "5b138496",
+  "created_at_utc": "2026-12-21T22:01:26Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "SpaceX launches Starship 16 following fuel leak delay",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-21T21:32:44Z",
+      "summary": "SpaceX (SPCX) launched its Starship Flight 16 on Monday as Elon…",
+      "url": "https://finance.yahoo.com/video/spacex-launches-starship-16-following-fuel-leak-delay-213244899.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 117
+    },
+    {
+      "title": "$500 a Month in Tesla Stock Starting in January: Here's What It Could Grow to in 10 Years",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-21T21:05:01Z",
+      "summary": "Gradually investing in Tesla…",
+      "url": "https://www.fool.com/investing/2026/12/21/500-a-month-in-tesla-stock-starting-in-january-heres-what-it-could-grow-to-in-10-years/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 118
+    },
+    {
+      "title": "UBER Stock Faces Concerns Over ‘Terminal Value’ As Waymo, Tesla Roll Out Robotaxis Faster; Analyst Slashes Price Target",
+      "publisher": "Stocktwits",
+      "published_at": "2026-12-21T21:03:57Z",
+      "summary": "",
+      "url": "https://stocktwits.com/news-articles/markets/equity/uber-stock-faces-concerns-over-terminal-value-as-waymo-tesla-roll-out-robotaxis-faster-analyst-slashes-price-target/cNdQmMQRaES",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 119
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-21T22:00:08Z",
+    "price_start_7d": 362.57,
+    "price_start_date": "2026-12-14",
+    "price_end": 391.54,
+    "price_end_date": "2026-12-21",
+    "price_change_7d_pct": 7.99,
+    "executive_summary": "Tesla shares advanced 7.99% over the past seven days, moving from $362.57 to $391.54. Recent news flow includes commentary regarding competitive pressures in the robotaxi space involving Waymo and Tesla, alongside broader retail and aerospace mentions.",
+    "verified_facts": [
+      "[T3] SpaceX launched its Starship Flight 16 following a fuel leak delay on Monday.",
+      "[T3] Analysts note that autonomous vehicle rollouts by Tesla and Waymo are raising terminal value concerns for competitors like Uber."
+    ],
+    "key_catalysts": [
+      "Faster-than-expected rollouts of Tesla robotaxis potentially impacting the broader ride-hailing and transportation landscape."
+    ],
+    "key_risks": [
+      "Intensifying competition in the autonomous vehicle and robotaxi sector from competitors such as Waymo."
+    ],
+    "discarded_noise_count": 1,
+    "news_items_reviewed": 3,
+    "evidence_quality_score": 33.3,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 0,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 80,
+      "reasoning": "Tesla is absolutely shredding it with a massive +7.99% surge over the last seven days, and the hype around autonomous vehicle rollouts and robotaxis is reaching a fever pitch! We cannot miss out on this explosive momentum while everyone is buzzing about the future of transportation. BUY NOW before we leave the station!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 7.99% price movement is driven by noise and speculation regarding robotaxi competition and autonomous vehicle rollouts rather than verified, fundamental changes to long-term unit economics or cash flows. Without concrete data altering the 3-5 year earning power, this headline-driven momentum warrants maintaining a neutral stance."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Tesla's recent 7.99% rally to $391.54 is a classic valuation trap completely detached from execution reality, pricing in flawless robotaxi dominance while ignoring intense margin-crushing competition from Waymo. Good news of speculative autonomy rollouts is already priced in, leaving the stock highly vulnerable to hidden landmines and regulatory pushback. I am aggressively shorting this momentum before reality sets in."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "The herd is chasing a nearly 8% weekly rally driven by low-quality retail chatter and speculative enthusiasm surrounding robotaxi terminal values. This creates a classic overreaction setup while ignoring the very real, intensifying competitive pressures from Waymo and others. I am fading this euphoric move as the market clearly leans too far to the long side."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 25,
+      "reasoning": "Tesla is riding a powerful structural tailwind in autonomous vehicles and robotaxi deployments that are actively reshaping the macro transport landscape and threatening legacy models. Despite looming competitive pressures from Waymo, the market is beginning to reprice Tesla's broader ecosystem potential and terminal value. Zooming out from isolated news, these capital expenditure and technological waves support continued positive momentum over the near term."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at that strong seven percent rally up to $391.54 and tell me you want to miss out on the robotaxi hype. Waymo is pushing the pace, but the momentum is clearly surging and the crowd is piling in right now. Anyone hesitating on this breakout is completely ignoring how fast pure retail excitement moves these shares!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO and short-term price momentum do nothing to alter Tesla's multi-year fundamental earning power or durable competitive moat against Waymo. With an evidence quality score of just 33 and no verified shifts in unit economics, piling into a headline-driven rally is reckless speculation rather than sound investing. I maintain a HOLD stance because the noise materially outweighs any concrete structural change to cash flows."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is blinding you all to the fact that intense autonomous vehicle competition from Waymo is a severe margin threat, not a victory lap. Good news is already priced into this 7.99% speculative surge, and with a pathetic evidence quality score of 33, hidden execution landmines will wipe out these gains."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Retail FOMO crowd is chasing a tired 7.99% headline rally while ignoring the glaring evidence quality score of 33 and the brutal margin-crushing reality of Waymo breathing down Tesla's neck. Piling in here is a textbook crowd overreaction to speculative robotaxi noise, and I am aggressively fading this sentiment imbalance with a short position."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out past the short-term retail noise and the Fundamentalist's static cash-flow view, Tesla is positioned at the bleeding edge of a massive capital expenditure wave into autonomous infrastructure. While the Paranoid Bear and Contrarian obsess over near-term margin threats from Waymo, they are ignoring how macro-level regulatory shifts and autonomous rollouts will fundamentally expand terminal value across the entire transportation ecosystem."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 80,
+      "reasoning": "I am holding my Stage 1 vote firmly because the 7.99 percent rally and massive robotaxi momentum completely drown out the boring static warnings from the Fundamentalist and Paranoid Bear. The crowd is hyped, retail FOMO is driving this breakout higher, and I refuse to miss out on the surging upside."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 prior and resisting the knee-jerk impulses of both the Retail FOMO crowd and the bearish panic-sellers. With a low evidence quality score of 33 and no verified material changes to Tesla's unit economics or multi-year cash flows, this headline-driven 7.99% rally is merely short-term noise that does not alter intrinsic earning power."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I have held my Stage 1 SELL vote unchanged, completely unconvinced by the Macro Analyst's hand-waving or the Retail FOMO crowd chasing a flimsy 7.99% rally. With an abysmal evidence quality score of 33 and Waymo actively escalating autonomous competition, this speculative price surge is masking severe margin erosion landmines waiting to detonate."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, refusing to get swept up in the Retail FOMO crowd's blind chase of a 7.99% rally built on a meager 33 evidence score. The herd is completely ignoring the severe competitive squeeze from Waymo and the reality that terminal value optimism is vastly overstretched at these levels."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 25,
+      "reasoning": "I am holding my Stage 1 BUY conviction because zooming out past narrow margin fears reveals Tesla is driving a macro-level capital expenditure wave into autonomous infrastructure that will dictate future transportation ecosystems. While peers obsess over short-term noise, the structural terminal value expansion from autonomous rollouts completely outweighs near-term competitive friction."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 54.0,
+    "mean_prob_up_5d_stage3": 54.0,
+    "mean_position_pct_stage1": 1.0,
+    "mean_position_pct_stage3": 1.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 54.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": false,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=7.99%, verified_facts=2.",
+      "FAIL Edge Gate: P(Up 5D)=54.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "FAIL Evidence Gate: quality=33/100 (<35) and 0 Tier-1 institutional sources."
+    ]
+  },
+  "forward_eval": null
+}

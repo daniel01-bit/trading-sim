@@ -1,0 +1,341 @@
+{
+  "schema_version": "2.3",
+  "session_id": "3b450957",
+  "created_at_utc": "2026-12-21T22:00:08Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Wall Street and oil gain as investors eye AI, inflation risks",
+      "publisher": "Reuters",
+      "published_at": "2026-12-21T21:34:12Z",
+      "summary": "By Pete Schroeder WASHINGTON, Dec 21 (Reuters) - Wall Street advanced for a fourth day and oil settled higher on Monday as markets showed fresh signs of shaking off recent turmoil, although doubts",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/shares-rise-asia-inflation-nvidia-005107009.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.994,
+      "allocated_chars": 257
+    },
+    {
+      "title": "Jim Cramer’s Intel exit leaves $95 share buyers down 38%",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-21T16:07:00Z",
+      "summary": "Intel sold $23 billion of new stock at $95 in August. The shares closed at $58.80 on Dec. 18, a week after Cramer called Intel his worst mistake.",
+      "url": "https://www.thestreet.com/investing/stocks/jim-cramers-intel-exit-leaves-95-share-buyers-down-38",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.645,
+      "allocated_chars": 201
+    },
+    {
+      "title": "28 of 30 Chip Stocks Are Now Beating Nvidia",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-21T19:32:01Z",
+      "summary": "The chip industry is booming, yet the world's most famous chipmaker sits…",
+      "url": "https://247wallst.com/investing/2026/12/21/28-of-30-chip-stocks-are-now-beating-nvidia/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.29,
+      "allocated_chars": 116
+    },
+    {
+      "title": "OpenAI Unveils GPT-Ada as AI Access Battle With Anthropic Intensifies",
+      "publisher": "Benzinga Prediction Markets",
+      "published_at": "2026-12-21T19:30:08Z",
+      "summary": "More than a billion people use ChatGPT every…",
+      "url": "https://www.benzinga.com/markets/prediction-markets/26/12/64356336/openai-gpt-ada-anthropic?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.29,
+      "allocated_chars": 114
+    },
+    {
+      "title": "AMD Stock Falls 2.4% on China Chip Curbs Despite 'Not Material' China GPU Sales",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-21T19:25:39Z",
+      "summary": "AMD shares slipped with other…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/amd-stock-falls-2-4-192539599.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.289,
+      "allocated_chars": 109
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-21T21:58:08Z",
+    "price_start_7d": 408.5,
+    "price_start_date": "2026-12-14",
+    "price_end": 504.94,
+    "price_end_date": "2026-12-21",
+    "price_change_7d_pct": 23.61,
+    "executive_summary": "AMD shares declined 2.4% following China chip curbs despite management characterizing China GPU sales as not material, while the broader stock gained 23.61% over the past seven days from $408.50 to $504.94 amid broader market advancements.",
+    "verified_facts": [
+      "[T3] AMD stock fell 2.4% on China chip curbs even though China GPU sales were described as not material.",
+      "[T1] Wall Street advanced for a fourth day on Monday as markets showed signs of shaking off recent turmoil.",
+      "[T2] Intel sold $23 billion of new stock at $95 in August and closed at $58.80 on Dec. 18."
+    ],
+    "key_catalysts": [
+      "Broader market momentum and investor focus on AI sector developments."
+    ],
+    "key_risks": [
+      "Regulatory headwinds such as China chip curbs impacting sector sentiment.",
+      "Competitive pressures within the broader chip industry."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 68.0,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "Look at that massive 23.61% rocket over the last seven days! I don't care about a tiny 2.4% dip on China chip curbs when management already said it's not even material. The AI hype train is moving full speed ahead and the crowd is piling in, so get on board or get left behind!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 23.61% weekly surge reflects broader market momentum rather than a structural shift in AMD's fundamental earning power. While headline noise regarding China chip curbs caused a minor 2.4% pullback, management confirms these sales are immaterial to the core business. We maintain a disciplined HOLD until concrete financial metrics justify altering our long-term thesis."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "A massive 23.61% weekly rally to over $500 completely prices in perfection while ignoring brewing regulatory landmines like China chip curbs. Management dismissals of China GPU revenue as immaterial are classic corporate spin hiding severe execution and geopolitical risks. Look at Intel's collapse from a $23 billion stock sale down to $58.80 as a stark warning of how quickly high-flying semiconductor valuations can implode when sentiment cracks."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "The herd is chasing a parabolic 23.61% weekly surge fueled by blind macro euphoria while completely ignoring very real regulatory headwinds like China chip curbs. This extreme overreaction creates a classic asymmetric short setup where sentiment is dangerously overextended and ripe for a sharp pullback."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 50,
+      "reasoning": "AMD is riding a powerful structural tailwind driven by AI infrastructure capex waves and broader market momentum, easily overriding minor headline noise regarding China chip curbs where management notes sales are immaterial. While sector-wide regulatory and competitive risks persist, the macro tide is lifting quality ecosystem players as Wall Street shakes off recent turmoil."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you serious with this hesitation while the stock just ripped over twenty-three percent in seven days to cross five hundred dollars? The momentum is completely unstoppable right now and ignoring this viral market energy is just throwing away easy money."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A twenty-three percent weekly surge driven by viral market momentum is pure noise that tells us nothing about enduring intrinsic earning power or unit economics. We must look past the headline excitement and maintain a disciplined HOLD until concrete financial data alters our long-term valuation."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is completely ignoring that a twenty-three percent vertical rip leaves zero margin for execution error while hidden regulatory landmines like China chip curbs loom large. With the stock sitting at an overextended fifty-dollar handle and a split council, jumping in now means catching a falling knife once this speculative frenzy inevitably bursts."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The split Stage 1 tally proves the herd is dangerously divided while chasing a breathless twenty-three percent weekly vertical surge. The Retail FOMO crowd is completely blind to how quickly sentiment turns when minor regulatory headlines like China chip curbs hit an overextended valuation. I am sticking to my short allocation because buying a massive parabolic spike without structural backing is a fool's errand."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out past the short-term noise of China chip curbs and retail FOMO, AMD is riding a powerful macro tailwind as Wall Street advances for a fourth straight day on broader AI sector momentum. While the Paranoid Bear and Contrarian obsess over a minor twenty-three percent weekly move, they completely miss the structural capex wave propelling semiconductor infrastructure forward."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "I am holding my Stage 1 vote completely unchanged because a twenty-three percent weekly surge to over five hundred dollars proves the momentum is electric. Skeptics like the Fundamentalist and Contrarian are ignoring the massive AI sector hype and crowd flow that is driving this stock straight up."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. A 23% weekly surge driven by momentum and broad market enthusiasm does not alter AMD's multi-year fundamental earning power or intrinsic valuation. In the absence of material structural changes to unit economics, chasing short-term price action violates core long-term investment discipline."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote steady at high conviction, completely unconvinced by the Macro Analyst's superficial capex optimism. A 23.6% vertical price surge over seven days to $504.94 creates an extreme valuation trap where any further regulatory friction or minor execution misstep will trigger a violent unwinding."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged as the herd continues to blindly chase a staggering 23.61% weekly parabolic spike without true fundamental backing. The Retail FOMO and Macro Analyst camps are completely ignoring the glaring vulnerability of chasing a vertical move right into regulatory chip curb headwinds."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY conviction intact because the broader macro environment and sustained Wall Street advancement driven by AI sector momentum easily outweigh isolated regulatory noise like China chip curbs. While the bearish camp obsesses over short-term price velocity, the structural capex wave supporting semiconductor infrastructure remains the dominant economic force."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 70,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 70,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 54.0,
+    "mean_prob_up_5d_stage3": 54.0,
+    "mean_position_pct_stage1": 10.0,
+    "mean_position_pct_stage3": 10.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 54.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=23.61%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=54.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=68/100 (T1=1, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
