@@ -1,0 +1,366 @@
+{
+  "schema_version": "2.3",
+  "session_id": "ff311c94",
+  "created_at_utc": "2026-12-22T21:55:11Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "2026 laid bare the race between the US and China for AI dominance",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-22T19:37:31Z",
+      "summary": "2026 laid bare the race between the world's two largest economies to control the future of AI.",
+      "url": "https://finance.yahoo.com/markets/article/2026-laid-bare-the-race-between-the-us-and-china-for-ai-dominance-193731617.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.678,
+      "allocated_chars": 159
+    },
+    {
+      "title": "Mohamed El-Erian has a warning for Jensen Huang as the Nvidia CEO returns to the spotlight",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-22T18:27:04Z",
+      "summary": "Nvidia CEO Jensen Huang has a long road ahead to repair his credibility with a lot of parties.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/mohamed-el-erian-has-a-warning-for-jensen-huang-as-the-nvidia-ceo-returns-to-the-spotlight-182704642.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.667,
+      "allocated_chars": 184
+    },
+    {
+      "title": "Nvidia CEO Jensen Huang: 'We're going to build one of the largest recurring revenue businesses in the world'",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-22T17:52:34Z",
+      "summary": "Nvidia CEO Jensen Huang says the company's new business for regional neoclouds could become one of the biggest recurring models in the world.",
+      "url": "https://finance.yahoo.com/technology/article/nvidia-ceo-jensen-huang-were-going-to-build-one-of-the-largest-recurring-revenue-businesses-in-the-world-175234871.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.662,
+      "allocated_chars": 249
+    },
+    {
+      "title": "Nvidia stock sinks 4% as S&P cuts chip giant's credit rating",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-22T13:55:00Z",
+      "summary": "Nvidia stock led the chip sector lower on Tuesday as AI trade headwinds mounted.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-stock-extends-losses-as-sp-cuts-chip-giants-credit-rating-175130150.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.626,
+      "allocated_chars": 140
+    },
+    {
+      "title": "Wall Street weighs the fallout from new AI chip restrictions",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-22T21:19:34Z",
+      "summary": "Yahoo Finance's Julie Hyman and Brooke DiPalma take…",
+      "url": "https://finance.yahoo.com/video/wall-street-weighs-the-fallout-from-new-ai-chip-restrictions-211934313.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 112
+    },
+    {
+      "title": "Market sell-off, US Chip export controls spark backlash, AI build-out peaks and valleys",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-22T18:40:17Z",
+      "summary": "After consecutive days of…",
+      "url": "https://finance.yahoo.com/video/market-sell-off-us-chip-export-controls-spark-backlash-ai-build-out-peaks-and-valleys-184017539.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 113
+    },
+    {
+      "title": "Why the Tech sell-off may be nothing more than profit-taking",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-22T17:51:33Z",
+      "summary": "Tech stocks are back under pressure following consecutive…",
+      "url": "https://finance.yahoo.com/video/why-the-tech-sell-off-may-be-nothing-more-than-profit-taking-175133327.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.283,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-22T21:53:42Z",
+    "price_start_7d": 119.22,
+    "price_start_date": "2026-12-15",
+    "price_end": 134.93,
+    "price_end_date": "2026-12-22",
+    "price_change_7d_pct": 13.18,
+    "executive_summary": "NVIDIA Corporation shares posted a 13.18% gain over the past seven days, rising from $119.22 to $134.93 amidst broader AI trade headwinds, upcoming regional neocloud recurring revenue plans, and credit rating adjustments.",
+    "verified_facts": [
+      "[T2] The S&P cut the chip giant's credit rating, coinciding with a 4% single-day stock sink.",
+      "[T2] NVIDIA CEO Jensen Huang stated ambitions to build one of the largest recurring revenue businesses globally via regional neoclouds.",
+      "[T2] 2026 highlighted the ongoing race between the US and China for AI dominance.",
+      "[T2] Mohamed El-Erian noted that CEO Jensen Huang faces a road ahead to address various stakeholder relations as he returns to the spotlight.",
+      "[T3] Wall Street continues to weigh fallout and backlashes from new AI chip export controls and restrictions."
+    ],
+    "key_catalysts": [
+      "Potential expansion of regional neoclouds aimed at establishing a massive recurring revenue model.",
+      "Ongoing global demand and development within the artificial intelligence infrastructure sector."
+    ],
+    "key_risks": [
+      "S&P credit rating downgrade and associated chip sector headwinds.",
+      "Potential impacts and backlashes from ongoing US-China AI chip export controls and restrictions."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 7,
+    "evidence_quality_score": 79.6,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 4,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "Are you kidding me? NVDA just ripped 13.18% in a single week to hit $134.93, and Jensen Huang is talking about building one of the biggest recurring revenue empires on the planet with regional neoclouds! Forget the boring credit rating chatter and export controls—momentum is entirely on our side and the crowd is piling in fast, so we need to chase this rocket before it leaves us behind!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "While the 13.18% weekly gain reflects ongoing market focus on AI infrastructure and potential regional neocloud recurring revenue streams, noise regarding credit rating adjustments and export controls does not materially alter long-term intrinsic earning power. As a fundamentalist, short-term headline volatility without concrete multi-year structural changes demands patience. I maintain a neutral stance until fundamental unit economics or cash flow visibility shifts decisively."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -75,
+      "reasoning": "Good news and hype are already completely priced in after a 13.18% surge, while hidden landmines like an S&P credit rating downgrade and severe US-China export controls loom large. Management's narrative about regional neocloud recurring revenue is pure spin masking escalating regulatory threats and margin pressure."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The herd is chasing a euphoric 13.18% rally driven by ambitious recurring revenue talks, completely ignoring tangible fundamental warning signs like the S&P credit rating downgrade and intensifying US-China export restrictions. This is a classic market overreaction to the upside, creating a prime asymmetric short setup as the crowd ignores regulatory and credit reality."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Zooming out beyond isolated credit agency actions and export restrictions, NVIDIA is executing a transformative pivot into regional neoclouds that promises a massive, structural recurring revenue wave. Despite macro headwinds and geopolitical friction, the relentless global demand for AI infrastructure positions the company to ride a powerful macroeconomic growth tailwind over the intermediate term."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously blind to the massive 13.18% rally and Jensen Huang's master plan to dominate global recurring revenue with regional neoclouds? The momentum is exploding right now, so stop crying about credit rating downgrades and export controls while we leave you in the dust."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a 13.18% weekly pop driven by headline hype ignores the material reality of an S&P credit rating downgrade and restrictive US-China export controls. A credit cut and geopolitical headwinds do not instantly upgrade intrinsic earning power, which is why I remain firmly on HOLD despite the retail noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is completely ignoring a glaring red flag: S&P just slashed NVIDIA's credit rating while US-China export controls create massive regulatory landmines. Good news and aggressive neocloud narratives are already entirely priced into this 13.18% weekly pump, leaving the stock dangerously exposed to a violent crash."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The split 2-2-1 blind vote proves the herd is dangerously divided, blindly chasing a 13.18% weekly pop while completely ignoring the S&P credit downgrade and intensifying US-China export restrictions. Retail FOMO is falling headfirst into another euphoric trap just as regulatory landmines and stakeholder friction threaten to burst the narrative bubble."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Paranoid Bear are myopically hyperventilating over a standard S&P rating adjustment and export headlines, completely missing the forest for the trees as Nvidia pivots into a structural recurring-revenue behemoth via regional neoclouds. This is a massive multi-year capital expenditure wave, not a short-term trade, and zooming out reveals Nvidia remains firmly in the driver's seat of global AI infrastructure expansion."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "I am holding my Stage 1 BUY vote completely unchanged because the 13.18% weekly momentum and Jensen Huang's massive recurring-revenue neocloud strategy completely overpower the boring credit downgrade and export chatter that the skeptics are obsessing over."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 prior and remaining firmly on HOLD. While the macro narrative around regional neoclouds points to a compelling long-term recurring revenue vision, short-term noise cannot dismiss the material headwinds of an S&P credit rating downgrade and severe US-China export controls. Price momentum and headline hype do not fundamentally alter intrinsic earning power or justify chasing a 13.18% weekly pop."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -75,
+      "reasoning": "I have held my Stage 1 SELL vote unchanged, completely dismissing the Macro Analyst and Retail FOMO's dangerous complacency regarding the recent 13.18% weekly pump. The S&P credit rating downgrade and severe US-China export controls are glaring red flags that confirm hidden landmines are being ignored while management spins aggressive recurring revenue narratives."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL prior firm, completely unconvinced by the Macro Analyst's attempts to brush off the S&P credit rating downgrade and severe geopolitical headwinds. The herd is once again blinded by euphoric regional neocloud narratives after a 13.18% weekly pop, setting up an asymmetric downside trap as regulatory and stakeholder pressures mount."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have held my Stage 1 prior vote unchanged, as the macro picture remains undeniably anchored to a massive, multi-year AI infrastructure capital expenditure wave rather than isolated rating downgrades. While the bears hyperventilate over short-term export headlines, Nvidia's strategic pivot into regional neoclouds establishes a durable structural tailwind for recurring revenue."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 53.0,
+    "mean_prob_up_5d_stage3": 53.0,
+    "mean_position_pct_stage1": 5.0,
+    "mean_position_pct_stage3": 5.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 53.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=13.18%, verified_facts=5.",
+      "FAIL Edge Gate: P(Up 5D)=53.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=80/100 (T1=0, T2=4, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

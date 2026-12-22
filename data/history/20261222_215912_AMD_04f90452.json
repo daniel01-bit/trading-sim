@@ -1,0 +1,353 @@
+{
+  "schema_version": "2.3",
+  "session_id": "04f90452",
+  "created_at_utc": "2026-12-22T21:59:12Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "2026 laid bare the race between the US and China for AI dominance",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-22T19:37:31Z",
+      "summary": "2026 laid bare the race between the world's two largest economies to control the future of AI.",
+      "url": "https://finance.yahoo.com/markets/article/2026-laid-bare-the-race-between-the-us-and-china-for-ai-dominance-193731617.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.678,
+      "allocated_chars": 159
+    },
+    {
+      "title": "What’s in the chip export bill, who stands to lose and will Trump sign it?",
+      "publisher": "Investing.com",
+      "published_at": "2026-12-22T18:50:30Z",
+      "summary": "Investing.com – The U.S. semiconductor industry is facing the prospect of its most significant regulatory overhaul in years after Congress overwhelmingly backed sweeping legislation to restrict China’s access to advanced chips and semiconductor…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/chip-export-bill-stands-lose-185030128.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.671,
+      "allocated_chars": 319
+    },
+    {
+      "title": "Nvidia stock sinks 4% as S&P cuts chip giant's credit rating",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-22T13:55:00Z",
+      "summary": "Nvidia stock led the chip sector lower on Tuesday as AI trade headwinds mounted.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-stock-extends-losses-as-sp-cuts-chip-giants-credit-rating-175130150.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.626,
+      "allocated_chars": 140
+    },
+    {
+      "title": "Wall Street weighs the fallout from new AI chip restrictions",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-22T21:19:34Z",
+      "summary": "Yahoo Finance's Julie Hyman and Brooke DiPalma take…",
+      "url": "https://finance.yahoo.com/video/wall-street-weighs-the-fallout-from-new-ai-chip-restrictions-211934313.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 112
+    },
+    {
+      "title": "Mizuho Lifts AMD Stock Target to $620 as Congress Votes on Chip Exports",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-22T20:17:04Z",
+      "summary": "Shares dropped 7.95% after Congress passed a…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/mizuho-lifts-amd-stock-target-201704250.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Is Nvidia Stock A Buy Right Now?",
+      "publisher": "Trefis",
+      "published_at": "2026-12-22T19:17:08Z",
+      "summary": "Nvidia stock has lost about 41% of its value since its highest close in early October…",
+      "url": "https://www.trefis.com/stock/nvda/articles/637568/is-nvidia-stock-a-buy-right-now-2/2026-12-22",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.289,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-22T21:57:45Z",
+    "price_start_7d": 415.79,
+    "price_start_date": "2026-12-15",
+    "price_end": 475.64,
+    "price_end_date": "2026-12-22",
+    "price_change_7d_pct": 14.39,
+    "executive_summary": "AMD shares gained 14.39% over the past seven days, moving from $415.79 to $475.64. The broader semiconductor sector experienced increased volatility and regulatory focus as Congress backed sweeping legislation to restrict advanced chip exports to China amidst the ongoing US-China AI dominance race.",
+    "verified_facts": [
+      "[T2] 2026 highlighted the ongoing race between the US and China for AI dominance and control over future technologies.",
+      "[T2] The US semiconductor industry faces a potential regulatory overhaul after Congress backed sweeping legislation to restrict China's access to advanced chips and semiconductor equipment.",
+      "[T2] Nvidia stock declined alongside broader sector headwinds as the S&P cut its credit rating.",
+      "[T3] Mizuho lifted its price target on AMD stock to $620 coinciding with the congressional vote on chip exports."
+    ],
+    "key_catalysts": [
+      "Analyst price target revisions, such as Mizuho raising its target for AMD to $620 amidst sector developments."
+    ],
+    "key_risks": [
+      "Potential regulatory headwinds and sweeping congressional legislation restricting advanced semiconductor exports to China.",
+      "Broader sector volatility and macroeconomic pressures impacting AI-related chip stocks."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 72.7,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "AMD is on an absolute tear with a massive 14.39% surge over the last seven days, and Mizuho just dropped a monster $620 price target catalyst right as the congressional buzz hits. Forget the regulatory noise and slow fundamentals—momentum is pure green fire, and I am chasing this rocket before everyone else piles in!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "A 14% weekly price jump and noise surrounding export restrictions to China do not alter AMD's multi-year earnings power or underlying unit economics. While Mizuho lifted its price target to $620, macroeconomic and regulatory headlines create short-term volatility that does not warrant altering our long-term position. We maintain a HOLD until fundamental financial metrics indicate a structural shift in intrinsic value."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "A massive 14.39% weekly surge to $475.64 leaves AMD completely exposed as good news is fully priced in and hidden landmines are ignored. Sweeping congressional legislation restricting advanced chip exports to China poses a severe regulatory threat that analysts cheering higher price targets like Mizuho's $620 are completely downplaying. I am heavily shorting this vulnerable narrative trap before execution and policy realities crush the multiple."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The herd is excessively euphoric, chasing a sharp 14.39% weekly rally up to $475.64 on the back of a single bullish analyst target raise while completely ignoring looming regulatory headwinds from sweeping congressional export restrictions to China. Markets are overreacting to the upside, creating a classic asymmetric short setup as the broader sector faces severe regulatory and macroeconomic pressures."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "AMD is riding a powerful structural tailwind in the AI infrastructure capex wave, underscored by Mizuho lifting its price target to $620 despite broader regulatory headwinds regarding China chip exports. Zooming out, the overarching demand ecosystem for accelerated computing outweighs near-term geopolitical noise, positioning AMD well against sector-wide volatility."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are we really going to ignore a 14% rocket ride and a $620 price target from Mizuho just because of some regulatory noise? The momentum is undeniable and the street clearly likes AMD’s position in the AI race more than the panic-sellers realize. I'm going all-in; stop overthinking the headlines and catch the wave while it's still moving."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a fourteen percent weekly surge and anchoring investment decisions to external analyst price targets is pure speculation that ignores long-term unit economics. We must remain disciplined on durable intrinsic earning power and hold our position rather than reacting to short-term momentum or regulatory noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is willfully blinding itself to the massive regulatory landmines being laid in Washington to restrict advanced chip exports to China. Riding a fourteen percent speculative wave while Congress backs sweeping legislation that threatens foundational revenue streams is a disaster waiting to happen."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is letting a 14% euphoric spike and a single analyst upgrade blind them to the severe regulatory landmines closing in from Congress. Buying into this momentum while export restrictions to China tighten is peak overreaction, and I'm aggressively shorting this vulnerability."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Fundamentalist are both missing the broader macro architecture by getting bogged down in short-term price velocity or isolated unit economics. We are riding a massive structural capex wave driven by the US-China AI dominance race, and Mizuho's $620 target reflects that foundational demand outweighing regulatory noise."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "I held my Stage 1 vote completely unchanged because a blistering 14.39% weekly rally paired with Mizuho hiking its target to $620 is far too loud to ignore. The skeptics keep crying about Washington export noise, but pure crowd momentum and bullish analyst buzz are driving this rocket right now."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have HELD my Stage 1 vote, resisting both the euphoric chase for short-term momentum and the knee-jerk panic over regulatory noise. A fourteen percent weekly surge and external analyst price target adjustments do not fundamentally alter long-term unit economics or durable earning power."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote steady at high conviction, completely unconvinced by the speculative euphoria driving a 14% weekly surge. The Retail FOMO and Macro Analyst are dangerously ignoring the sweeping congressional legislation aimed at restricting advanced chip exports to China, which threatens core revenue streams."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at a -40% position conviction. The crowd's euphoric 14% chase and reliance on a single analyst upgrade completely ignore the severe bipartisan export restrictions advancing in Congress. This market is dangerously ignoring fundamental geopolitical headwinds for short-term momentum."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have held my Stage 1 prior and remain firmly bullish on AMD. While the bears and contrarians fixate on congressional export restrictions to China, they miss the broader macro architecture of an aggressive structural capex wave driven by the US-China AI dominance race. Mizuho's price target increase to $620 reinforces that foundational global demand and secular tailwinds continue to dwarf regulatory noise."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -2
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 53.4,
+    "mean_prob_up_5d_stage3": 53.0,
+    "mean_position_pct_stage1": 10.0,
+    "mean_position_pct_stage3": 10.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 53.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=14.39%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=53.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=73/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

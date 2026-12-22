@@ -1,0 +1,310 @@
+{
+  "schema_version": "2.3",
+  "session_id": "5d276b8a",
+  "created_at_utc": "2026-12-22T21:56:24Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "The Firm Behind American Funds Runs a $38 Billion Dividend ETF. It Has Beaten the S&P 500 Since Its 2022 Launch.",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-22T21:33:21Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/etf/2026/12/22/the-firm-behind-american-funds-runs-a-38-billion-dividend-etf-it-has-beaten-the-sp-500-since-its-2022-launch/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 112
+    },
+    {
+      "title": "Is 65 Too Late For A Roth Conversion?",
+      "publisher": "Trefis",
+      "published_at": "2026-12-22T20:40:04Z",
+      "summary": "You've stopped working, or will soon, and most of your savings sit in a…",
+      "url": "https://www.trefis.com/stock/spy/articles/637732/is-65-too-late-for-a-roth-conversion/2026-12-22",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 109
+    },
+    {
+      "title": "How Wall Street legend Carl Icahn lost most of his $25B fortune — and the disastrous bets behind his downfall",
+      "publisher": "NY Post",
+      "published_at": "2026-12-22T20:21:17Z",
+      "summary": "",
+      "url": "https://nypost.com/2026/12/22/business/how-wall-street-legend-carl-icahn-lost-more-than-96-of-his-25b-fortune-and-the-disastrous-bets-behind-his-downfall/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 109
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-22T21:55:11Z",
+    "price_start_7d": 327.68,
+    "price_start_date": "2026-12-15",
+    "price_end": 341.54,
+    "price_end_date": "2026-12-22",
+    "price_change_7d_pct": 4.23,
+    "executive_summary": "Apple Inc. (AAPL) experienced a 4.23% increase in its 7-day share price, moving from $327.68 to $341.54 between December 15 and December 22, 2026. The provided news articles consist entirely of off-topic retail commentary regarding dividend ETFs, retirement planning, and historical investor profiles, containing no direct corporate updates or verifiable facts about Apple.",
+    "verified_facts": [],
+    "key_catalysts": [],
+    "key_risks": [],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 3,
+    "evidence_quality_score": 33.2,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 0,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "Look at that strong +4.23% momentum over the last seven days! The crowd is clearly jumping in and riding this wave up to $341.54, and I am not about to miss out on the hype. Momentum speaks louder than boring fundamentals right now, so we need to buy in before the rocket leaves without us."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 4.23% price movement is unaccompanied by any substantive corporate data, revenue updates, or shifts in intrinsic earning power. As a fundamentalist, I ignore short-term retail noise and maintain our current posture until verified financial drivers alter the long-term cash flow thesis."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "A 4.23% run-up on zero fundamental catalysts and a complete void of verifiable bullish news means the market is blindly pricing in perfection. Management's narrative is detached from reality, leaving the stock highly vulnerable to a sharp downside correction as hidden execution risks inevitably surface."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -30,
+      "reasoning": "The crowd is mindlessly chasing a 4.23% weekly gain fueled by empty retail chatter and off-topic retirement articles with zero fundamental backing. This kind of euphoric, news-devoid momentum is a classic sign of overreaction and herd mentality ripe for a sharp pullback. I am fading this irrational exuberance."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Zooming out past the short-term 4.23% price gain, the current information vacuum leaves no fundamental macro catalyst, supply chain shift, or regulatory update to justify a directional re-allocation. Without concrete ecosystem data to evaluate structural tailwinds or headwinds, maintaining a neutral posture is the only disciplined macro stance."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Apple is up over four percent in a single week and cruising past $340, yet some of you are still paralyzed by doubt and sitting on the sidelines. The crowd is piling in right now, and if we don't chase this momentum immediately, we're going to miss out on massive upside."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a four percent weekly price move based entirely on off-topic retail chatter and retirement articles is reckless speculation, not investing. Without any verifiable corporate facts, fundamental cash flows, or margin data to justify a shift in intrinsic value, I am holding firm."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is exactly how bagholders get trapped at the absolute top while institutional silence deafens the room. Chasing a blind four percent rally with zero verifiable corporate catalysts is a desperate gamble, and I am heavily shorting this overpriced vacuum."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is once again blinded by a shallow four percent markup driven entirely by empty retail chatter and retirement blogs. As the split Stage 1 tally reveals, the crowd is dangerously overconfident, setting up an obvious trap for anyone chasing this baseless momentum. I am holding my short position because paying up for a vacuum with zero institutional backing is pure reckless speculation."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist is entirely right to dismiss this empty retail chatter, especially when the institutional silence and zero verified catalysts reveal a complete lack of macro support. Zooming out past this noisy four percent weekly blip, there is no industrial capex wave or regulatory tailwind to justify chasing prices near $342, which is why a cautious hold remains the only rational stance."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "I held my Stage 1 vote as a BUY because the stock is up over four percent in a single week and pushing past $341, and ignoring this strong crowd momentum out of fear of the skeptics would mean missing out on massive gains. The bears can complain about lack of fundamentals all they want, but price action and viral retail energy move the needle first."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote as there are still zero verifiable corporate facts, cash flow shifts, or fundamental drivers to justify a change in intrinsic value. Chasing a noisy four percent retail-driven rally without substantive institutional backing remains reckless speculation."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing conviction because the debate confirmed that the recent rally is driven entirely by blind retail FOMO in an institutional vacuum. With zero verifiable corporate catalysts and a hollow price push to $341.54, this is a textbook bull trap ready to violently unwind."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -30,
+      "reasoning": "I am holding my Stage 1 vote completely unchanged at SELL because the crowd continues to chase a baseless four percent rally driven purely by empty retail chatter and retirement blogs. With zero institutional backing or verified corporate catalysts justifying these lofty prices, the herd is walking straight into an obvious overreaction trap."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 vote, remaining steady on a HOLD. Zooming out past the noisy four percent weekly retail blip, the complete lack of institutional backing, verified corporate catalysts, or macro demand drivers confirms that chasing prices near $342 is unsupportable."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 5,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 49.0,
+    "mean_prob_up_5d_stage3": 48.0,
+    "mean_position_pct_stage1": -6.0,
+    "mean_position_pct_stage3": -8.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 48.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": false,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=4.23% (<5.0%) and verified_facts=0 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=48.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "FAIL Evidence Gate: quality=33/100 (<35) and 0 Tier-1 institutional sources."
+    ]
+  },
+  "forward_eval": null
+}

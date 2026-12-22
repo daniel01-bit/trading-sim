@@ -1,0 +1,326 @@
+{
+  "schema_version": "2.3",
+  "session_id": "f5ef5cdb",
+  "created_at_utc": "2026-12-22T22:00:33Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Tesla: 3 wild events that defined an eventful 2026",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-22T11:00:00Z",
+      "summary": "It's another year in the books for Tesla investors. And just like last year, it was a roller coaster.",
+      "url": "https://finance.yahoo.com/technology/article/tesla-3-wild-events-that-defined-an-eventful-2026-110000016.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.601,
+      "allocated_chars": 151
+    },
+    {
+      "title": "Is Rivian the Next Tesla -- or the Next Lucid? 1 Number Will Decide.",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-22T21:50:02Z",
+      "summary": "Rivian is at a pivotal point in its business…",
+      "url": "https://www.fool.com/investing/2026/12/22/is-rivian-the-next-tesla-or-the-next-lucid-1-number-will-decide/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 113
+    },
+    {
+      "title": "Three 401(k) Rollover Choices That Are Hard To Undo",
+      "publisher": "Trefis",
+      "published_at": "2026-12-22T20:40:04Z",
+      "summary": "If you have left your job or plan to soon, the largest pile of…",
+      "url": "https://www.trefis.com/stock/qqq/articles/637754/moving-your-401-k-three-choices-that-are-hard-to-undo/2026-12-22",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 114
+    },
+    {
+      "title": "Morgan Stanley Sees 98% Upside for SpaceX Stock in AI Push",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-22T20:19:58Z",
+      "summary": "The bank expects AI to drive much of SpaceX's valuation.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/morgan-stanley-sees-98-upside-201958813.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 114
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-22T21:59:12Z",
+    "price_start_7d": 366.18,
+    "price_start_date": "2026-12-15",
+    "price_end": 392.16,
+    "price_end_date": "2026-12-22",
+    "price_change_7d_pct": 7.09,
+    "executive_summary": "Tesla shares advanced 7.09% over the past seven days, moving from $366.18 to $392.16 amid year-in-review coverage characterizing 2026 as another volatile period for investors. General market commentary touched on EV industry comparisons and broader financial planning, though direct company-specific operational news was minimal.",
+    "verified_facts": [
+      "[T2] Tesla experienced a volatile year in 2026, described as a roller coaster for investors.",
+      "[T3] Market commentators compared Tesla's business positioning and valuation trajectories to other electric vehicle makers such as Rivian and Lucid."
+    ],
+    "key_catalysts": [],
+    "key_risks": [
+      "[T3] Broad sector uncertainty and competitive comparisons within the electric vehicle industry remain points of focus for retail investors."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 49.2,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Tesla is up over 7 percent in the past seven days, and that kind of momentum is impossible to ignore! The retail buzz is picking up as year-in-review coverage keeps the stock top-of-mind, meaning the FOMO train is leaving the station and I need to get on board right now before it flies past 400."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 7.09% price movement is driven by year-in-review commentary and retail sector comparisons rather than any fundamental shifts in long-term earnings power, margins, or cash flows. Without concrete operational catalysts altering the durable competitive moat, I maintain a neutral stance and default to a HOLD."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Tesla has rallied over seven percent on zero fundamental operational catalysts, riding purely on speculative year-end retail noise and dangerous valuation comparisons. Good news and irrational exuberance are already completely priced in, leaving the stock vulnerable to a sharp downside correction as hidden margin pressures and severe EV sector competition catch up to it."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The herd is chasing a 7% weekly gain on literally zero fundamental operational catalysts, driven solely by fluffy year-in-review commentary and retail comparison chatter. This classic euphoric overreaction to empty air creates an asymmetric short setup as the stock disconnects from reality."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Zooming out beyond isolated retail chatter and year-end summaries, Tesla is currently navigating a period devoid of major structural demand catalysts or new supply chain developments. While the stock has appreciated over the past week, the broader EV ecosystem continues to face sector-wide valuation pressures and competitive headwinds that counsel patience rather than aggressive capital deployment."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Up over seven percent in a week to near $392 while everyone else is hesitating means the momentum train is leaving the station without us! I am all-in because crowd buzz and viral price action dictate where stocks go right now, not boring side-lines chatter."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a 7% weekly move driven purely by vague year-in-review commentary and retail buzz is a recipe for permanent capital loss. Nothing in the verified facts alters Tesla's underlying multi-year earning power or justifies abandoning fundamental discipline for emotional momentum."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is chasing a blinding 7% mirage built on pure narrative fluff and zero operational substance, ignoring severe sector uncertainty and competitive pressures. When this valuation trap snaps shut, anyone blindly riding the crowd buzz will be left holding the bag."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The crowd is dangerously split with a sluggish 1-2-2 blind vote tally, yet Retail FOMO is already blindly chasing a 7% weekly surge built entirely on hollow year-in-review commentary. With zero fundamental catalysts backing this move and severe sector risks looming, this euphoria is a textbook overreaction primed to trap latecomers."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "While The Retail FOMO blindly chases a 7% weekly momentum blip fueled by hollow year-in-review chatter, the broader EV landscape is bogged down by intense sector-wide uncertainty and mounting competitive pressures from peers like Rivian and Lucid. We must zoom out from short-term price action and recognize that without concrete operational catalysts or shifts in the macro supply-demand cycle, this narrow valuation rally lacks structural support."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "I am holding my Stage 1 BUY vote and actually increasing my conviction because the momentum train is clearly rolling with a strong 7% weekly surge to near $392 despite all the gloomy skeptics. The fundamentalists and bears can keep complaining about valuations and year-in-review fluff, but crowd buzz and price action dictate that this stock keeps going higher in the short term."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have maintained my Stage 1 HOLD vote, firmly rejecting the emotional momentum chasing espoused by Retail FOMO. The 7% weekly price increase is untethered from any new operational catalysts, earnings power improvements, or durable margin expansion, leaving intrinsic value unchanged. I remain disciplined on the sidelines alongside the rational voices on the council until fundamental substance warrants a capital allocation shift."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at 9/10 conviction. The 7% price spike is a complete valuation trap fueled entirely by empty year-in-review chatter and retail FOMO, with zero fundamental catalysts to back it up. As I noted in debate, severe sector uncertainty and competitive pressures mean this short-term euphoria will inevitably unwind."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am maintaining my exact Stage 1 vote (SELL, 8/10 confidence, 35% probability up, -40% position) because the debate only reinforced my contrarian view that the crowd is overreacting to a 7% weekly move backed by zero fundamental catalysts. The herd mentality driving the Retail FOMO ignores the glaring absence of operational substance and severe competitive risks, creating a classic overvaluation trap primed for a pullback."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 prior of HOLD, refusing to be swayed by The Retail FOMO's superficial 7% momentum chase. From a top-down macro perspective, the EV sector remains weighed down by intense competitive pressures and structural uncertainties without any concrete operational catalysts to justify a sustained breakout. Therefore, maintaining a neutral stance is the only rational choice until broader supply-demand dynamics shift."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 5,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.6,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 49.0,
+    "mean_prob_up_5d_stage3": 50.0,
+    "mean_position_pct_stage1": -2.0,
+    "mean_position_pct_stage3": -1.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 50.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=7.09%, verified_facts=2.",
+      "FAIL Edge Gate: P(Up 5D)=50.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.60 (limit < +1.5).",
+      "PASS Evidence Gate: quality=49/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
