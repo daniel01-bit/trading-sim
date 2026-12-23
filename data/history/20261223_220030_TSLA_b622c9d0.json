@@ -1,0 +1,350 @@
+{
+  "schema_version": "2.3",
+  "session_id": "b622c9d0",
+  "created_at_utc": "2026-12-23T22:00:30Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Tesla delivers first Cybercab to private buyer",
+      "publisher": "Investing.com",
+      "published_at": "2026-12-23T20:47:14Z",
+      "summary": "Investing.com -- Tesla has delivered its first Cybercab to a private customer, CEO Elon Musk announced Wednesday, marking the first sale of the company’s purpose-built robotaxi to someone outside its own ride-hailing fleet.",
+      "url": "https://finance.yahoo.com/technology/articles/tesla-delivers-first-cybercab-private-204714439.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.688,
+      "allocated_chars": 269
+    },
+    {
+      "title": "Tesla delivers first Cybercab to private individual",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-23T18:05:21Z",
+      "summary": "Tesla's self-driving and autonomy initiatives hit a new milestone today with the first delivery of a Cybercab to a private individual.",
+      "url": "https://finance.yahoo.com/markets/article/tesla-delivers-first-cybercab-to-private-individual-180521479.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.663,
+      "allocated_chars": 185
+    },
+    {
+      "title": "Google, Meta, and Tesla are market leaders again, and Dan Niles says investors may have to chase the rally",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-23T09:30:00Z",
+      "summary": "Several key tech stocks are having a year end to remember.",
+      "url": "https://finance.yahoo.com/markets/article/google-meta-and-tesla-are-market-leaders-again-and-dan-niles-says-investors-may-have-to-chase-the-rally-093000177.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.589,
+      "allocated_chars": 164
+    },
+    {
+      "title": "Tesla delivers its first Cybercab to a private owner",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-23T21:47:17Z",
+      "summary": "Tesla (TSLA) delivered its first Cybercab to a customer in Austin…",
+      "url": "https://finance.yahoo.com/video/tesla-delivers-its-first-cybercab-to-a-private-owner-214717308.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Tesla (TSLA), Why Is It Back In The Spotlight?",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-23T21:13:18Z",
+      "summary": "Tesla (TSLA) has just closed a long running intellectual property…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-tsla-why-back-spotlight-211318680.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 112
+    },
+    {
+      "title": "Sector Update: Consumer Stocks Advance Late Afternoon",
+      "publisher": "MT Newswires",
+      "published_at": "2026-12-23T20:57:44Z",
+      "summary": "Consumer stocks were advancing late Wednesday afternoon, with the…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sector-consumer-stocks-advance-afternoon-205744122.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 119
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-23T21:59:09Z",
+    "price_start_7d": 363.56,
+    "price_start_date": "2026-12-16",
+    "price_end": 394.02,
+    "price_end_date": "2026-12-23",
+    "price_change_7d_pct": 8.38,
+    "executive_summary": "Tesla, Inc. shares gained 8.38% over the past 7 days, rising from $363.56 to $394.02. The recent news flow highlights the first delivery of Tesla's Cybercab robotaxi to a private customer outside its own ride-hailing fleet.",
+    "verified_facts": [
+      "[T2] Tesla delivered its first Cybercab to a private customer, marking the first sale of the purpose-built robotaxi outside its own ride-hailing fleet.",
+      "[T2] The Cybercab delivery milestone was announced by CEO Elon Musk."
+    ],
+    "key_catalysts": [
+      "Progression of Tesla's autonomy initiatives with the commercial rollout and initial private delivery of the Cybercab."
+    ],
+    "key_risks": [
+      "Execution and scaling risks associated with bringing autonomous robotaxis to the broader private consumer market."
+    ],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 72.4,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "Tesla is absolutely ripping right now with an 8.38% surge over the last 7 days and massive viral hype from the first private Cybercab delivery! You cannot ignore this momentum and the incredible autonomy buzz driven straight from Elon Musk—we are chasing this rocket ship straight to the moon before everyone else piles in!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent delivery of a single Cybercab to a private customer is a notable milestone for Tesla's autonomy narrative, but it does not materially alter near-term revenue, unit economics, or durable cash flows. While headline hype is driving short-term price movement, long-term investors must remain disciplined until commercial scale and tangible unit profitability are proven. Therefore, a neutral HOLD is warranted."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Tesla's recent 8.38% surge completely prices in the speculative hype of a single private Cybercab delivery. Management is spinning a simple headline into a massive autonomy narrative while ignoring the towering execution, regulatory, and scaling landmines ahead. Good news is fully exhausted, leaving the stock dangerously exposed to a sharp reality check and downside correction."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The herd is once again falling over itself chasing a shiny autonomy headline with the first private Cybercab delivery. This 8.38% weekly surge is a classic sentiment overreaction to early-stage milestone hype, completely ignoring the immense scaling and regulatory hurdles ahead. I am fading this euphoria as the market is overly optimistic on immediate commercial impact."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Tesla is riding a monumental structural tailwind as autonomy shifts from a speculative narrative to actual commercial monetization with the first private delivery of the Cybercab. Zooming out from short-term noise, this validates the transition of their ecosystem toward high-margin software and autonomous service revenues rather than just pure hardware cyclicality."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at that momentum with an 8.38% surge and the massive hype around the very first private Cybercab delivery announced by Musk! While the skeptics are hesitating, the crowd and viral narrative are driving this straight up, so we need to chase this breakout right now before we miss the entire rally."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing an 8.38% weekly price surge driven by a single headline about a private Cybercab delivery ignores the foundational reality of multi-year execution and scaling risk. A solitary customer milestone does not instantly redefine intrinsic earning power or cash flow fundamentals. We must maintain a disciplined HOLD until concrete, scaled unit economics prove out these autonomy initiatives."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO wants to chase a superficial hype spike on a solitary Cybercab delivery, completely ignoring the massive execution and scaling landmines flagged in our briefing. With the anonymized vote split and good news heavily priced into this +8.38% weekly move, I am maintaining a aggressive short stance as reality inevitably bites this overvalued narrative."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is once again falling over itself to buy a single headline about a private Cybercab delivery, completely ignoring the massive scaling risks staring us in the face. With the anonymized vote split and an 8.38% weekly surge already pricing in absolute perfection, this euphoric momentum is a classic trap for unsuspecting retail buyers."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are missing the forest for the trees by obsessing over quarterly unit economics while a monumental structural transition in mobility plays out. Delivering the first Cybercab to a private customer marks a massive milestone in commercializing autonomous infrastructure, and those fighting this macro tailwind are ignoring a massive multi-year capital expenditure wave."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "I am holding my Stage 1 BUY vote completely unchanged because the viral hype around Elon Musk delivering the first private Cybercab is driving massive crowd momentum that the skeptics completely fail to grasp. While the Fundamentalist and Contrarian complain about execution risks, the unstoppable 8.38% weekly price surge proves the retail momentum train is leaving the station and I am not missing out."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have maintained my Stage 1 HOLD vote, firmly rejecting the emotional hype from the Retail FOMO and Macro Analyst over a solitary Cybercab delivery. A single milestone does not fundamentally alter multi-year cash flow generation or unit economics in a way that justifies chasing an 8.38% weekly price spike."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 prior to SELL because a solitary private Cybercab delivery does not justify an 8.38% weekly price surge or erase monumental scaling and execution landmines. The Retail FOMO and Macro Analyst are dangerously ignoring that this euphoric hype is fully priced in, leaving retail buyers vulnerable to a sharp downside correction."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, refusing to get swept up in the crowd's euphoric chase of a solitary Cybercab delivery headline. As the Paranoid Bear and I highlighted, an 8.38% weekly surge entirely prices in perfection while ignoring massive, undeniable scaling risks."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY conviction because the commercial rollout of autonomous infrastructure via the first private Cybercab delivery is a massive structural tailwind. While my peers obsess over short-term execution risks and quarterly noise, the broader macro ecosystem shift toward autonomous mobility is driving a multi-year capex wave that cannot be ignored."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 53.0,
+    "mean_prob_up_5d_stage3": 53.0,
+    "mean_position_pct_stage1": 10.0,
+    "mean_position_pct_stage3": 10.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 53.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=8.38%, verified_facts=2.",
+      "FAIL Edge Gate: P(Up 5D)=53.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=72/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

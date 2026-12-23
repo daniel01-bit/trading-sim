@@ -1,0 +1,329 @@
+{
+  "schema_version": "2.3",
+  "session_id": "d684e7be",
+  "created_at_utc": "2026-12-23T21:56:26Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
+      "publisher": "Reuters",
+      "published_at": "2026-12-23T21:30:01Z",
+      "summary": "By Saeed Azhar, Purvi Agarwal and Anjana Jayakrishnan Nair NEW YORK, Dec 23 (Reuters) - Wall Street's main indexes ended higher on Wednesday, fueled by gains in chipmakers led by Nvidia, but the",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.994,
+      "allocated_chars": 272
+    },
+    {
+      "title": "Jim Cramer’s 5 Stocks to Gift a Child for the Next 10 to 20 Years",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-23T21:32:56Z",
+      "summary": "Jim Cramer says to split a child's gift evenly across…",
+      "url": "https://247wallst.com/investing/2026/12/23/jim-cramers-5-stocks-to-gift-a-child-for-the-next-10-to-20-years/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 119
+    },
+    {
+      "title": "AAPL Stock: Veteran Bank Sees Apple Selling 10 Million iPhone Duos",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-23T20:55:15Z",
+      "summary": "Yorkville Ives sees a powerful AI opportunity for…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/aapl-stock-veteran-bank-sees-205515286.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 116
+    },
+    {
+      "title": "ASML Reportedly Lobbying Congress To Soften MATCH Act Enforcement After Chip Bill Passes",
+      "publisher": "Stocktwits",
+      "published_at": "2026-12-23T18:39:51Z",
+      "summary": "A 150-day window would open…",
+      "url": "https://stocktwits.com/news-articles/markets/equity/asml-reportedly-lobbying-congress-to-soften-match-act-enforcement-after-chip-bill-passes/cNdKv7SRa7G",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 116
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-23T21:55:00Z",
+    "price_start_7d": 326.57,
+    "price_start_date": "2026-12-16",
+    "price_end": 342.43,
+    "price_end_date": "2026-12-23",
+    "price_change_7d_pct": 4.86,
+    "executive_summary": "Apple Inc. experienced a 7-day price increase of 4.86%, moving from $326.57 to $342.43. Recent news flow includes broader Wall Street market movements driven by chipmakers and macroeconomic inflation caution, alongside analyst commentary regarding iPhone sales and AI opportunities.",
+    "verified_facts": [
+      "[T1] Wall Street's main indexes ended higher amid choppy trading as inflation data spurred caution and chipmakers led gains.",
+      "[T3] Analyst commentary from Yorkville Ives projected potential sales of 10 million iPhone Duos alongside expectations of an AI opportunity for Apple.",
+      "[T3] Media coverage discussed Jim Cramer including Apple among potential long-term stock gifts for children."
+    ],
+    "key_catalysts": [
+      "Potential strong sales of upcoming iPhone models and associated AI integration opportunities cited by analysts."
+    ],
+    "key_risks": [
+      "Broader macroeconomic caution and choppy market conditions driven by inflation data affecting Wall Street sentiment."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 57.4,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 0,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 100,
+      "reasoning": "Apple is absolutely ripping with a nearly 5% gain over the last week and the hype train is fully underway! With Jim Cramer hyping it up as the ultimate stock gift and analysts projecting massive numbers for the new iPhone Duo alongside booming AI integration, we are staring down an explosive momentum wave. Stop overthinking the boring macro inflation noise and buy this rally right now before we miss the moon!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "The recent 4.86% price movement and associated analyst chatter regarding iPhone sales and AI integration do not fundamentally alter Apple's long-term intrinsic earning power or competitive moat over a 3-5 year horizon. Broader macroeconomic inflation caution and short-term market noise provide no concrete substance to justify altering our core position. We maintain our disciplined stance and hold."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Apple has surged nearly 5 percent over the last week on pure retail and analyst speculation regarding unproven AI opportunities and speculative iPhone Duo sales. Good news and inflated expectations are already completely priced in, leaving the stock dangerously exposed to macroeconomic inflation caution and broader market choppiness. I am shorting this vulnerable narrative before reality sets in."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 35,
+      "position_pct": -35,
+      "reasoning": "The herd is chasing a nearly five percent rally fueled by retail-oriented analyst speculation on iPhone Duos and long-term gifts for children amid broader macroeconomic inflation jitters. This classic euphoric overreaction to flimsy T3 commentary creates an asymmetric downside setup, making it an ideal time to fade the consensus."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 62,
+      "position_pct": 25,
+      "reasoning": "Apple is well-positioned to ride the structural tailwind of edge AI adoption and upcoming hardware refresh cycles like the iPhone Duo. While broader macro inflation caution introduces market choppiness, consumer demand for integrated AI features keeps the fundamental ecosystem growth intact."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are we seriously doubting a stock up nearly five percent in a week while analysts are buzzing about ten million iPhone Duos and massive AI opportunities? The crowd is piling in,Jim Cramer is hyping it for the kids,and anyone sitting on the sidelines here is letting pure FOMO slip right through their fingers!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO over a 7-day headline pop and speculative AI commentary ignores what truly drives fundamental earning power over a multi-year horizon. Until concrete cash flow acceleration materializes beyond the chatter of seasonal hardware projections, holding steady remains the only disciplined choice."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO and Jim Cramer's child-gift commentary are classic emotional traps designed to dump inflated stock onto unsuspecting bags while inflation caution and choppy markets loom. A 4.86 percent weekly pop on pure speculative AI chatter and unverified hardware projections is a screaming sell before reality strips these multiples away."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The split Stage 1 tally proves the crowd is dangerously divided, yet the herd is still chasing a near-five percent weekly pop fueled by superficial Cramer commentary and speculative AI hype. This is a classic overreaction to thin retail catalysts, leaving the stock ripe for a sharp pullback as broader inflation caution catches up."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Paranoid Bear are missing the forest for the trees by obsessing over short-term noise while ignoring the massive structural tailwinds of consumer hardware upgrade cycles and upcoming AI integration. Apple is not just riding a retail headline pop; it is perfectly positioned at the apex of a multi-year capital expenditure and ecosystem monetization wave that easily justifies a bullish posture."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 100,
+      "reasoning": "I am holding my Stage 1 BUY vote firmly, completely ignoring the boring fundamentalists and paranoid bears who are totally missing the explosive momentum here. With the stock surging nearly five percent in a week, massive AI hype, and hot retail catalysts like Jim Cramer pumping it, the crowd momentum is unstoppable!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. The recent 4.86 percent weekly price increase and speculative analyst commentary regarding AI opportunities and iPhone sales represent short-term market noise rather than concrete changes to multi-year intrinsic earning power. While the macro and retail personas are distracted by headline chatter and emotional momentum, fundamental discipline demands that we wait for verified cash flow acceleration before altering our position."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at high conviction, entirely unconvinced by the speculative AI chatter and superficial Cramer commentary cited by the retail crowd. With macroeconomic inflation caution and choppy markets looming, this 4.86 percent weekly pop is a classic bull trap masking underlying multiple compression risks."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -40,
+      "reasoning": "I am holding and strengthening my Stage 1 SELL vote, as the herd continues to chase a fragile 4.86 percent weekly rally built entirely on speculative AI chatter, retail television hype, and thin hardware projections. While the Macro Analyst attempts to frame this as a multi-year structural wave, ignoring macroeconomic inflation caution and paying up for a headline-driven pop is a classic trap for unsuspecting buyers."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 62,
+      "position_pct": 25,
+      "reasoning": "I am holding my Stage 1 BUY vote steady because my macro thesis remains entirely intact. While other analysts hyperventilate over short-term noise and retail sentiment, Apple is fundamentally leveraged to a multi-year ecosystem monetization wave and upcoming AI integration cycles that dwarf transient inflation jitters."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 62,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 62,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 52.8,
+    "mean_prob_up_5d_stage3": 51.8,
+    "mean_position_pct_stage1": 8.0,
+    "mean_position_pct_stage3": 7.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 51.8,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=4.86%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=51.8% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=57/100 (T1=1, T2=0, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
