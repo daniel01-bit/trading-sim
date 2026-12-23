@@ -11,12 +11,13 @@ from __future__ import annotations
 import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 import numpy as np
 import pandas as pd
 
 from trading_sim.ledger.store import Ledger
+from trading_sim.sessions import final_bars, sessions_between
 from trading_sim.signals.schema import Signal, Source
 from trading_sim.v2 import universe as U
 from trading_sim.v2.aux_store import AuxStore
@@ -288,8 +289,11 @@ def open_picks(ledger: Ledger, calendar: pd.DatetimeIndex, as_of: date) -> dict[
     return out
 
 
-def score_trades_due(ledger: Ledger, hist: dict[str, pd.DataFrame], spy: pd.DataFrame) -> int:
+def score_trades_due(ledger: Ledger, hist: dict[str, pd.DataFrame], spy: pd.DataFrame,
+                     now: datetime | None = None) -> int:
     """Simulate every quant_5d 'buy' plan without a trade result, if its trade has finished."""
+    now = now or datetime.now(timezone.utc)
+    spy_f = final_bars(spy, now)
     sigs = ledger.list_signals(source=Source.QUANT_5D)
     if sigs.empty:
         return 0
@@ -299,7 +303,8 @@ def score_trades_due(ledger: Ledger, hist: dict[str, pd.DataFrame], spy: pd.Data
         plan = (r.meta or {}).get("plan") or {}
         if r.id in have or plan.get("action") != "buy" or r.ticker not in hist:
             continue
-        h = hist[r.ticker]
+        # only finished bars (bug fix 2026-12-23: no scoring on a bar from a run during market hours)
+        h = final_bars(hist[r.ticker], now)
         later = sigs[(sigs["ticker"] == r.ticker) & (sigs["as_of"] > r.as_of) & (sigs["prob_up"] < EXIT_PROB)]
         flips = {pd.Timestamp(d) for d in later["as_of"]}
         # The plan's ATR is in the prices of its own day. A split or dividend since then rescales the
@@ -311,10 +316,17 @@ def score_trades_due(ledger: Ledger, hist: dict[str, pd.DataFrame], spy: pd.Data
                              trail_after_atr=plan.get("trail_atr"), flip_dates=flips)
         if res is None:
             continue
+        # every session from the signal day to the exit must be in the data (bug fix 2026-12-23:
+        # a bar missing from Yahoo would otherwise shift the time stop by a session)
+        gap = [x for x in sessions_between(day, res.exit_date) if x not in h.index]
+        if gap or res.exit_date not in spy_f.index:
+            log.warning("trade for %s %s waits: no bar for %s", r.ticker, r.as_of,
+                        ", ".join(str(x.date()) for x in gap) or "SPY exit day")
+            continue
         d = res.as_dict()
         try:
-            s_in = float(spy.loc[res.entry_date, "open"])
-            s_out = float(spy.loc[res.exit_date, "close"])
+            s_in = float(spy_f.loc[res.entry_date, "open"])
+            s_out = float(spy_f.loc[res.exit_date, "close"])
             d["spy_ret"] = s_out / s_in - 1.0
         except KeyError:
             d["spy_ret"] = None

@@ -22,14 +22,17 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TICKERS = "NVDA,AAPL,MSFT,AMD,TSLA"
 
 
-def last_completed_session(index):
-    """The latest session whose close is final. Before 21:00 UTC (the US close, 16:00 ET in
-    winter) today's bar is still intraday, so the previous session is used instead."""
+def last_completed_session(index, now=None):
+    """The latest bar whose session close is final. Uses the NYSE calendar, so early closes
+    (13:00 New York on 24 Dec) and summer time are handled; a bar for a day that is not a
+    session is ignored."""
     from datetime import datetime, timezone
 
-    now = datetime.now(timezone.utc)
+    from trading_sim.sessions import is_final, is_session
+
+    now = now or datetime.now(timezone.utc)
     days = [ts.date() for ts in index]
-    if days and days[-1] == now.date() and now.hour < 21:
+    while days and (not is_session(days[-1]) or not is_final(days[-1], now)):
         days = days[:-1]
     return days[-1]
 
