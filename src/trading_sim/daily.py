@@ -19,7 +19,8 @@ import pandas as pd
 from trading_sim.evaluation.scoring import score
 from trading_sim.ledger.store import Ledger
 from trading_sim.signals.combine import combine
-from trading_sim.sessions import final_bars, is_final, missing_sessions, sessions_after
+from trading_sim.sessions import (FINAL_DELAY, final_bars, is_final, missing_sessions, session_close,
+                                  sessions_after)
 from trading_sim.signals.schema import Signal, Source
 
 log = logging.getLogger(__name__)
@@ -206,6 +207,26 @@ def scoring_window(prices: pd.DataFrame | pd.Series, as_of: date, horizon: int,
     return df.loc[want]
 
 
+UNFINISHED_REASON = "scored before the exit session's bar was final (intraday); re-scored on the final bar"
+
+
+def rescore_unfinished(ledger: Ledger) -> int:
+    """Bug fix 2026-12-24 (owner approved): an outcome scored before its exit session's close
+    (+ FINAL_DELAY) used an unfinished bar. Move it to outcomes_superseded so score_due scores it
+    again on the final bar. Only those rows change; the old values stay for audit. In the
+    collected ledger this is the 160 outcomes for as_of 2026-12-08 scored at 15:42 UTC on 15 Dec."""
+    oc = ledger.list_outcomes()
+    n = 0
+    for r in oc.itertuples():
+        exit_day = sessions_after(r.as_of, int(r.horizon_days))[-1]
+        scored = datetime.fromisoformat(str(r.scored_at)).replace(tzinfo=timezone.utc)
+        if scored < session_close(exit_day) + FINAL_DELAY:
+            n += ledger.supersede_outcome(int(r.signal_id), UNFINISHED_REASON)
+    if n:
+        log.warning("moved %d outcome(s) scored on an unfinished bar to outcomes_superseded", n)
+    return n
+
+
 def score_due(ledger: Ledger, get_prices: PriceFetcher, benchmark: str = "SPY",
               now: datetime | None = None) -> int:
     """Score every unscored signal whose horizon has passed. Returns how many were scored.
@@ -286,6 +307,7 @@ class RunReport:
     recorded: dict[str, list[str]] = field(default_factory=lambda: {s.value: [] for s in Source})
     failed: dict[str, list[str]] = field(default_factory=lambda: {s.value: [] for s in Source})
     scored: int = 0
+    rescored: int = 0
     llm_usage: dict[str, int] = field(default_factory=dict)
 
     def lines(self) -> list[str]:
@@ -293,6 +315,9 @@ class RunReport:
         for s in Source:
             ok, bad = self.recorded[s.value], self.failed[s.value]
             out.append(f"{s.value:9s} recorded {len(ok)} {ok}" + (f" | failed {bad}" if bad else ""))
+        if self.rescored:
+            out.append(f"re-scoring {self.rescored} outcome(s) that had been scored on an unfinished bar"
+                       " (old values in outcomes_superseded)")
         out.append(f"scored {self.scored} signal(s) whose horizon has passed")
         if self.llm_usage:
             out.append("llm usage " + ", ".join(f"{k}={v}" for k, v in self.llm_usage.items()))
@@ -445,5 +470,6 @@ async def run_daily(
             report.recorded["combined"].append(ticker)
     if llm_usage:
         report.llm_usage = _usage_delta(usage_start, llm_usage())
+    report.rescored = rescore_unfinished(ledger)
     report.scored = score_due(ledger, get_prices)
     return report

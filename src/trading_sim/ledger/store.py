@@ -36,6 +36,14 @@ CREATE TABLE IF NOT EXISTS outcomes (
     excess_return   REAL    NOT NULL,
     scored_at       TEXT    NOT NULL DEFAULT (datetime('now'))
 );
+-- bug fix 2026-12-24: an outcome scored before its exit bar was final is moved here (whole old
+-- row as JSON) and scored again on the final bar. Kept for audit; never deleted.
+CREATE TABLE IF NOT EXISTS outcomes_superseded (
+    signal_id     INTEGER NOT NULL REFERENCES signals(id),
+    reason        TEXT    NOT NULL,
+    old_row_json  TEXT    NOT NULL,
+    superseded_at TEXT    NOT NULL DEFAULT (datetime('now'))
+);
 -- v2 (2026-12-13): the simulated result of each quant_5d trade plan with action "buy"
 CREATE TABLE IF NOT EXISTS trade_results (
     signal_id   INTEGER PRIMARY KEY REFERENCES signals(id),
@@ -156,6 +164,25 @@ class Ledger:
             ),
         )
         self.conn.commit()
+
+    def supersede_outcome(self, signal_id: int, reason: str) -> bool:
+        """Move an outcome to outcomes_superseded (old row kept as JSON) so it can be scored
+        again. Returns False if the signal had no outcome."""
+        row = self.conn.execute("SELECT * FROM outcomes WHERE signal_id = ?", (signal_id,)).fetchone()
+        if row is None:
+            return False
+        self.conn.execute("INSERT INTO outcomes_superseded (signal_id, reason, old_row_json) VALUES (?, ?, ?)",
+                          (signal_id, reason, json.dumps(dict(row), sort_keys=True, default=str)))
+        self.conn.execute("DELETE FROM outcomes WHERE signal_id = ?", (signal_id,))
+        self.conn.commit()
+        return True
+
+    def list_superseded(self) -> pd.DataFrame:
+        """Columns: signal_id, reason, superseded_at, old (dict of the replaced outcome row)."""
+        df = pd.read_sql_query("SELECT signal_id, reason, superseded_at, old_row_json FROM outcomes_superseded"
+                               " ORDER BY superseded_at, signal_id", self.conn)
+        df["old"] = df.pop("old_row_json").map(json.loads)
+        return df
 
     def stats(self, source: Source) -> SourceStats:
         n_signals = self.conn.execute(

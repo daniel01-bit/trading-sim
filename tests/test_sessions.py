@@ -95,3 +95,26 @@ def test_trade_result_waits_for_a_missing_session():
     now = datetime(2026, 12, 24, 22, 0, tzinfo=UTC)
     assert score_trades_due(led, {"X": h.drop(days[4])}, h, now=now) == 0  # time-stop exit, gap inside
     assert score_trades_due(led, {"X": h}, h, now=now) == 1
+
+
+def test_rescore_unfinished_moves_only_intraday_outcomes_and_keeps_the_old_row():
+    from trading_sim.daily import rescore_unfinished
+    from trading_sim.evaluation.scoring import score
+
+    led = Ledger()
+    s1 = Signal(ticker="AAPL", as_of=date(2026, 12, 8), source=Source.QUANT, prob_up=0.6)   # exit 15 Dec
+    s2 = Signal(ticker="AAPL", as_of=date(2026, 12, 9), source=Source.QUANT, prob_up=0.6)   # exit 16 Dec
+    i1, i2 = led.record(s1), led.record(s2)
+    led.record_outcome(i1, score(s1, 0.01, -0.0397))
+    led.record_outcome(i2, score(s2, 0.02, 0.01))
+    led.conn.execute("UPDATE outcomes SET scored_at = '2026-12-15 15:42:10' WHERE signal_id = ?", (i1,))
+    led.conn.execute("UPDATE outcomes SET scored_at = '2026-12-16 22:06:00' WHERE signal_id = ?", (i2,))
+    led.conn.commit()
+    assert rescore_unfinished(led) == 1
+    assert rescore_unfinished(led) == 0
+    assert [sid for sid, _ in led.unscored()] == [i1]
+    sup = led.list_superseded()
+    assert list(sup["signal_id"]) == [i1] and sup.iloc[0]["old"]["spy_return"] == pytest.approx(-0.0397)
+    full = {"AAPL": _bars(DEC, 1), "SPY": _bars(DEC, 2)}
+    assert score_due(led, full.__getitem__, now=datetime(2026, 12, 24, 22, 0, tzinfo=UTC)) == 1
+    assert len(led.list_outcomes()) == 2
