@@ -11,7 +11,7 @@ import hashlib
 import logging
 from collections.abc import Awaitable, Callable, Iterable
 from dataclasses import dataclass, field
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -19,6 +19,8 @@ import pandas as pd
 from trading_sim.evaluation.scoring import score
 from trading_sim.ledger.store import Ledger
 from trading_sim.signals.combine import combine
+from trading_sim.sessions import (FINAL_DELAY, final_bars, is_final, missing_sessions, session_close,
+                                  sessions_after)
 from trading_sim.signals.schema import Signal, Source
 
 log = logging.getLogger(__name__)
@@ -192,25 +194,74 @@ def tradable_return(prices: pd.DataFrame, as_of: date, horizon: int) -> float | 
     return float(exit_px / entry - 1.0)
 
 
-def score_due(ledger: Ledger, get_prices: PriceFetcher, benchmark: str = "SPY") -> int:
-    """Score every unscored signal whose horizon has passed. Returns how many were scored."""
+def scoring_window(prices: pd.DataFrame | pd.Series, as_of: date, horizon: int,
+                   now: datetime | None = None) -> pd.DataFrame | None:
+    """The bars of as_of and the next `horizon` exchange sessions, or None while any of them is
+    missing or not final yet. Bug fix 2026-12-23: scoring used to count rows, so a bar missing
+    from Yahoo stretched the window by a session, and a run during market hours scored on an
+    unfinished bar (docs/strategies-tried.md "Bug fixes")."""
+    df = _norm_prices(final_bars(prices, now or datetime.now(timezone.utc)))
+    want = sessions_after(as_of, horizon)
+    if len(want) < horizon + 1 or any(d not in df.index for d in want):
+        return None
+    return df.loc[want]
+
+
+UNFINISHED_REASON = "scored before the exit session's bar was final (intraday); re-scored on the final bar"
+
+
+def rescore_unfinished(ledger: Ledger) -> int:
+    """Bug fix 2026-12-24 (owner approved): an outcome scored before its exit session's close
+    (+ FINAL_DELAY) used an unfinished bar. Move it to outcomes_superseded so score_due scores it
+    again on the final bar. Only those rows change; the old values stay for audit. In the
+    collected ledger this is the 160 outcomes for as_of 2026-12-08 scored at 15:42 UTC on 15 Dec."""
+    oc = ledger.list_outcomes()
+    n = 0
+    for r in oc.itertuples():
+        exit_day = sessions_after(r.as_of, int(r.horizon_days))[-1]
+        scored = datetime.fromisoformat(str(r.scored_at)).replace(tzinfo=timezone.utc)
+        if scored < session_close(exit_day) + FINAL_DELAY:
+            n += ledger.supersede_outcome(int(r.signal_id), UNFINISHED_REASON)
+    if n:
+        log.warning("moved %d outcome(s) scored on an unfinished bar to outcomes_superseded", n)
+    return n
+
+
+def score_due(ledger: Ledger, get_prices: PriceFetcher, benchmark: str = "SPY",
+              now: datetime | None = None) -> int:
+    """Score every unscored signal whose horizon has passed. Returns how many were scored.
+    A signal waits (stays unscored) while any session of its window is missing or unfinished."""
     pending = ledger.unscored()
     if not pending:
         return 0
+    now = now or datetime.now(timezone.utc)
     cache: dict[str, pd.DataFrame] = {}
+    gaps: dict[str, set[date]] = {}
 
     def prices(t: str) -> pd.DataFrame:
         if t not in cache:
             cache[t] = get_prices(t)
         return cache[t]
 
+    def window(t: str, sig) -> pd.DataFrame | None:
+        w = scoring_window(prices(t), sig.as_of, sig.horizon_days, now)
+        if w is None:
+            idx = _norm_prices(final_bars(prices(t), now)).index
+            for d in missing_sessions(idx, sig.as_of, sig.horizon_days):
+                if is_final(d, now):  # a finished session with no bar: a data gap, not just "not yet"
+                    gaps.setdefault(t, set()).add(d)
+        return w
+
     n = 0
     for sid, sig in pending:
         try:
-            r = tradable_return(prices(sig.ticker), sig.as_of, sig.horizon_days)
-            b = tradable_return(prices(benchmark), sig.as_of, sig.horizon_days)
-            rc = horizon_return(prices(sig.ticker), sig.as_of, sig.horizon_days)
-            bc = horizon_return(prices(benchmark), sig.as_of, sig.horizon_days)
+            wt, wb = window(sig.ticker, sig), window(benchmark, sig)
+            if wt is None or wb is None:
+                continue
+            r = tradable_return(wt, sig.as_of, sig.horizon_days)
+            b = tradable_return(wb, sig.as_of, sig.horizon_days)
+            rc = horizon_return(wt, sig.as_of, sig.horizon_days)
+            bc = horizon_return(wb, sig.as_of, sig.horizon_days)
         except Exception as exc:  # one bad ticker must not stop the run
             log.warning("could not score %s %s: %s", sig.ticker, sig.as_of, exc)
             continue
@@ -218,6 +269,11 @@ def score_due(ledger: Ledger, get_prices: PriceFetcher, benchmark: str = "SPY") 
             continue
         ledger.record_outcome(sid, score(sig, r, b, cc_return=rc, spy_cc_return=bc))
         n += 1
+    for t, ds in sorted(gaps.items()):
+        msg = f"price data for {t} has no bar for finished session(s) {', '.join(map(str, sorted(ds)))}; " \
+              "signals needing them stay unscored until the bar comes back"
+        log.warning(msg)
+        print(f"::warning::{msg}")
     return n
 
 
@@ -251,6 +307,7 @@ class RunReport:
     recorded: dict[str, list[str]] = field(default_factory=lambda: {s.value: [] for s in Source})
     failed: dict[str, list[str]] = field(default_factory=lambda: {s.value: [] for s in Source})
     scored: int = 0
+    rescored: int = 0
     llm_usage: dict[str, int] = field(default_factory=dict)
 
     def lines(self) -> list[str]:
@@ -258,6 +315,9 @@ class RunReport:
         for s in Source:
             ok, bad = self.recorded[s.value], self.failed[s.value]
             out.append(f"{s.value:9s} recorded {len(ok)} {ok}" + (f" | failed {bad}" if bad else ""))
+        if self.rescored:
+            out.append(f"re-scoring {self.rescored} outcome(s) that had been scored on an unfinished bar"
+                       " (old values in outcomes_superseded)")
         out.append(f"scored {self.scored} signal(s) whose horizon has passed")
         if self.llm_usage:
             out.append("llm usage " + ", ".join(f"{k}={v}" for k, v in self.llm_usage.items()))
@@ -410,5 +470,6 @@ async def run_daily(
             report.recorded["combined"].append(ticker)
     if llm_usage:
         report.llm_usage = _usage_delta(usage_start, llm_usage())
+    report.rescored = rescore_unfinished(ledger)
     report.scored = score_due(ledger, get_prices)
     return report
