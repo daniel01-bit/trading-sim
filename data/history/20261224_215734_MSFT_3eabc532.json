@@ -1,0 +1,321 @@
+{
+  "schema_version": "2.3",
+  "session_id": "3eabc532",
+  "created_at_utc": "2026-12-24T21:57:34Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Nvidia's 2026: A roller coaster of record highs and damaging lows",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-24T16:00:00Z",
+      "summary": "Nvidia's 2026 saw it become a near $6 trillion company, only to be rocked by scandals.",
+      "url": "https://finance.yahoo.com/technology/article/nvidias-2026-a-roller-coaster-of-record-highs-and-damaging-lows-160000325.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.645,
+      "allocated_chars": 151
+    },
+    {
+      "title": "Apple reclaims title as most valuable company, re-approaches $5T",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-24T18:24:43Z",
+      "summary": "Apple (AAPL) is back at the top as the most valuable…",
+      "url": "https://finance.yahoo.com/video/apple-reclaims-title-as-most-valuable-company-re-approaches-5t-182443138.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.286,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Own Amazon For Anthropic? Its Stock Has Paid Little",
+      "publisher": "Trefis",
+      "published_at": "2026-12-24T17:35:04Z",
+      "summary": "If you own Amazon.com and wonder whether its stock will go up with…",
+      "url": "https://www.trefis.com/stock/amzn/articles/638282/own-amazon-for-anthropic-its-stock-has-paid-little/2026-12-24",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.282,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Nvidia Can “Do 20 Bucks a Share in Earnings in 2028” Without China, per Brad Gerstner. Time to Buy?",
+      "publisher": "TIKR",
+      "published_at": "2026-12-24T17:16:30Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/nvidia-can-do-20-bucks-a-share-in-earnings-in-2028-without-china-per-brad-gerstner-time-to-buy?ref=yahoofinance&tlnk=yf-261224-jr5rp5gh",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.281,
+      "allocated_chars": 99
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-24T21:56:24Z",
+    "price_start_7d": 439.2,
+    "price_start_date": "2026-12-17",
+    "price_end": 466.63,
+    "price_end_date": "2026-12-24",
+    "price_change_7d_pct": 6.25,
+    "executive_summary": "Microsoft Corporation's stock gained 6.25% over the past seven days, moving from $439.20 to $466.63. None of the provided news articles contained direct company-specific developments for Microsoft, as the available news flow focused entirely on peer companies such as Nvidia, Apple, and Amazon.",
+    "verified_facts": [],
+    "key_catalysts": [],
+    "key_risks": [],
+    "discarded_noise_count": 4,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 49.3,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Look at that momentum! The stock just ripped over 6% in the last week, climbing to $466.63, and the crowd flow is undeniable. I don't care that the news is quiet—price action tells the real story and FOMO is taking over this rally!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 6.25% price movement lacks any underlying company-specific catalysts, fundamental updates, or structural changes to Microsoft's durable competitive moat and long-term cash flows. Short-term noise driven by peer headlines does not alter intrinsic earning power, making a HOLD the only rational stance for a disciplined fundamentalist."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "The stock just rallied 6.25% in seven days on zero actual company-specific news or verified fundamental catalysts, leaving it completely vulnerable to profit-taking and sentiment reversals. Management is riding coattails of peer narratives while hidden execution and valuation risks are completely priced in at these inflated levels. I am shorting this unjustified momentum."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 35,
+      "position_pct": -30,
+      "reasoning": "The crowd is mindlessly chasing a 6.25% weekly rally purely on sympathy momentum from peer headlines, completely ignoring the absolute vacuum of company-specific fundamental catalysts. This knee-jerk euphoria is an overreaction that sets the stock up for a sharp mean reversion as the herd realizes they bought air."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 25,
+      "reasoning": "Microsoft is benefiting from strong macro tailwinds in cloud computing and enterprise artificial intelligence adoption, riding the broader sectoral wave despite a quiet individual news cycle. Zooming out beyond isolated headlines, the firm's entrenched enterprise ecosystem positions it favorably to capture durable capital expenditure flows from corporate clients. The 6.25 percent weekly gain reflects healthy underlying demand, though we must remain mindful of broader tech-sector valuation pressures."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously sleeping on a massive +6.25% pop in just seven days while the momentum crowd is piling in? Price action doesn't lie, and ignoring this explosive flow just because the headlines are talking about peers is a total rookie mistake."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a 6.25% price movement driven entirely by peer chatter rather than underlying structural earnings growth is a fool's errand. True long-term compounding relies on durable unit economics and cash flow, not short-term momentum from the crowd. We must hold fast and ignore this irrelevant noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is chasing a +6.25% ghost rally built entirely on peer-company chatter while zero verified fundamentals support this move. Good news is already fully priced in, and ignoring the complete absence of company-specific execution updates is a massive landmine waiting to detonate."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is completely split down the middle with a 2-2-1 vote, proving that this +6.25% euphoria is built on pure sentiment rather than fundamental reality. Chasing a ghost rally on zero company-specific news while ignoring the absolute vacuum of verified catalysts is a classic retail trap."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO crowd is hyperventilating over a +6.25% short-term price tick while missing the forest for the trees on macro enterprise capital expenditure cycles. We must look past isolated headlines to evaluate structural multi-year cloud and AI infrastructure tailwinds rather than panicking over a split 2-2-1 vote driven by peer chatter."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "I held my Stage 1 vote at BUY because a strong +6.25% seven-day momentum surge proves the crowd is driving this higher regardless of what the skeptics say. I'm ignoring the fundamentalists and bears who are missing the explosive price action."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have reaffirmed my Stage 1 HOLD vote as there remains a complete absence of verified company-specific fundamental developments to justify altering intrinsic earning power. Short-term price movement driven by peer chatter does not change long-term cash flow realities, leaving us flat."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL prior with unwavering conviction because the recent +6.25% rally is a complete ghost move built entirely on peer-company chatter with zero fundamental substance. As Retail FOMO chases an overextended narrative, the absolute vacuum of verified catalysts leaves this stock extremely vulnerable to a sharp downside correction once the momentum fizzles out."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 35,
+      "position_pct": -30,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at 7/10 confidence. The debate confirms my thesis that the +6.25% rally is entirely a sentiment-driven ghost move with zero fundamental catalysts. The herd is chasing peer chatter in a vacuum, representing a textbook overreaction trap."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 25,
+      "reasoning": "I have held my Stage 1 BUY vote and conviction level unchanged, as the macro enterprise capex cycle and structural cloud tailwinds remain firmly intact despite the noise from peer chatter. While the retail and fundamentalist factions bicker over short-term momentum versus valuation, the broader ecosystem demand for enterprise AI infrastructure continues to support multi-year compounding."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 51.0,
+    "mean_prob_up_5d_stage3": 51.0,
+    "mean_position_pct_stage1": 5.0,
+    "mean_position_pct_stage3": 5.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 51.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=6.25%, verified_facts=0.",
+      "FAIL Edge Gate: P(Up 5D)=51.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=49/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

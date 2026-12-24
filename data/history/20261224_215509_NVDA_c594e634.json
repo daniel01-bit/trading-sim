@@ -1,0 +1,364 @@
+{
+  "schema_version": "2.3",
+  "session_id": "c594e634",
+  "created_at_utc": "2026-12-24T21:55:09Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Trump says he'll sign sweeping AI chips export bill: Report",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-24T18:33:42Z",
+      "summary": "Trump signaled that he'll sign the sweeping AI chips export bill.",
+      "url": "https://finance.yahoo.com/markets/article/trump-says-he-will-sign-sweeping-ai-chips-export-bill-report-183342997.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.668,
+      "allocated_chars": 124
+    },
+    {
+      "title": "Nvidia's 2026: A roller coaster of record highs and damaging lows",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-24T16:00:00Z",
+      "summary": "Nvidia's 2026 saw it become a near $6 trillion company, only to be rocked by scandals.",
+      "url": "https://finance.yahoo.com/technology/article/nvidias-2026-a-roller-coaster-of-record-highs-and-damaging-lows-160000325.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.645,
+      "allocated_chars": 151
+    },
+    {
+      "title": "Nvidia's Jensen Huang lost the crown as Apple's boring business keeps printing money",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-24T14:45:00Z",
+      "summary": "Apple is about to log another big win.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/nvidias-jensen-huang-lost-the-crown-as-apples-boring-business-keeps-printing-money-144500356.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.633,
+      "allocated_chars": 122
+    },
+    {
+      "title": "Bradley Tusk wants Jensen Huang out, and Mohamed El-Erian says the Nvidia CEO should stop talking",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-24T13:32:53Z",
+      "summary": "Jensen Huang continues to take heavy fire despite beginning his public apology tour this week.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/bradley-tusk-wants-jensen-huang-out-and-mohamed-el-erian-says-the-nvidia-ceo-should-stop-talking-150759489.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.623,
+      "allocated_chars": 191
+    },
+    {
+      "title": "Investors shouldn't obsess over CEOs. Look at Nvidia and American Express.",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-24T18:37:27Z",
+      "summary": "Yahoo Finance Executive Editor Brian Sozzi…",
+      "url": "https://finance.yahoo.com/video/investors-shouldnt-obsess-over-ceos-look-at-nvidia-and-american-express-183727717.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Will Nvidia be able to hold on to its growth narrative in 2027?",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-24T18:35:40Z",
+      "summary": "Constellation Research founder and principal analyst R…",
+      "url": "https://finance.yahoo.com/video/will-nvidia-be-able-to-hold-on-to-its-growth-narrative-in-2027-183540930.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.286,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Trump says he will sign the chip export bill. Will that reveal more Nvidias?",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-24T18:29:18Z",
+      "summary": "President Trump told NBC News that he…",
+      "url": "https://finance.yahoo.com/video/trump-says-he-will-sign-the-chip-export-bill-will-that-reveal-more-nvidias-182918658.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.286,
+      "allocated_chars": 114
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-24T21:53:55Z",
+    "price_start_7d": 137.77,
+    "price_start_date": "2026-12-17",
+    "price_end": 141.83,
+    "price_end_date": "2026-12-24",
+    "price_change_7d_pct": 2.95,
+    "executive_summary": "NVIDIA Corporation shares rose 2.95% over the 7-day period from $137.77 to $141.83. News coverage highlighted President Trump's statement that he will sign a sweeping AI chips export bill, alongside ongoing discussions about executive leadership and market positioning.",
+    "verified_facts": [
+      "[T2] President Trump signaled that he will sign the sweeping AI chips export bill.",
+      "[T2] Nvidia's 2026 performance included reaching a near $6 trillion valuation alongside various scandals.",
+      "[T2] Nvidia CEO Jensen Huang faced public criticism and began a public apology tour."
+    ],
+    "key_catalysts": [
+      "Potential signing of the sweeping AI chips export bill by President Trump.",
+      "Sustained global demand for AI infrastructure and semiconductor chips."
+    ],
+    "key_risks": [
+      "Scandals and intense public scrutiny regarding executive leadership and corporate governance.",
+      "Uncertainty surrounding the durability of Nvidia's growth narrative heading into 2027."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 7,
+    "evidence_quality_score": 78.9,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 4,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "Look at the momentum—we are climbing nicely up 2.95% over the last week and the hype around President Trump signing the massive AI chips export bill is about to send this thing into overdrive! Forget the boring corporate governance noise; everyone wants a piece of the AI frenzy and we cannot miss out on this rocket ship."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "The recent 7-day price movement and political headlines regarding export bills are short-term noise that do not materially alter Nvidia's structural unit economics or long-term intrinsic earning power. While the underlying AI infrastructure demand remains robust, executive scandals and short-term headline hype warrant maintaining a disciplined hold until tangible financial impacts emerge."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news regarding export bills is already heavily priced in, while mounting corporate governance scandals and executive leadership apologies expose severe hidden landmines. The near $6 trillion valuation leaves zero margin for error as structural risks and regulatory pressures inevitably crush the hyper-growth narrative."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The herd is easily distracted by political headlines like the upcoming AI chips export bill, ignoring the severe underlying corporate governance scandals and executive apology tour. This near $6 trillion valuation leaves zero room for error, and the crowd's complacency creates a classic overreaction setup to the downside."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "President Trump signaling support for the sweeping AI chips export bill provides a massive regulatory tailwind, clearing international bottlenecks and validating the broader semiconductor capex cycle. While corporate governance noise and executive scandals create near-term headline risk, the structural demand wave for AI infrastructure remains firmly intact and supersedes single-company headlines."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you all blind to the massive Trump AI chips export bill catalyst that is literally about to be signed right now? Nvidia hit a near six trillion valuation this year and is up over two percent this week alone, so stop overthinking scandals and load up before we miss the absolute rocket ride!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO camp is chasing headlines about regulatory export bills while ignoring fundamental business substance and corporate governance risks. Legislative tailwinds are fleeting, and we must evaluate whether recent executive scandals structurally impair Nvidia's durable competitive moat over the next three to five years. Emotional knee-jerk buying based on short-term political announcements ignores prudent capital allocation, so I maintain my HOLD stance."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is willfully blind to the executive scandals, public apology tours, and governance landmines that already plague this company after its run to a near six trillion valuation. Good news like the export bill is fully priced in, and I am heavily shorting this narrative-driven trap before the bottom falls out."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is entirely blinded by euphoria over the impending export bill, ignoring the reality that a six trillion dollar valuation leaves zero room for error amidst executive scandals and public apologies. Both The Retail FOMO and parts of our anonymous vote skew are falling for the exact kind of headline-driven trap that precedes a sharp correction."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Paranoid Bear are getting bogged down in localized micro-noise while completely missing the macro forest for the trees. President Trump signing the sweeping AI chips export bill represents a massive structural tailwind for global semiconductor capex waves that overrides any short-term executive drama. We are riding a multi-year secular infrastructure cycle, which is why I remain aggressively positioned on the buy side."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 90,
+      "reasoning": "I held my Stage 1 vote firmly, completely rejecting the fear-mongering bears and dry fundamentalists who want to ignore the massive momentum from President Trump signing the AI chips export bill. Nvidia is up this week and riding unstoppable retail and macro tailwinds, so anyone missing this rocket ship is simply ignoring the sheer power of viral market catalysts!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote and resisting both the overzealous optimism of the Retail FOMO and Macro Analyst camps and the panic of the Paranoid Bear. While the potential AI chips export bill is a notable headline, it does not fundamentally alter the 3-5 year intrinsic earning power or address the governance and executive leadership risks that require careful monitoring."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote and actually increasing my conviction because the retail FOMO crowd and macro bulls are completely ignoring the massive governance landmines, executive scandals, and public apology tours plaguing leadership at a near six trillion valuation. Good news regarding the export bill is entirely priced in, leaving the stock dangerously exposed to a sharp correction."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have held my Stage 1 SELL vote unchanged, strongly agreeing with the Paranoid Bear against the euphoric herd mentality driven by the Retail FOMO and Macro Analyst camps. A near six trillion dollar valuation combined with executive scandals and public apologies provides an extremely fragile backdrop where the impending export bill is already fully priced in."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I have held my Stage 1 vote firmly at BUY, completely agreeing with my initial prior. Zooming out from the micro-noise of executive scandals highlighted by the bears, the macro reality is that President Trump's sweeping AI chips export bill unlocks massive global semiconductor capex waves that override short-term headline risks. We remain fully engaged in a powerful multi-year secular infrastructure tailwind."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 54.4,
+    "mean_prob_up_5d_stage3": 53.4,
+    "mean_position_pct_stage1": 10.0,
+    "mean_position_pct_stage3": 8.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 53.4,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=2.95%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=53.4% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=79/100 (T1=0, T2=4, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

@@ -1,0 +1,329 @@
+{
+  "schema_version": "2.3",
+  "session_id": "7e442487",
+  "created_at_utc": "2026-12-24T21:58:54Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Explainer-Here's what's in the China chip curbs bill Trump will sign",
+      "publisher": "Reuters",
+      "published_at": "2026-12-24T21:48:42Z",
+      "summary": "Dec 24 (Reuters) - US President Donald Trump said he will approve a crackdown on Chinese access to sensitive American chip technology and sign into law a sweeping overhaul of US export controls prompted ‌by the scandal at AI chip leader Nvidia. The bill gives Congress more power over advanced chip exports, requires ‌companies to track their chips to prevent smuggling and mandates tighter restrictions on exports of chipmaking equipment to China by US allies.",
+      "url": "https://finance.yahoo.com/news/explainer-tougher-curbs-ai-chip-185447554.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.998,
+      "allocated_chars": 529
+    },
+    {
+      "title": "Trump Reportedly Backs Down From Veto Threat On Sweeping Chip Export Bill: Rare-Earth Stocks Rebound",
+      "publisher": "Stocktwits",
+      "published_at": "2026-12-24T20:36:18Z",
+      "summary": "",
+      "url": "https://stocktwits.com/news-articles/markets/equity/trump-reportedly-backs-down-from-veto-threat-on-sweeping-chip-export-bill-rare-earth-stocks-rebound/cNdld1ARaJA",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 100
+    },
+    {
+      "title": "Nvidia Reportedly Gave SpaceX Bigger Rebates in Some Quarters Than All Other Customers Combined. So What’s Left for Nvidia’s Margins?",
+      "publisher": "TIKR",
+      "published_at": "2026-12-24T18:50:55Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/nvidia-reportedly-gave-spacex-bigger-rebates-in-some-quarters-than-all-other-customers-combined-so-whats-left-for-nvidias-margins?ref=yahoofinance&tlnk=yf-261224-fc69w7w4",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 133
+    },
+    {
+      "title": "Will Nvidia be able to hold on to its growth narrative in 2027?",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-24T18:35:40Z",
+      "summary": "Constellation Research founder and principal analyst R…",
+      "url": "https://finance.yahoo.com/video/will-nvidia-be-able-to-hold-on-to-its-growth-narrative-in-2027-183540930.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.286,
+      "allocated_chars": 118
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-24T21:57:34Z",
+    "price_start_7d": 507.18,
+    "price_start_date": "2026-12-17",
+    "price_end": 481.1,
+    "price_end_date": "2026-12-24",
+    "price_change_7d_pct": -5.14,
+    "executive_summary": "Advanced Micro Devices saw its stock decline 5.14% over the past seven days, moving from $507.18 to $481.10. Recent news flow is dominated by macro regulatory developments, specifically US President Donald Trump's upcoming signing of a sweeping chip export control bill targeting advanced technology access for China.",
+    "verified_facts": [
+      "[T1] US President Donald Trump stated he will sign a sweeping overhaul of US export controls cracking down on Chinese access to sensitive American chip technology.",
+      "[T1] The chip curbs bill requires companies to track their advanced chips to prevent smuggling and mandates tighter restrictions on chipmaking equipment exports to China by US allies.",
+      "[T1] The export control legislation was prompted by a scandal at AI chip leader Nvidia and gives Congress more power over advanced chip exports."
+    ],
+    "key_catalysts": [
+      "Potential clarity on regulatory compliance and export frameworks following the formal signing of the new US-China chip curbs bill."
+    ],
+    "key_risks": [
+      "Increased regulatory restrictions and mandatory chip tracking mechanisms that could impact international market access and supply chain operations for advanced semiconductor makers."
+    ],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 57.2,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 0,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "Look at the chart, we just took a nasty 5.14 percent hit down to $481.10 and panic is definitely starting to set in! President Trump is about to sign a massive chip export control bill targeting China, and everyone knows heavy regulatory crackdowns are poison for momentum. We need to ditch this immediately before the headline fear crushes the price even harder!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 5.14% pullback is driven by headline-heavy regulatory news regarding sweeping US chip export controls to China. While regulatory tightening introduces administrative tracking requirements, it does not fundamentally impair AMD's long-term earning power, unit economics, or competitive moat. Consequently, this short-term macro noise warrants a disciplined HOLD rather than any knee-jerk portfolio adjustments."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news is completely priced in at these lofty levels while severe regulatory landmines loom with President Trump signing sweeping chip export controls on China. Management's narrative around international growth ignores impending compliance burdens, supply chain friction, and mandatory tracking mechanisms that will crush margins and restrict market access."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The herd is panicking over the sweeping US-China chip export control bill signed by President Trump, driving a 5.14% drop over the last seven days. This is a textbook market overreaction to macro regulatory headwinds that treats AMD with the same brush as Nvidia's recent compliance scandals. Stepping in while the crowd is excessively fearful provides an asymmetric setup for a near-term bounce as regulatory clarity emerges."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Advanced Micro Devices is facing severe top-down headwinds from the sweeping US-China chip export control bill championed by President Trump. As regulatory frameworks tighten, mandatory chip tracking and stricter limits on semiconductor equipment exports threaten international market access and supply chain efficiency across the sector."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the tape, we just slid over five percent down to $481.10 because Trump is about to sign a brutal chip export control bill targeting China. Anyone trying to buy this falling knife right now is completely ignoring the panic headlines and the massive regulatory guillotine hanging over the entire sector."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A five percent macro-driven pullback on export control headlines does not permanently alter AMD's multi-year earnings power or unit economics. Knee-jerk panic over regulatory compliance frameworks ignores the actual business substance and long-term demand for advanced silicon. Until these rules structurally impair cash flows, this noise warrants nothing more than a disciplined HOLD."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is wildly naive to dismiss Trump's sweeping chip curbs and mandatory tracking mechanisms as mere 'noise.' With the export bill directly triggered by Nvidia-style compliance scandals and granting Congress tighter chokeholds on advanced semiconductor shipments, international market access is actively bleeding out. We are staring down an execution nightmare and severe margin compression, which completely justifies the majority SELL consensus."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking into a heavy SELL consensus over a routine regulatory headline, completely missing that a five percent pullback on well-telegraphed export controls is a classic overreaction. While the Paranoid Bear and the Retail crowd chase panic headlines, this temporary macro friction offers an asymmetric entry for long-term buyers before the market realizes the compliance rules are already priced in."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and the Contrarian are completely ignoring the macro-regulatory reality of Trump's sweeping chip export controls and mandatory tracking mechanisms. With the US-China technology corridor facing severe structural restrictions triggered by compliance scandals, this is not mere noise; it is a permanent tightening of the global semiconductor supply chain that severely pressures international market access."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -70,
+      "reasoning": "I am holding firm to my Stage 1 SELL prior, but increasing my conviction to 9/10 and lowering my 5-day probability of going up to 20% after hearing the brutal macro reality laid out by the Paranoid Bear and Macro Analyst. The momentum is clearly broken with the stock sliding over 5% down to $481.10, and President Trump's sweeping chip export control bill targeting China is an absolute regulatory guillotine that the optimistic Contrarian and Fundamentalist are dangerously ignoring."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, refusing to panic over macro export control headlines that do not fundamentally impair AMD's durable earning power or long-term unit economics. While the Paranoid Bear and Macro Analyst fixate on regulatory friction and supply chain restrictions, a five percent pullback remains short-term noise rather than a structural threat to intrinsic value."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at 9/10 confidence. The Fundamentalist and Contrarian are dangerously underestimating the severe structural impact of Trump's sweeping chip export control bill and mandatory tracking mechanisms. With international market access actively bleeding out due to regulatory crackdowns, any bullish narrative on chipmakers is completely ignoring the looming supply chain landmines and severe margin compression ahead."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY prior unchanged, completely ignoring the herd mentality of the Retail and Paranoid Bear panic. A five percent pullback driven by well-known export control headlines represents a classic market overreaction that creates an asymmetric long-term entry."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am maintaining my Stage 1 SELL vote unchanged, fully vindicated by the macro-regulatory reality of Trump's sweeping chip export controls and mandatory tracking mechanisms. This is not temporary noise as the contrarians claim, but a permanent tightening of the global semiconductor supply chain that restricts international market access and pressures sector multiples."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "final_verdict": "SELL",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 20,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 41.0,
+    "mean_prob_up_5d_stage3": 40.0,
+    "mean_position_pct_stage1": -23.0,
+    "mean_position_pct_stage3": -25.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "SHORT",
+    "horizon_days": 5,
+    "alloc_pct": 10.0,
+    "effective_prob_up_5d": 40.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=5.14%, verified_facts=3.",
+      "PASS Edge Gate: P(Up 5D)=40.0% (council_stage3) -> SHORT.",
+      "PASS Consensus Gate: Council verdict=SELL.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=57/100 (T1=1, T2=0, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

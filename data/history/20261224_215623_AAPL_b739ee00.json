@@ -1,0 +1,331 @@
+{
+  "schema_version": "2.3",
+  "session_id": "b739ee00",
+  "created_at_utc": "2026-12-24T21:56:23Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Nvidia's Jensen Huang lost the crown as Apple's boring business keeps printing money",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-24T14:45:00Z",
+      "summary": "Apple is about to log another big win.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/nvidias-jensen-huang-lost-the-crown-as-apples-boring-business-keeps-printing-money-144500356.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.633,
+      "allocated_chars": 122
+    },
+    {
+      "title": "Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way in the AI Chip War.",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-24T21:20:02Z",
+      "summary": "All the leading players work with this…",
+      "url": "https://www.fool.com/investing/2026/12/24/not-nvidia-not-broadcom-this-stock-gets-paid-either-way-in-the-ai-chip-war/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Apple's New Way to Pay for an iPhone Could Keep Upgrades Coming in 2027",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-24T21:20:02Z",
+      "summary": "iPhones got more expensive this year, and I…",
+      "url": "https://www.fool.com/investing/2026/12/24/apple-s-new-way-to-pay-for-an-iphone-could-keep-upgrades-coming-in-2027/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 115
+    },
+    {
+      "title": "What Does Apple (AAPL) Regaining The Top Spot Mean For Its $6 Trillion Path?",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-24T21:10:23Z",
+      "summary": "Apple (NasdaqGS:AAPL) has reclaimed the…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/does-apple-aapl-regaining-top-211023150.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 116
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-24T21:55:09Z",
+    "price_start_7d": 328.73,
+    "price_start_date": "2026-12-17",
+    "price_end": 345.67,
+    "price_end_date": "2026-12-24",
+    "price_change_7d_pct": 5.15,
+    "executive_summary": "Apple Inc. experienced a 7-day price increase of +5.15%, moving from $328.73 to $345.67 amidst financial reports highlighting strong cash generation and discussions surrounding its position in market capitalization and upcoming payment models.",
+    "verified_facts": [
+      "[T2] Apple's business model continues to generate substantial revenue, contributing to strong financial performance relative to peers.",
+      "[T3] Commentary highlights potential new ways to pay for iPhones that could influence upgrade cycles heading into 2027.",
+      "[T3] Financial commentary discusses Apple's position regarding market valuation milestones and top spot rankings."
+    ],
+    "key_catalysts": [
+      "Ongoing strong revenue and cash printing capability from core operations.",
+      "Potential new payment structures for iPhones that may support continued hardware upgrades in 2027."
+    ],
+    "key_risks": [
+      "Higher price points for iPhones potentially impacting consumer demand.",
+      "Uncertainty around sustaining high valuation targets in competitive tech and chip landscapes."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 50.0,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 80,
+      "reasoning": "Apple is completely surging with a massive +5.15% jump in just seven days! Between the unstoppable cash machine, new iPhone payment plans driving 2027 upgrades, and the hype over market valuation milestones, the momentum is electric. Stop ignoring the crowd flow and buy in before we miss the rocket to new highs!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "The recent 5.15% price appreciation reflects short-term noise and headline discussion surrounding market caps and payment models rather than any fundamental shift in long-term intrinsic earning power. Apple continues to generate strong cash flows, but valuation multiples and consumer demand risks warrant patience rather than immediate capital deployment."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Apple has surged 5.15% in just seven days right into the teeth of severe valuation resistance and consumer demand risks from bloated hardware price points. Good news and cash-generation hype are already entirely priced in, leaving the stock dangerously exposed to execution landmines and a sharp multiple contraction. I am shorting this vulnerability before reality shatters the narrative."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The herd is chasing a +5.15% rally driven purely by speculative retail hype over valuation milestones and vague payment models. Such euphoric knee-jerk buying completely ignores underlying risks like high consumer price points and competitive pressures, setting the stock up for an immediate mean-reversion pull."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "Apple continues to ride a structural tailwind driven by robust cash generation and ecosystem stickiness. While broader macroeconomic valuation risks in the tech landscape persist, potential new payment structures should successfully support upcoming hardware upgrade cycles heading into 2027."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are we seriously doubting a stock up over five percent in a week while printing massive cash and hyping up new payment models for 2027? While the skeptics hesitate, I am chasing this momentum because strong revenue and upgrade buzz are what drive prices higher right now!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing a five percent weekly price bump driven by internet upgrade chatter and market cap rankings ignores the fundamental demand risk of higher iPhone price points. A sustainable long-term thesis requires examining durable cash flows rather than knee-jerk momentum, which is why I remain firmly at a hold."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO's blind chase of a five percent weekly pop completely ignores the hidden landmines of soaring iPhone price points and extreme valuation vulnerabilities. With a dead-even split in the tally and zero institutional backing in our data, anyone ignoring these regulatory and demand pressures is walking straight into a trap."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Retail FOMO is blindly chasing a five percent weekly pop purely on hype over payment models, completely ignoring that retail chatter makes up the bulk of our low-quality evidence. With valuations vulnerable and soaring iPhone price points threatening actual demand, this euphoria is a classic trap for the herd."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Fundamentalist are both missing the forest for the trees by obsessing over weekly noise instead of Apple's unmatched structural cash-generating moat and upcoming 2027 upgrade catalysts. While the Paranoid Bear and Contrarian fret over valuation multiples and consumer price points, they ignore how elite enterprise ecosystems maintain pricing power through secular hardware and payment cycles. This macro resilience justifies extending our exposure rather than flinching at short-term commentary."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 80,
+      "reasoning": "I am holding my Stage 1 vote firmly because the five percent weekly momentum and massive cash generation are undeniable proof that the crowd is winning. While the skeptics and bears panic over high price points, the new payment model hype will keep the upgrade cycle roaring into 2027."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 vote, resisting the Retail FOMO's short-term momentum chase. While Apple's structural cash generation remains solid, premium price points and speculative payment model chatter do not materially alter intrinsic earning power enough to justify aggressive capital deployment right now."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I have held my Stage 1 vote firmly at SELL, entirely unimpressed by the Macro Analyst's hand-waving over structural moats or the Retail FOMO's blind chasing of a 5.15% weekly pop. High iPhone price points combined with razor-thin retail evidence quality leave this valuation dangerously exposed to a sudden sentiment reversal."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, completely unconvinced by the herd's euphoric chasing of a five percent weekly pop driven primarily by low-quality retail chatter on payment models. High valuation vulnerabilities and soaring iPhone price points will inevitably expose the crowd to a sharp downside correction."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 62,
+      "position_pct": 40,
+      "reasoning": "I have held my original BUY conviction, shifting slightly upward in confidence and allocation after considering the broader macroeconomic context of Apple's pricing power and secular payment cycle catalysts. While other council members get bogged down by short-term valuation worries and consumer price friction, the company's elite structural cash-generating moat guarantees resilience through broader industry and supply chain shifts."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 62,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 2
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 52.4,
+    "mean_prob_up_5d_stage3": 52.8,
+    "mean_position_pct_stage1": 5.0,
+    "mean_position_pct_stage3": 6.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 52.8,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=5.15%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=52.8% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=50/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

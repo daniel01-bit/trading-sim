@@ -1,0 +1,331 @@
+{
+  "schema_version": "2.3",
+  "session_id": "286a579b",
+  "created_at_utc": "2026-12-24T22:00:07Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Elon Musk's $29,990 Tesla Cybercab could be a wake-up call for investors",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-24T15:00:00Z",
+      "summary": "Keep an eye on what Tesla is rolling out of its factories in 2027.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/elon-musks-29990-tesla-cybercab-could-be-a-wake-up-call-for-investors-150000284.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.636,
+      "allocated_chars": 138
+    },
+    {
+      "title": "Musk: “200 Miles per Gallon Equivalent Might Be Possible” for Cybercab. So Where Does That Leave Lucid?",
+      "publisher": "TIKR",
+      "published_at": "2026-12-24T21:34:34Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/musk-200-miles-per-gallon-equivalent-might-be-possible-for-cybercab-so-where-does-that-leave-lucid?ref=yahoofinance&tlnk=yf-261224-gqv2h28m",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 103
+    },
+    {
+      "title": "‘We Could See Deal Talks Resume After the New Year,’ Says The Future Fund’s Gary Black of a SpaceX Merger. Tesla Is Up 9% in a Week",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-24T17:55:46Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/24/we-could-see-deal-talks-resume-after-the-new-year-says-the-future-funds-gary-black-of-a-spacex-merger-tesla-is-up-9-in-a-week/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.283,
+      "allocated_chars": 131
+    },
+    {
+      "title": "Tesla Delivers First $29,990 Cybercab to Private Customer",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-24T17:38:34Z",
+      "summary": "Elon Musk's robotaxi ambitions move forward despite an…",
+      "url": "https://finance.yahoo.com/technology/articles/tesla-delivers-first-29-990-173834283.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.283,
+      "allocated_chars": 112
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-24T21:58:54Z",
+    "price_start_7d": 376.03,
+    "price_start_date": "2026-12-17",
+    "price_end": 393.52,
+    "price_end_date": "2026-12-24",
+    "price_change_7d_pct": 4.65,
+    "executive_summary": "Tesla shares rose 4.65% over the past week, moving from $376.03 to $393.52 amid ongoing developments regarding the $29,990 Cybercab. News flow highlighted the delivery of the first Cybercab to a private customer and discussions surrounding potential future events heading into 2027.",
+    "verified_facts": [
+      "[T2] Tesla is rolling out production plans for its $29,990 Cybercab with a focus on factory output in 2027.",
+      "[T3] The first $29,990 Cybercab was reportedly delivered to a private customer.",
+      "[T3] Comments from market commentators highlighted potential efficiency equivalent metrics for the Cybercab and speculation around deal talks concerning SpaceX."
+    ],
+    "key_catalysts": [
+      "Production and rollout milestones for the $29,990 Cybercab heading into 2027.",
+      "Initial deliveries of the Cybercab to private customers."
+    ],
+    "key_risks": [
+      "Uncertainties surrounding regulatory approvals and scaling timelines for robotaxi operations.",
+      "Speculative market commentary regarding corporate actions and structural mergers."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 49.4,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 80,
+      "reasoning": "Tesla is up nearly 5% this week, and the hype train for the $29,990 Cybercab is officially rolling with actual customer deliveries starting. Ignore the boring fundamentals crowd—everyone is talking about this robotaxi breakthrough, and the viral momentum is going to push this stock even higher heading into the new year."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 4.65% price movement and initial delivery of a Cybercab to a private customer are interesting headlines, but they do not materially alter Tesla's multi-year fundamental earning power or solve the broader scaling and regulatory uncertainties facing robotaxi operations. Until concrete evidence emerges regarding sustained production profitability and cash flow generation from the 2027 factory output, the fundamental risk-reward profile warrants holding a neutral stance."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news regarding single-unit Cybercab deliveries is already entirely priced into this 4.65% weekly run-up, masking massive execution and regulatory landmines ahead of 2027 production scaling. Management's rosy narratives ignore severe hurdles in autonomous vehicle approvals, making this valuation a dangerous trap primed for a pullback."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "The herd is easily distracted by speculative retail chatter regarding a single private Cybercab delivery and vague 2027 production plans, ignoring severe regulatory and scaling risks for robotaxis. This minor 4.65% bump fueled by unverified rumors and low-quality sources represents a classic euphoria trap. I am fading this overreaction."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 25,
+      "reasoning": "Tesla is successfully riding the structural tailwind of autonomous mobility transformation, highlighted by initial private customer deliveries of the $29,990 Cybercab. While macro regulatory and scaling hurdles remain on the horizon for 2027, the commercial validation of low-cost robotaxi production keeps the broader ecosystem narrative firmly constructive."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the numbers people, TSLA is already up 4.65% this week pushing near $394 on massive Cybercab delivery hype and the first private customer rollout! If the skeptics on this council want to miss out on the 2027 robotaxi revolution because they are scared of scaling timelines, go ahead and stay on the sidelines while we ride this momentum straight up."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO over a single private Cybercab delivery completely ignores the massive regulatory hurdles and actual scaling timelines required for a 2027 manufacturing ramp. Without verifiable changes to near-term unit economics or free cash flow generation, a 4.65% weekly bump is mere noise that warrants holding steady rather than chasing headlines."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is blinding you all to the reality that one token customer delivery of a Cybercab does not solve massive regulatory hurdles or unproven scaling timelines for 2027. Good news is already fully priced into this 4.65% weekly pump, leaving zero margin of safety before execution failures trigger a sharp selloff."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The split Stage 1 tally proves the herd is entirely split by a single token delivery, completely ignoring that regulatory hurdles and scaling timelines for 2027 are being completely glossed over by the optimists. This 4.65% weekly pump on unverified retail hype is a textbook overreaction that makes shorting the obvious asymmetric setup here."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Paranoid Bear are entirely missing the forest for the trees by obsessing over single-quarter unit economics while completely ignoring the broader capital expenditure wave into autonomous infrastructure. Tesla is successfully positioning itself at the center of the next major mobility ecosystem shift with the Cybercab rollout. We are riding a structural tailwind heading into 2027, making this weekly momentum a continuation of a much larger secular trend rather than mere retail noise."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 85,
+      "position_pct": 80,
+      "reasoning": "I am holding my Stage 1 BUY vote completely unchanged because the massive momentum around the first Cybercab delivery and 2027 rollout plans is unstoppable. The skeptics keep whining about regulatory hurdles and scaling timelines, but retail hype and viral product buzz are driving this stock higher right now."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have HELD my Stage 1 vote, resisting the short-term noise of a single private Cybercab delivery and a 4.65% weekly price bump. While the macro narrative around autonomous infrastructure is shifting, concrete evidence regarding regulatory approvals and 2027 manufacturing scale remains too preliminary to alter intrinsic earning power today."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at 9/10 confidence. The retail momentum and single token Cybercab delivery are textbook distractions masking severe regulatory and execution landmines for 2027 that remain entirely unaddressed by the bulls."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, remaining completely unconvinced by the herd's euphoric focus on a single token Cybercab delivery. The crowd is ignoring severe regulatory hurdles and 2027 scaling timelines, creating a classic asymmetric short setup as this 4.65% weekly pump fully prices in speculative hype."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 30,
+      "reasoning": "I have held my Stage 1 BUY vote and increased my conviction slightly. While the Fundamentalist and Bear obsess over near-term noise, they fail to grasp the broader structural tailwind of the autonomous mobility capex wave positioning Tesla for 2027."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 85,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 85,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 53.0,
+    "mean_prob_up_5d_stage3": 54.0,
+    "mean_position_pct_stage1": 3.0,
+    "mean_position_pct_stage3": 4.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 54.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=4.65%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=54.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=49/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
