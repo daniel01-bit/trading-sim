@@ -1,0 +1,342 @@
+{
+  "schema_version": "2.3",
+  "session_id": "81929763",
+  "created_at_utc": "2026-12-28T21:55:08Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Semiconductor stocks just had their wildest year since the dot-com bust",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-28T20:45:55Z",
+      "summary": "Volatility has been the name of the game for chips stocks this year.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/semiconductor-stocks-just-had-their-wildest-year-since-the-dot-com-bust-204555033.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.689,
+      "allocated_chars": 139
+    },
+    {
+      "title": "Chip stocks fall as Trump lets AI chip export limits on China become law",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-28T15:21:01Z",
+      "summary": "Chip stocks are falling Monday morning after the Export Controls bill is likely to take effect.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/chip-stocks-fall-as-trump-lets-ai-chip-export-limits-on-china-become-law-152101656.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.639,
+      "allocated_chars": 167
+    },
+    {
+      "title": "Nvidia, TSMC flat as Taiwan 'just became a riskier bet' for the AI boom",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-28T21:16:19Z",
+      "summary": "Despite Taiwan becoming 'a riskier bet' for the…",
+      "url": "https://finance.yahoo.com/video/nvidia-tsmc-flat-as-taiwan-just-became-a-riskier-bet-for-the-ai-boom-211619804.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 119
+    },
+    {
+      "title": "AI narratives for 2027, 10-year yields and gold ignoring Cuba strikes",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-28T18:38:25Z",
+      "summary": "StockBrokers.com Director of Investor Research…",
+      "url": "https://finance.yahoo.com/video/ai-narratives-for-2027-10-year-yields-and-gold-ignoring-cuba-strikes-183825210.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Anthropic, Nvidia soar — but OpenAI growth stalls and AI risk warnings mount",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-28T17:18:22Z",
+      "summary": "As Anthropic (ANT) trades near record…",
+      "url": "https://finance.yahoo.com/video/anthropic-nvidia-soar--but-openai-growth-stalls-and-ai-risk-warnings-mount-171822045.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.281,
+      "allocated_chars": 114
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-28T21:53:41Z",
+    "price_start_7d": 141.44,
+    "price_start_date": "2026-12-21",
+    "price_end": 141.85,
+    "price_end_date": "2026-12-28",
+    "price_change_7d_pct": 0.29,
+    "executive_summary": "NVIDIA shares experienced a slight 7-day gain of +0.29%, moving from $141.44 to $141.85 amid broader semiconductor sector volatility. Recent news flow highlights regulatory pressures, including the advancement of AI chip export limits on China, alongside geopolitical risk discussions surrounding Taiwan and mixed industry sentiment.",
+    "verified_facts": [
+      "[T2] Chip stocks experienced downward pressure after AI chip export limits on China advanced toward becoming law.",
+      "[T2] Semiconductor stocks experienced significant volatility throughout the year, marking a notably turbulent period for the sector.",
+      "[T3] Commentary pointed out that geopolitical risks surrounding Taiwan are viewed as increasing for the artificial intelligence boom.",
+      "[T3] Industry discussions highlighted a mix of rising valuations for some AI entities alongside mounting risk warnings and mixed growth rates across the broader AI landscape."
+    ],
+    "key_catalysts": [
+      "Sustained high demand and soaring market performance for leading AI participants such as Nvidia and Anthropic."
+    ],
+    "key_risks": [
+      "Legislative export controls restricting AI chip shipments to China.",
+      "Geopolitical vulnerabilities and increased risk perceptions regarding operations and supply chains tied to Taiwan."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 63.1,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 80,
+      "reasoning": "Look at the massive AI hype and soaring market demand driving this name forward! I do not care about these boring export limits or slow geopolitical chatter when the crowd is still chasing the AI boom and we are sitting on a positive 7-day momentum run."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "The recent noise surrounding export controls to China and Taiwan geopolitical risks does not alter Nvidia's underlying long-term structural earning power or its durable competitive moat in artificial intelligence. While these regulatory and supply chain hurdles warrant vigilance, they represent short-term headline risks rather than fundamental impairments to unit economics or cash flows, justifying a disciplined hold."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news and skyrocketing valuations are completely priced in, leaving the stock entirely exposed to severe regulatory landmines like advancing AI chip export limits to China. Furthermore, escalating geopolitical risks around Taiwan threaten the core supply chain of the entire AI boom, meaning underlying vulnerabilities are being dangerously ignored by the bulls."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The crowd is overly fixated on regulatory export controls and geopolitical headlines regarding Taiwan, creating a classic panic-driven mispricing. While the herd panics over these recurring risks, sustained AI demand remains strong and the stock has barely moved over the last seven days, presenting a prime contrarian accumulation window before the market realizes the pessimism is overdone."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "From a top-down macro perspective, NVIDIA is currently caught between powerful structural AI tailwinds and mounting regulatory and geopolitical headwinds. The advancement of chip export restrictions to China and heightened supply chain risk perceptions around Taiwan create a turbulent macro backdrop that offsets immediate demand momentum, counseling patience until the regulatory landscape clears."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the tally, two of you are already buying while the hesitant ones are completely missing the massive AI hype train! Nvidia is holding steady with positive 7-day momentum and unstoppable demand, so stop overthinking export rules and ride this rocket before it leaves you behind!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing short-term sentiment spikes and retail FOMO completely ignores the material long-term risks of advancing export limits and Taiwan geopolitical vulnerabilities. Until these structural headwinds to durable cash flows are properly cleared, maintaining a disciplined HOLD is the only rational response to current noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is sleepwalking straight into a geopolitical landmine while ignoring advancing export limits to China and severe Taiwan supply chain vulnerabilities. Good news and soaring valuations are already completely priced in, leaving investors exposed to catastrophic downside risks when these regulatory and structural pressures finally break."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is paralyzed by predictable regulatory headlines, splitting evenly while completely overlooking that relentless AI demand easily absorbs these China export limits. The Paranoid Bear and Fundamentalist are overpricing geopolitical noise, creating a classic contrarian asymmetry where steady accumulation wins before the crowd wakes up."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Paranoid Bear are entirely correct to zoom out from short-term retail hype, as advancing China export controls and Taiwan geopolitical risks threaten the entire semiconductor supply chain ecosystem. While AI demand remains structurally high, ignoring these rising regulatory and supply vulnerabilities means fighting the macro tide rather than riding a sustainable wave."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 80,
+      "reasoning": "I am holding my Stage 1 BUY prior and refusing to panic despite the doom-and-gloom warnings from the Paranoid Bear and Fundamentalist about export limits and Taiwan. The momentum is holding positive and the unstoppable AI demand narrative is too powerful to ignore; I am staying long on this rocket."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 HOLD vote steady, steadfastly ignoring both retail FOMO and panic over regulatory headwinds. While durable AI demand remains intact, advancing export restrictions and Taiwan geopolitical risks continue to cloud long-term intrinsic cash flow predictability without a sufficient margin of safety."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 prior vote unchanged because the Retail FOMO and Contrarian voices are dangerously ignoring real structural landmines. Advancing China export limits and severe Taiwan geopolitical vulnerabilities pose an imminent threat to earnings, while soaring valuations leave zero margin for error."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY vote unchanged because the crowd remains paralyzed by predictable regulatory headlines and geopolitical noise. While the Paranoid Bear and Macro Analyst fret over export limits and Taiwan risks, underlying AI demand is robust enough to easily absorb these headwinds and create an asymmetric buying opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 HOLD vote as the macro ecosystem risks—specifically advancing China export controls and Taiwan geopolitical vulnerabilities—continue to weigh heavily on the broader semiconductor supply chain. While structural AI demand remains robust, navigating these mounting regulatory hurdles counsels patience rather than chasing short-term momentum."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 70,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 70,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 54.4,
+    "mean_prob_up_5d_stage3": 54.4,
+    "mean_position_pct_stage1": 13.0,
+    "mean_position_pct_stage3": 13.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 54.4,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=0.29%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=54.4% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=63/100 (T1=0, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

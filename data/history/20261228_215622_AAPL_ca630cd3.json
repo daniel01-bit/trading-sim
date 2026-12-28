@@ -1,0 +1,328 @@
+{
+  "schema_version": "2.3",
+  "session_id": "ca630cd3",
+  "created_at_utc": "2026-12-28T21:56:22Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Micron, SK Hynix slide as US removes major Chinese chipmaker from military companies list",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-28T16:05:09Z",
+      "summary": "The Defense Department is set to remove CXMT, China's largest memory chipmaker, from the 1260H list.",
+      "url": "https://finance.yahoo.com/markets/article/micron-sk-hynix-slide-as-us-removes-major-chinese-chipmaker-from-military-companies-list-160509261.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.645,
+      "allocated_chars": 189
+    },
+    {
+      "title": "Apple Stock (AAPL): A Premium Business Worth a Premium Price",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-28T20:49:00Z",
+      "summary": "If you asked me whether Apple (AAPL) is a premium business…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/apple-stock-aapl-premium-business-204900254.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 119
+    },
+    {
+      "title": "Top Analyst Reports for Apple, Visa & Cisco",
+      "publisher": "Zacks",
+      "published_at": "2026-12-28T20:25:00Z",
+      "summary": "Apple, Visa and Cisco benefit from AI innovation, digital payments and…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/top-analyst-reports-apple-visa-202500132.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 114
+    },
+    {
+      "title": "Warren Buffett Wanted a Moat. This $12 Billion ETF Owns Only Companies Morningstar Says Have One, and Has Averaged About 13.8% a Year Since 2012",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-28T19:33:26Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/etf/2026/12/28/warren-buffett-wanted-a-moat-this-12-billion-etf-owns-only-companies-morningstar-says-have-one-and-has-averaged-about-13-8-a-year-since-2012/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.29,
+      "allocated_chars": 144
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-28T21:55:08Z",
+    "price_start_7d": 342.01,
+    "price_start_date": "2026-12-21",
+    "price_end": 343.76,
+    "price_end_date": "2026-12-28",
+    "price_change_7d_pct": 0.51,
+    "executive_summary": "Apple Inc. experienced a minor 7-day price gain of 0.51%, moving from $342.01 to $343.76. Recent news coverage highlights broader semiconductor developments involving Chinese memory chipmakers and retail commentary noting the company's positioning around AI innovation and economic moats.",
+    "verified_facts": [
+      "[T2] The U.S. Defense Department is set to remove CXMT, China's largest memory chipmaker, from the 1260H military companies list.",
+      "[T3] Retail analyst reports note that Apple benefits from ongoing AI innovation."
+    ],
+    "key_catalysts": [
+      "Potential long-term benefits from ongoing AI innovation mentioned in analyst reports."
+    ],
+    "key_risks": [
+      "Broader semiconductor supply chain shifts and regulatory adjustments involving Chinese memory chipmakers."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 50.0,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "Apple is catching serious AI buzz and retail momentum is building up nicely! The 7-day price action is green, and chatter about AI innovation is driving massive hype that we cannot ignore. Let's ride this wave before everyone else gets in!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The minor 0.51% 7-day price movement and low-impact retail commentary on AI innovation offer no concrete evidence to alter Apple's long-term intrinsic earning power or cash flow dynamics. External semiconductor supply chain shifts involving foreign memory chipmakers do not materially impact Apple's multi-year fundamental business substance. Defaulting to a HOLD as current headlines are financially immaterial."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Good news is already completely priced in at $343.76, while vague retail narratives about AI innovation ignore massive execution risks and hidden margin pressures. Furthermore, shifting semiconductor supply chain dynamics and regulatory adjustments involving Chinese memory chipmakers like CXMT introduce landmines that bulls are completely ignoring."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The herd is easily distracted by vague AI narratives and minor semiconductor news, completely ignoring that a 0.51% move reflects absolute equilibrium. There is no asymmetric setup here to justify bucking the trend or chasing noise, making a flat posture the only rational choice."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "Apple is navigating a complex macro environment defined by shifting semiconductor supply chains and regulatory adjustments involving Chinese memory chipmakers like CXMT. While ongoing AI innovation provides a durable moat over the long term, near-term catalysts lack the structural momentum required to forcefully break out of the current range. Therefore, a neutral hold is warranted until broader industry capex cycles and supply chain dynamics clarify."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 3,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "While the rest of this council hesitates with three boring Hold votes, Apple is riding positive AI momentum and climbing past $343. We are totally missing the boat if we don't pile into this breakout right now before the viral hype takes it higher!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing fleeting viral hype or short-term retail momentum is a poor substitute for analyzing durable earning power and unit economics. With a tally leaning heavily toward Hold, our focus remains on long-term cash flows rather than knee-jerk reactions to minor weekly noise."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is chasing a dangerous mirage as Apple inches up on nothing more than vague retail narratives about AI innovation. With supply chain landmines and regulatory shifts threatening semiconductor inputs, this minor weekly gain is a classic bull trap hiding execution risks in plain sight."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is entirely split down the middle with three holds and opposing frantic extremes, which confirms my view that this minor half-percent tick is pure market stasis. Chasing this flat momentum or panicking over vague supply chain headlines ignores the obvious equilibrium where the crowd has simply run out of conviction."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and The Paranoid Bear are both missing the macro forest for the micro trees by obsessing over weekly noise instead of structural semiconductor supply chain shifts. With the US Defense Department clearing Chinese memory chipmaker CXMT, we are looking at broader regulatory adjustments across component markets that will dictate Apple's input costs and capex cycles far more than viral AI narratives. The council's split tally correctly reflects this macro equilibrium where we must wait for concrete supply chain visibility before committing fresh capital."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote firm because the skeptics are completely ignoring the unstoppable retail momentum and AI buzz pushing Apple past $343. While the fundamentalists and macro bears stress over boring supply chain noise, I am riding this price strength straight into the next viral wave."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, completely rejecting The Retail FOMO's emotional impulse to chase minor weekly noise. The Fact Briefing presents no material changes to Apple's underlying multi-year cash flows or durable competitive moats, making continued patience and zero allocation the only rational long-term stance."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my Stage 1 SELL vote steady at conviction 8, having completely dismissed The Retail FOMO's dangerous obsession with viral AI hype. The bullish camp continues to ignore looming supply chain landmines and regulatory volatility surrounding semiconductor inputs."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have held my original Stage 1 vote as a HOLD, maintaining my conviction that the crowd is hopelessly divided and caught in market stasis following a minor 0.51% weekly move. Listening to the debate only reinforces my contrarian view that neither the frantic FOMO bulls nor the paranoid bears have any asymmetric edge here, leaving an outright flat allocation as the only logical stance."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 prior vote of HOLD, resisting both the retail FOMO and paranoid panic. The macro landscape shows shifting semiconductor supply chains, such as the regulatory adjustments regarding CXMT, which require patience to see how input costs and component markets evolve before committing fresh capital."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 3,
+    "SELL": 1
+  },
+  "final_verdict": "HOLD",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 52.4,
+    "mean_prob_up_5d_stage3": 52.4,
+    "mean_position_pct_stage1": 2.0,
+    "mean_position_pct_stage3": 2.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 52.4,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=0.51% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=52.4% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=50/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

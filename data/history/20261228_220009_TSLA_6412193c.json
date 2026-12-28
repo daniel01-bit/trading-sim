@@ -1,0 +1,333 @@
+{
+  "schema_version": "2.3",
+  "session_id": "6412193c",
+  "created_at_utc": "2026-12-28T22:00:09Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Tesla faces unexpected twist as 20 EVs disappear",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-28T19:33:00Z",
+      "summary": "America’s electric vehicle market is changing rapidly, and a surprising shift in buying habits could complicate Elon Musk’s plans for 2027.",
+      "url": "https://www.thestreet.com/automotive/tesla-faces-unexpected-twist-as-20-evs-disappear",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.677,
+      "allocated_chars": 187
+    },
+    {
+      "title": "Musk: “China Is Making a Lot of Smart Moves” on Solar. Tesla’s 100GW Factory Has to Catch Up",
+      "publisher": "TIKR",
+      "published_at": "2026-12-28T21:26:23Z",
+      "summary": "Key TakeawaysElon Musk…",
+      "url": "https://www.tikr.com/blog/musk-china-is-making-a-lot-of-smart-moves-on-solar-teslas-100gw-factory-has-to-catch-up?ref=yahoofinance&tlnk=yf-261228-xvx9gx3m",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 115
+    },
+    {
+      "title": "Truckers have been waiting for electric semis. Now Tesla’s are ready to roll.",
+      "publisher": "Washington Post",
+      "published_at": "2026-12-28T21:12:49Z",
+      "summary": "After years of breathless previews…",
+      "url": "https://washingtonpost.com/technology/2026/12/22/elon-musk-is-ready-transform-trucking-will-it-work/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 112
+    },
+    {
+      "title": "Rivian and Nio Fall 5% as EV Stocks Retreat Days Before Fourth-Quarter Delivery Reports and Chip Curbs Weigh on Tech",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-28T19:57:40Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/28/rivian-and-nio-fall-5-as-ev-stocks-retreat-days-before-fourth-quarter-delivery-reports-and-chip-curbs-weigh-on-tech/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 116
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-28T21:58:51Z",
+    "price_start_7d": 391.54,
+    "price_start_date": "2026-12-21",
+    "price_end": 385.83,
+    "price_end_date": "2026-12-28",
+    "price_change_7d_pct": -1.46,
+    "executive_summary": "Tesla shares declined 1.46% over the past seven days, moving from $391.54 to $385.83 amidst shifting electric vehicle market trends, upcoming fourth-quarter delivery reports, and sector-wide retreats. Recent reports highlight developments surrounding Tesla's electric semi-trucks, solar manufacturing competition, and changing buyer habits entering 2027.",
+    "verified_facts": [
+      "[T2] Tesla faces a surprising shift in EV buying habits that could complicate plans for 2027.",
+      "[T3] Elon Musk noted that China is making smart moves on solar, mentioning Tesla's 100GW factory needs to catch up.",
+      "[T3] Tesla's electric semi-trucks are reported as ready to roll after years of anticipation.",
+      "[T3] EV stocks retreated alongside Rivian and Nio falling 5% ahead of fourth-quarter delivery reports and chip curb concerns affecting technology equities."
+    ],
+    "key_catalysts": [
+      "Upcoming fourth-quarter delivery reports that may provide concrete operational metrics.",
+      "Deployment and readiness of Tesla's electric semi-trucks for commercial users."
+    ],
+    "key_risks": [
+      "Changing buying habits and unexpected market shifts complicating 2027 planning.",
+      "Intensifying competition and manufacturing challenges in solar energy, particularly regarding competitors in China.",
+      "Broader sector retreats, chip curbs, and down-market pressure impacting EV stocks."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 50.9,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Tesla's electric semi-trucks are finally ready to roll and the upcoming fourth-quarter delivery reports are right around the corner, creating massive hype that will easily override a minor 1.46% pullback. Don't listen to the nervous fundamentalists worrying about solar competition or shifting buying habits; the crowd is hungry for delivery numbers and semi-truck catalysts, and FOMO will drive this right back up!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 1.46% price drift is mere short-term market noise driven by sector-wide EV retreats and speculative headlines on buying habits. None of these retail and press discussions materially alter Tesla's multi-year earnings power, cash flows, or durable moat until concrete fourth-quarter delivery metrics are verified."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -80,
+      "reasoning": "Good news and hype regarding semi-trucks and solar ambitions are already heavily priced in while shifting consumer buying habits and aggressive Chinese solar competition create severe execution landmines. With impending fourth-quarter delivery reports and macro tech headwinds like chip curbs threatening the entire sector, the downside risk far outweighs any speculative upside."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "The herd is panicking over minor sector retreats, Rivian and Nio drops, and shifting buying habits ahead of Q4 deliveries. This is classic overreaction creating an asymmetric entry point as semi-truck readiness and upcoming operational metrics are being ignored by fearful retail sentiment."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 35,
+      "position_pct": -30,
+      "reasoning": "Tesla is facing significant macro headwinds, including sector-wide EV retreats, rising manufacturing competition in solar from China, and chip curb concerns affecting technology equities broadly. With upcoming fourth-quarter delivery reports threatening to expose shifting buyer habits and operational friction, the stock is fighting a difficult industry-wide current rather than riding a structural tailwind."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously sleeping on the electric semi-trucks finally ready to roll and the massive fourth-quarter delivery hype right around the corner? Stop overthinking shifting buyer habits and grab this dip before the crowd FOMOs back in and leaves us behind."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO and short-term delivery hype have zero bearing on the multi-year intrinsic earning power of Tesla's core business. A 1.46% weekly noise decline combined with vague shifting buying habits and semi-truck rumors warrants no knee-jerk trading action. I maintain my HOLD stance until concrete operational metrics prove the durability of our unit economics and margins."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO ignores the brutal reality of shifting buyer habits and severe margin pressure as sector-wide retreats and chip curbs hit tech equities. With half the council blind to the hidden landmines of incoming fourth-quarter delivery reports and intense Chinese solar competition, a massive valuation trap is locked and loaded."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Retail FOMO is chasing headlines, while the Paranoid Bear is paralyzed by phantom chip curbs and overblown panic. A mild 1.46% dip right before the fourth-quarter delivery reports and the commercial rollout of electric semi-trucks is a classic asymmetric setup where the crowd is leaning too pessimistic."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Contrarian and Retail FOMO are dangerously myopic, ignoring the crushing macro headwind of sector-wide tech equity retreats, semiconductor restrictions, and intense Chinese clean-energy competition that dwarfs any single product rollout. A 1.46% drift is merely the precursor to structural margin compression as shifting global buyer habits catch up to overextended valuations."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "I held my Stage 1 BUY vote because the upcoming fourth-quarter delivery reports and the long-awaited electric semi-truck rollouts provide all the narrative fuel needed for a massive retail bounce. Listening to the fundamentalist and macro bears talk about structural margins and chip curbs is just letting fear kill a prime momentum dip."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD prior without shifting. The 1.46% weekly price drift and short-term delivery hype provide no fundamental justification for altering a multi-year intrinsic value assessment. I remain disciplined against both Retail FOMO and Paranoid Bear panic, insisting on verified operational metrics and durable unit economics before deploying capital."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -80,
+      "reasoning": "I have maintained my exact Stage 1 prior of SELL with high conviction, completely unpersuaded by the delusional optimism of the Retail FOMO and Contrarian voices. The incoming fourth-quarter delivery reports and unverified semi-truck rollouts are nothing more than smoke screens hiding structural margin compression, shifting buyer habits, and brutal Chinese solar competition that will inevitably collapse this overextended valuation."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY vote. The crowd and my fellow council members are excessively paralyzed by minor sector retreats and overblown panic regarding chip curbs, creating a classic asymmetric setup where the pessimism is overdone right before fourth-quarter delivery catalysts."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 35,
+      "position_pct": -30,
+      "reasoning": "I held my Stage 1 vote at SELL, maintaining my conviction that broader macro head winds like sector-wide tech equity retreats, semiconductor restrictions, and fierce Chinese clean-energy competition heavily outweigh isolated product rollouts. Shifting global buyer habits and tightening chip curbs will continue to compress structural margins, making this dip an early symptom of a deeper industry-wide correction."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 50.0,
+    "mean_prob_up_5d_stage3": 50.0,
+    "mean_position_pct_stage1": 1.0,
+    "mean_position_pct_stage3": 1.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 50.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=1.46%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=50.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=51/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

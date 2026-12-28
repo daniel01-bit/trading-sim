@@ -1,0 +1,319 @@
+{
+  "schema_version": "2.3",
+  "session_id": "0ed1cba9",
+  "created_at_utc": "2026-12-28T21:58:51Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "“They Need the Money”: OpenAI’s Reported Q4 Miss Tests AMD’s Up-to-6-Gigawatt Deal",
+      "publisher": "TIKR",
+      "published_at": "2026-12-28T20:50:20Z",
+      "summary": "Key TakeawaysOpenAI’s fourth-quarter…",
+      "url": "https://www.tikr.com/blog/they-need-the-money-openais-reported-q4-miss-tests-amds-up-to-6-gigawatt-deal?ref=yahoofinance&tlnk=yf-261228-2jvqqq87",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 119
+    },
+    {
+      "title": "AMD's $17 Billion Forecast Meets New Chip Export Rules on January 1",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-28T20:37:51Z",
+      "summary": "Shares fall 2.52% to $469.00 premarket, though AMD…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/amds-17-billion-forecast-meets-203751369.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Chip Stocks SanDisk, Micron, Nvidia, and AMD Are Falling in Premarket Today. Here’s Why",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-28T19:56:05Z",
+      "summary": "Semiconductor stocks fell in…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/chip-stocks-sandisk-micron-nvidia-195605630.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 116
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-28T21:57:35Z",
+    "price_start_7d": 504.94,
+    "price_start_date": "2026-12-21",
+    "price_end": 484.13,
+    "price_end_date": "2026-12-28",
+    "price_change_7d_pct": -4.12,
+    "executive_summary": "AMD shares declined 4.12% over the past seven days, moving from $504.94 to $484.13. Recent news flow highlights potential pressure from OpenAI's reported fourth-quarter miss testing an up-to-6-gigawatt deal, alongside upcoming chip export rules taking effect on January 1 affecting a $17 billion forecast.",
+    "verified_facts": [
+      "[T3] OpenAI's reported fourth-quarter miss is testing AMD's up-to-6-gigawatt deal.",
+      "[T3] New chip export rules set to take effect on January 1 intersect with AMD's $17 billion forecast.",
+      "[T3] Semiconductor stocks, including AMD, experienced premarket declines."
+    ],
+    "key_catalysts": [
+      "Progression or execution updates regarding the up-to-6-gigawatt deal involving OpenAI."
+    ],
+    "key_risks": [
+      "Potential headwinds from upcoming chip export rules effective January 1 impacting forecasts.",
+      "Uncertainty surrounding partner financial performance such as OpenAI's reported Q4 miss."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 3,
+    "evidence_quality_score": 33.0,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 0,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "The recent 4.12% drop is screaming panic, and with scary headlines about OpenAI testing that massive 6-gigawatt deal alongside looming chip export rules hitting right on January 1, the hype train is derailing fast. Everyone is heading for the exits right now, and I am not getting left holding the bag while the crowd dumps this momentum."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 4.12% drop is driven by headline noise regarding potential regulatory chip export rules and short-term customer developments like OpenAI's Q4 miss. These external pressures do not fundamentally impair AMD's multi-year earnings power or durable competitive moat. As a disciplined long-term analyst, I default to a HOLD until concrete financial impacts on cash flows and unit economics materialize."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news is already priced into the previous valuation while hidden landmines are exploding across the headline board. OpenAI's reported Q4 miss severely jeopardizes the up-to-6-gigawatt deal, and impending chip export rules taking effect on January 1 threaten a massive $17 billion forecast. We are looking straight at acute margin pressure, regulatory execution risk, and severe downside."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "The herd is panicking over headline fears regarding OpenAI's fourth-quarter miss and impending chip export rules, driving an overdone 4.12% drop. This extreme pessimism creates a classic contrarian asymmetry where the worst-case news is already heavily priced into the stock."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "AMD is facing severe macro headwinds from impending chip export rules effective January 1 that threaten a major $17 billion forecast, compounded by structural demand uncertainty from OpenAI's reported fourth-quarter miss testing their up-to-6-gigawatt deal. Zooming out past single-company noise, regulatory tightening and key customer concentration vulnerabilities mean the stock is fighting a worsening sectoral tide rather than riding a structural tailwind."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "OpenAI missing its targets and testing that massive 6-gigawatt deal is flashing red warning lights for all of us chasing the momentum. Combine that with the January 1 export rules threatening a $17 billion forecast, and I am heading straight for the exits before this pullback turns into an absolute bloodbath."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Panic selling over headline risks like OpenAI's quarterly fluctuations and looming export rule adjustments ignores the long-term compounding power of AMD's core enterprise roadmap. A minor 4.12% weekly pullback driven by retail knee-jerk reactions does not materially impair intrinsic earning power or validate rushing to the exits. Until the actual multi-year unit economics and durable competitive moat suffer structural damage, I maintain my disciplined HOLD."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously delusional to dismiss OpenAI's Q4 miss and the imminent January 1 export rules threatening a $17 billion forecast as mere headline noise. Good news and aggressive projections are already fully priced in, and these hidden landmines of regulatory walls and faltering customer execution will aggressively compress margins. I am shorting this vulnerability before the market wakes up to the severe downside."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking right into the hands of the sellers with three bearish votes and weak retail sentiment over a minor four percent dip. OpenAI's temporary headwinds and looming export rules are already overhyped noise, creating a classic asymmetric buying opportunity while everyone else runs for the exits."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are completely ignoring the macro reality that upcoming January 1 export rules directly threaten a massive $17 billion forecast. When regulatory walls converge with major customer execution strains like OpenAI's Q4 miss, you are not looking at a mere dip—you are looking at structural cap-ex headwinds rolling over the entire sector."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 20,
+      "position_pct": -70,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction to 9 out of 10 after hearing the macro analyst and paranoid bear confirm the severe risks facing this stock. OpenAI testing that massive 6-gigawatt deal alongside upcoming export rules hitting a $17 billion forecast creates too much negative momentum for me to stick around."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have HELD my Stage 1 prior vote because the fundamental long-term earnings power of AMD remains fundamentally unchanged by short-term customer fluctuations and regulatory adjustments. Knee-jerk reactions to export rules and quarterly miss headlines fail to provide concrete evidence of structural damage to the durable competitive moat."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I have held my Stage 1 vote firmly at SELL, agreeing with the Macro Analyst that dismissive bulls are ignoring the lethal combination of upcoming January 1 export rules and OpenAI's Q4 miss testing the 6-gigawatt deal. Good news was fully priced into these bloated forecasts, and these regulatory and customer landmines guarantee aggressive downside margin compression."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "I am holding firm to my Stage 1 prior because the crowd's panicked reaction to OpenAI's Q4 miss and January export rules is classic over-extrapolation. The herd is running for the exits over fully digested regulatory noise, creating an asymmetric bounce opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have held my Stage 1 SELL vote unchanged, remaining aligned with my initial conviction. The convergence of imminent January 1 export rules threatening a $17 billion forecast and major customer execution friction like OpenAI's Q4 miss presents undeniable macroeconomic headwinds. I remain short as these structural risks invalidate the bull case."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "final_verdict": "SELL",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 25,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 20,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 41.0,
+    "mean_prob_up_5d_stage3": 40.0,
+    "mean_position_pct_stage1": -22.0,
+    "mean_position_pct_stage3": -24.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 40.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": false,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=4.12%, verified_facts=3.",
+      "PASS Edge Gate: P(Up 5D)=40.0% (council_stage3) -> SHORT.",
+      "PASS Consensus Gate: Council verdict=SELL.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "FAIL Evidence Gate: quality=33/100 (<35) and 0 Tier-1 institutional sources."
+    ]
+  },
+  "forward_eval": null
+}

@@ -1,0 +1,328 @@
+{
+  "schema_version": "2.3",
+  "session_id": "9c5538b8",
+  "created_at_utc": "2026-12-28T21:57:35Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Microsoft CEO Satya Nadella just delivered a warning on the AI spending frenzy",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-28T13:10:36Z",
+      "summary": "Leave it to Satya Nadella to leave everyone thinking.",
+      "url": "https://finance.yahoo.com/technology/article/microsoft-ceo-satya-nadella-just-delivered-a-warning-on-the-ai-spending-frenzy-131036392.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.619,
+      "allocated_chars": 131
+    },
+    {
+      "title": "Apple Stock (AAPL): A Premium Business Worth a Premium Price",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-28T20:49:00Z",
+      "summary": "If you asked me whether Apple (AAPL) is a premium business…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/apple-stock-aapl-premium-business-204900254.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 119
+    },
+    {
+      "title": "IBM Stock Is Priced For Debt, Not Decline",
+      "publisher": "Trefis",
+      "published_at": "2026-12-28T20:30:05Z",
+      "summary": "You might expect an old tech company like International Business Machines to…",
+      "url": "https://www.trefis.com/stock/ibm/articles/638944/ibm-stock-is-priced-for-debt-not-decline/2026-12-28",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Microsoft Corp. (MSFT) Surged as Azure Acceleration Calms AI Spending Fears",
+      "publisher": "Insider Monkey",
+      "published_at": "2026-12-28T19:38:48Z",
+      "summary": "Calamos Investments, a diversified global…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-corp-msft-surged-azure-193848264.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.291,
+      "allocated_chars": 117
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-28T21:56:22Z",
+    "price_start_7d": 458.76,
+    "price_start_date": "2026-12-21",
+    "price_end": 463.73,
+    "price_end_date": "2026-12-28",
+    "price_change_7d_pct": 1.08,
+    "executive_summary": "Microsoft Corporation shares moved up 1.08% over the past seven days, going from $458.76 to $463.73. Recent news includes CEO Satya Nadella addressing the ongoing artificial intelligence spending frenzy, while market commentary highlighted Azure acceleration easing investor worries regarding heavy AI expenditures.",
+    "verified_facts": [
+      "[T2] Microsoft CEO Satya Nadella delivered a warning regarding the broader AI spending frenzy.",
+      "[T3] Market reports noted that Microsoft Corp. shares experienced a surge as Azure acceleration helped calm investor fears surrounding AI spending."
+    ],
+    "key_catalysts": [
+      "Continued acceleration in Azure cloud services helping to offset and calm market fears regarding intense AI spending."
+    ],
+    "key_risks": [
+      "Leadership warnings and ongoing market scrutiny regarding the sustainability and scale of AI spending frenzies."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 49.4,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "Azure acceleration is completely crushing investor worries about AI spending and driving massive momentum right now! The price is already moving up over the last week, and the buzz around cloud growth means we are riding a total rocket ship. I am jumping in before everyone else piles on!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "The recent 1.08% price movement and headlines surrounding AI spending are short-term noise that do not fundamentally alter Microsoft's multi-year earnings power or Azure's structural growth. While CEO warnings about AI capital expenditure intensity warrant monitoring, Azure acceleration successfully validates the monetization of these investments. Therefore, the core business moat remains robust, justifying a disciplined hold position rather than knee-jerk allocation changes."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Even CEO Satya Nadella is sounding the alarm on the broader AI spending frenzy, proving that the multi-billion-dollar capex cycle is reaching dangerous, unsustainable levels. While bullish market commentary tries to spin Azure acceleration as a cure-all, it completely ignores the massive hidden landmines of mounting infrastructure costs and margin compression that will inevitably crush profitability."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 40,
+      "position_pct": -30,
+      "reasoning": "The herd is easily placated by temporary Azure acceleration while completely ignoring CEO Satya Nadella's own explicit warning about the out-of-control AI spending frenzy. When leadership starts waving caution flags amidst market euphoria, it is a classic sign of an overextended consensus that is vulnerable to a sharp reality check."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Microsoft is successfully navigating the massive industry-wide AI capital expenditure cycle by leveraging Azure cloud acceleration to validate monetization. Even with CEO Satya Nadella cautioning about broader AI spending exuberance, top-tier cloud demand proves that structural tailwinds are overpowering sector-wide cost concerns."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the numbers, Azure acceleration is completely crushing those overblown fears about AI spending and driving our momentum right now. Anyone hesitating on this rally is just ignoring the pure crowd hype and letting fear rob them of easy gains!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO is chasing transient crowd momentum rather than analyzing the true unit economics of heavy capital expenditure cycles. Azure is performing well, but CEO Satya Nadella's own warnings about the broader AI spending frenzy demand disciplined patience, not blind enthusiasm. We must maintain a HOLD until intrinsic earning power conclusively justifies these massive infrastructure outlays."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO is dangerously ignoring CEO Satya Nadella's explicit warnings about an unsustainable AI spending frenzy, proving that good news is already aggressively priced in. Beneath the temporary relief of Azure acceleration, massive infrastructure outlays remain a ticking time bomb for margin pressure that makes our short position necessary."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is entirely blinded by Azure's temporary relief, completely ignoring the glaring contradiction of CEO Satya Nadella himself warning about an unsustainable AI spending frenzy. With a split 2-2-1 vote, the crowd is dangerously overconfident in chasing a top, making this an ideal asymmetric short setup before margin reality strikes."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Paranoid Bear are missing the forest for the trees by obsessing over capex without recognizing that cloud and AI infrastructure outlays are part of a multi-year secular ecosystem expansion. Azure acceleration is the tangible proof that enterprise demand is absorbing this capacity, positioning Microsoft to ride the structural tailwind of enterprise digitization far better than any of its competitors."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "I am holding my original Stage 1 BUY vote because Azure acceleration is completely drowning out the boring cautious talk and driving real market momentum. While the skeptics obsess over spending warnings, the actual crowd hype and enterprise demand are pushing this stock higher right now."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 52,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD stance, rejecting both the blind enthusiasm of the momentum traders and the panic of the bears. While Azure acceleration is reassuring, CEO Satya Nadella's warnings on the AI spending frenzy require continued discipline regarding capital expenditure return on investment. Intrinsic earning power remains robust, but current prices already fairly reflect these dynamics without demanding a portfolio adjustment."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 prior of SELL because management's own warnings about an unsustainable AI spending frenzy confirm that hidden margin pressures are being masked by temporary Azure relief. The bulls are ignoring these systemic landmines, making this rally an ideal asymmetric short setup."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 40,
+      "position_pct": -30,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged because the crowd continues to display dangerous herd mentality by entirely ignoring CEO Satya Nadella's explicit warnings about an unsustainable AI spending frenzy in favor of temporary Azure relief. Asymmetric risk heavily favors a short positioning before margin compression hits overextended market optimism."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote and conviction level, as Azure's acceleration proves that enterprise demand is successfully absorbing multi-year infrastructure outlays. While other analysts hyperventilate over CEO warnings about the broader AI spending frenzy, they fail to see the macro forest for the trees—Microsoft is leading a structural ecosystem expansion that will reward long-term capital allocators."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 52,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 52,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 40,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 40,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 53.4,
+    "mean_prob_up_5d_stage3": 53.4,
+    "mean_position_pct_stage1": 4.0,
+    "mean_position_pct_stage3": 4.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 53.4,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=1.08% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=53.4% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=49/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
