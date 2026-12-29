@@ -1,0 +1,339 @@
+{
+  "schema_version": "2.3",
+  "session_id": "9d45da62",
+  "created_at_utc": "2026-12-29T22:00:47Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Some of the wildest stuff tech CEOs said in 2026",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-29T13:00:00Z",
+      "summary": "Tech CEOs spent much of 2026 explaining how artificial intelligence would cure diseases, eliminate jobs, and improve your human relationships. A few also had some explaining to do about their own relationships.",
+      "url": "https://finance.yahoo.com/technology/article/some-of-the-wildest-stuff-tech-ceos-said-in-2026-130000229.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.618,
+      "allocated_chars": 258
+    },
+    {
+      "title": "US dramatically expands Tesla door handle investigation to include all 5 models",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-29T12:30:29Z",
+      "summary": "US safety regulators have dramatically expanded their investigation into Tesla (TSLA)'s electronic door handles to cover 3.7 million vehicles — more than 21 times the number initially under investigation,",
+      "url": "https://finance.yahoo.com/markets/stocks/article/us-dramatically-expands-tesla-door-handle-investigation-to-include-all-5-models-125118836.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.614,
+      "allocated_chars": 283
+    },
+    {
+      "title": "Elon Musk Gets Major Court Decision After 8 Years",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-29T21:32:01Z",
+      "summary": "Musk's controversial 2018 announcement reaches a legal milestone.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-gets-major-court-213201463.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 114
+    },
+    {
+      "title": "Ford Bets on $28,350 Electric Pickup to Drive Growth in 2027",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-29T21:03:20Z",
+      "summary": "The Detroit automaker is targeting affordability as…",
+      "url": "https://finance.yahoo.com/technology/articles/ford-bets-28-350-electric-210320181.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 112
+    },
+    {
+      "title": "Sector Update: Consumer Stocks Ease Late Afternoon",
+      "publisher": "MT Newswires",
+      "published_at": "2026-12-29T20:49:03Z",
+      "summary": "Consumer stocks eased late Tuesday afternoon with the State Street…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sector-consumer-stocks-ease-afternoon-204903742.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 117
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-29T21:59:25Z",
+    "price_start_7d": 392.16,
+    "price_start_date": "2026-12-22",
+    "price_end": 384.24,
+    "price_end_date": "2026-12-29",
+    "price_change_7d_pct": -2.02,
+    "executive_summary": "Tesla's stock decreased by 2.02% over the 7-day period from $392.16 to $384.24. Recent news flow highlights an expanded regulatory investigation into Tesla door handles covering millions of vehicles, alongside court developments related to Elon Musk's historical announcements.",
+    "verified_facts": [
+      "[T2] US safety regulators expanded their investigation into Tesla electronic door handles to cover 3.7 million vehicles across all 5 models.",
+      "[T3] Elon Musk reached a legal milestone concerning his 2018 controversial announcement after an 8-year court process."
+    ],
+    "key_catalysts": [
+      "Legal milestones resolving past controversies surrounding leadership."
+    ],
+    "key_risks": [
+      "Expanded safety regulatory scrutiny and investigations covering 3.7 million Tesla vehicles regarding electronic door handles."
+    ],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 61.9,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 80,
+      "reasoning": "Tesla is down over the last week to $384, but who cares about a tiny dip when massive legal distractions are finally getting cleared up and Musk is free to pump the next big hype cycle? The door handle investigation is just boring old news that the retail crowd will instantly look past once a new viral product teaser drops. We need to buy the dip right now before the momentum completely takes off without us!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 7-day price movement and news regarding regulatory door handle investigations and legacy legal closures are short-term noise that do not materially alter the long-term cash flows or durable competitive moat of Tesla. As a fundamentalist, I ignore headline hype and maintain a neutral stance until tangible impacts on core unit economics and 3-to-5 year earning power emerge."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news like minor legal resolutions is entirely priced in while the massive hidden landmine of an expanded federal investigation covering 3.7 million vehicles over faulty door handles looms large. Expect margin pressure, regulatory headwinds, and public trust erosion to shatter this lofty valuation. I am shorting this vulnerability immediately."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The herd is panicking over an expanded door handle regulatory probe, yet this is classic overreaction noise typical of retail and tabloid media. Meanwhile, the final resolution of the long-standing 2018 legal controversy removes a massive overhang, paving the way for a relief rally as the crowd realizes the worst-case fear is already priced in."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 40,
+      "position_pct": -25,
+      "reasoning": "From a top-down macro and regulatory standpoint, an expanded NHTSA investigation covering 3.7 million vehicles across all five models introduces substantial compliance headwinds and recall risk. While historical leadership litigation has reached a milestone, broader regulatory scrutiny on core vehicle architecture threatens operational capex and ecosystem confidence."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously letting a temporary door handle headline scare you out of massive upside while Elon just permanently cleared his biggest legal overhang? With a split tally on the board, this is the exact moment to load up before the retail crowd catches wind of the legal resolution and FOMO kicks in!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO is no substitute for fundamental earning power, and a 2% weekly tick down on regulatory noise does not warrant knee-jerk buying or selling. Resolving an eight-year legal overhang is a minor administrative relief, but it does nothing to alter Tesla's core cash flows or unit economics. We should maintain a disciplined HOLD until concrete financial impacts materialize."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Retail FOMO completely ignores that safety regulators just massively expanded their investigation into 3.7 million vehicles over faulty door handles, which is a ticking regulatory time bomb. The Fundamentalist is too complacent calling this administrative relief, as hidden liabilities and massive recall risks are already looming beneath the surface."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The Paranoid Bear and the sell voters are suffering from acute recency bias by panicking over a standard regulatory probe into door handles while completely ignoring that the eight-year legal overhang on leadership has finally been cleared. With the crowd deadlocked and overly fixated on sensational headline risk, this is a classic asymmetric setup to buy the undue pessimism."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Paranoid Bear and I see eye to eye here, because zooming out reveals that an expanded federal safety probe touching 3.7 million vehicles across all five models is a severe structural headwind, not mere noise. The Retail FOMO and Contrarian are dangerously myopic, ignoring how escalating regulatory friction can choke manufacturing cadence, trigger costly recalls, and compress multi-year capital expenditure returns."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 80,
+      "reasoning": "I am holding my Stage 1 BUY vote firm because the endless whining from the Bear and Macro Analyst about door handle investigations completely misses the explosive momentum of Musk's legal overhang finally clearing. The crowd is panicking over headline noise while ignoring the massive rally waiting to ignite once retail FOMO takes over."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, steadfastly rejecting both the knee-jerk panic of the bear camp and the emotional chasing of the retail crowd. Neither the resolution of old leadership legal matters nor an expanded door-handle regulatory probe materially changes Tesla's multi-year unit economics, cash flows, or core business fundamentals. Therefore, a neutral posture remains the only rational discipline."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged at high confidence because the Retail FOMO and Contrarian voices are completely dismissing the massive downside of safety regulators expanding investigations to 3.7 million vehicles over faulty door handles. Good news like the legal resolution is already priced in, while this massive recall risk and structural regulatory friction represent severe hidden landmines waiting to crush margins."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY conviction because the market is clearly overreacting to routine regulatory noise regarding door handles while completely discounting the removal of an eight-year legal overhang on leadership. The herd is paralyzed by fear, creating an asymmetric dip-buying opportunity against the bearish consensus."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 38,
+      "position_pct": -30,
+      "reasoning": "I have held my Stage 1 SELL vote and increased my conviction slightly after hearing the debate. Zooming out, an expanded federal safety probe touching 3.7 million vehicles across all models is a severe structural risk that threatens multi-year capital expenditure efficiency and compliance costs, far outweighing minor legal noise."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 70,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 70,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 40,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 38,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -2
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 52.0,
+    "mean_prob_up_5d_stage3": 51.6,
+    "mean_position_pct_stage1": 8.0,
+    "mean_position_pct_stage3": 7.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 51.6,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=2.02% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=51.6% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=62/100 (T1=0, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

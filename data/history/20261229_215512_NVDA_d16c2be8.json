@@ -1,0 +1,352 @@
+{
+  "schema_version": "2.3",
+  "session_id": "d16c2be8",
+  "created_at_utc": "2026-12-29T21:55:12Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Cracker Barrel stock survived a logo fight, then ran circles around Nvidia in 2026",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-29T17:58:55Z",
+      "summary": "Sit-down chains had a far better year than Nvidia, and investors are paying up for their stocks.",
+      "url": "https://finance.yahoo.com/markets/article/cracker-barrel-stock-survived-a-logo-fight-then-ran-circles-around-nvidia-in-2026-175855992.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.663,
+      "allocated_chars": 178
+    },
+    {
+      "title": "Some of the wildest stuff tech CEOs said in 2026",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-29T13:00:00Z",
+      "summary": "Tech CEOs spent much of 2026 explaining how artificial intelligence would cure diseases, eliminate jobs, and improve your human relationships. A few also had some explaining to do about their own relationships.",
+      "url": "https://finance.yahoo.com/technology/article/some-of-the-wildest-stuff-tech-ceos-said-in-2026-130000229.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.619,
+      "allocated_chars": 258
+    },
+    {
+      "title": "Elon Musk says SpaceX pays 'same price as everyone else' for Nvidia chips",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-29T12:36:58Z",
+      "summary": "Elon Musk pushes back on what he is paying for Nvidia chips.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/elon-musk-says-spacex-pays-same-price-as-everyone-else-for-nvidia-chips-123658320.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.615,
+      "allocated_chars": 133
+    },
+    {
+      "title": "Baidu (BIDU) Stock Slides Nearly 4% as Trump’s Chip Decision Puts AI Growth at Risk",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-29T21:47:57Z",
+      "summary": "Baidu Inc. (BIDU) shares fell 3.96%…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/baidu-bidu-stock-slides-nearly-214757290.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.3,
+      "allocated_chars": 119
+    },
+    {
+      "title": "Nvidia Is “a True Show Me Story.” Its Low Multiple Won’t Lift Until Next Year’s Estimates Show Up in Earnings",
+      "publisher": "TIKR",
+      "published_at": "2026-12-29T21:38:06Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/nvidia-is-a-true-show-me-story-its-low-multiple-wont-lift-until-next-years-estimates-show-up-in-earnings?ref=yahoofinance&tlnk=yf-261229-5f2g6rhv",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 109
+    },
+    {
+      "title": "Michael Burry Warns on Nvidia as Its Guarantees Reach $118 Billion",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-29T21:33:04Z",
+      "summary": "Shares edge 0.10% higher after Burry says AI…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-warns-nvidia-guarantees-213304110.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 111
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-29T21:53:49Z",
+    "price_start_7d": 134.93,
+    "price_start_date": "2026-12-22",
+    "price_end": 140.11,
+    "price_end_date": "2026-12-29",
+    "price_change_7d_pct": 3.84,
+    "executive_summary": "NVIDIA Corporation experienced a 3.84% price increase over the past seven days, moving from $134.93 to $140.11. Recent news coverage highlights Elon Musk's comments regarding chip pricing at SpaceX, commentary characterizing the stock as a 'show me story' awaiting future earnings estimates, and warnings regarding guarantees.",
+    "verified_facts": [
+      "[T2] Elon Musk addressed Nvidia chip pricing, stating that SpaceX pays the same price as everyone else for Nvidia chips.",
+      "[T3] Commentary described Nvidia as a 'true show me story' whose valuation multiple may remain low until next year's estimates are reflected in earnings.",
+      "[T3] Reports noted discussions regarding Nvidia guarantees reaching $118 billion."
+    ],
+    "key_catalysts": [
+      "Anticipation of future earnings estimates reflecting upcoming growth to potentially lift valuation multiples."
+    ],
+    "key_risks": [
+      "Uncertainties surrounding large-scale purchase commitments and guarantees reaching $118 billion.",
+      "Macroeconomic and regulatory factors impacting broader AI growth and semiconductor demand."
+    ],
+    "discarded_noise_count": 3,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 71.9,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "NVDA is riding a sweet +3.84% momentum wave over the last week and the hype around Elon Musk and massive $118 billion guarantees keeps the excitement high! Forget the slow skeptics calling it a 'show me story'—the crowd is talking about AI dominance and the momentum is pointing straight up. I'm chasing this rally right now before we miss out!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 3.84% price movement and noise regarding chip pricing or short-term valuation multiples do not materially alter Nvidia's multi-year fundamental earning power or durable competitive moat. As a true 'show me story' awaiting tangible earnings realization against large-scale commitments, a neutral posture is warranted until structural changes in unit economics occur."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Good news is already baked in while massive hidden landmines lurk in the staggering $118 billion in guarantees and purchase commitments. Describing the stock as a 'show me story' means the multiple is vulnerable to any execution stumble or sudden capex pullback from hyperscalers."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -30,
+      "reasoning": "The herd is chasing a mild 3.84% weekly bump while ignoring structural headwinds like massive $118 billion guarantees and the sobering reality that Nvidia is now a 'show me story' facing multiple compression. When the market starts demanding proof rather than buying empty hype, overextended complacency usually resolves to the downside."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "Nvidia continues to ride the powerful multi-year structural capex wave of global AI infrastructure buildout, easily absorbing noise regarding chip pricing and massive purchase commitments. While market commentators label it a 'show me story' awaiting future earnings, the underlying secular tailwinds and ecosystem dominance heavily outweigh short-term valuation multiple debates."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the tally, folks—we are completely split, but while the skeptics overthink valuation, the stock is already grinding up over three percent this week and Elon just confirmed high-demand pricing at SpaceX! With a massive 118 billion in guarantees backing this monster, we are missing the rocket if we don't buy right now while the momentum is hot."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "The Retail FOMO wants to chase a 3.84% weekly price move and Elon's pricing comments at SpaceX, but these headlines do nothing to de-risk the 118 billion in purchase commitments or prove the underlying durability of next year's earnings. We must remain disciplined and default to a HOLD until concrete financial results substantiate the valuation rather than knee-jerk momentum."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is blind to the landmine sitting right in front of us: $118 billion in guarantees that represent massive unhedged liabilities if AI demand stumbles. The Fundamentalist is too passive with a mere HOLD when good news is already priced in and this is a classic 'show me story' waiting to crack under regulatory and execution pressure."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is once again chasing a minor 3.84% bounce off Elon's casual pricing remarks while completely ignoring the terrifying 118 billion dollars in guarantees lurking beneath the surface. This is a textbook overreaction to headline noise on a 'show me story' that is fundamentally vulnerable, which is precisely why I am voting to short this fragile momentum."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Paranoid Bear and Contrarian are suffering from micro-vision, hyperventilating over headline guarantees while ignoring the broader macro architecture of secular AI capital expenditure. Elon's confirmation that SpaceX pays standard market pricing underscores an unyielding supply chain dynamic where global enterprise demand easily justifies structural multi-year tailwinds. We are riding a massive structural wave, not trading isolated noise, which is why I remain a strong buyer."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 90,
+      "reasoning": "I held my Stage 1 vote and raised my conviction after hearing the Macro Analyst validate the unstoppable secular AI wave against the baseless panic of the bears. With the stock already up 3.84% this week, Elon confirming robust SpaceX pricing, and a massive 118 billion in backing, the momentum train is leaving the station and I am aggressively chasing the upside."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, completely unswayed by the Retail FOMO's noise-chasing or the Contrarian's panic over 118 billion in guarantees. A 3.84% weekly price move and Elon's SpaceX pricing comments do nothing to alter the fundamental long-term unit economics or resolve the 'show me story' valuation profile, making patience the only disciplined stance."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have held my Stage 1 vote firmly at SELL with no change to my 9/10 conviction. The Macro Analyst's dismissal of the staggering $118 billion in guarantees is reckless, ignoring the massive unhedged liabilities lurking beneath this 'show me story'. Good news like SpaceX paying standard prices is already fully priced in, leaving the stock dangerously vulnerable to execution and regulatory landmines."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -30,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, as the herd continues to chase a minor 3.84% bounce driven by superficial headlines while ignoring the massive $118 billion in guarantees and the stark reality of a 'show me story'. The macro and retail bulls are overlooking fundamental fragility for fleeting momentum."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote, steadfastly rejecting the micro-level panic over $118 billion in guarantees and 'show me story' narratives voiced by the bears. Zooming out to the macro architecture, unyielding enterprise demand and standard-pricing dynamics confirmed across major private adopters like SpaceX validate that we are riding a durable, multi-year structural capex wave."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 52.0,
+    "mean_prob_up_5d_stage3": 53.0,
+    "mean_position_pct_stage1": 12.0,
+    "mean_position_pct_stage3": 14.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 53.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=3.84%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=53.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=72/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

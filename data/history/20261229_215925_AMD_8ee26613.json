@@ -1,0 +1,328 @@
+{
+  "schema_version": "2.3",
+  "session_id": "8ee26613",
+  "created_at_utc": "2026-12-29T21:59:25Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Nvidia faces rising chip competition as customers weigh Google and AMD - Reuters",
+      "publisher": "Investing.com",
+      "published_at": "2026-12-29T21:30:03Z",
+      "summary": "Investing.com -- NVIDIA Corporation (NASDAQ:NVDA) is confronting a notable shift in its competitive landscape as major cloud and artificial intelligence customers increasingly weigh rival processors following a month of executive upheaval…",
+      "url": "https://finance.yahoo.com/technology/articles/nvidia-faces-rising-chip-competition-213003484.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.696,
+      "allocated_chars": 319
+    },
+    {
+      "title": "Baidu (BIDU) Stock Slides Nearly 4% as Trump’s Chip Decision Puts AI Growth at Risk",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-29T21:47:57Z",
+      "summary": "Baidu Inc. (BIDU) shares fell 3.96%…",
+      "url": "https://finance.yahoo.com/technology/ai/articles/baidu-bidu-stock-slides-nearly-214757290.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 119
+    },
+    {
+      "title": "Google’s reported hack raises risk in the AI race",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-29T21:12:47Z",
+      "summary": "Moor Insights & Strategy Founder, CEO & Chief Analyst, Patrick…",
+      "url": "https://finance.yahoo.com/video/googles-reported-hack-raises-risk-in-the-ai-race-211749766.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 112
+    },
+    {
+      "title": "OpenAI's Warrant on AMD Stock Is Worth $77 Billion. What Does AMD Get?",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-29T20:55:33Z",
+      "summary": "Shares move lower 0.57% as the 160 million-share…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/openais-warrant-amd-stock-worth-205533263.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 119
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-29T21:57:55Z",
+    "price_start_7d": 475.64,
+    "price_start_date": "2026-12-22",
+    "price_end": 476.95,
+    "price_end_date": "2026-12-29",
+    "price_change_7d_pct": 0.28,
+    "executive_summary": "AMD shares experienced a minimal 0.28% change over the past 7 days, moving from $475.64 to $476.95. Recent news highlights increasing customer evaluation of AMD alongside Google as competitive alternatives to Nvidia, as well as discussions surrounding an OpenAI warrant on AMD stock.",
+    "verified_facts": [
+      "[T2] Major cloud and artificial intelligence customers are increasingly weighing rival processors from Google and AMD as competition against Nvidia rises.",
+      "[T3] Commentary and retail reports discuss an OpenAI warrant on AMD stock involving 160 million shares valued at $77 billion."
+    ],
+    "key_catalysts": [
+      "Growing evaluation of AMD chips by major cloud and artificial intelligence customers as an alternative in the processor market."
+    ],
+    "key_risks": [
+      "Intensifying competition in the artificial intelligence and chip market involving major players like Nvidia and Google."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 51.4,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Are you kidding me? An OpenAI warrant on AMD involving 160 million shares is massive viral hype that retail live for, and big cloud customers are seriously looking at AMD instead of just Nvidia! The momentum is right there, and ignoring this buzzing narrative means missing out on an absolute rocket."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent discussions regarding customer evaluations and potential warrant structures do not materially alter AMD's intermediate multi-year cash flows or underlying durable competitive advantage. Short-term noise and retail commentary regarding speculative partnerships are insufficient to justify changing our long-term position. We maintain a disciplined HOLD until hard financial evidence demonstrates a structural shift in core revenue and margins."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Do not be fooled by management's spin on customer evaluations or speculative retail chatter about massive OpenAI warrants; good news and pie-in-the-sky dilution scenarios are already heavily priced in near $477. We are facing intensifying margin pressure and brutal competition from both Nvidia and Google that will inevitably crush execution. I am aggressively shorting this valuation trap before the hidden landmines detonate."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The crowd is complacent, letting AMD drift sideways while ignoring the massive foundational shift of major cloud players evaluating AMD as a viable alternative to Nvidia. Rumors of an OpenAI warrant on 160 million shares provide a dramatic structural upside catalyst that the market is severely underpricing. This is a classic asymmetric setup where consensus apathy masks the brewing storm of institutional adoption."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "AMD is riding a powerful structural tailwind as major cloud providers and AI customers actively evaluate its processors to diversify away from Nvidia's monopoly. The emerging ecosystem dynamics, including potential massive strategic alignment like the OpenAI warrant discussions, signal expanding enterprise adoption and validation of AMD's hardware capability in the broader compute capex cycle."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are we seriously sleeping on the massive OpenAI warrant buzz and cloud giants evaluating AMD as a real Nvidia alternative? With the momentum building and the crowd starting to pile in, we need to buy hard right now before this rocket leaves us behind!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO over speculative warrant chatter and headline hype tells us nothing about durable multi-year cash flows or unit economics. Until customer evaluations translate into locked-in enterprise revenue that genuinely challenges Nvidia's moat, I am maintaining my disciplined HOLD."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO and speculative warrant chatter are classic exit liquidity traps for unwary buyers chasing a $476 price tag built entirely on hype. With intensifying competition from Nvidia and Google ready to compress margins, anyone ignoring these landmines deserves to get crushed when reality hits."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The crowd is entirely missing the asymmetric setup here, split between blind FOMO and fearful pessimism while cloud giants quietly diversify away from Nvidia's monopoly. The herd's hesitation to embrace AMD's growing enterprise evaluation proves the market is heavily discounting a legitimate multi-vendor future."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out past the short-term noise, cloud providers are actively diversifying their silicon supply chains to break Nvidia's bottleneck, making AMD's multi-vendor positioning a structural macro tailwind. The Fundamentalist and the Bear are hyper-focusing on isolated valuation hurdles while completely ignoring the broader capex wave and secular enterprise shift toward alternative accelerators."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "I am holding my Stage 1 BUY vote firmly, completely ignoring the Fundamentalist and Bear who are totally missing out on the explosive retail and market hype surrounding the OpenAI warrant buzz and cloud giants evaluating AMD. The momentum and viral narrative are building fast, and anyone sleeping on this crowd flow is going to miss the rocket."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote, as the debate merely reinforced my view that speculative warrant chatter and early customer evaluations do not yet provide the concrete, multi-year cash flow visibility required to alter intrinsic value. Short-term noise about alternative vendors and macro capex waves cannot override the fundamental requirement for locked-in enterprise revenue to justify current pricing."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly at conviction 9, as the bullish noise surrounding speculative OpenAI warrants and early-stage cloud evaluations completely ignores the brutal margin compression coming from Google and Nvidia. At a lofty $476 price tag, all the good news and multi-vendor narrative spin are already aggressively priced in, leaving investors wide open to severe downside risks."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I have held my Stage 1 vote firmly at BUY, as the debate only reinforces my contrarian thesis that the herd is sleeping on the structural shift toward multi-vendor cloud procurement. While the bear and fundamentalist panic over speculative noise and Nvidia's shadow, they completely overlook the reality that enterprise customers are actively embracing AMD as an essential alternative."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY conviction firmly, as the structural macro tailwind of cloud hyperscalers diversifying their silicon supply chains to break Nvidia's bottleneck remains intact. While the Fundamentalist and Bear obsess over near-term noise and valuation hurdles, they completely ignore the broader secular capex wave and multi-vendor shift favoring AMD."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 58.0,
+    "mean_prob_up_5d_stage3": 58.0,
+    "mean_position_pct_stage1": 23.0,
+    "mean_position_pct_stage3": 23.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 58.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=0.28% (<5.0%) and verified_facts=2 (<3).",
+      "PASS Edge Gate: P(Up 5D)=58.0% (council_stage3) -> LONG.",
+      "PASS Consensus Gate: Council verdict=BUY.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=51/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

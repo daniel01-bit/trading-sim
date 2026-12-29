@@ -1,0 +1,329 @@
+{
+  "schema_version": "2.3",
+  "session_id": "fd56305f",
+  "created_at_utc": "2026-12-29T21:57:55Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Equities end lower as AI worries, rising yields stir caution",
+      "publisher": "Reuters",
+      "published_at": "2026-12-29T21:23:01Z",
+      "summary": "By Chuck Mikolajczak and Anjana Jayakrishnan Nair NEW YORK, Dec 29 (Reuters) - US stocks closed lower on Tuesday, as worries over the AI trade weighed on tech megacaps, while a rise in Treasury yields",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-st-set-muted-open-133414180.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.992,
+      "allocated_chars": 260
+    },
+    {
+      "title": "Microsoft Stock: Azure's Lead Over Google Cloud Shrinks to $2.5 Billion",
+      "publisher": "GuruFocus.com",
+      "published_at": "2026-12-29T21:08:32Z",
+      "summary": "Shares move lower 0.29% as a projection has…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-stock-azures-lead-over-210832117.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 115
+    },
+    {
+      "title": "Amazon Stock (AMZN) Looks Cheap for a Cloud Business Growing This Fast",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-29T20:53:00Z",
+      "summary": "Amazon (AMZN) stock looks inexpensive given how…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-stock-amzn-looks-cheap-205300172.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Europe's Quantum Rule Puts D-Wave Machine Sales At Risk",
+      "publisher": "Trefis",
+      "published_at": "2026-12-29T20:15:05Z",
+      "summary": "The usual worry about D-Wave Quantum is whether its quantum…",
+      "url": "https://www.trefis.com/stock/qbts/articles/639735/europe-s-quantum-rule-puts-d-wave-machine-sales-at-risk/2026-12-29",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 115
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-29T21:56:31Z",
+    "price_start_7d": 458.91,
+    "price_start_date": "2026-12-22",
+    "price_end": 461.84,
+    "price_end_date": "2026-12-29",
+    "price_change_7d_pct": 0.64,
+    "executive_summary": "Microsoft Corporation saw a modest 7-day price increase of +0.64%, moving from $458.91 to $461.84 amid broader market caution regarding the artificial intelligence trade and rising Treasury yields. Recent news flow highlights general sector-wide sentiment pressures on tech megacaps and shifting cloud market projections.",
+    "verified_facts": [
+      "[T1] US stocks closed lower on December 29, 2026, driven by worries over the AI trade weighing on tech megacaps alongside rising Treasury yields.",
+      "[T3] Projections indicate Azure's lead over Google Cloud stands at $2.5 billion, with Microsoft shares moving lower by 0.29% following the projection."
+    ],
+    "key_catalysts": [
+      "Continued enterprise adoption and growth within Azure and AI-related services."
+    ],
+    "key_risks": [
+      "Broader market volatility and investor caution regarding AI sector valuations and rising Treasury yields.",
+      "Intense competition in the cloud market as competitors like Google Cloud and Amazon narrow the gap."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 57.4,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 0,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 75,
+      "reasoning": "Are you kidding me? Azure's massive $2.5 billion lead over Google Cloud is pure domination and the ultimate hype fuel for the AI trade! Ignore the boring macro noise about Treasury yields—momentum and enterprise cloud adoption are what drive tech megacaps higher, so we need to FOMO into this rally right now before everyone else wakes up."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent noise surrounding treasury yields and short-term artificial intelligence trade sentiment does nothing to materially alter Microsoft's durable enterprise moat or underlying 3-5 year earning power. Azure continues to maintain a solid cloud lead, and minor weekly fluctuations driven by macroeconomic caution do not warrant a change in our long-term position. Therefore, we maintain a disciplined hold pending substantive evidence regarding unit economics or core cash flows."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Good news and high expectations are already priced in while macro headwinds like rising Treasury yields and tech-wide skepticism on AI valuations pose severe downside risks. Azure's narrow $2.5 billion lead over Google Cloud proves competition is intensifying, leaving Microsoft vulnerable to margin compression and aggressive discounting."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The herd is panicking over minor macroeconomic noise regarding Treasury yields and vague AI valuation fears, dragging down a solid fundamental player on negligible news. This unwarranted caution creates a clear contrarian buying opportunity as the market overreacts to short-term sentiment pressures."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "While enterprise cloud demand and Azure remain structurally sound, macroeconomic pressures from rising Treasury yields and broader sector-wide fatigue over tech megacap valuations create a tough near-term headwind. We must zoom out beyond isolated enterprise metrics to respect the wider capital expenditure cycle and macro volatility weighing on the entire AI ecosystem."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously sleeping on Azure's massive $2.5 billion lead over Google Cloud just because of some boring Treasury yield chatter? We are up over the last seven days and any tech momentum dip is just an obvious buy-the-dip moment before the crowd piles back in!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A transient lead of $2.5 billion in cloud infrastructure against Google does not alter the fundamental multi-year compounding power of Microsoft's business model, nor do short-term Treasury yield fluctuations. We must ignore the knee-jerk impulses of retail FOMO and maintain a disciplined HOLD until core unit economics meaningfully shift."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is completely blind to the landmines of soaring Treasury yields and severe valuation compression hanging over the entire AI trade right now. Azure's razor-thin $2.5 billion lead over Google Cloud is already fully priced in, leaving zero margin for error as margin pressure mounts."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is entirely split and paralyzed by phantom fears over rising Treasury yields, completely ignoring the fact that Microsoft is quietly compounding its Azure lead. When the crowd freezes in indecision and worries over macro noise, that is precisely the asymmetric setup to step in and buy."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Contrarian voices are staring at micro-level cloud stats while completely ignoring the macro gravity of rising Treasury yields and sector-wide tech valuation compression. We must zoom out and recognize that broader macro headwinds and capital expenditure pressures on megacaps dictate a disciplined HOLD until the broader rate cycle stabilizes."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 70,
+      "position_pct": 75,
+      "reasoning": "I am holding my Stage 1 BUY prior and refusing to back down despite the dreary warnings from the Fundamentalist and Macro Analyst. Azure is still dominating Google Cloud by billions and any short-term macro noise or Treasury yield panic is just an invitation for the retail crowd to FOMO right back in and push this higher."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. The transient cloud metrics and short-term macroeconomic noise regarding Treasury yields do not materially alter Microsoft's multi-year fundamental earning power or intrinsic valuation."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I am holding my original Stage 1 SELL vote firmly at 8/10 confidence because the Retail FOMO and Contrarian views completely ignore the severe macro threat of rising Treasury yields and massive valuation pressures on megacaps. Good news regarding Azure's narrow lead is already priced in, leaving the stock entirely exposed to execution risks and a breakdown in the AI trade."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I have held my Stage 1 vote completely unchanged, rejecting the paralyzing macro panic voiced by the Paranoid Bear and Macro Analyst. While the herd is dithering over rising Treasury yields and overblown AI fears, Microsoft continues to quietly compound its cloud dominance with Azure, creating a classic asymmetric accumulation opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD prior because broader macro headwinds, rising Treasury yields, and sector-wide tech valuation compression continue to neutralize the positive impact of Azure's cloud lead. While the underlying business remains robust, the hostile macro environment dictates patience rather than aggressive capital deployment."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 70,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 70,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 54.0,
+    "mean_prob_up_5d_stage3": 54.0,
+    "mean_position_pct_stage1": 14.0,
+    "mean_position_pct_stage3": 14.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 54.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=0.64% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=54.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=57/100 (T1=1, T2=0, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
