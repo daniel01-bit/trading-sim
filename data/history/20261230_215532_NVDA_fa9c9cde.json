@@ -1,0 +1,352 @@
+{
+  "schema_version": "2.3",
+  "session_id": "fa9c9cde",
+  "created_at_utc": "2026-12-30T21:55:32Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "How major US stock indexes fared Wednesday 12/30/2026",
+      "publisher": "Associated Press",
+      "published_at": "2026-12-30T21:42:25Z",
+      "summary": "stocks fell for the third day in a row, deepening Wall Street’s losses in the final stretch of 2026.8% Wednesday and is on pace for its fourth consecutive monthly loss.",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214225572.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.997,
+      "allocated_chars": 221
+    },
+    {
+      "title": "Longtime fund manager offers blunt market opinion for 2027",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-30T21:35:03Z",
+      "summary": "The veteran hedge fund manager shares what he thinks could happen to stocks in 2027.",
+      "url": "https://www.thestreet.com/investing/longtime-fund-manager-offers-blunt-market-opinion-for-2027",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.697,
+      "allocated_chars": 142
+    },
+    {
+      "title": "Broadcom, not Nvidia, is financing Oracle's $15.7 billion AI chip deal: Report",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-30T12:59:58Z",
+      "summary": "Broadcom (AVGO) is behind Oracle's (ORCL) $15.7 billion financing deal to purchase Jalapeño chips that Broadcom custom-designed with OpenAI, according to The Information. The reporting contradicts a Semafor report earlier this month that…",
+      "url": "https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.619,
+      "allocated_chars": 316
+    },
+    {
+      "title": "Nvidia vs. SpaceX: Here's The Better Artificial Intelligence (AI) Stock to Buy With $1,000 Right Now",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-30T21:35:01Z",
+      "summary": "",
+      "url": "https://www.fool.com/investing/2026/12/30/nvidia-vs-spacex-heres-the-better-artificial-intelligence-ai-stock-to-buy-with-1000-right-now/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.299,
+      "allocated_chars": 100
+    },
+    {
+      "title": "Why Broadcom’s $15.7B AI Loan Deserves a Closer Look",
+      "publisher": "Trefis",
+      "published_at": "2026-12-30T21:33:00Z",
+      "summary": "Most people who own Broadcom picture its AI chip business simply.…",
+      "url": "https://www.trefis.com/stock/avgo/articles/640270/broadcom-sells-ai-chips-faster-than-buyers-pay/2026-12-30",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Baidu Stock Trades for Less Than Its Net Cash and Investments. Buy the Dip?",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-30T21:32:35Z",
+      "summary": "Baidu's balance sheet says the market is…",
+      "url": "https://247wallst.com/investing/2026/12/30/baidu-stock-trades-for-less-than-its-net-cash-and-investments-buy-the-dip/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 116
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-30T21:54:04Z",
+    "price_start_7d": 140.81,
+    "price_start_date": "2026-12-23",
+    "price_end": 136.67,
+    "price_end_date": "2026-12-30",
+    "price_change_7d_pct": -2.94,
+    "executive_summary": "NVIDIA Corporation experienced a 7-day price decrease of 2.94%, moving from $140.81 to $136.67 amid broader market declines toward the end of December 2026. Recent reporting clarified that Broadcom, rather than Nvidia, is financing Oracle's $15.7 billion custom AI chip deal for Jalapeño chips designed with OpenAI.",
+    "verified_facts": [
+      "[T1] US stock indexes fell for the third consecutive day on December 30, 2026, deepening Wall Street losses in the final stretch of the year.",
+      "[T2] Reports indicate that Broadcom is financing Oracle's $15.7 billion AI chip deal to purchase Jalapeño chips custom-designed with OpenAI, clarifying previous reports.",
+      "[T3] Commentary and retail analysis have focused on comparisons between Nvidia and alternative artificial intelligence investments like Broadcom and SpaceX."
+    ],
+    "key_catalysts": [
+      "Continued enterprise demand and infrastructure scaling within the artificial intelligence hardware ecosystem."
+    ],
+    "key_risks": [
+      "Intense competition in custom AI silicon financing and supply deals from major competitors like Broadcom.",
+      "Broader macroeconomic headwinds and market pullbacks impacting the technology sector at year-end."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 76.7,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Look at the tape! We are down nearly three percent in seven days and Wall Street indexes are sliding for the third straight session as year-end selling kicks in. Plus, the hype is shifting because Broadcom just stole the spotlight with that massive Oracle custom AI chip deal—everyone is buzzing about alternatives to Nvidia right now. I am not sticking around to watch the momentum die; get me out before the panic really sets in!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent minor price pullback and news surrounding Broadcom's custom AI chip financing deal with Oracle do not alter Nvidia's structural unit economics, durable competitive moat, or long-term intrinsic earning power. Short-term year-end market declines are noise, so a disciplined long-term stance requires maintaining a neutral position until concrete evidence impacts fundamental cash flows."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news is entirely priced in while hidden landmines are emerging, as evidenced by Broadcom outmuscling Nvidia by financing Oracle's massive $15.7 billion custom AI chip deal with OpenAI. Combine this rising competitive threat with ongoing macro tech sell-offs and a 7-day price drop, and you have a clear recipe for further margin pressure and downside."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "The herd is panicking over minor year-end macro pullbacks and overreacting to Broadcom financing a custom chip deal with Oracle. This creates an asymmetric buying opportunity as Nvidia remains the dominant enterprise AI infrastructure leader. I am fading the unwarranted pessimism and going long."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Nvidia is experiencing a short-term consolidation phase amid broader year-end market pullbacks and emerging custom silicon competition from Broadcom and OpenAI. While the structural tailwind for AI infrastructure remains intact, the ecosystem is evolving rapidly with alternative financing and custom chip deals, warranting a neutral stance until broader macro headwinds abate."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys blind to the tape? Broadcom just stole the spotlight by backing that massive $15.7 billion Oracle and OpenAI custom chip deal, leaving Nvidia out in the cold while the whole market bleeds down into year-end. I am out, because when the narrative shifts to competitors and the price drops, you run before you get trapped."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Panicking over a minor 2.94% year-end market pullback and Broadcom financing a single custom chip deal ignores Nvidia's deeply entrenched enterprise demand and structural earnings power. A headline involving Oracle and OpenAI changes nothing about Nvidia's underlying unit economics or durable competitive moat over a 3 to 5 year horizon. Broadly shifting narratives driven by short-term noise are entirely immaterial to intrinsic value, making a disciplined hold the only rational stance."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously delusional to dismiss Broadcom capturing a massive $15.7 billion custom silicon deal with Oracle and OpenAI as mere noise. With the stock already sliding 2.94% amid broader market pullbacks, hidden landmines of margin erosion and ferocious custom chip competition are being priced in right now."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over a minor year-end pullback and crying wolf about Broadcom, completely ignoring that underlying enterprise demand for Nvidia remains entirely intact. This widespread fear over a single custom chip headline is a classic market overreaction, creating an asymmetric buying opportunity while the crowd runs for the exits."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Paranoid Bear are obsessing over headline noise regarding Broadcom's $15.7 billion custom chip deal with Oracle, completely losing sight of the broader macro landscape where the entire tech sector is pulling back into year-end. This is not a structural margin collapse, but rather a temporary digestion phase within a massive multi-year enterprise AI capital expenditure wave that remains fundamentally intact."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I held my Stage 1 vote to SELL because the momentum is clearly broken and the narrative has shifted toward competitors like Broadcom capturing massive custom chip deals while the stock drifts lower into year-end. The crowd is fleeing, and waiting around for the fundamentalists to be proven right while my capital bleeds makes zero sense when momentum is moving downward."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without modification. The minor 2.94% year-end price pullback and noise surrounding Broadcom's custom chip deal with Oracle do not impact Nvidia's multi-year enterprise demand, unit economics, or fundamental competitive moat. Emotional reactions from the retail and bearish camp ignore the enduring reality of intrinsic earning power."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding firm on my Stage 1 SELL vote and conviction level of 9. The Fundamentalist and Macro Analyst are dangerously blind to the reality that competitors like Broadcom are actively securing multi-billion-dollar custom silicon deals with major players like Oracle and OpenAI, exposing Nvidia to severe competitive erosion and margin pressure."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "I held my Stage 1 vote, firmly rejecting the herd's panic over Broadcom's $15.7 billion custom chip deal. The crowd is wildly overreacting to year-end macroeconomic pullbacks and single-headline competition fears, creating a classic asymmetric buying opportunity against entrenched enterprise demand."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote as my view remains anchored in the broader structural context. While competitors secure custom silicon deals, the fundamental multi-year enterprise AI capital expenditure wave is simply digesting temporary macroeconomic year-end pressures rather than experiencing structural decline."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 45.0,
+    "mean_prob_up_5d_stage3": 45.0,
+    "mean_position_pct_stage1": -12.0,
+    "mean_position_pct_stage3": -12.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 45.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=2.94%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=45.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=77/100 (T1=1, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

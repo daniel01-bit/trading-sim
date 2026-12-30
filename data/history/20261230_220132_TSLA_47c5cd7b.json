@@ -1,0 +1,363 @@
+{
+  "schema_version": "2.3",
+  "session_id": "47c5cd7b",
+  "created_at_utc": "2026-12-30T22:01:32Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Stocks drop as AI uncertainty mounts",
+      "publisher": "Reuters",
+      "published_at": "2026-12-30T21:23:24Z",
+      "summary": "By Chuck Mikolajczak and Purvi Agarwal NEW YORK, Dec 30 (Reuters) - US stocks tumbled on Wednesday, as uncertainty surrounding the durability of the AI trade grew after a report that SpaceX engineers",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/wall-st-futures-subdued-ai-111502396.html",
+      "source_tier": 1,
+      "tier_label": "T1 · Institutional",
+      "effective_weight": 0.992,
+      "allocated_chars": 235
+    },
+    {
+      "title": "Tesla is headed for its biggest annual stock decline since 2022",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-30T15:32:34Z",
+      "summary": "Tesla (TSLA) is slated to end 2026 on a low note, with the stock down nearly 15% year to date as of yesterday's close.",
+      "url": "https://finance.yahoo.com/technology/article/tesla-is-headed-for-its-biggest-annual-stock-decline-since-2022-153234891.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.64,
+      "allocated_chars": 181
+    },
+    {
+      "title": "Elon Musk just revealed what makes Tesla and SpaceX different from other companies",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-30T13:40:51Z",
+      "summary": "A rare glimpse into how Elon Musk leads.",
+      "url": "https://finance.yahoo.com/markets/article/elon-musk-just-revealed-what-makes-tesla-and-spacex-different-from-other-companies-134051367.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.624,
+      "allocated_chars": 122
+    },
+    {
+      "title": "Tesla is on the cusp of record annual sales after 2 years of declines",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-30T12:00:00Z",
+      "summary": "When Tesla (TSLA) reports its delivery numbers Saturday, the electric vehicle maker is expected to post its first annual sales growth in three years. It could even have its best year ever.",
+      "url": "https://finance.yahoo.com/technology/article/tesla-is-on-the-cusp-of-record-annual-sales-after-2-years-of-declines-120000552.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.609,
+      "allocated_chars": 257
+    },
+    {
+      "title": "Musk: Tesla vs Other Cars Is “Like Smartphone vs Flip Phone.” Near-Record Sales Say Tesla’s Car Business Is Back",
+      "publisher": "TIKR",
+      "published_at": "2026-12-30T20:55:16Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/musk-tesla-vs-other-cars-is-like-smartphone-vs-flip-phone-near-record-sales-say-teslas-car-business-is-back?ref=yahoofinance&tlnk=yf-261230-xcgg6wr8",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 112
+    },
+    {
+      "title": "Musk: “Tesla Shanghai Is Incredible.” It Built 1 Million Cars in 2026, and a Record Year Is in Reach",
+      "publisher": "TIKR",
+      "published_at": "2026-12-30T20:44:37Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/musk-tesla-shanghai-is-incredible-it-built-1-million-cars-in-2026-and-a-record-year-is-in-reach?ref=yahoofinance&tlnk=yf-261230-68vcx88m",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 100
+    },
+    {
+      "title": "Elon Musk Clarifies That He Cut Off Anthropic Usage At SpaceX Over ‘Tainted Data’",
+      "publisher": "Stocktwits",
+      "published_at": "2026-12-30T20:38:57Z",
+      "summary": "Elon Musk wrote in a post on X that…",
+      "url": "https://stocktwits.com/news-articles/markets/equity/elon-musk-clarifies-that-he-cut-off-anthropic-usage-at-space-x-over-tainted-data/cNdzOLtRaXG",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 117
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-30T22:00:04Z",
+    "price_start_7d": 394.02,
+    "price_start_date": "2026-12-23",
+    "price_end": 387.54,
+    "price_end_date": "2026-12-30",
+    "price_change_7d_pct": -1.64,
+    "executive_summary": "Tesla shares declined by 1.64% over the 7-day period, moving from $394.02 to $387.54, as the company faces its biggest annual stock decline since 2022 alongside broader market uncertainty. However, upcoming delivery reports indicate Tesla is on the cusp of record annual sales and its first annual sales growth in three years.",
+    "verified_facts": [
+      "[T2] Tesla is slated to end 2026 with its stock down nearly 15% year to date.",
+      "[T2] Tesla is expected to report delivery numbers that could mark its first annual sales growth in three years and potentially its best year ever.",
+      "[T1] US stocks tumbled on December 30, 2026, amid growing uncertainty surrounding the AI trade following a report regarding SpaceX engineers."
+    ],
+    "key_catalysts": [
+      "Upcoming vehicle delivery reports indicating potential record annual sales and the first annual sales growth in three years."
+    ],
+    "key_risks": [
+      "Year-to-date stock performance pointing toward the company's biggest annual decline since 2022.",
+      "Broader market pressures and uncertainty impacting sentiment."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 7,
+    "evidence_quality_score": 81.8,
+    "tier_counts": {
+      "T1": 1,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Everyone is panicking over a minor 1.64% dip and the yearly chart, but they are completely ignoring the massive upcoming delivery report catalyst! Record annual sales and the first growth in three years will trigger a massive viral hype wave and send this stock soaring right back up."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "While broader market uncertainty and a soft year-to-date stock performance dominate current headlines, the fundamental business drivers show Tesla achieving record annual sales and returning to sales growth. Short-term price noise and macro sentiment do not alter the multi-year earning power or durable moat, justifying a disciplined hold until clearer concrete fundamentals emerge."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news about record annual sales is completely priced in by consensus while hidden landmines like a 15% year-to-date stock drop and brutal macro uncertainty loom large. I am hunting for execution risks and margin pressure as broader market sentiment tumbles around AI and tech headwinds. Do not fall for management spin—the downside risk is wide open."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is excessively focused on the negative year-to-date narrative and broader market uncertainty, ignoring the imminent catalyst of record annual vehicle deliveries and returning sales growth. This minor 1.64% weekly pullback amid widespread pessimism creates a classic asymmetric buying opportunity where consensus is leaning too far to the bearish side."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 25,
+      "reasoning": "While the stock has faced broader macro uncertainty and its worst annual performance since 2022, Tesla is positioned on the cusp of record annual sales and its first annual sales growth in three years. Zooming out past near-term sentiment shifts and index tumbles, these fundamental delivery milestones highlight a resilient underlying demand cycle that overrides short-term noise."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Stop obsessing over the year-to-date slump because upcoming delivery reports are locked in to shatter records and trigger massive retail FOMO! With record annual sales hitting the headlines, this crowd is about to pile in hard and rocket this stock straight back up."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO and short-term headlines about record annual sales are noisy distractions that do not alter Tesla's multi-year fundamental earning power or durable competitive moat. A 1.6% weekly drift amid broader market uncertainty warrants patience, making a disciplined HOLD the only rational stance for long-term value creators."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO and complacent HOLD arguments completely ignore that Tesla is limping toward its worst annual stock decline since 2022 while broader market sentiment craters under AI and macro uncertainty. You are all walking blindly into an execution and valuation landmine where record deliveries are already priced in and hidden margin landmines will detonate the moment these numbers hit."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over a minor 15% annual pullback and broad market jitters, completely overlooking that record-breaking annual delivery reports are about to obliterate the gloom. The Paranoid Bear and Retail FOMO are both falling for headline noise while ignoring an asymmetric setup where underlying sales growth is set to surprise the consensus."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out past short-term macro jitters and year-to-date sentiment noise, the upcoming delivery report confirms Tesla is breaking a three-year growth stagnation and returning to structural volume expansion. The Paranoid Bear is missing the forest for the trees by ignoring how tangible delivery execution fundamentally overrides transient market uncertainty."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 90,
+      "reasoning": "I am holding my Stage 1 BUY vote and increasing conviction because the upcoming delivery reports signaling record annual sales are the exact catalyst the crowd needs to trigger massive FOMO. While the bears panic over macro noise and year-to-date slumps, tangible volume growth breaking a three-year stagnation will send retail buyers rushing back in."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 prior of a disciplined HOLD. Short-term noise regarding annual delivery records and macro jitters do not fundamentally alter Tesla's multi-year earnings power or competitive moat enough to justify altering position."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 32,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 prior and vote unchanged because the rest of the council is dangerously complacent, dismissing a 15% annual drop and macro uncertainty as mere noise. Record delivery figures are completely priced in, and any structural sales growth will be ruthlessly offset by margin compression and broader market headwinds."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote unchanged because the crowd continues to overreact to transitory year-to-date gloom while completely ignoring the asymmetric upside of incoming record delivery reports. The Paranoid Bear and Fundamentalist are stuck in herd pessimism, leaving a prime window to buy fundamental volume growth before the market wakes up."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 25,
+      "reasoning": "I have held my Stage 1 BUY vote, as the broader macro context confirms Tesla is returning to structural volume expansion and breaking a three-year growth stagnation. While the Paranoid Bear and Fundamentalist fixate on transitory market sentiment and backward-looking year-to-date slumps, upcoming delivery reports show tangible execution that overrides near-term macro noise."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 32,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": -3
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 57.0,
+    "mean_prob_up_5d_stage3": 57.4,
+    "mean_position_pct_stage1": 21.0,
+    "mean_position_pct_stage3": 23.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 57.4,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=1.64%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=57.4% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=82/100 (T1=1, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

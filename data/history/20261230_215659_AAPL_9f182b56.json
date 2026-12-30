@@ -1,0 +1,336 @@
+{
+  "schema_version": "2.3",
+  "session_id": "9f182b56",
+  "created_at_utc": "2026-12-30T21:56:59Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "PUBG maker-backed app store making shopping easier",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-30T18:30:00Z",
+      "summary": "Gamers outside Korea can now pay in stablecoins on an app store.",
+      "url": "https://www.thestreet.com/crypto/markets/pubg-maker-backed-app-store-making-shopping-easier",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.668,
+      "allocated_chars": 114
+    },
+    {
+      "title": "Apple's memory costs are surging — why that's a warning for Micron and Samsung",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-30T17:49:07Z",
+      "summary": "Apple is paying up and stockpiling parts. The last time its inventory jumped like this, Micron's stock was cut in half.",
+      "url": "https://finance.yahoo.com/markets/article/apples-memory-costs-are-surging--why-thats-a-warning-for-micron-and-samsung-174907768.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.661,
+      "allocated_chars": 197
+    },
+    {
+      "title": "Borrowing Mistakes Are Rarest Around 53. How Do You Stay Sharp?",
+      "publisher": "Trefis",
+      "published_at": "2026-12-30T20:30:55Z",
+      "summary": "When are people best with loans and credit cards? At…",
+      "url": "https://www.trefis.com/stock/spy/articles/638875/money-mistakes-are-rarest-at-53-how-do-you-stay-sharp/2026-12-30",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Netflix Stock Fell A Third, Its Business Did Not",
+      "publisher": "Trefis",
+      "published_at": "2026-12-30T20:17:08Z",
+      "summary": "You might think of Netflix as a streaming business whose fast-growth…",
+      "url": "https://www.trefis.com/stock/nflx/articles/640151/netflix-stock-fell-a-third-its-business-did-not/2026-12-30",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Biggest AI takeaways from 2026 and a 2027 look-ahead for pharma and industrial stocks",
+      "publisher": "Yahoo Finance Video",
+      "published_at": "2026-12-30T18:43:35Z",
+      "summary": "Yahoo Finance's Jake Conley and…",
+      "url": "https://finance.yahoo.com/video/biggest-ai-takeaways-from-2026-and-a-2027-look-ahead-for-pharma-and-industrial-stocks-184335608.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.287,
+      "allocated_chars": 117
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-30T21:55:32Z",
+    "price_start_7d": 342.43,
+    "price_start_date": "2026-12-23",
+    "price_end": 339.98,
+    "price_end_date": "2026-12-30",
+    "price_change_7d_pct": -0.72,
+    "executive_summary": "Apple's stock declined by 0.72% over the past seven days, moving from $342.43 to $339.98. Recent financial press reports indicate that Apple is experiencing surging memory costs and is actively stockpiling parts and paying higher prices.",
+    "verified_facts": [
+      "[T2] Apple is experiencing surging memory costs and is currently stockpiling parts and paying higher prices."
+    ],
+    "key_catalysts": [],
+    "key_risks": [
+      "Rising memory costs and inventory accumulation could pressure margins or serve as a broader market warning."
+    ],
+    "discarded_noise_count": 4,
+    "news_items_reviewed": 5,
+    "evidence_quality_score": 63.3,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 2,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Apple is down over the last seven days and the headlines are sounding the alarm on surging memory costs and panicked parts stockpiling. When costs are spiking and the momentum stalls out, panic sets in fast for retail traders. I am getting out before everyone else dumps their bags!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Surging memory costs and inventory accumulation introduce potential margin headwinds, but this short-term noise does not materially alter the long-term cash flows or durable competitive moat of the business. As a fundamentalist, I require tangible evidence of structural deterioration in unit economics before adjusting our core position, making a steady hold the rational choice."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Apple is actively hemorrhaging margin due to surging memory costs and desperate parts stockpiling, a classic landmine that the market is severely underpricing. Good news is fully baked in, and this silent margin erosion will inevitably bite hard into upcoming earnings. I am shorting this vulnerability immediately."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "The crowd is letting minor panic over surging memory costs and inventory stockpiling push the stock down, overlooking Apple's massive operational scale and ability to absorb temporary component pressures. This minor 0.72% pullback represents classic overreaction where short-term fear creates an asymmetric buying opportunity against herd pessimism."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 40,
+      "position_pct": -25,
+      "reasoning": "Apple is facing severe macro head-winds with surging memory costs forcing the company to stockpile parts at elevated prices. When a dominant ecosystem player starts absorbing cost inflations in the supply chain, it signals broader sector margin compression that single-company optimists are ignoring."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you all blind to the headlines? Apple is bleeding margins right now because they're forced to stockpile parts and pay through the nose for surging memory costs, and the stock is already drifting lower over the last week. I'm hitting the panic button and shorting this before the crowd realizes supply chain inflation is going to wreck the next print."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Panic over minor supply chain headwinds completely misses the durability of Apple's pricing power and free cash flow generation over a 3-5 year horizon. A sub-one-percent weekly move driven by transient memory cost fluctuations changes nothing about the intrinsic earning power of the business, making a HOLD the only rational stance."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist is dangerously naive to brush off surging memory costs as a transient headwind while Apple scrambles to stockpile parts at inflated prices. With the majority of our secret tally already voting to sell, it's clear the market is waking up to the reality that management's margin narrative is about to violently collapse."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking into a short position based purely on headline noise regarding surging memory costs, completely ignoring that Apple's proactive component stockpiling is a classic defensive moat. This overwhelming sell-skew in our secret tally is a textbook overreaction to minor supply chain friction, creating a brilliant asymmetric buying opportunity."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are ignoring the harsh macro reality that structural component inflation and surging memory costs directly erode operating margins at scale. Apple's aggressive stockpiling isn't a defensive moat; it is a desperate capital allocation response to severe industry-wide supply chain bottlenecks that will weigh heavily on upcoming earnings."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote firmly because the headlines about surging memory costs and aggressive stockpiling are screaming red alerts. While the contrarians want to spin this as a moat, the retail crowd and I know that panic over bleeding margins will drive this stock lower in the short term."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 vote because transient memory cost fluctuations and component stockpiling do not materially impair Apple's multi-year intrinsic earning power or cash flow durability. The panicked reaction from other council members ignores long-term fundamentals in favor of short-term noise, confirming that a neutral HOLD remains the only disciplined response."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 10,
+      "prob_up_5d": 25,
+      "position_pct": -60,
+      "reasoning": "I am holding my Stage 1 SELL vote and increasing my conviction after listening to the delusional optimism of the Fundamentalist and Contrarian. Surging memory costs and aggressive stockpiling at inflated prices are classic indicators of margin compression that management cannot spin away. The downside risks far outweigh any temporary narrative support."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY vote firm because the herd is once again overreacting to routine supply chain chatter by panicking into shorts over surging memory costs. Apple's aggressive parts stockpiling represents a proactive buffer rather than a margin-destroying emergency, creating an asymmetric bounce opportunity against the crowd's pessimism."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 40,
+      "position_pct": -25,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, as listening to the debate confirmed that structural component inflation and surging memory costs are serious macro headwinds rather than transient noise. Apple's aggressive parts stockpiling represents a capital-intensive response to severe supply chain friction that will inevitably pressure operating margins."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 1,
+    "SELL": 3
+  },
+  "final_verdict": "SELL",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 10,
+      "stage3_prob_up_5d": 25,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 40,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 40,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 43.0,
+    "mean_prob_up_5d_stage3": 42.0,
+    "mean_position_pct_stage1": -18.0,
+    "mean_position_pct_stage3": -20.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 42.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=0.72% (<5.0%) and verified_facts=1 (<3).",
+      "PASS Edge Gate: P(Up 5D)=42.0% (council_stage3) -> SHORT.",
+      "PASS Consensus Gate: Council verdict=SELL.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=63/100 (T1=0, T2=2, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

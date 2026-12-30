@@ -1,0 +1,317 @@
+{
+  "schema_version": "2.3",
+  "session_id": "7b1ce0bb",
+  "created_at_utc": "2026-12-30T22:00:04Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Super Micro's Backlog Waits on Customer Build-Outs",
+      "publisher": "Trefis",
+      "published_at": "2026-12-30T21:04:24Z",
+      "summary": "When an AI server maker's stock drops hard, the easy guess is that…",
+      "url": "https://www.trefis.com/stock/smci/articles/640185/super-micro-stock-demand-isn-t-what-holds-it-back/2026-12-30",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 117
+    },
+    {
+      "title": "Not Nvidia. Not AMD. This Is the AI Computing Stock I'm Eyeing in 2027.",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-30T20:50:02Z",
+      "summary": "Broadcom is a top AI stock pick for 2027.",
+      "url": "https://www.fool.com/investing/2026/12/30/not-nvidia-not-amd-this-is-the-ai-computing-stock-i-m-eyeing-in-2027/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 112
+    },
+    {
+      "title": "Nvidia’s AI Chip Dominance Faces a 2027 Inference Test",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-30T20:15:32Z",
+      "summary": "Nvidia's revenue keeps climbing, yet its biggest customers are…",
+      "url": "https://247wallst.com/investing/2026/12/30/nvidias-ai-chip-dominance-faces-a-2027-inference-test/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 117
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-30T21:58:32Z",
+    "price_start_7d": 487.62,
+    "price_start_date": "2026-12-23",
+    "price_end": 473.05,
+    "price_end_date": "2026-12-30",
+    "price_change_7d_pct": -2.99,
+    "executive_summary": "AMD experienced a 2.99% decline in its stock price over the past seven days, moving from $487.62 to $473.05. Recent retail and opinion commentary broadly discusses broader AI server infrastructure trends, competition in the AI computing space for 2027, and customer build-outs.",
+    "verified_facts": [
+      "[T3] Retail commentary discusses AI server backlog builds and customer build-outs across the semiconductor and hardware sector.",
+      "[T3] Market analysis highlights upcoming 2027 inference tests and competitive positioning for major AI chip providers including Nvidia and AMD."
+    ],
+    "key_catalysts": [
+      "Potential future demand and customer build-outs for AI computing hardware heading into 2027."
+    ],
+    "key_risks": [
+      "Intensifying competition and upcoming inference tests in the AI chip market."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 3,
+    "evidence_quality_score": 33.1,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 0,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "Stop sleeping on the hype! The massive AI server backlog and massive customer build-outs heading into 2027 mean the momentum train is just getting started. A tiny 2.99% dip is just a discount on the hottest tech narrative in town—I'm chasing this rally before everyone else piles in!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 2.99% weekly price move is negligible short-term noise unsupported by hard foundational data or fundamental earnings revisions. Broad retail chatter regarding 2027 AI inference tests and server backlog does not alter the underlying 3-5 year cash flows or durable competitive moat. Therefore, I maintain a neutral stance and recommend a HOLD until concrete financial substance emerges."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news regarding AI infrastructure demand is completely priced in at these lofty levels, while intensifying competition and upcoming 2027 inference tests loom as severe hidden landmines. Management will inevitably spin narratives of massive backlogs, but margin compression and execution risks in the face of dominant rivals threaten major downside. I am initiating a short position to protect capital against this brewing valuation trap."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "The crowd is overly fixated on near-term competitive fears and a minor 2.99% pullback, ignoring the robust underlying AI server backlog and customer build-outs heading into 2027. This pessimism represents a classic market overreaction offering an asymmetric entry point for contrarians."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Looking at the broader macro ecosystem, the semiconductor space is currently digesting a massive infrastructure build-out cycle as it looks ahead to 2027 inference tests and intensifying competition. With the stock experiencing a mild consolidation alongside retail commentary on supply chain backlogs, we need clearer top-down signals regarding capital expenditure commitments before taking a directional macro stance."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are we seriously hesitating on AMD while the entire retail crowd is buzzing about massive AI server backlogs and 2027 build-outs? A tiny seven-percent-ish dip is just a gift before the next explosive wave, so quit overthinking the noise and load up now before we miss the rocket."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Retail FOMO and short-term price noise tell us nothing about sustainable long-term cash flows or unit economics. Without concrete evidence altering AMD's three-to-five-year intrinsic earning power, knee-jerk reactions to chat about 2027 inference tests are entirely premature. We must maintain a disciplined HOLD until fundamental financial substance justifies any shift in our capital allocation."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is blind to the landmines waiting in 2027 inference tests and intensifying competitor pricing pressure. While the Fundamentalist wants to wait, a 33 out of 100 evidence score and a dropping share price mean good news is already aggressively priced in, making a short position the only sane risk-managed play."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is entirely split with a 2-2-1 vote, yet the Paranoid Bear and Retail FOMO are both panicking over minor noise while ignoring that a slight 2.99% pullback is a classic sentiment shakeout. With the evidence score down at 33, the crowd is looking in all the wrong places, creating the exact asymmetric dip we should be aggressively buying into."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out past Retail FOMO and the Paranoid Bear's panic, a modest 2.99% pullback is simply macro consolidation ahead of broader 2027 AI server infrastructure build-outs and inference tests. Until these multi-year hardware cycles and supply chain dynamics clarify further, our capital allocation should remain neutral."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "I am holding my Stage 1 BUY vote firm because a minor 2.99% dip is just a classic shakeout before the massive retail-driven AI server wave hits. While the skeptics obsess over boring fundamentals and scary 2027 talk, the crowd's energy around these build-outs is too strong to ignore."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without modification, unmoved by either the Retail FOMO urging aggressive buying or the Paranoid Bear panicking over minor 7-day price fluctuations. A low evidence score and speculative chat about 2027 inference tests provide no hard financial substance regarding unit economics or durable competitive moats to justify capital reallocation."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 prior vote of SELL with high conviction. The Retail FOMO and Contrarian are completely blind to the upcoming landmines in 2027 inference tests and intensifying competitive pressures, while the wretched 33 out of 100 evidence score proves that all the speculative optimism about server backlogs is already aggressively priced in."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "I am holding my Stage 1 BUY conviction intact, steadfastly ignoring the Paranoid Bear's panic and the crowd's fragmented consensus. A minor 2.99% pullback amid low-quality sentiment noise is simply a classic shakeout that provides an ideal asymmetric entry point."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. Zooming out, the modest 2.99% pullback is simply macro consolidation ahead of broader 2027 AI server infrastructure build-outs and upcoming inference tests. Without definitive catalyst clarity on supply chain and multi-year hardware cycles, a neutral stance remains entirely appropriate."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 5,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 5,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 55.0,
+    "mean_prob_up_5d_stage3": 55.0,
+    "mean_position_pct_stage1": 14.0,
+    "mean_position_pct_stage3": 14.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 55.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": false,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=2.99% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=55.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "FAIL Evidence Gate: quality=33/100 (<35) and 0 Tier-1 institutional sources."
+    ]
+  },
+  "forward_eval": null
+}
