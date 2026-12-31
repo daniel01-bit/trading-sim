@@ -1,0 +1,353 @@
+{
+  "schema_version": "2.3",
+  "session_id": "ff2de97c",
+  "created_at_utc": "2026-12-31T22:00:53Z",
+  "ticker": "TSLA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Tesla’s new Gen 3 Optimus robot can play soccer. Can it work a full shift?",
+      "publisher": "Investing.com",
+      "published_at": "2026-12-31T21:46:08Z",
+      "summary": "Investing.com -- Tesla gave its newest humanoid robot a chance to show off its footwork Thursday. A better clue to how Optimus might earn its keep came when it reached for something and missed.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/tesla-gen-3-optimus-robot-214608550.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.698,
+      "allocated_chars": 267
+    },
+    {
+      "title": "Tesla debuts Optimus V3 in action",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-31T19:05:18Z",
+      "summary": "Tesla on Thursday showed its third-generation Optimus humanoid robot in action for the first time, nine months after the company had planned to unveil it.",
+      "url": "https://finance.yahoo.com/technology/article/tesla-debuts-optimus-v3-in-action-190518232.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.672,
+      "allocated_chars": 187
+    },
+    {
+      "title": "Tesla stock suffers second-worst annual decline of all time",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-30T15:32:34Z",
+      "summary": "Tesla ended 2026 on a low note, with the stock down more than 13%.",
+      "url": "https://finance.yahoo.com/technology/article/tesla-stock-suffers-second-worst-annual-decline-of-all-time-210422619.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.458,
+      "allocated_chars": 125
+    },
+    {
+      "title": "Tesla’s Robotaxi Fleet Passes 20 Million Autonomous Miles. So When Do the Miles Show Up in Revenue?",
+      "publisher": "TIKR",
+      "published_at": "2026-12-31T20:26:08Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/teslas-robotaxi-fleet-passes-20-million-autonomous-miles-so-when-do-the-miles-show-up-in-revenue?ref=yahoofinance&tlnk=yf-261231-jhx96934",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 99
+    },
+    {
+      "title": "Musk: Grok Is “Exceeding All Publicly Released Frontier Models” on Some Tests. Grok 5’s Beta Must Prove It",
+      "publisher": "TIKR",
+      "published_at": "2026-12-31T20:20:56Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/musk-grok-is-exceeding-all-publicly-released-frontier-models-on-some-tests-grok-5s-beta-must-prove-it?ref=yahoofinance&tlnk=yf-261231-cx8ff392",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.293,
+      "allocated_chars": 106
+    },
+    {
+      "title": "Growth May Slow. Is Your S&P 500 Fund Safe?",
+      "publisher": "Trefis",
+      "published_at": "2026-12-31T20:05:12Z",
+      "summary": "The US economy may be growing at just 0.8% a year, by the Atlanta Fed's…",
+      "url": "https://www.trefis.com/stock/spy/articles/638201/us-growth-may-slow-to-0-8-as-the-fed-raises-rates-is-your-s-p-500-fund-safe/2026-12-31",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 115
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "TSLA",
+    "company_name": "Tesla, Inc.",
+    "as_of_utc": "2026-12-31T21:59:41Z",
+    "price_start_7d": 393.52,
+    "price_start_date": "2026-12-24",
+    "price_end": 389.99,
+    "price_end_date": "2026-12-31",
+    "price_change_7d_pct": -0.9,
+    "executive_summary": "Tesla shares declined 0.90% over the 7-day period from $393.52 to $389.99, concluding an annual decline of more than 13% for 2026. Recent news flow was dominated by Tesla's public demonstration of its third-generation Optimus humanoid robot and ongoing discussions regarding autonomous fleet milestones and AI development.",
+    "verified_facts": [
+      "[T2] Tesla debuted its third-generation (V3) Optimus humanoid robot in action, showcasing capabilities such as playing soccer.",
+      "[T2] The Optimus V3 debut occurred nine months after Tesla's original planned unveiling timeline.",
+      "[T2] Tesla stock ended 2026 down more than 13% for the year, marking its second-worst annual decline of all time."
+    ],
+    "key_catalysts": [
+      "Further development and potential commercial deployment timelines of the Gen 3 Optimus humanoid robot.",
+      "Milestones regarding autonomous vehicle fleet deployment and revenue integration."
+    ],
+    "key_risks": [
+      "Execution risks and functional limitations demonstrated during the Optimus V3 rollout, such as dexterity challenges.",
+      "Broader annual stock underperformance trends observed through the end of 2026."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 6,
+    "evidence_quality_score": 70.8,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 3,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "Everyone is ignoring the massive viral hype and futuristic buzz around the third-generation Optimus humanoid robot playing soccer! Sure, it was delayed and the stock had a rough year, but social media and retail crowds eat up robot demos and AI milestones like candy. Momentum can flip instantly on these kind of headline-grabbing tech spectacles, so I am buying the dip right now before the masses pile in!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "A public demonstration of a humanoid robot playing soccer or dealing with dexterity challenges is short-term headline noise that does nothing to alter Tesla's multi-year fundamental earning power, unit economics, or durable competitive moat. The 13% annual decline reflects normal valuation digestion, and until concrete milestones materialize that fundamentally impact cash flows, a neutral hold is entirely warranted."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Tesla is drowning in execution risks, having just suffered its second-worst annual decline in history with a 13% drop for 2026. Management's shiny narrative about the delayed Gen 3 Optimus playing soccer is a distraction from fundamental headwinds and unproven commercial timelines. Good news is already priced into these inflated valuations, and hidden landmines in autonomy and robotics execution leave plenty of room for a severe downside correction."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The crowd is excessively pessimistic after a rough 13 percent annual decline and minor delays in the Optimus V3 debut. This creates a classic sentiment washout where the herd focuses purely on past underperformance while ignoring the asymmetric upside potential of imminent autonomous and humanoid robotics catalysts."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "Tesla is fighting significant macroeconomic and structural headwinds, capping off a terrible annual performance down over 13% for 2026. While management highlights futuristic AI and third-generation Optimus robotics demos, persistent execution delays, dexterity challenges, and a lack of near-term revenue integration make it impossible to justify riding these speculative themes against the broader sector downtrend."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously sleeping on the Gen 3 Optimus playing soccer right now? Viral humanoid robot hype and autonomous fleet milestones are about to ignite massive retail momentum, so I am aggressively buying this dip before the crowd piles in!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Viral stunts like humanoid robots playing soccer do not alter Tesla's core automotive cash flows or near-term intrinsic earning power. Knee-jerk retail FOMO ignores execution delays and fundamental valuation realities, leaving a disciplined HOLD as the only rational stance."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is blind to reality, celebrating a robotic soccer demo that shipped a full nine months behind schedule while ignoring the brutal 13% annual stock decline that capped off 2026. Good news is already priced into these circus stunts, leaving hidden landmines of chronic execution delays and margin pressure to crush any bulls who dare buy this falling knife."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is cleanly split on this setup, with the paranoid bear and fundamentalist fixated on backward-looking annual declines and delayed robot timelines. Yet that widespread pessimism creates a classic asymmetric dip, and I am buying the unwarranted despair because the market is ignoring the actual commercial potential of the Gen 3 Optimus rollout."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Contrarian voices are dangerously naive, ignoring how tightening macro liquidity and structural capex cycles punish high-multiple speculative plays like delayed humanoid robotics. When you zoom out from viral soccer demos to evaluate Tesla's brutal 13% annual drop, it becomes clear that broader sector headwinds and execution risk far outweigh pie-in-the-sky automation narratives."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 vote firmly because the bears and fundamentalists are completely ignoring the massive viral power of the Gen 3 Optimus humanoid robot kicking a soccer ball. While the skeptics obsess over delayed timelines and annual pullbacks, social media buzz and robot hype will easily overpower the noise and drive retail momentum right back up."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am holding my Stage 1 prior of HOLD because viral robotics demos and short-term price movements fail to alter Tesla's core intrinsic earning power or cash flow fundamentals. While the Paranoid Bear and Macro Analyst highlight legitimate execution and valuation headwinds, the noise remains insufficient to justify a structural sell or a speculative buy."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, because the bullish arguments from Retail FOMO and the Contrarian rely on circus stunts like a delayed robotic soccer demo while completely ignoring the brutal 13% annual stock decline of 2026. Chronic execution delays and hidden margin landmines will inevitably punish anyone buying this falling knife."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "I am holding my Stage 1 BUY vote unchanged, as the council debate merely reinforces my view that the crowd is overly obsessed with backward-looking annual declines and delayed timelines. The Paranoid Bear and Macro Analyst are overreacting to routine execution friction, completely missing the asymmetric opportunity created by widespread pessimism over the Gen 3 Optimus rollout."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "I have held my Stage 1 prior of SELL without shifting because viral stunts like Optimus V3 playing soccer cannot mask the reality of a 13% annual decline in 2026 and severe macroeconomic headwinds punishing high-multiple speculative narratives. Broader capital expenditure realities and execution delays fully justify maintaining a negative directional posture."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 1,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 51.0,
+    "mean_prob_up_5d_stage3": 51.0,
+    "mean_position_pct_stage1": -1.0,
+    "mean_position_pct_stage3": -1.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 51.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=0.90%, verified_facts=3.",
+      "FAIL Edge Gate: P(Up 5D)=51.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=71/100 (T1=0, T2=3, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

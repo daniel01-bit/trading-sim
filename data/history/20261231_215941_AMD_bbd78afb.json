@@ -1,0 +1,330 @@
+{
+  "schema_version": "2.3",
+  "session_id": "bbd78afb",
+  "created_at_utc": "2026-12-31T21:59:41Z",
+  "ticker": "AMD",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "AI was supposed to kill cybersecurity stocks. Now they're 2026's top AI trade.",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-31T15:55:36Z",
+      "summary": "Memory stocks like Micron led the AI trade for nearly all of the year until cybersecurity names caught up with one session to go.",
+      "url": "https://finance.yahoo.com/markets/article/ai-was-supposed-to-kill-cybersecurity-stocks-now-theyre-2026s-top-ai-trade-155536391.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.643,
+      "allocated_chars": 207
+    },
+    {
+      "title": "Is Advanced Micro Devices (AMD) Undervalued After AI Demand Surged?",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-31T21:07:47Z",
+      "summary": "Advanced Micro Devices has delivered a huge run in…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/advanced-micro-devices-amd-undervalued-210747090.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.296,
+      "allocated_chars": 118
+    },
+    {
+      "title": "AMD vs. Intel: Here’s the 1 I’d Buy Heading Into 2027",
+      "publisher": "Motley Fool",
+      "published_at": "2026-12-31T20:44:02Z",
+      "summary": "AMD is beating Intel where it counts, and it is the cheaper…",
+      "url": "https://www.fool.com/investing/2026/12/31/amd-vs-intel-here-s-the-1-i-d-buy-heading-into-2027/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.295,
+      "allocated_chars": 113
+    },
+    {
+      "title": "OpenAI’s Own Chips Just Got $15.7 Billion of Broadcom Financing. AMD Has a Big Problem",
+      "publisher": "TIKR",
+      "published_at": "2026-12-31T20:37:15Z",
+      "summary": "Key TakeawaysBroadcom (AVGO)…",
+      "url": "https://www.tikr.com/blog/openais-own-chips-just-got-15-7-billion-of-broadcom-financing-amd-has-a-big-problem?ref=yahoofinance&tlnk=yf-261231-rhrj9pm3",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.294,
+      "allocated_chars": 115
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AMD",
+    "company_name": "Advanced Micro Devices, Inc.",
+    "as_of_utc": "2026-12-31T21:58:29Z",
+    "price_start_7d": 481.1,
+    "price_start_date": "2026-12-24",
+    "price_end": 466.37,
+    "price_end_date": "2026-12-31",
+    "price_change_7d_pct": -3.06,
+    "executive_summary": "AMD shares declined 3.06% over the 7-day period from $481.10 to $466.37. Recent news coverage highlights ongoing discussions regarding market positioning against competitors like Intel and Broadcom, as well as general investor sentiment on AI demand.",
+    "verified_facts": [
+      "[T2] Memory stocks like Micron led the AI trade for nearly all of the year until cybersecurity names caught up.",
+      "[T3] Commentary notes that Advanced Micro Devices has experienced a large run following a surge in AI demand.",
+      "[T3] Published analysis compares AMD and Intel, noting relative market positioning heading into 2027.",
+      "[T3] Reports point out that Broadcom secured $15.7 billion of financing for OpenAI's custom chips, presenting a competitive challenge for AMD."
+    ],
+    "key_catalysts": [
+      "Sustained high AI demand impacting overall market positioning and valuation perceptions."
+    ],
+    "key_risks": [
+      "Intensifying competition and financing activity in custom AI chips, such as Broadcom's involvement with OpenAI."
+    ],
+    "discarded_noise_count": 0,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 50.1,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "AMD has already shown an explosive run from AI demand excitement, and a minor 3 percent dip is just a healthy breather before the next wave of retail FOMO kicks in. Don't let the noise about Broadcom scare you out of the AI trade when the hype train is still rolling into 2027!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent 3 percent price decline is short-term market noise driven by fluctuating sentiment and standard competitive positioning headlines regarding Broadcom and Intel. These surface-level narratives do not fundamentally alter AMD's multi-year earnings power, cash flows, or core secular AI demand. I maintain a neutral stance as there is no material change to the underlying long-term business thesis."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "Good news regarding historical AI demand is entirely priced in after a massive run, while hidden landmines like Broadcom securing $15.7 billion in financing for OpenAI's custom chips threaten to erode market share. I am shorting this valuation trap as competitive pressures mount and margin erosion looms."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "The herd is panicking over Broadcom's custom chip financing and minor profit-taking, but a modest 3.06 percent pullback following a massive AI-driven surge is a classic overreaction. The crowd is letting short-term competitive noise overshadow sustained high AI demand. I am buying the unwarranted pessimism."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "AMD is caught in a broader crosscurrent of structural AI demand tailwinds and intensifying ecosystem competition, specifically highlighted by rivals like Broadcom securing massive custom silicon deals with OpenAI. While the secular capex wave supports the name over the long term, near-term consolidation is warranted as the market digests shifting competitive positioning against both Intel and custom ASIC builders heading into 2027."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are we seriously doubting this monster AI momentum just because Broadcom made some noise with OpenAI? AMD has had an incredible run off massive AI demand, and a tiny 3.06% pullback is just a gift to buy the dip before the crowd piles back in!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Chasing short-term dips driven by emotional retail sentiment ignores the concrete reality of intensifying competition and multi-billion-dollar custom silicon plays by rivals like Broadcom. A minor 3.06% price drift does not alter 3-to-5-year earning power or validate paying up for hype without clear multi-year margin expansion proof, so we must maintain a disciplined HOLD."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO is blind to the landmines; Broadcom locking down $15.7 billion for OpenAI custom chips proves the competitive moat is cracking right before our eyes. Good news and hyper-inflated AI expectations are entirely priced in, leaving massive downside risk exposed as margins face severe erosion."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is entirely split down the middle with a shaky blind vote, yet everyone is panicking over Broadcom's $15.7 billion headline as if AMD's massive AI run is suddenly dead. A modest 3.06% pullback after a huge rally is classic market overreaction to competitor noise, creating a prime asymmetric setup to buy the dip while the bears hyperventilate."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out from this minor 3.06% dip, we must evaluate the broader structural threat of Broadcom locking down $15.7 billion in custom chip financing for OpenAI rather than getting distracted by retail FOMO. While AI demand remains a massive secular tailwind, intensifying competition in custom silicon means AMD must prove it can defend its ecosystem positioning against aggressive capital expenditure waves from rivals."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 75,
+      "position_pct": 80,
+      "reasoning": "I held my Stage 1 vote completely unchanged because the bears are blowing Broadcom's headline way out of proportion while ignoring the massive secular AI demand powering this stock. A tiny 3.06% dip is just a classic bull market gift to load up before the momentum resumes."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote without shifting. A minor 3.06% price drift in the face of competitive noise from Broadcom's custom chip financing does not materially alter AMD's multi-year earning power or justify chasing emotional retail momentum."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote steady at high conviction. Broadcom securing $15.7 billion for OpenAI's custom chips confirms that execution risks and competitive erosion are very real, while the retail FOMO completely overlooks these landmines."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 40,
+      "reasoning": "I am holding my Stage 1 BUY vote and maintaining my conviction despite the hand-wringing from the bears over Broadcom's headline. The crowd is overreacting to competitor noise on a minor 3.06% pullback following a massive AI demand run, creating a classic asymmetric buying opportunity."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD vote. While broader secular AI demand remains a powerful tailwind, the entry of aggressive competitor capital expenditure waves—such as Broadcom securing multi-billion-dollar financing for custom OpenAI chips—forces us to look beyond single-company momentum and carefully evaluate ecosystem vulnerabilities."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 2,
+    "HOLD": 2,
+    "SELL": 1
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 75,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 75,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 30,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.0,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 54.0,
+    "mean_prob_up_5d_stage3": 54.0,
+    "mean_position_pct_stage1": 14.0,
+    "mean_position_pct_stage3": 14.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 54.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=3.06%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=54.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.00 (limit < +1.5).",
+      "PASS Evidence Gate: quality=50/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

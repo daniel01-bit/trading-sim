@@ -1,0 +1,329 @@
+{
+  "schema_version": "2.3",
+  "session_id": "dc26e05d",
+  "created_at_utc": "2026-12-31T21:58:29Z",
+  "ticker": "MSFT",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Amazon stock crushes Microsoft, Alphabet, Meta, and Oracle in 2026 as AWS fuels its AI comeback",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-31T13:37:26Z",
+      "summary": "Amazon has had quite the year despite being under the radar.",
+      "url": "https://finance.yahoo.com/markets/stocks/article/amazon-stock-crushes-microsoft-alphabet-meta-and-oracle-in-2026-as-aws-fuels-its-ai-comeback-133726387.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.624,
+      "allocated_chars": 155
+    },
+    {
+      "title": "Opinion: “The Next Bailout” Will Be for Altman, Huang and Nadella, per Scott Galloway. Nvidia and Microsoft Holders Should Worry",
+      "publisher": "TIKR",
+      "published_at": "2026-12-31T21:07:14Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/opinion-the-next-bailout-will-be-for-altman-huang-and-nadella-per-scott-galloway-nvidia-and-microsoft-holders-should-worry?ref=yahoofinance&tlnk=yf-261231-pg2xf73c",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 128
+    },
+    {
+      "title": "IonQ’s Index Inclusion Is Not Why I’m Bullish on the Stock",
+      "publisher": "TipRanks",
+      "published_at": "2026-12-31T20:07:18Z",
+      "summary": "IonQ’s (IONQ) index inclusion is not why I’m Bullish on the…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/ionq-index-inclusion-not-why-200718128.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 118
+    },
+    {
+      "title": "Applied Optoelectronics Falls 4% as It Sets a Shareholder Vote to Raise Its Authorized Share Count, Extending a 31% Monthly Slide",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-31T19:53:37Z",
+      "summary": "",
+      "url": "https://247wallst.com/investing/2026/12/31/applied-optoelectronics-falls-4-as-it-sets-a-shareholder-vote-to-raise-its-authorized-share-count-extending-a-31-monthly-slide/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.292,
+      "allocated_chars": 129
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "MSFT",
+    "company_name": "Microsoft Corporation",
+    "as_of_utc": "2026-12-31T21:56:46Z",
+    "price_start_7d": 466.63,
+    "price_start_date": "2026-12-24",
+    "price_end": 457.31,
+    "price_end_date": "2026-12-31",
+    "price_change_7d_pct": -2.0,
+    "executive_summary": "Microsoft Corporation shares declined 2.00% over the trailing 7 days, moving from $466.63 to $457.31. Recent financial commentary discusses Microsoft's competitive standing against major cloud and AI peers like Amazon.",
+    "verified_facts": [
+      "[T2] Financial press commentary noted that Amazon's AWS growth has heavily fueled its competitive positioning against tech peers including Microsoft, Alphabet, Meta, and Oracle during 2026.",
+      "[T3] Opinion commentary raised questions concerning capital allocation and future risks for high-profile tech leaders involving Microsoft, Nvidia, and OpenAI."
+    ],
+    "key_catalysts": [
+      "Continued enterprise adoption of cloud and artificial intelligence infrastructure."
+    ],
+    "key_risks": [
+      "Heightened competition in the cloud and AI sectors from major peers like Amazon.",
+      "Macro opinion concerns regarding high infrastructure spending and executive leadership positioning."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 4,
+    "evidence_quality_score": 49.5,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 1,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 7,
+      "prob_up_5d": 35,
+      "position_pct": -40,
+      "reasoning": "We are down 2% this week and the headline momentum is completely against us with Amazon's AWS stealing the spotlight and brutal chatter about massive AI spending risks. The crowd is getting nervous about high infrastructure costs, and I am not sticking around to watch the momentum bleed out while everyone panics."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "The recent two percent pullback is standard short-term market noise driven by peer comparisons and general speculation on capital allocation. Nothing in the factual record indicates a structural shift in Microsoft's long-term enterprise cloud cash flows or durable moat. We maintain a neutral holding posture until concrete financial fundamentals materially change."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news regarding cloud and AI adoption is already priced in, leaving the stock vulnerable to intense competitive pressures from Amazon's surging AWS growth. Heavy capital allocation toward high-risk infrastructure spending creates hidden landmines for margins, and skepticism surrounding executive positioning is well-founded."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 65,
+      "position_pct": 35,
+      "reasoning": "The crowd is excessively panicking over mild 7-day underperformance and overblown fears regarding AWS competition and capital allocation. This minor pullback offers a classic asymmetric buying opportunity against herd pessimism before the market remembers the steady tailwinds of enterprise cloud and AI adoption."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "While Microsoft is anchored in the powerful structural tailwind of enterprise cloud and AI adoption, macroeconomic and sector-wide debates regarding heavy capital expenditure and intensifying competition from AWS warrant a cautious stance. I am holding off on adding exposure until broader spending trends and ecosystem ROI demonstrate clearer top-down validation."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Look at the numbers, a two percent drop in just seven days while Amazon's AWS is stealing all the thunder proves the momentum is completely dead. I am shorting this laggard right now because waiting around for enterprise cloud adoption while the crowd moves on to better hype is a fast track to losing money."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Panic over a two percent weekly pullback and AWS noise is pure short-term distraction that completely ignores Microsoft's durable enterprise earning power. A minor price wiggle does not alter the fundamental cash flows or long-term structural demand for cloud and AI infrastructure, making any knee-jerk sell-off fundamentally irrational. We must maintain a disciplined HOLD rather than reacting to emotional headline hype."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist completely dismisses legitimate capital allocation risks and intensifying competitive pressures from Amazon's AWS as mere noise, completely ignoring the hidden landmines of runaway AI infrastructure spending. Good news is already priced into these lofty valuations, and investors hiding in a HOLD posture are blind to the margin compression and execution landmines lurking right beneath the surface."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over a trivial two percent weekly dip and letting Amazon headlines dictate their entire worldview, which creates a classic contrarian asymmetry. While the Retail FOMO and Paranoid Bear are hyperventilating about cloud competition, they are completely missing that this pessimism overprices the execution risks and presents an ideal entry point for a bounce."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Retail FOMO and Paranoid Bear are obsessing over isolated headlines while ignoring the broader enterprise cloud cycle that dictates secular tech earnings. As Amazon's AWS intensifies competition and macro infrastructure scrutiny builds, a neutral HOLD stance is the only rational way to navigate these massive sectoral capital expenditure waves."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 30,
+      "position_pct": -50,
+      "reasoning": "I held my Stage 1 SELL vote because the negative momentum over the last seven days and AWS stealing the spotlight prove the hype train is derailing. The fundamentalists and contrarians are ignoring the immediate crowd exodus, and I refuse to stay stuck in a laggard when the retail momentum has clearly turned sour."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have HELD my Stage 1 vote, resisting the emotional panic of the Retail FOMO and the reactionary fear of the Paranoid Bear. A minor 2.00% weekly pullback and standard cloud competition from Amazon do not materially alter Microsoft's multi-year enterprise cash flows, making any impulsive portfolio shift irrational noise."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 30,
+      "position_pct": -60,
+      "reasoning": "I am holding firm on my Stage 1 SELL prior and increasing conviction because the fundamentalist and contrarian completely brush off runaway capital allocation risks and intensifying AWS pressure. Good news about enterprise cloud is already fully priced in, leaving massive downside exposure to margin compression and high infrastructure spending landmines."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 68,
+      "position_pct": 40,
+      "reasoning": "I have held my Stage 1 BUY conviction, refusing to join the herd's panic over a trivial two percent pullback and sensationalized Amazon AWS headlines. The crowd is wildly overestimating competitive threats and underestimating Microsoft's durable enterprise cash flows, creating an attractive asymmetric setup to buy the overreaction."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have HELD my Stage 1 vote, maintaining a neutral stance as broader sectoral capital expenditure waves and intensifying cloud competition from Amazon balance out enterprise demand. Zooming out from isolated headlines, the current macro environment dictates patience rather than aggressive directional allocation."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 30,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": -5
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 68,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 3
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 6,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.8,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 47.0,
+    "mean_prob_up_5d_stage3": 45.6,
+    "mean_position_pct_stage1": -11.0,
+    "mean_position_pct_stage3": -14.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 45.6,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": false,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "FAIL Event Gate: |7D|=2.00% (<5.0%) and verified_facts=2 (<3).",
+      "FAIL Edge Gate: P(Up 5D)=45.6% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.80 (limit < +1.5).",
+      "PASS Evidence Gate: quality=50/100 (T1=0, T2=1, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

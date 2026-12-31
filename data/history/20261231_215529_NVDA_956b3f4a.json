@@ -1,0 +1,365 @@
+{
+  "schema_version": "2.3",
+  "session_id": "956b3f4a",
+  "created_at_utc": "2026-12-31T21:55:29Z",
+  "ticker": "NVDA",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Nvidia closes 2026 down 28%, erases $1.3 trillion in value",
+      "publisher": "Investing.com",
+      "published_at": "2026-12-31T21:38:14Z",
+      "summary": "Investing.com – Nvidia on Thursday closed out 2026 with a roughly 28% annual loss, wiping out $1.3 trillion in market capitalization and marking its worst year since 2022.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-closes-2026-down-28-213814032.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.697,
+      "allocated_chars": 229
+    },
+    {
+      "title": "Beyond Nvidia and Anthropic: 6 stocks to keep on your radar in 2027",
+      "publisher": "Investing.com",
+      "published_at": "2026-12-31T20:12:28Z",
+      "summary": "Investing.com – Very few companies are likely to have as much influence over financial markets in 2027 as Nvidia and Anthropic.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/beyond-nvidia-anthropic-6-stocks-201228939.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.684,
+      "allocated_chars": 194
+    },
+    {
+      "title": "Growth stocks got punched in the mouth in 2026. Don't count them out.",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-31T13:19:02Z",
+      "summary": "Don't rule out a growth stock comeback.",
+      "url": "https://finance.yahoo.com/markets/article/growth-stocks-got-punched-in-the-mouth-in-2026-dont-count-them-out-131902149.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.622,
+      "allocated_chars": 108
+    },
+    {
+      "title": "Nvidia lost the stock market crown. History says that usually ends in a rebound: Chart of the Day",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-31T11:00:00Z",
+      "summary": "Nvidia got knocked off the top of the stock market in 2026. Here's what happened to other top stocks that took similar dives in previous years.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-lost-the-stock-market-crown-history-says-that-usually-ends-in-a-rebound-chart-of-the-day-110000278.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.602,
+      "allocated_chars": 240
+    },
+    {
+      "title": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI’s Chips as Nvidia Pushes Back. That’s More OpenAI Risk for Broadcom",
+      "publisher": "TIKR",
+      "published_at": "2026-12-31T21:20:25Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/broadcom-reportedly-agrees-to-lend-oracle-up-to-15-7-billion-for-openais-chips-as-nvidia-pushes-back-thats-more-openai-risk-for-broadcom?ref=yahoofinance&tlnk=yf-261231-7gmvh9jw",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.298,
+      "allocated_chars": 140
+    },
+    {
+      "title": "Is T. Rowe Price Group (TROW) Below Fair Value On Weaker Momentum?",
+      "publisher": "Simply Wall St.",
+      "published_at": "2026-12-31T21:07:45Z",
+      "summary": "T. Rowe Price Group (TROW) is back in focus after…",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/t-rowe-price-group-trow-210745020.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 116
+    },
+    {
+      "title": "Opinion: “The Next Bailout” Will Be for Altman, Huang and Nadella, per Scott Galloway. Nvidia and Microsoft Holders Should Worry",
+      "publisher": "TIKR",
+      "published_at": "2026-12-31T21:07:14Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/opinion-the-next-bailout-will-be-for-altman-huang-and-nadella-per-scott-galloway-nvidia-and-microsoft-holders-should-worry?ref=yahoofinance&tlnk=yf-261231-pg2xf73c",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.297,
+      "allocated_chars": 128
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "NVDA",
+    "company_name": "NVIDIA Corporation",
+    "as_of_utc": "2026-12-31T21:53:38Z",
+    "price_start_7d": 141.83,
+    "price_start_date": "2026-12-24",
+    "price_end": 134.85,
+    "price_end_date": "2026-12-31",
+    "price_change_7d_pct": -4.92,
+    "executive_summary": "NVIDIA Corporation shares declined 4.92% over the 7-day period from $141.83 to $134.85. The stock closed out 2026 with a roughly 28% annual loss, erasing $1.3 trillion in market capitalization and marking its worst year since 2022 while losing its stock market crown.",
+    "verified_facts": [
+      "[T2] Nvidia closed out 2026 with a roughly 28% annual loss, wiping out $1.3 trillion in market capitalization and marking its worst year since 2022.",
+      "[T2] Nvidia lost the stock market crown during the course of 2026.",
+      "[T2] Market analysis indicates that Nvidia and Anthropic are expected to maintain significant influence over financial markets going into 2027.",
+      "[T3] Commentary and retail reports highlighted competitive pressures from Broadcom and financing arrangements related to OpenAI chips, alongside opinion pieces regarding sector risks."
+    ],
+    "key_catalysts": [
+      "Historical precedent suggesting that top stocks which experienced major dives in previous years frequently see a market rebound.",
+      "Continued expectation of substantial influence and relevance in financial markets and technology sectors heading into 2027."
+    ],
+    "key_risks": [
+      "A severe annual performance downturn in 2026 resulting in a 28% loss and the erasure of $1.3 trillion in market value.",
+      "Loss of the stock market crown alongside rising competitive and financing pressures involving industry players like Broadcom, Oracle, and OpenAI."
+    ],
+    "discarded_noise_count": 2,
+    "news_items_reviewed": 7,
+    "evidence_quality_score": 79.6,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 4,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "Everyone is panicking over the brutal 2026 annual loss, but look at the history: stocks that take massive dives like this always bounce hard on the rebound trade! Nvidia and Anthropic are still running the entire tech narrative going into 2027, and all it takes is one viral headline to trigger an explosive FOMO rally. I am jumping in before the crowd realizes they are missing the ultimate New Year comeback!"
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "A one-year historical drawdown and the loss of a market cap crown are headline noise that do not inherently destroy the underlying cash flows, unit economics, or durable moat of the business. Short-term price movement over seven days lacks fundamental substance, so maintaining a neutral stance is prudent until concrete earnings data demonstrates a structural shift in long-term intrinsic value."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Management narratives and historical rebound hopes are masking a brutal reality: NVDA just suffered a devastating 28% annual loss, erasing $1.3 trillion in market value while losing its market crown. Hidden landmines like severe competitive pressures from Broadcom and fragile financing arrangements with OpenAI mean this knife is still falling."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "The crowd is excessively panicked and pessimistic after a brutal 28% annual loss and a minor 7-day dip, completely overlooking historical precedent where deeply bruised former market leaders stage strong rebounds. With extreme negative sentiment fully priced in and sentiment leaning entirely to the bearish side, this is an asymmetric contrarian buying opportunity as we head into 2027."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "Zooming out beyond the sector-wide capital expenditure hangover and competitive noise from Broadcom in 2026, NVIDIA remains structurally embedded at the core of the macro AI infrastructure wave heading into 2027. The severe 28% annual correction severely discounts near-term supply chain and financing headwinds, creating an attractive entry point for a top-down structural rebound."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys seriously sleeping on history just because of a rough 2026? Top stocks that take a massive dive always bounce back hard, and with Nvidia still expected to dominate 2027, the FOMO on this dip is entirely real. I am loading up right now before the narrative flips and everyone chases it higher!"
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "A 28% annual drop and the loss of a market crown are headline noises that do not erase foundational cash flows or core technological leadership. We must ignore the retail impulse to chase historical rebound narratives and instead anchor entirely on whether 3-to-5-year unit economics and competitive moats remain intact against emerging pressures. Until concrete structural changes alter intrinsic earning power rather than sentiment, this warrants a disciplined HOLD."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "Retail FOMO and fundamentalist complacency ignore the devastating reality of a 28 percent annual collapse and a staggering $1.3 trillion in wiped market value. With aggressive competitive threats from Broadcom and fragile customer financing arrangements now exposed, those betting on a historical rebound are walking blind into a deepening valuation trap."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over a 28 percent annual drop and the loss of a market crown, completely missing the classic contrarian setup for a historical rebound. The Paranoid Bear and the crowd are paralyzed by rear-view mirror fear, ignoring that market leaders taking a severe beating usually stage violent mean-reversion rallies when pessimism hits peak saturation."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "Zooming out past the micro panic over a 2026 consolidation year reveals that AI infrastructure capital expenditure waves remain structurally intact heading into 2027 despite new supply chain competitors like Broadcom. The Paranoid Bear and Fundamentalist are overly myopic about rear-view sentiment, whereas the macro reality shows that market leaders dominating core compute cycles routinely experience mean-reversion as cyclical accumulation resumes."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "BUY",
+      "confidence": 9,
+      "prob_up_5d": 80,
+      "position_pct": 85,
+      "reasoning": "I am holding my original Stage 1 prior of a strong BUY because the severe 2026 dip sets up the ultimate historical rebound narrative. While the bears panic over past losses, the crowd and macro setup into 2027 are primed for a violent sentiment reversal that no one wants to miss out on."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have HELD my Stage 1 vote, resisting both the emotional panic of the bear and the speculative greed of the retail FOMO crowd. A 28 percent annual drawdown and loss of a market crown reflect sentiment adjustment and past valuation compression rather than a permanent destruction of intrinsic earning power or core technological moats. Without concrete evidence of long-term unit economic deterioration or structural margin loss, this remains a disciplined hold."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I am holding my Stage 1 SELL vote unchanged, completely dismissing the Retail FOMO and Contrarian delusions of a guaranteed historical rebound. A staggering $1.3 trillion wipeout in market cap, loss of the market crown, and mounting competitive pressures from Broadcom along with fragile financing arrangements signal a structural valuation trap rather than a simple dip."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 8,
+      "prob_up_5d": 65,
+      "position_pct": 50,
+      "reasoning": "I am holding my Stage 1 BUY vote firm because the crowd and the Paranoid Bear are completely blinded by rear-view mirror panic over the 2026 annual drawdown. As history demonstrates, market leaders enduring peak pessimism and massive liquidations routinely stage violent mean-reversion rallies once sentiment hits saturation."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 35,
+      "reasoning": "I am maintaining my Stage 1 BUY vote unchanged. While myopic participants focus on the 2026 consolidation and competitive noise from Broadcom, the broader macro reality shows that structural AI infrastructure capital expenditure waves remain fully intact heading into 2027, positioning the market leader for a cyclical mean-reversion."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 3,
+    "HOLD": 1,
+    "SELL": 1
+  },
+  "final_verdict": "BUY",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 80,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 80,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 65,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 65,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.2,
+    "stage1_entropy": 1.371,
+    "stage3_entropy": 1.371,
+    "mean_prob_up_5d_stage1": 58.0,
+    "mean_prob_up_5d_stage3": 58.0,
+    "mean_position_pct_stage1": 24.0,
+    "mean_position_pct_stage3": 24.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "LONG",
+    "horizon_days": 5,
+    "alloc_pct": 8.0,
+    "effective_prob_up_5d": 58.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": true,
+    "consensus_gate_passed": true,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=4.92%, verified_facts=4.",
+      "PASS Edge Gate: P(Up 5D)=58.0% (council_stage3) -> LONG.",
+      "PASS Consensus Gate: Council verdict=BUY.",
+      "PASS Polarization Gate: conf_polarization=+0.20 (limit < +1.5).",
+      "PASS Evidence Gate: quality=80/100 (T1=0, T2=4, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}

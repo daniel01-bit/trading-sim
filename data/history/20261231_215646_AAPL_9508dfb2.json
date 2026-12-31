@@ -1,0 +1,375 @@
+{
+  "schema_version": "2.3",
+  "session_id": "9508dfb2",
+  "created_at_utc": "2026-12-31T21:56:46Z",
+  "ticker": "AAPL",
+  "model_name": "gemini-3.5-flash-lite",
+  "debate_rounds": 1,
+  "raw_news": [
+    {
+      "title": "Apple’s $249 AirPods may be causing an unexpected iPhone problem",
+      "publisher": "TheStreet",
+      "published_at": "2026-12-31T20:47:00Z",
+      "summary": "Some iPhone owners report losing more than 100GB of storage space after connecting their wireless earbuds.",
+      "url": "https://www.thestreet.com/investing/apple-airpods-pro3-may-cause-unexpected-iphone-storage-problem",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.689,
+      "allocated_chars": 170
+    },
+    {
+      "title": "How the Mag 7 became the Lag 7 in 2026",
+      "publisher": "Investing.com",
+      "published_at": "2026-12-31T20:00:52Z",
+      "summary": "Investing.com -- An investor who put $1,000 into each of the Magnificent Seven stocks at the start of 2026 would have gone into the year’s final trading day with a $31 loss.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/mag-7-became-lag-7-200052088.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.682,
+      "allocated_chars": 211
+    },
+    {
+      "title": "AI was supposed to kill cybersecurity stocks. Now they're 2026's top AI trade.",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-31T15:55:36Z",
+      "summary": "Memory stocks like Micron led the AI trade for nearly all of the year until cybersecurity names caught up with one session to go.",
+      "url": "https://finance.yahoo.com/markets/article/ai-was-supposed-to-kill-cybersecurity-stocks-now-theyre-2026s-top-ai-trade-155536391.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.644,
+      "allocated_chars": 207
+    },
+    {
+      "title": "What Apple needs to do — and not just say — about AI in 2027",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-31T14:00:00Z",
+      "summary": "On its last earnings call, Apple talked about artificial intelligence more than it has in years. In 2027, the tech giant will have to prove it can do more than talk.",
+      "url": "https://finance.yahoo.com/technology/article/what-apple-needs-to-do--and-not-just-say--about-ai-in-2027-140000496.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.627,
+      "allocated_chars": 225
+    },
+    {
+      "title": "6 predictions for 2027: Volatility, Fed woes, OpenAI booming, and more",
+      "publisher": "Yahoo Finance",
+      "published_at": "2026-12-31T11:00:00Z",
+      "summary": "From Jensen Huang's ouster to the S&P 500 rocketing to 9000, we have reasons to believe 2027 is going to be a wild year.",
+      "url": "https://finance.yahoo.com/technology/article/6-predictions-for-2027-volatility-fed-woes-openai-booming-and-more-110000659.html",
+      "source_tier": 2,
+      "tier_label": "T2 · Financial Press",
+      "effective_weight": 0.601,
+      "allocated_chars": 190
+    },
+    {
+      "title": "Congresswoman Bought and Sold Millions in Stocks Since 2019 and She’s Only Just Now Sharing What She Traded",
+      "publisher": "Benzinga",
+      "published_at": "2026-12-31T19:30:08Z",
+      "summary": "",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/congresswoman-bought-sold-millions-stocks-193008474.html",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.29,
+      "allocated_chars": 107
+    },
+    {
+      "title": "Berkshire Is Beating the S&P 500 by 23 Points Since September",
+      "publisher": "24/7 Wall St.",
+      "published_at": "2026-12-31T18:32:02Z",
+      "summary": "Berkshire's late-year surge sits just shy of a record…",
+      "url": "https://247wallst.com/investing/2026/12/31/berkshire-is-beating-the-sp-500-by-23-points-since-september/",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.286,
+      "allocated_chars": 115
+    },
+    {
+      "title": "Apple Will Reportedly Pay Samsung About 30% More for Phone DRAM. So Much for Cheap Chinese Memory Rescuing Apple",
+      "publisher": "TIKR",
+      "published_at": "2026-12-31T17:07:21Z",
+      "summary": "",
+      "url": "https://www.tikr.com/blog/apple-will-reportedly-pay-samsung-about-30-more-for-phone-dram-so-much-for-cheap-chinese-memory-rescuing-apple?ref=yahoofinance&tlnk=yf-261231-m44pfm6w",
+      "source_tier": 3,
+      "tier_label": "T3 · Retail/Opinion",
+      "effective_weight": 0.281,
+      "allocated_chars": 112
+    }
+  ],
+  "fact_briefing": {
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "as_of_utc": "2026-12-31T21:55:29Z",
+    "price_start_7d": 345.67,
+    "price_start_date": "2026-12-24",
+    "price_end": 337.33,
+    "price_end_date": "2026-12-31",
+    "price_change_7d_pct": -2.41,
+    "executive_summary": "Apple Inc. (AAPL) experienced a 2.41% decline over the 7-day period, moving from $345.67 to $337.33 amidst broader discussions regarding the performance of mega-cap technology stocks and rising component costs. Recent reports highlighted user complaints regarding unexpected storage loss after connecting AirPods, alongside upcoming expectations for the company to demonstrate concrete progress in artificial intelligence throughout 2027.",
+    "verified_facts": [
+      "[T2] Some iPhone owners have reported losing storage space after connecting $249 AirPods.",
+      "[T2] The Magnificent Seven stocks ended 2026 showing minimal overall gains for an equal-weighted basket.",
+      "[T2] Financial commentary notes that Apple discussed artificial intelligence extensively on its recent earnings call and will need to deliver concrete AI execution in 2027.",
+      "[T3] Reports indicate Apple will reportedly pay Samsung approximately 30% more for phone DRAM."
+    ],
+    "key_catalysts": [
+      "Execution and commercial rollout of artificial intelligence initiatives slated for 2027 following heavy strategic emphasis by management."
+    ],
+    "key_risks": [
+      "Potential hardware or software integration issues affecting user experience, such as reported iPhone storage complications linked to AirPods.",
+      "Increasing component costs, including higher pricing for phone DRAM from suppliers like Samsung."
+    ],
+    "discarded_noise_count": 4,
+    "news_items_reviewed": 8,
+    "evidence_quality_score": 84.5,
+    "tier_counts": {
+      "T1": 0,
+      "T2": 5,
+      "T3": 3
+    },
+    "dropped_tier4_count": 0,
+    "data_warning": null
+  },
+  "stage1_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Everyone is talking about a 2.41% drop right as the year ends, plus those scary headlines about unexpected storage loss from AirPods and Samsung hiking phone DRAM costs by 30%! The momentum is totally bleeding out right now, and I refuse to stick around while the crowd panics and dumps shares."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 7,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "A minor 2.41% weekly pullback driven by peripheral noise like AirPods storage complaints and broader tech consolidation is immaterial to Apple's multi-year earnings power. While rising component costs such as higher DRAM pricing and the need for concrete AI execution in 2027 are legitimate headwinds to monitor, they do not fundamentally alter the durability of the cash flows or the core competitive moat today. I default to HOLD as there is no financial substance here to justify altering our long-term position."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "Good news is already priced in while hidden landmines like a 30% surge in Samsung DRAM costs and user complaints over storage loss threaten margins and execution. Management's heavy reliance on empty 2027 artificial intelligence promises is classic corporate spin to distract from rising hardware pressures and stalling tech valuations."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 30,
+      "reasoning": "The herd is panicking over minor noise like minor AirPods storage complaints and slightly higher DRAM costs, driving a modest 2.41% pullback. This is an overreaction to transient headlines while the market ignores the broader setup for 2027 AI execution. I am buying the unwarranted pessimism."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 5,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "Apple is caught in a macro regime where the broader mega-cap tech basket is stalling and severe supply chain cost pressures, such as a 30% jump in phone DRAM pricing from Samsung, threaten margins. While management has touted artificial intelligence catalysts for 2027, the near-term landscape presents a difficult mix of rising component costs and execution risks that argue for a neutral stance."
+    }
+  ],
+  "stage1_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "debate_transcript": [
+    {
+      "round_number": 1,
+      "turn_index": 1,
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "message": "Are you guys blind to the blood in the water? iPhone users are raging over losing storage from AirPods and Samsung is slapping us with a 30 percent hike on DRAM costs, so I am heading for the exits before this momentum completely tanks."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 2,
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "message": "Panic over minor AirPods storage complaints and cyclical DRAM cost fluctuations is classic noise that ignores Apple's durable ecosystem moat and massive free cash flow generation. Until these temporary headwinds materially impair multi-year earnings power or unit economics, knee-jerk selling is completely unjustified. I maintain my HOLD stance."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 3,
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "message": "The Fundamentalist completely underestimates structural margin erosion from a thirty percent DRAM cost hike by Samsung and tangible software landmines like the AirPods storage glitch. Good news on artificial intelligence is already priced into these elevated multiples, leaving zero room for execution errors when concrete delivery is demanded in 2027. I am holding my short position because these compounding headwinds will inevitably trigger a sharper valuation correction."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 4,
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "message": "The herd is panicking over minor noise like AirPods storage glitches and standard component cost fluctuations, creating a classic overreaction where the crowd is leaning too far to the sell side. This pessimism ignores Apple's robust fundamentals and provides an asymmetric entry for those willing to look past short-term whining."
+    },
+    {
+      "round_number": 1,
+      "turn_index": 5,
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "message": "The Fundamentalist and Contrarian are right to dismiss transient noise like AirPods storage glitches, but the Paranoid Bear rightly flags the 30% surge in Samsung DRAM costs as a genuine structural margin headwind. Until Apple proves it can absorb these rising hardware input costs and deliver concrete AI monetization in 2027, the macro environment dictates a neutral stance."
+    }
+  ],
+  "stage3_votes": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "vote": "SELL",
+      "confidence": 8,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I have HELD my Stage 1 vote because the combination of user rage over the AirPods storage glitch and the brutal 30% DRAM cost hike from Samsung completely destroys any immediate positive momentum. While the fundamentalists want to brush this off, the bleeding is real and the crowd is losing confidence right now."
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "vote": "HOLD",
+      "confidence": 8,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I have held my Stage 1 HOLD vote, as the 2.41% weekly drop and concerns over AirPods storage or temporary DRAM cost increases are classic noise that fails to impair Apple's multi-year earnings power. While component costs and AI execution in 2027 are worth monitoring, they do not justify panic selling or altering our disciplined long-term stance."
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "vote": "SELL",
+      "confidence": 9,
+      "prob_up_5d": 35,
+      "position_pct": -50,
+      "reasoning": "I held my Stage 1 SELL vote unchanged, completely rejecting the Fundamentalist's complacency regarding margin pressure. A thirty percent surge in DRAM costs from Samsung and looming execution hurdles for 2027 AI monetization present severe downside risks that are severely underpriced at current lofty multiples."
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "vote": "BUY",
+      "confidence": 7,
+      "prob_up_5d": 60,
+      "position_pct": 30,
+      "reasoning": "I held my Stage 1 BUY conviction because the crowd is overreacting to transient noise like minor AirPods storage glitches and cyclical DRAM cost shifts. This collective pessimism provides a classic asymmetric setup to buy an undervalued dip against overblown fear."
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "vote": "HOLD",
+      "confidence": 6,
+      "prob_up_5d": 50,
+      "position_pct": 0,
+      "reasoning": "I am maintaining my Stage 1 HOLD prior because the macroeconomic reality presents a conflicting picture for Apple. While transient consumer complaints are mere noise, a 30 percent surge in DRAM input costs from Samsung poses a genuine structural margin headwind that balances out the broader mega-cap ecosystem stability, justifying a neutral stance until 2027 AI execution materializes."
+    }
+  ],
+  "stage3_tally": {
+    "BUY": 1,
+    "HOLD": 2,
+    "SELL": 2
+  },
+  "final_verdict": "HOLD (Split Decision)",
+  "opinion_shifts": [
+    {
+      "agent_id": "retail_fomo",
+      "agent_name": "The Retail FOMO",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 8,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "fundamentalist",
+      "agent_name": "The Fundamentalist",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 8,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "paranoid_bear",
+      "agent_name": "The Paranoid Bear",
+      "stage1_vote": "SELL",
+      "stage1_confidence": 9,
+      "stage1_prob_up_5d": 35,
+      "stage3_vote": "SELL",
+      "stage3_confidence": 9,
+      "stage3_prob_up_5d": 35,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "contrarian",
+      "agent_name": "The Contrarian",
+      "stage1_vote": "BUY",
+      "stage1_confidence": 7,
+      "stage1_prob_up_5d": 60,
+      "stage3_vote": "BUY",
+      "stage3_confidence": 7,
+      "stage3_prob_up_5d": 60,
+      "changed_vote": false,
+      "confidence_delta": 0,
+      "prob_delta": 0
+    },
+    {
+      "agent_id": "macro_analyst",
+      "agent_name": "The Macro Analyst",
+      "stage1_vote": "HOLD",
+      "stage1_confidence": 5,
+      "stage1_prob_up_5d": 50,
+      "stage3_vote": "HOLD",
+      "stage3_confidence": 6,
+      "stage3_prob_up_5d": 50,
+      "changed_vote": false,
+      "confidence_delta": 1,
+      "prob_delta": 0
+    }
+  ],
+  "behavioral_metrics": {
+    "opinion_shift_rate": 0.0,
+    "herding_rate": 0.0,
+    "confidence_polarization": 0.4,
+    "stage1_entropy": 1.5219,
+    "stage3_entropy": 1.5219,
+    "mean_prob_up_5d_stage1": 46.0,
+    "mean_prob_up_5d_stage3": 46.0,
+    "mean_position_pct_stage1": -14.0,
+    "mean_position_pct_stage3": -14.0
+  },
+  "counterfactual_branches": [],
+  "meta_judge_panel": null,
+  "strategy_ticket": {
+    "action": "NO TRADE",
+    "horizon_days": 5,
+    "alloc_pct": 0.0,
+    "effective_prob_up_5d": 46.0,
+    "prob_source": "council_stage3",
+    "event_trigger_passed": true,
+    "evidence_gate_passed": true,
+    "edge_gate_passed": false,
+    "consensus_gate_passed": false,
+    "polarization_gate_passed": true,
+    "anti_fomo_divergence": false,
+    "gate_notes": [
+      "PASS Event Gate: |7D|=2.41%, verified_facts=4.",
+      "FAIL Edge Gate: P(Up 5D)=46.0% inside abstention zone (42%–58%).",
+      "SKIP Consensus Gate: No directional edge.",
+      "PASS Polarization Gate: conf_polarization=+0.40 (limit < +1.5).",
+      "PASS Evidence Gate: quality=84/100 (T1=0, T2=5, T3=3)."
+    ]
+  },
+  "forward_eval": null
+}
